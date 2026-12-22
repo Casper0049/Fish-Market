@@ -3238,7 +3238,7 @@ ul#ownerList.og-on, ul#fishList.fg-on { list-style: none; padding: 0; }
 .mg-chip.is-act { border-style: dashed; background: transparent; }
 .le-ov { position: fixed; inset: 0; z-index: 2050; background: var(--ui-surface-2); overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .le-ov[hidden] { display: none; }
-.le-ov .le-done { width: auto; padding: 0 14px; font-size: 15px; font-weight: 800; color: var(--ui-primary); }
+.le-ov .le-done { width: auto; padding: 0 14px; font-size: 15px; font-weight: 800; color: var(--ui-primary-text); }
 .le-cap { font-size: 12px; font-weight: 700; color: var(--ui-text-3); }
 .le-ov h2 { margin-top: 0; }
 .le-tip { font-size: 13px; color: var(--ui-text-2); margin: 0 2px 10px; line-height: 1.5; }
@@ -3251,8 +3251,6 @@ ul#ownerList.og-on, ul#fishList.fg-on { list-style: none; padding: 0; }
 .le-nm[data-le="open"] b { color: var(--ui-primary-text); }
 .le-b { flex: none; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--ui-border); background: var(--ui-surface-2); color: var(--ui-text); font: inherit; font-size: 17px; font-weight: 800; }
 .le-b:disabled { opacity: .3; }
-.le-pin { color: var(--ui-text-3); }
-.le-pin.is-on { background: var(--ui-warn-tint); border-color: var(--ui-warn-line); color: var(--ui-warn-text); }
 .le-row.is-ren input { flex: 1; min-width: 0; min-height: 40px; padding: 0 10px; font-size: 16px; border: 1px solid var(--ui-primary); border-radius: 10px; background: var(--ui-field); color: var(--ui-field-text); }
 .le-row.is-ren .mg-add-btn { min-height: 40px; }
 .le-add { margin-top: 12px; }
@@ -3396,6 +3394,55 @@ ul#guestList.gt-on { list-style: none; padding: 0; }
 @keyframes mgLit { 0%, 60% { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); } }
 .is-lit small, .is-lit i { color: inherit; }
 @media (prefers-reduced-motion: reduce) { .og-t.is-lit, .fg-c.is-lit { animation-timing-function: steps(1); } }
+.fs-ov::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top); background: var(--ui-surface-2); z-index: 6; }
+.fs-ov button { touch-action: manipulation; }
+.fs-box { overflow-anchor: none; }
+.fs-box.has-bar { padding-bottom: calc(170px + env(safe-area-inset-bottom)); }
+.fs-add { margin: 0 0 8px; }
+.fs-renx, .fs-two button, .fs-seg button, .fs-gh button, .fs-hint button, .fs-bar button { min-height: 44px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font: inherit; font-size: 15px; font-weight: 800; padding: 0 6px; }
+.fs-renx { flex: none; padding: 0 12px; }
+.fs-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.fs-two button { border: 1.5px dashed var(--ui-primary-line); color: var(--ui-primary-text); }
+.fs-nav { position: sticky; top: env(safe-area-inset-top); z-index: 5; background: var(--ui-surface-2); padding: 8px 0 6px; }
+.fs-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+.fs-seg button[aria-pressed="true"], .fs-bar .is-main { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
+.fs-hint { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.fs-hint p { flex: 1; min-width: 0; margin: 0 2px; font-size: 14px; line-height: 1.45; color: var(--ui-text-2); max-height: 62px; overflow-y: auto; }
+.fs-hint p.is-go { color: var(--ui-primary-text); font-weight: 700; }
+.fs-hint button { flex: none; padding: 0 12px; color: var(--ui-primary-text); }
+.fs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.fs-grid h3 { grid-column: 1 / -1; margin: 8px 2px 0; font-size: 14px; font-weight: 700; color: var(--ui-text-2); }
+.fs-grid hr { grid-column: 1 / -1; width: 100%; border: 0; border-top: 2px solid var(--ui-text-3); margin: 3px 0; }
+.fs-grid .mg-empty { grid-column: 1 / -1; }
+.fs-c { position: relative; min-width: 0; min-height: 56px; padding: 4px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font: inherit; line-height: 1.25; opacity: 1; }
+.fs-c b { display: block; font-size: 16px; font-weight: 800; overflow-wrap: anywhere; }
+.fs-c small { display: block; font-size: 12px; font-weight: 700; color: var(--ui-text-2); }
+.fs-c.is-star::before { content: '★'; position: absolute; top: 1px; right: 6px; font-size: 12px; color: var(--ui-warn-text); }
+.fs-c.is-off { border-style: dashed; background: transparent; }
+.fs-c.is-off b { text-decoration: line-through; color: var(--ui-text-2); }
+.fs-c.is-in { background: var(--ui-primary-tint); border-color: var(--ui-primary); }
+.fs-c.is-in::after { content: '✓'; position: absolute; top: 1px; left: 7px; font-size: 13px; font-weight: 800; color: var(--ui-primary-text); }
+.fs-c.is-hold { background: var(--ui-primary); border-color: var(--ui-primary); }
+.fs-c.is-hold, .fs-c.is-hold b, .fs-c.is-hold small, .fs-c.is-hold::before { color: var(--ui-on-fill); }
+.fs-c.is-lit { z-index: 3; animation: mgLit 1.3s ease-out; }
+.fs-gh { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; margin-top: 8px; }
+.fs-gh button { flex: none; min-width: 44px; padding: 0 10px; }
+.fs-gh .fs-gn { flex: 1; min-width: 0; text-align: left; color: var(--ui-primary-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fs-gn i { font-style: normal; font-weight: 600; font-size: 13px; color: var(--ui-text-2); }
+.fs-gh button:disabled, .fs-bar button:disabled { opacity: .35; }
+.fs-ov .is-danger { color: var(--ui-danger-text); }
+.fs-bar { position: fixed; inset: auto 0 0; z-index: 9; background: var(--ui-surface); border-top: 1px solid var(--ui-border); padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); }
+.fs-bar > div { max-width: 532px; margin: 0 auto; display: grid; gap: 8px; }
+.fs-bar button { min-height: 50px; padding: 0 2px; }
+.fs-bar .fs-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fs-bar .fs-three { grid-template-columns: 2fr 1.2fr 1fr; }
+.fs-bar .fs-join { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 8px; scrollbar-width: none; }
+.fs-join::-webkit-scrollbar { display: none; }
+.fs-bar .fs-join button { flex: none; min-height: 44px; padding: 0 12px; }
+.fs-from { display: block; width: 100%; min-height: 56px; margin-top: 8px; padding: 6px 12px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface-2); color: var(--ui-text); font: inherit; font-size: 16px; text-align: left; }
+.fs-from small { display: block; font-size: 13px; color: var(--ui-text-2); }
+#selectionList .sel-sec.is-line { min-height: 14px; padding: 0; line-height: 14px; }
+#selectionList .sel-sec.is-line::after { content: ''; display: block; margin-top: 6px; border-top: 2px solid var(--ui-text-3); }
 #guestSmallOrderHistoryOverlay.gn-on .guest-history-box { transform: none; width: 100%; max-width: 560px; height: 100%; max-height: none; margin: 0 auto; border-radius: 0; padding: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--sn-bg); }
 #guestSmallOrderHistoryOverlay.gn-on .guest-history-box > :not(#guestNew) { display: none !important; }
 #guestNew { flex: 1; min-height: 0; display: flex; flex-direction: column; text-align: left; color: var(--ui-text); }
@@ -7122,12 +7169,12 @@ const Roster = {
   },
   build(parts) {
     const out = { type: "fishMarketRoster", version: 1, dataVersion: fmDataVersion(), exportedAt: (/* @__PURE__ */ new Date()).toISOString(), parts: {} };
-    const flags = (x) => ({ ...x.pinned ? { pinned: true } : {}, ...x.enabled === false ? { enabled: false } : {} });
+    const flags = (x) => ({ ...x.pinned ? { pinned: true, ...Number.isFinite(x.star) ? { star: x.star } : {} } : {}, ...x.enabled === false ? { enabled: false } : {} });
     if (parts.fish) out.parts.fish = { items: fishItems.map((f) => ({ name: f.name, ...flags(f) })), cats: getFishCats().list.map((c) => ({ name: c.name, items: [...c.items] })) };
     if (parts.people) {
       const F = getFixedGoods();
       out.parts.people = {
-        named: allOwners.filter(isNamedOwner).map((o) => ({ name: o.name, ...o.enabled === false ? { enabled: false } : {}, fishList: (o.fishList || []).map((x) => ({ name: x.name, ...flags(x) })) })),
+        named: allOwners.filter(isNamedOwner).map((o) => ({ name: o.name, ...o.enabled === false ? { enabled: false } : {}, fishList: OwnerFish.list(o).map((x) => ({ name: x.name, ...flags(x), ...OwnerFish.gid(o, x) ? { g: x.g } : {} })), ...OwnerFish.groups(o).length ? { fishGroups: OwnerFish.groups(o).map((g) => ({ id: g.id, name: g.name || "" })) } : {} })),
         fixed: allOwners.filter(isFixedOwner).map((o) => ({ name: o.name, ...o.enabled === false ? { enabled: false } : {}, items: F.items.filter((i) => i.ownerId === o.id).map((i) => ({ name: i.name, unit: i.unit, cost: i.cost, profit: i.profit, ...i.enabled === false ? { enabled: false } : {} })) }))
       };
     }
@@ -7233,8 +7280,10 @@ const Roster = {
         const n = this.nm(x);
         if (!n || isNum(n)) return;
         const ex = allOwners.find((o) => o.name === n);
-        if (!ex) named.push({ name: n, enabled: x.enabled !== false, fishList: (x.fishList || []).filter((f) => this.nm(f)).map((f) => ({ name: this.nm(f), pinned: !!f.pinned, enabled: f.enabled !== false })) });
-        else if (isNamedOwner(ex)) same.push(n);
+        if (!ex) {
+          const fishGroups = (Array.isArray(x.fishGroups) ? x.fishGroups : []).filter((g) => g && typeof g.id === "string" && g.id).map((g) => ({ id: g.id, name: this.nm(g) })), ids = new Set(fishGroups.map((g) => g.id));
+          named.push({ name: n, enabled: x.enabled !== false, fishGroups, fishList: (x.fishList || []).filter((f) => this.nm(f)).map((f) => ({ name: this.nm(f), pinned: !!f.pinned, ...f.pinned && Number.isFinite(f.star) ? { star: f.star } : {}, ...ids.has(f.g) ? { g: f.g } : {}, enabled: f.enabled !== false })) });
+        } else if (isNamedOwner(ex)) same.push(n);
         else skip.push(n);
       });
       const goodItem = (i) => this.nm(i) && wholeNumber(i.cost) != null && wholeNumber(i.profit) != null;
@@ -7343,7 +7392,7 @@ const Roster = {
         x.fishList.forEach((f) => {
           extraFish += ensureFish(f.name);
         });
-        allOwners.push({ name: x.name, id, kind: "named", enabled: x.enabled, isActiveForDay: false, todayTag: null, fishList: x.fishList.map((f) => ({ name: f.name, pinned: f.pinned, enabled: f.enabled })) });
+        allOwners.push({ name: x.name, id, kind: "named", enabled: x.enabled, isActiveForDay: false, todayTag: null, fishList: x.fishList.map((f) => ({ ...f })), ...x.fishGroups.length ? { fishGroups: x.fishGroups } : {} });
       });
       const Fg = getFixedGoods(), newId = () => "fx_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       P.fixed.forEach((x) => {
@@ -10544,6 +10593,22 @@ function selSectionsDecorate() {
     });
     return;
   }
+  const own = selCats && selCatKey === "own" && currentSelectionType === "fish" && selCats.find((c) => c.k === "own");
+  if (own && own.secs && !selectionSearchInput.value.trim()) {
+    const lis2 = [...selectionList.querySelectorAll(".selection-list-item")];
+    let k2 = 0;
+    own.secs.forEach((s) => {
+      const first = lis2[k2];
+      k2 += s.list.length;
+      if (!first || s.label === null) return;
+      const hd = document.createElement("li");
+      hd.className = "sel-sec" + (s.label ? "" : " is-line");
+      hd.textContent = s.label;
+      selectionList.insertBefore(hd, first);
+      selectionList.classList.add("has-secs");
+    });
+    return;
+  }
   if (!selCats || !selCats.sections || selectionSearchInput.value.trim() || selCats.length < 2) return;
   selectionList.classList.add("has-secs");
   const lis = [...selectionList.querySelectorAll(".selection-list-item")];
@@ -11170,9 +11235,8 @@ function selCatsInit() {
     const fixedOk = fixedGoodsOn() && (tgt === "itemInput" && !currentSelectionCallback || tgt === "editItem" && adding);
     if (fixedOk && isFixedOwner(o)) cats = [{ k: "fixed", label: `📦 ${o.name}`, list: fixedPickerItems(o.id) }];
     else {
-      const ownAll = isNamedOwner(o) && Array.isArray(o.fishList) ? buildOwnerFishPickerItems(o).filter((x) => !x.isOtherPool) : [];
-      const ownList = [...ownAll.filter((x) => x.pinned), ...ownAll.filter((x) => !x.pinned)];
-      if (ownList.length) cats.push({ k: "own", label: `${o.name}的魚`, list: ownList });
+      const secs2 = isNamedOwner(o) ? OwnerFish.sections(o, tgt === "itemInput") : [];
+      if (secs2.length) cats.push({ k: "own", label: `${o.name}的魚`, list: secs2.flatMap((s) => s.list), secs: secs2 });
       cats.push({ k: "pool", label: "總魚種池", list: visibleSelectionItems(fishItems) });
       if (fixedOk) cats.push({ k: "fixed", label: "📦 固定貨", list: fixedPickerItems(null) });
     }
@@ -11623,7 +11687,7 @@ const FishLearn = {
       type: "info",
       tag: "🐟 順手",
       text: `${o.name} 的魚還沒有「${tx.item}」`,
-      sub: "加進去，下次品項選單就排在前面",
+      sub: "不加的話，這一班還是排在他的魚最後面",
       act: "加進去",
       seconds: 10,
       valid: () => allTransactions.some((t) => t.id === tx.id),
@@ -18081,7 +18145,7 @@ const MgOwnerGrid = {
       } }] : [],
       ...!num ? [{ label: "✏️ 改名", run: () => RenameSheet.owner(o) }] : [],
       // v260
-      ...named ? [{ label: `🏷 今日號碼牌${o.todayTag ? `（${o.todayTag}號）` : ""}`, run: () => openOwnerTagPicker(o.id) }, { label: `🐟 ${o.name}的魚單（${(o.fishList || []).filter((f) => f.enabled !== false).length} 種）`, run: () => ListEdit.open(ownerFishListSrc(o)) }] : [],
+      ...named ? [{ label: `🏷 今日號碼牌${o.todayTag ? `（${o.todayTag}號）` : ""}`, run: () => openOwnerTagPicker(o.id) }, { label: `🐟 ${o.name}的魚單（${(o.fishList || []).filter((f) => f.enabled !== false).length} 種）`, run: () => FishSort.open(o) }] : [],
       ...num && o.enabled ? [{ label: ownerDefaultPresent(o) ? "📅 改成每班預設離場" : "📅 改成每班預設在場", run: () => toggleOwnerDefaultPresent(o.id) }] : [],
       { label: o.enabled ? "⚫ 禁用（之後都不出現在選單）" : "🔵 重新啟用", run: () => toggleOwnerEnabled(o.id) },
       { label: "❌ 刪除", danger: true, run: () => confirmDeleteOwner(o.id) }
@@ -19302,7 +19366,7 @@ const ListEdit = {
     const o = this.el(), E = escapeRevenueHtml;
     o.hidden = false;
     const rows = s.rows();
-    const row = (r, i) => this.ren && this.ren.i === i ? `<div class="le-row is-ren" data-i="${i}"><input id="leRen" value="${E(this.ren.cur)}" autocomplete="off"><button type="button" class="mg-add-btn" data-le="renok">存</button><button type="button" class="le-b" data-le="renx" aria-label="取消">✕</button></div>` : `<div class="le-row${r.off ? " is-off" : ""}" data-i="${i}"><div class="le-nm"${s.openRow ? ' data-le="open" role="button"' : ""}><b>${E(r.name)}</b>${r.sub ? `<small>${E(r.sub)}</small>` : ""}</div>` + (s.pinToggle ? `<button type="button" class="le-b le-pin${r.pin ? " is-on" : ""}" data-le="pin" aria-label="釘選">★</button>` : "") + `<button type="button" class="le-b" data-le="up" aria-label="往上"${i === 0 ? " disabled" : ""}>↑</button><button type="button" class="le-b" data-le="dn" aria-label="往下"${i === rows.length - 1 ? " disabled" : ""}>↓</button><button type="button" class="le-b" data-le="more" aria-label="選項">⋯</button></div>`;
+    const row = (r, i) => this.ren && this.ren.i === i ? `<div class="le-row is-ren" data-i="${i}"><input id="leRen" value="${E(this.ren.cur)}" autocomplete="off"><button type="button" class="mg-add-btn" data-le="renok">存</button><button type="button" class="le-b" data-le="renx" aria-label="取消">✕</button></div>` : `<div class="le-row${r.off ? " is-off" : ""}" data-i="${i}"><div class="le-nm"${s.openRow ? ' data-le="open" role="button"' : ""}><b>${E(r.name)}</b>${r.sub ? `<small>${E(r.sub)}</small>` : ""}</div><button type="button" class="le-b" data-le="up" aria-label="往上"${i === 0 ? " disabled" : ""}>↑</button><button type="button" class="le-b" data-le="dn" aria-label="往下"${i === rows.length - 1 ? " disabled" : ""}>↓</button><button type="button" class="le-b" data-le="more" aria-label="選項">⋯</button></div>`;
     o.innerHTML = `<div class="sp-box"><button type="button" class="sp-x le-done" data-le="x">完成</button><div class="le-cap">${E(s.cap)}</div><h2>${E(s.title)}</h2><p class="le-tip">${s.tip}</p>
                     <div class="le-rows">${rows.length ? rows.map(row).join("") : `<div class="mg-empty">${s.empty}</div>`}</div>
                     <div class="mg-add le-add"><input id="leNew" placeholder="${E(s.addPh)}" autocomplete="off"><button type="button" class="mg-add-btn" data-le="add">加入</button></div>
@@ -19330,10 +19394,6 @@ const ListEdit = {
     if (a === "open") return s.openRow(i);
     if (a === "up" || a === "dn") {
       s.move(i, a === "up" ? i - 1 : i + 1);
-      return this.after();
-    }
-    if (a === "pin") {
-      s.pinToggle(i);
       return this.after();
     }
     if (a === "more") {
@@ -19380,66 +19440,6 @@ function listEditMove(a, i, j) {
   if (j < 0 || j >= a.length || i === j) return;
   const [x] = a.splice(i, 1);
   a.splice(j, 0, x);
-}
-function ownerFishListSrc(o) {
-  const L = () => {
-    if (!Array.isArray(o.fishList)) o.fishList = [];
-    return o.fishList;
-  };
-  const norm = () => {
-    const a = L();
-    o.fishList = [...a.filter((f) => f.pinned), ...a.filter((f) => !f.pinned)];
-  };
-  return {
-    cap: "常客魚單",
-    title: `${o.name} 的魚`,
-    tip: "開單選了這位常客，品項選單就照這裡的順序；★ 釘選的排最上面。釘選和順序只算這位常客，跟總魚池分開。",
-    empty: "還沒有魚。開單時會直接開總魚池。",
-    addPh: "打魚名加進來（總魚池沒有也會一起加）",
-    rows: () => {
-      norm();
-      return L().map((f) => ({ name: f.name, pin: !!f.pinned, off: f.enabled === false, sub: f.enabled === false ? "停用：開單暫時不出現" : "" }));
-    },
-    move: (i, j) => {
-      listEditMove(L(), i, j);
-      norm();
-    },
-    pinToggle: (i) => {
-      const f = L()[i];
-      if (f) f.pinned = !f.pinned;
-      norm();
-    },
-    add: (v) => {
-      const n = addFishSpecies(v);
-      if (!n) return false;
-      if (L().some((f) => f.name === n && f.enabled !== false)) {
-        showToast(`${n} 已經在 ${o.name} 的魚裡了`, "info");
-        return false;
-      }
-      addFishToOwner(o, n);
-    },
-    pool: () => FishPick.open(o, () => ListEdit.render()),
-    more: (i, done) => {
-      const f = L()[i];
-      return [
-        { label: f.enabled === false ? "▶️ 恢復（開單會出現）" : "⏸ 停用（開單暫時不出現）", run: () => {
-          f.enabled = f.enabled === false;
-          done();
-        } },
-        { label: "➖ 從魚單移掉（總魚池還在）", danger: true, run: () => {
-          L().splice(i, 1);
-          done();
-        } }
-      ];
-    },
-    closed: () => {
-      try {
-        displayOwners();
-      } catch (e) {
-        fmErrLog("ownerFishListSrc", e);
-      }
-    }
-  };
 }
 function fishCatSrc(c) {
   return {
@@ -19570,6 +19570,425 @@ const FishCatPick = {
     } catch (x) {
       fmErrLog("FishCatPick", x);
     }
+  }
+};
+const OwnerFish = {
+  list(o) {
+    if (!Array.isArray(o.fishList)) o.fishList = [];
+    return o.fishList;
+  },
+  groups(o) {
+    if (!Array.isArray(o.fishGroups)) o.fishGroups = [];
+    return o.fishGroups;
+  },
+  newId() {
+    return "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  },
+  find(o, n) {
+    return this.list(o).find((f) => f.name === n);
+  },
+  gid(o, f) {
+    return f.g && this.groups(o).some((g) => g.id === f.g) ? f.g : "";
+  },
+  members(o, id) {
+    return this.list(o).filter((f) => this.gid(o, f) === id);
+  },
+  stars(o) {
+    return this.list(o).filter((f) => f.pinned).map((f, i) => [f, Number.isFinite(f.star) ? f.star : i - 1e6]).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+  },
+  // 以前的釘選沒有 star：照原本順序，排在前面
+  setStars(o, l) {
+    this.list(o).forEach((f) => {
+      f.pinned = l.includes(f);
+      delete f.star;
+    });
+    l.forEach((f, i) => {
+      f.star = i;
+    });
+  },
+  groupName(o, g) {
+    return g.name || `第 ${this.groups(o).indexOf(g) + 1} 組`;
+  },
+  // 畫面上的段落：★ 常用 → 各組 → 沒分組的；★ 的魚只出現在 ★ 那一段
+  parts(o) {
+    const free = (id) => this.members(o, id).filter((f) => !f.pinned);
+    return [{ k: "star", list: this.stars(o) }, ...this.groups(o).map((g) => ({ k: "g", g, list: free(g.id) })), { k: "rest", list: free("") }];
+  },
+  // 開單選單的段落（停用的不出現）：label 是 null＝不用標題，'' ＝用一條線隔開；today＝加上這一班賣過、魚單裡沒有的魚
+  sections(o, today) {
+    const P = this.parts(o).map((p) => ({ ...p, list: p.list.filter((f) => f.enabled !== false) })).filter((p) => p.list.length);
+    if (!P.length) return [];
+    const out = P.map((p, i) => ({ label: P.length === 1 && p.k !== "g" ? null : p.k === "star" ? "★ 常用" : p.k === "rest" ? "其他" : p.g.name || (i ? "" : null), list: p.list.map((f) => ({ ...f })) }));
+    const sold = today ? this.soldToday(o) : [];
+    if (sold.length) out.push({ label: "這一班賣過", list: sold });
+    return out;
+  },
+  soldToday(o) {
+    const have = new Set(this.list(o).filter((f) => f.enabled !== false).map((f) => f.name)), names = new Set(allTransactions.filter((t) => t.owner === o.name && !AmountCalculator.isFixed(t)).map((t) => t.item));
+    return [...names].filter((n) => !have.has(n)).map((n) => fishItems.find((f) => f.name === n)).filter((f) => f && f.enabled !== false).map((f) => ({ name: f.name, pinned: false }));
+  },
+  // 從 src 複製分組和順序給 o：換掉 o 原本的分組；沒有的魚預設不加；複製完各自獨立
+  copy(src, o, addFish, withStars) {
+    const from = this.list(src), at = new Map(from.map((f, i) => [f.name, i]));
+    if (addFish) from.forEach((f) => {
+      if (!this.find(o, f.name)) this.list(o).push({ name: f.name, pinned: false, enabled: f.enabled !== false });
+    });
+    const L = this.list(o);
+    o.fishList = [...L.filter((f) => at.has(f.name)).sort((a, b) => at.get(a.name) - at.get(b.name)), ...L.filter((f) => !at.has(f.name))];
+    o.fishGroups = [];
+    o.fishList.forEach((f) => {
+      delete f.g;
+    });
+    this.groups(src).forEach((g) => {
+      const l = this.members(src, g.id).map((f) => this.find(o, f.name)).filter(Boolean);
+      if (!l.length) return;
+      const id = this.newId();
+      o.fishGroups.push({ id, name: g.name || "" });
+      l.forEach((f) => {
+        f.g = id;
+      });
+    });
+    if (withStars) this.setStars(o, this.stars(src).map((f) => this.find(o, f.name)).filter(Boolean));
+  }
+};
+const FishSort = {
+  o: null,
+  mode: "group",
+  hold: null,
+  sel: [],
+  ren: null,
+  hist: [],
+  lit: [],
+  litTimer: null,
+  el() {
+    let e = document.getElementById("fishSort");
+    if (!e) {
+      e = document.createElement("div");
+      e.id = "fishSort";
+      e.className = "le-ov fs-ov";
+      e.hidden = true;
+      document.body.appendChild(e);
+      e.addEventListener("click", (ev) => this.click(ev));
+      e.addEventListener("keydown", (ev) => {
+        if (ev.key !== "Enter" || ev.isComposing) return;
+        if (ev.target.id === "fsNew") {
+          ev.preventDefault();
+          this.add();
+        } else if (ev.target.id === "fsName") {
+          ev.preventDefault();
+          this.renOk();
+        }
+      });
+    }
+    return e;
+  },
+  open(o) {
+    if (!isNamedOwner(o)) return;
+    this.o = o;
+    this.hist = [];
+    this.mode = "group";
+    this.reset();
+    this.render();
+    const e = this.el();
+    e.hidden = false;
+    e.scrollTop = 0;
+  },
+  close() {
+    const o = this.o;
+    this.el().hidden = true;
+    this.o = null;
+    this.hist = [];
+    this.reset();
+    if (o) try {
+      displayOwners();
+    } catch (e) {
+      fmErrLog("FishSort", e);
+    }
+  },
+  reset() {
+    this.hold = this.ren = null;
+    this.sel = [];
+  },
+  cell(f) {
+    const i = this.sel.includes(f.name), h = this.hold === f.name, n = escapeRevenueHtml(f.name);
+    const cls = "fs-c" + (f.pinned ? " is-star" : "") + (f.enabled === false ? " is-off" : "") + (h ? " is-hold" : "") + (i ? " is-in" : "") + (this.lit.includes(f.name) ? " is-lit" : "");
+    return `<button type="button" class="${cls}" data-n="${n}" aria-pressed="${h || i}"${this.mode === "view" ? " disabled" : ""}><b>${n}</b>${f.enabled === false ? "<small>停用</small>" : ""}</button>`;
+  },
+  grid() {
+    const o = this.o, G = OwnerFish.groups(o), E = escapeRevenueHtml;
+    if (!OwnerFish.list(o).length) return '<p class="mg-empty">還沒有魚，開單時會直接開總魚種池。可以在上面打魚名、從總魚種池挑，或複製別人的分組。</p>';
+    if (this.mode === "view") return OwnerFish.sections(o, true).map((s) => (s.label ? `<h3>${E(s.label)}</h3>` : s.label === "" ? "<hr>" : "") + s.list.map((f) => this.cell(f)).join("")).join("") || '<p class="mg-empty">魚都停用了，開單時會直接開總魚種池。</p>';
+    let seen = false;
+    return OwnerFish.parts(o).map((p) => {
+      let h = "";
+      if (p.k === "g" && this.mode === "group") {
+        const i = G.indexOf(p.g), id = E(p.g.id);
+        h = `<div class="fs-gh"><button type="button" class="fs-gn" data-fs="ren" data-g="${id}"><b>${E(OwnerFish.groupName(o, p.g))}</b> <i>${p.g.name ? "改名" : "取名"}</i></button><button type="button" data-fs="gup" data-g="${id}" aria-label="這一組往前"${i ? "" : " disabled"}>↑</button><button type="button" data-fs="gdn" data-g="${id}" aria-label="這一組往後"${i < G.length - 1 ? "" : " disabled"}>↓</button><button type="button" class="is-danger" data-fs="gdel" data-g="${id}">解散</button></div>`;
+        if (!p.list.length) h += `<h3>${OwnerFish.members(o, p.g.id).length ? "這一組的魚都在 ★ 常用" : "這一組沒有魚"}</h3>`;
+      } else if (p.list.length) h = p.k === "star" ? "<h3>★ 常用</h3>" : p.k === "g" ? p.g.name ? `<h3>${E(p.g.name)}</h3>` : seen ? "<hr>" : "" : !G.length && !seen ? "" : `<h3>${this.mode === "group" && G.length ? "還沒分組" : "其他"}</h3>`;
+      if (p.list.length) seen = true;
+      return h + p.list.map((f) => this.cell(f)).join("");
+    }).join("");
+  },
+  hint() {
+    if (this.mode === "view") return "開單選這位常客時會長這樣。有取名的組顯示名字，沒取名的用一條線隔開。";
+    if (this.mode === "group") return this.sel.length ? `選了 ${this.sel.length} 種：${this.sel.join("、")}` : "連續點幾條魚，再按「成一組」。分組只算這位常客。";
+    return this.hold ? `「${this.hold}」拿起來了，點要放的位置。再點一次它就取消。` : "先點一條魚，再點要放的位置。放到別組，就變成那一組的。";
+  },
+  bar() {
+    const o = this.o, E = escapeRevenueHtml, b = (k, t, x = "") => `<button type="button" data-fs="${k}"${x}>${t}</button>`;
+    if (this.ren) return "";
+    if (this.hold) {
+      const f = OwnerFish.find(o, this.hold);
+      if (!f) return "";
+      return `<div class="fs-four">${b("star", f.pinned ? "取消 ★" : "★ 常用")}${b("top", !f.pinned && OwnerFish.gid(o, f) ? "組內最前" : "移到最前")}${b("off", f.enabled === false ? "恢復" : "停用")}${b("del", "移掉", ' class="is-danger"')}</div>`;
+    }
+    if (!this.sel.length) return "";
+    const G = OwnerFish.groups(o);
+    return `${G.length ? `<div class="fs-join">${G.map((g) => b("join", `加進「${E(OwnerFish.groupName(o, g))}」`, ` data-g="${E(g.id)}"`)).join("")}</div>` : ""}<div class="fs-three">${b("mk", `成一組（${this.sel.length}）`, ' class="is-main"')}${b("out", "移出分組", this.sel.some((n) => {
+      const f = OwnerFish.find(o, n);
+      return f && OwnerFish.gid(o, f);
+    }) ? "" : " disabled")}${b("clr", "取消")}</div>`;
+  },
+  render() {
+    const o = this.o;
+    if (!o) return;
+    const E = escapeRevenueHtml, e = this.el(), y = e.scrollTop, j = e.querySelector(".fs-join"), jx = j ? j.scrollLeft : 0, inp = document.getElementById("fsNew"), typed = inp ? inp.value : "", bar = this.bar();
+    const g = this.ren && OwnerFish.groups(o).find((x) => x.id === this.ren), m = (k, t) => `<button type="button" data-fs="mode" data-m="${k}" aria-pressed="${this.mode === k}">${t}</button>`;
+    e.innerHTML = `<div class="sp-box fs-box${bar ? " has-bar" : ""}"><button type="button" class="sp-x le-done" data-fs="x">完成</button><div class="le-cap">常客魚單</div><h2>${E(o.name)} 的魚</h2>
+                    <div class="mg-add fs-add"><input id="fsNew" placeholder="打魚名加進來" autocomplete="off" enterkeyhint="done"><button type="button" class="mg-add-btn" data-fs="add">加入</button></div>
+                    <div class="fs-two"><button type="button" data-fs="pool">從總魚種池挑</button><button type="button" data-fs="copy">複製別人的分組</button></div>
+                    <div class="fs-nav"><div class="fs-seg">${m("group", "設分組")}${m("sort", "排順序")}${m("view", "開單預覽")}</div>
+                    ${g ? `<div class="mg-add fs-add"><input id="fsName" value="${E(g.name || "")}" placeholder="這組的名字，可空白" autocomplete="off"><button type="button" class="mg-add-btn" data-fs="renok">存</button><button type="button" class="fs-renx" data-fs="renx">取消</button></div>` : ""}
+                    <div class="fs-hint"><p class="${this.hold || this.sel.length ? "is-go" : ""}" aria-live="polite">${E(this.hint())}</p>${this.hist.length ? '<button type="button" data-fs="undo">復原</button>' : ""}</div></div>
+                    <div class="fs-grid">${this.grid()}</div></div>${bar ? `<div class="fs-bar">${bar}</div>` : ""}`;
+    document.getElementById("fsNew").value = typed;
+    e.scrollTop = y;
+    const j2 = e.querySelector(".fs-join");
+    if (j2) j2.scrollLeft = jx;
+    if (g) {
+      const i = document.getElementById("fsName");
+      i.focus();
+      i.select();
+    }
+  },
+  snap() {
+    return JSON.stringify([OwnerFish.list(this.o), OwnerFish.groups(this.o)]);
+  },
+  keep(s) {
+    this.hist.push(s);
+    if (this.hist.length > 50) this.hist.shift();
+  },
+  // 做一個動作：記住上一步、存檔、方格滑到新位置、動到的亮一下
+  change(names, fn) {
+    const at = () => new Map([...this.el().querySelectorAll(".fs-c")].map((c) => [c.dataset.n, c.getBoundingClientRect()])), was = at(), s = this.snap();
+    fn(this.o);
+    if (this.snap() !== s) {
+      this.keep(s);
+      saveAllData();
+    }
+    this.reset();
+    this.light(names);
+    this.render();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    this.el().querySelectorAll(".fs-c").forEach((c) => {
+      const a = was.get(c.dataset.n);
+      if (!a || !c.animate) return;
+      const r = c.getBoundingClientRect(), x = a.left - r.left, y = a.top - r.top;
+      if (x || y) c.animate([{ transform: `translate(${x}px,${y}px)` }, { transform: "none" }], { duration: 250, easing: "cubic-bezier(.2,.7,.3,1)" });
+    });
+  },
+  light(names) {
+    this.lit = names;
+    clearTimeout(this.litTimer);
+    this.litTimer = setTimeout(() => {
+      this.lit = [];
+      document.querySelectorAll("#fishSort .is-lit").forEach((c) => c.classList.remove("is-lit"));
+    }, 1300);
+  },
+  show(n) {
+    const c = [...this.el().querySelectorAll(".fs-c")].find((x) => x.dataset.n === n);
+    if (c) c.scrollIntoView({ block: "center" });
+  },
+  put(l, x, i) {
+    l.splice(l.indexOf(x), 1);
+    l.splice(i, 0, x);
+  },
+  front(o, f) {
+    const L = OwnerFish.list(o);
+    this.put(L, f, L.indexOf(OwnerFish.members(o, OwnerFish.gid(o, f))[0]));
+  },
+  place(o, a, b) {
+    const f = OwnerFish.find(o, a), t = OwnerFish.find(o, b), L = OwnerFish.list(o), S = OwnerFish.stars(o);
+    if (f.pinned) {
+      this.put(S, f, t.pinned ? S.indexOf(t) : S.length);
+      return OwnerFish.setStars(o, S);
+    }
+    if (t.pinned) return this.front(o, f);
+    const g = OwnerFish.gid(o, t), same = g === OwnerFish.gid(o, f), i = L.indexOf(t);
+    if (g) f.g = g;
+    else delete f.g;
+    this.put(L, f, !same && L.indexOf(f) < i ? i - 1 : i);
+  },
+  gather(o, names, id) {
+    const l = names.map((n) => OwnerFish.find(o, n)).filter(Boolean);
+    o.fishList = [...OwnerFish.list(o).filter((f) => !l.includes(f)), ...l];
+    l.forEach((f) => {
+      f.g = id;
+    });
+  },
+  add() {
+    const inp = document.getElementById("fsNew"), n = addFishSpecies(inp ? inp.value : "");
+    if (!n) return;
+    const f = OwnerFish.find(this.o, n);
+    inp.value = "";
+    if (f && f.enabled !== false) {
+      this.reset();
+      this.light([n]);
+      this.render();
+      this.show(n);
+      return showToast(`${n} 已經在 ${this.o.name} 的魚裡了`, "info");
+    }
+    this.change([n], (o) => addFishToOwner(o, n));
+    this.show(n);
+  },
+  renOk() {
+    const v = document.getElementById("fsName").value.trim(), o = this.o, id = this.ren, G = OwnerFish.groups(o);
+    if ([...v].length > 10) return showToast("名稱太長了（最多 10 個字）", "error");
+    if (v && G.some((g) => g.id !== id && g.name === v)) return showToast(`這位常客已經有「${v}」這一組了`, "error");
+    this.change([], () => {
+      const g = G.find((x) => x.id === id);
+      if (g) g.name = v;
+    });
+  },
+  click(e) {
+    const c = e.target.closest(".fs-c");
+    if (c) {
+      const n2 = c.dataset.n;
+      if (this.mode === "view") return;
+      if (this.mode === "group") {
+        this.ren = null;
+        const i = this.sel.indexOf(n2);
+        if (i < 0) this.sel.push(n2);
+        else this.sel.splice(i, 1);
+        return this.render();
+      }
+      if (!this.hold || this.hold === n2) {
+        this.hold = this.hold ? null : n2;
+        return this.render();
+      }
+      const h = this.hold;
+      return this.change([h], (o2) => this.place(o2, h, n2));
+    }
+    const b = e.target.closest("[data-fs]");
+    if (!b || b.disabled) return;
+    const k = b.dataset.fs, id = b.dataset.g, o = this.o, G = OwnerFish.groups(o), g = G.find((x) => x.id === id), n = this.hold, sel = [...this.sel], F = (x) => OwnerFish.find(x, n);
+    if (k === "x") return this.close();
+    if (k === "mode") {
+      this.mode = b.dataset.m;
+      this.reset();
+      return this.render();
+    }
+    if (k === "clr" || k === "renx") {
+      this.reset();
+      return this.render();
+    }
+    if (k === "add") return this.add();
+    if (k === "renok") return this.renOk();
+    if (k === "pool") {
+      this.reset();
+      const s = this.snap();
+      return FishPick.open(o, () => {
+        if (this.o !== o) return;
+        if (this.snap() !== s) this.keep(s);
+        this.render();
+      });
+    }
+    if (k === "copy") {
+      this.reset();
+      this.render();
+      return FishCopy.open(o);
+    }
+    if (k === "undo") {
+      const s = this.hist.pop();
+      if (!s) return;
+      [o.fishList, o.fishGroups] = JSON.parse(s);
+      saveAllData();
+      this.reset();
+      return this.render();
+    }
+    if (k === "ren") {
+      this.reset();
+      this.ren = id;
+      return this.render();
+    }
+    if (k === "gup" || k === "gdn") return this.change(OwnerFish.members(o, id).map((f) => f.name), () => this.put(G, g, G.indexOf(g) + (k === "gup" ? -1 : 1)));
+    if (k === "gdel") return this.change(OwnerFish.members(o, id).map((f) => f.name), () => {
+      OwnerFish.members(o, id).forEach((f) => {
+        delete f.g;
+      });
+      G.splice(G.indexOf(g), 1);
+    });
+    if (k === "mk") return this.change(sel, (x) => {
+      const i = OwnerFish.newId();
+      G.push({ id: i, name: "" });
+      this.gather(x, sel, i);
+    });
+    if (k === "join") return this.change(sel, (x) => this.gather(x, sel, id));
+    if (k === "out") return this.change(sel, (x) => sel.forEach((m) => {
+      delete OwnerFish.find(x, m).g;
+    }));
+    if (k === "star") return this.change([n], (x) => {
+      const f = F(x), S = OwnerFish.stars(x);
+      OwnerFish.setStars(x, f.pinned ? S.filter((y) => y !== f) : [...S, f]);
+    });
+    if (k === "top") return this.change([n], (x) => {
+      const f = F(x);
+      if (!f.pinned) return this.front(x, f);
+      const S = OwnerFish.stars(x);
+      this.put(S, f, 0);
+      OwnerFish.setStars(x, S);
+    });
+    if (k === "off") return this.change([n], (x) => {
+      const f = F(x);
+      f.enabled = f.enabled === false;
+    });
+    if (k === "del") return this.change([], (x) => {
+      x.fishList = OwnerFish.list(x).filter((f) => f.name !== n);
+    });
+  }
+};
+const FishCopy = {
+  open(o) {
+    const E = escapeRevenueHtml, src = allOwners.filter((x) => x !== o && isNamedOwner(x) && OwnerFish.groups(x).some((g) => OwnerFish.members(x, g.id).length));
+    if (!src.length) return showToast("別的常客都還沒有分組，沒有可以複製的", "info");
+    this.o = o;
+    let s = document.getElementById("fishCopy");
+    if (!s) {
+      s = document.createElement("div");
+      s.id = "fishCopy";
+      s.className = "sp-sheet";
+      document.body.appendChild(s);
+      s.addEventListener("click", (e) => this.click(e));
+    }
+    const L = OwnerFish.list(o), n = OwnerFish.groups(o).length;
+    s.innerHTML = `<div class="sp-sheet-in"><h3>從誰那裡複製？</h3><p class="sp-tip">會把分組和順序複製給「${E(o.name)}」${n ? "，並<b>換掉</b>現在的分組" : ""}。複製完各自獨立，之後改一邊不會動到另一邊。</p>
+                    <label class="fc-row"><input type="checkbox" id="fcAdd"${L.length ? "" : " checked"}><span>他有、這裡沒有的魚也加進來</span></label><label class="fc-row"><input type="checkbox" id="fcStar"><span>★ 常用也一起複製</span></label>
+                    ${src.map((x) => {
+      const inG = new Set(OwnerFish.list(x).filter((f) => OwnerFish.gid(x, f)).map((f) => f.name));
+      return `<button type="button" class="fs-from" data-from="${x.id}"><b>${E(x.name)}</b><small>${OwnerFish.groups(x).length} 組。這裡的 ${L.length} 種魚，有 ${L.filter((f) => inG.has(f.name)).length} 種會自動分好</small></button>`;
+    }).join("")}
+                    <button type="button" class="sp-close" data-from="">取消</button></div>`;
+    s.hidden = false;
+  },
+  click(e) {
+    const s = document.getElementById("fishCopy"), b = e.target.closest("[data-from]");
+    if (e.target !== s && !b) return;
+    const src = b && b.dataset.from && allOwners.find((x) => String(x.id) === b.dataset.from), add = document.getElementById("fcAdd").checked, star = document.getElementById("fcStar").checked;
+    s.hidden = true;
+    if (!src || FishSort.o !== this.o) return;
+    FishSort.change([], (o) => OwnerFish.copy(src, o, add, star));
+    showToast(`已複製 ${src.name} 的分組`, "success");
   }
 };
 const Presence = {
