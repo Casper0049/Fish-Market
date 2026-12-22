@@ -5060,6 +5060,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
     window.addEventListener("pagehide", flush);
     document.addEventListener("freeze", flush);
+    if (window.__slotRestored) setTimeout(() => showToast("上次存檔沒有寫完整，已自動用最後一份完整的資料，請看一下今日交易", "info"), 1500);
     if (window.__hydrateRestored > 0) setTimeout(() => showToast(`已從備援區自動救回 ${window.__hydrateRestored} 項資料`, "success"), 1200);
     if (window.__droppedArchivedTx > 0) setTimeout(() => {
       try {
@@ -5389,7 +5390,8 @@ function decideArchiveSource(raw, localOk, idbHas, idbValue, idbNewer) {
 async function hydrateFromIndexedDB() {
   if (!window.indexedDB) {
     try {
-      SaveSlots.check(null, Number(FMStore.get("fishMarketSavedAt")) || 0);
+      const c = SaveSlots.check(null, Number(FMStore.get("fishMarketSavedAt")) || 0);
+      if (c && c.use) SaveSlots.restore(c.best);
     } catch (e) {
       fmErrLog("SaveSlots.check", e);
     }
@@ -5446,19 +5448,23 @@ async function hydrateFromIndexedDB() {
       }
     }
   });
+  let chk = null;
   try {
-    SaveSlots.check(idbData, Math.max(idbTs, localTs));
+    chk = SaveSlots.check(idbData, Math.max(idbTs, localTs), window.__archiveMigrateFromLocal);
+    if (chk && chk.use) Object.assign(toMirrorBack, SaveSlots.restore(chk.best));
   } catch (e) {
     fmErrLog("SaveSlots.check", e);
   }
-  if (idbNewer) {
+  const slotUsed = !!(chk && chk.use);
+  if (window.__archiveMigrateFromLocal) toMirrorBack[SaveSlots.ARCH] = SaveSlots.av;
+  if (idbNewer && !slotUsed) {
     try {
       FMStore.set("fishMarketSavedAt", String(idbTs));
     } catch (e) {
       fmErrLog("hydrateFromIndexedDB", e);
     }
   }
-  if (Object.keys(toMirrorBack).length > 0 && (!idbNewer || window.__archiveMigrateFromLocal)) {
+  if (Object.keys(toMirrorBack).length > 0 && (!idbNewer || window.__archiveMigrateFromLocal || slotUsed)) {
     if (!toMirrorBack.__savedAt) toMirrorBack.__savedAt = Math.max(localTs, idbTs) || Date.now();
     const ok = await idbSetMultiple(toMirrorBack).then(() => true).catch((err) => {
       console.error("鏡像 localStorage 資料到 IndexedDB 失敗:", err);
@@ -5466,6 +5472,7 @@ async function hydrateFromIndexedDB() {
     });
     if (window.__archiveMigrateFromLocal) {
       if (ok) {
+        SaveSlots.confirm(SaveSlots.av);
         try {
           FMStore.remove(ARCH_KEY);
         } catch (e) {
@@ -6099,7 +6106,7 @@ const SaveSlots = {
     if (av > this.conf) this.conf = av;
   },
   /** 用版本號挑：校驗碼對、版本號最大的；一樣大用主存檔。搭配的歸檔還沒存好的那份不選（除非沒有別份） */
-  pick(idb) {
+  pick(idb, archLocal) {
     const list = [];
     for (const s of ["A", "B"]) {
       const r = this.parse(FMStore.get(this.KEYS[s]));
@@ -6109,14 +6116,14 @@ const SaveSlots = {
       const r = this.parse(idb && idb[this.IDB[s]]);
       if (r) list.push({ ...r, slot: s, from: "idb" });
     }
-    const arch = idb && idb[this.ARCH] !== void 0 ? Number(idb[this.ARCH]) || 0 : null;
+    const arch = idb && !archLocal ? Number(idb[this.ARCH]) || 0 : null;
     const ok = arch === null ? list : list.filter((r) => r.av <= arch);
     const best = (ok.length ? ok : list).reduce((b, r) => !b || r.v > b.v ? r : b, null);
-    return { best, list, arch };
+    return { best, list, arch, sure: ok.length > 0 };
   },
   /** 開檔：接上版本號（兩邊最大的繼續加） */
-  boot(idb) {
-    const p = this.pick(idb);
+  boot(idb, archLocal) {
+    const p = this.pick(idb, archLocal);
     this.booted = true;
     if (p.arch !== null) {
       this.confirm(p.arch);
@@ -6140,8 +6147,8 @@ const SaveSlots = {
     return p;
   },
   /** 開檔核對：原本用時間挑出來、等一下就要載入的資料，跟用版本號挑的是不是同一份 */
-  check(idb, oldTs) {
-    const p = this.boot(idb);
+  check(idb, oldTs, archLocal) {
+    const p = this.boot(idb, archLocal);
     if (window.__coreDataReady) return null;
     const st = Object.assign({ ok: 0, bad: 0, old: 0 }, FMStore.getJSON(this.STAT, null));
     let kind = "none", keys = [];
@@ -6157,14 +6164,31 @@ const SaveSlots = {
       st[kind]++;
       st.last = { at: Date.now(), kind, v: p.best.v, keys };
       FMStore.setQuiet(this.STAT, JSON.stringify(st));
-      if (kind === "bad") fmErrLog("存檔核對", { message: `用版本號挑的跟用時間挑的不一樣：第 ${p.best.v} 版（${p.best.from === "local" ? "主存檔" : "備援區"}）；不同的項目 ${keys.join("、")}` });
+      if (kind === "bad") fmErrLog("存檔核對", { message: `用版本號挑的跟用時間挑的不一樣，${p.sure ? "已改用版本號挑的" : "沒有一份能對上歸檔，照原本的"}：第 ${p.best.v} 版（${p.best.from === "local" ? "主存檔" : "備援區"}）；不同的項目 ${keys.join("、")}` });
     }
-    return { kind, keys, best: p.best };
+    return { kind, keys, best: p.best, use: kind === "bad" && p.sure };
+  },
+  /** v282：把版本號挑的那份放回主存檔（initializeData 接著會讀），回傳要一起補進備援區的內容。存檔時間最後才寫：中途被關掉，下次開檔會再做一次 */
+  restore(best) {
+    const K = FishMarketApp.config.STORAGE_KEYS, want = JSON.parse(best.body), fb = window.__hydrateFallback = window.__hydrateFallback || {};
+    Object.keys(want).forEach((k) => {
+      const v = want[k];
+      try {
+        if (v === null) FMStore.remove(k);
+        else FMStore.set(k, k === K.SHIFT_START_TIME ? String(v) : JSON.stringify(v));
+        delete fb[k];
+      } catch (e) {
+        fb[k] = v;
+      }
+    });
+    FMStore.setQuiet("fishMarketSavedAt", String(best.at));
+    window.__slotRestored = best.v;
+    return { ...want, __savedAt: best.at };
   },
   /** 錯誤紀錄畫面上的一行 */
   summary() {
     const s = FMStore.getJSON(this.STAT, null);
-    return s ? `新存檔核對：開檔 ${s.ok + s.bad} 次，一致 ${s.ok}、不一致 ${s.bad}（存檔第 ${this.v} 版）` : `新存檔核對：還沒核對過（存檔第 ${this.v} 版）`;
+    return s ? `新存檔核對：開檔 ${s.ok + s.bad} 次，一致 ${s.ok}、不一致 ${s.bad}${s.bad ? "（已改用版本號挑的）" : ""}（存檔第 ${this.v} 版）` : `新存檔核對：還沒核對過（存檔第 ${this.v} 版）`;
   }
 };
 const LateArchive = {
