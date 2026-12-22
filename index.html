@@ -88,7 +88,8 @@ window.FMStore = (function() {
       "fishMarketLastPage",
       "fishMarketSlotA",
       "fishMarketSlotB",
-      "fishMarketSlotCheck"
+      "fishMarketSlotCheck",
+      "fishMarketArchivePending"
     ],
     // v281：帶版本號的新存檔（A、B 兩格）與核對次數,
     prefs: ["darkMode", "fontSize", "keyboardOpacity", "fishMarketPinnedFields", "fmDebug", "fmKeyboardPrefs", "fmKbNewDefault"],
@@ -4887,10 +4888,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   try {
     await Promise.race([
       hydrateFromIndexedDB(),
-      new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error("從 IndexedDB 復原逾時"), { name: "TimeoutError" })), 3e3))
+      new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error("從 IndexedDB 復原逾時"), { name: "TimeoutError", inflight: true })), 3e3))
+      // v281b：inflight＝還在讀，之後可能會到
     ]);
   } catch (hydrateError) {
     console.error("從 IndexedDB 復原資料時發生錯誤，改用 localStorage 現有資料繼續初始化:", hydrateError);
+    try {
+      LateArchive.begin(hydrateError);
+    } catch (e) {
+      fmErrLog("LateArchive.begin", e);
+    }
   }
   window.TabGuard = {
     KEY: "__fmTabLease",
@@ -5248,10 +5255,7 @@ function idbGetMultiple(keys) {
           remaining--;
           if (remaining === 0) resolve(result);
         };
-        req.onerror = () => {
-          remaining--;
-          if (remaining === 0) resolve(result);
-        };
+        req.onerror = () => reject(req.error || new Error("IndexedDB 讀取失敗"));
       });
       tx.onerror = (event) => reject(event.target.error || new Error("IndexedDB 讀取失敗"));
       tx.onabort = (event) => reject(event && event.target && event.target.error || new Error("IndexedDB 讀取中斷"));
@@ -5291,6 +5295,10 @@ function resetPersistCache() {
 }
 function mirrorCoreDataToIndexedDB(savedAt, changedOnly, lsFailed) {
   if (window.TabGuard && window.TabGuard.locked) return;
+  if (LateArchive.pending) {
+    if (lsFailed) warnSaveLost();
+    return;
+  }
   const keys = FishMarketApp.config.STORAGE_KEYS;
   if (changedOnly) {
     const payload2 = { __savedAt: savedAt, [keys.SHIFT_ACTIVE]: shiftActive, [keys.SHIFT_START_TIME]: shiftStartTime, [keys.SHIFT_SETTINGS]: ShiftSettings.record(), [keys.RULE_SETTINGS]: ShiftSettings.latest() };
@@ -5304,7 +5312,10 @@ function mirrorCoreDataToIndexedDB(savedAt, changedOnly, lsFailed) {
       Object.keys(changedOnly).forEach((k) => {
         cache.idb[k] = changedOnly[k].json;
       });
-      if (keys.ARCHIVED_DATA in changedOnly) SaveSlots.confirm(slotAv);
+      if (keys.ARCHIVED_DATA in changedOnly) {
+        SaveSlots.confirm(slotAv);
+        LateArchive.saved();
+      }
       if (lsFailed) warnStorageFullOnce();
     }).catch((err) => {
       getPersistCache().idb = /* @__PURE__ */ Object.create(null);
@@ -5386,6 +5397,11 @@ async function hydrateFromIndexedDB() {
   }
   const coreKeys = getCoreDataStorageKeys();
   const idbData = await idbGetMultiple(coreKeys.concat(["__savedAt", SaveSlots.IDB.A, SaveSlots.IDB.B, SaveSlots.ARCH]));
+  if (LateArchive.pending || window.__coreDataReady) {
+    LateArchive.arrive(idbData);
+    return;
+  }
+  window.__hydrateRead = true;
   window.__archiveInIdb = true;
   const ARCH_KEY = FishMarketApp.config.STORAGE_KEYS.ARCHIVED_DATA;
   const idbTs = Number(idbData.__savedAt) || 0;
@@ -5473,10 +5489,11 @@ function idbDeleteKeys(keys) {
     tx.onabort = () => resolve(false);
   }));
 }
-async function takeAutoSnapshot(reason) {
+async function takeAutoSnapshot(reason, given) {
   try {
     if (!window.indexedDB) return false;
-    const backup = buildFullBackupObject();
+    if (LateArchive.pending && !given) return false;
+    const backup = given || buildFullBackupObject();
     const d = backup.data;
     const hasData = (d.allTransactions || []).length || (d.archivedDailyData || []).length;
     if (!hasData) return "empty";
@@ -5501,6 +5518,7 @@ async function takeAutoSnapshot(reason) {
   }
 }
 function snapshotBeforeRisk(reason, proceed) {
+  if (LateArchive.block()) return;
   Promise.resolve(takeAutoSnapshot(reason)).catch((e) => {
     fmErrLog("snapshotBeforeRisk", e);
     return false;
@@ -5745,10 +5763,10 @@ function initializeData() {
     fishItems = loadFromStorage(keys.FISH_ITEMS, [...defaultFishItems], "魚種列表");
     allOwners = loadFromStorage(keys.OWNERS, [...defaultOwners], "貨主列表");
     guestItems = loadFromStorage(keys.GUEST_ITEMS, [...defaultGuestItems], "客人列表");
-    const rawArchivedData = loadFromStorage(keys.ARCHIVED_DATA, [], "歷史歸檔數據");
+    const rawArchivedData = LateArchive.onLoad(loadFromStorage(keys.ARCHIVED_DATA, [], "歷史歸檔數據"));
     archivedDailyData = convertLegacyArchivedData(rawArchivedData);
     if (archivedDailyData !== rawArchivedData) {
-    } else if (keys.ARCHIVED_DATA in _hfs && window.__archiveInIdb && !window.__archiveMigrateFromLocal) {
+    } else if (keys.ARCHIVED_DATA in _hfs && window.__archiveInIdb && !window.__archiveMigrateFromLocal && !LateArchive.left) {
       getPersistCache().idb[keys.ARCHIVED_DATA] = JSON.stringify(archivedDailyData);
       window.__archLastRef = archivedDailyData;
       window.__archLastLen = archivedDailyData.length;
@@ -5788,6 +5806,7 @@ function initializeData() {
       } catch (e) {
         fmErrLog("slimArchiveSummaries", e);
       }
+      if (LateArchive.left) saveAllData({ type: "late_archive" });
     }, 0);
   } catch (error) {
     console.error("初始化數據時發生嚴重錯誤:", error);
@@ -5927,6 +5946,10 @@ function persistCoreDataNow(opts) {
     if (k === _archKey) {
       window.__archLastRef = archivedDailyData;
       window.__archLastLen = archivedDailyData.length;
+    }
+    if (k === _archKey && LateArchive.pending) {
+      if (!LateArchive.save()) failed.push(k);
+      return;
     }
     const json = JSON.stringify(v);
     if (k === _archKey && window.__archiveInIdb) {
@@ -6142,6 +6165,209 @@ const SaveSlots = {
   summary() {
     const s = FMStore.getJSON(this.STAT, null);
     return s ? `新存檔核對：開檔 ${s.ok + s.bad} 次，一致 ${s.ok}、不一致 ${s.bad}（存檔第 ${this.v} 版）` : `新存檔核對：還沒核對過（存檔第 ${this.v} 版）`;
+  }
+};
+const LateArchive = {
+  KEY: "fishMarketArchivePending",
+  WAITS: [1e3, 3e3, 1e4, 3e4],
+  GIVEUP: 3,
+  pending: false,
+  tries: 0,
+  openTs: 0,
+  openV: 0,
+  openTx: null,
+  openShift: null,
+  json: null,
+  left: false,
+  keys() {
+    return getCoreDataStorageKeys().concat(["__savedAt", SaveSlots.IDB.A, SaveSlots.IDB.B, SaveSlots.ARCH]);
+  },
+  maxV(recs) {
+    return recs.map((r) => SaveSlots.parse(r)).reduce((m, r) => r && r.v > m ? r.v : m, 0);
+  },
+  /** 開檔沒有及時讀到備援區 */
+  begin(err) {
+    if (!window.indexedDB || window.__hydrateRead) return;
+    const k = FishMarketApp.config.STORAGE_KEYS;
+    this.pending = true;
+    this.openTs = Number(FMStore.get("fishMarketSavedAt")) || 0;
+    this.openV = this.maxV([FMStore.get(SaveSlots.KEYS.A), FMStore.get(SaveSlots.KEYS.B)]);
+    this.openTx = FMStore.get(k.TRANSACTIONS) || "[]";
+    this.openShift = FMStore.get(k.SHIFT_ACTIVE) === "true";
+    fmErrLog("開檔", { message: `備援區沒有及時讀到（${err && (err.name || err.message) || "不明"}），先用主存檔開；歷史讀到前不寫備援區` });
+    if (err && err.inflight) setTimeout(() => {
+      if (this.pending) this.retry();
+    }, 15e3);
+    else this.retry();
+    setTimeout(() => {
+      if (this.pending) showToast("歷史資料讀得比較慢，可以先照常記帳，讀好會通知你", "info");
+    }, 800);
+  },
+  retry() {
+    const wait = this.WAITS[Math.min(this.tries, this.WAITS.length - 1)];
+    this.tries++;
+    setTimeout(() => {
+      if (!this.pending) return;
+      const t = setTimeout(() => this.retry(), 15e3);
+      idbGetMultiple(this.keys()).then((d) => {
+        clearTimeout(t);
+        this.arrive(d);
+      }).catch((e) => {
+        clearTimeout(t);
+        fmErrLog("LateArchive.retry", e);
+        if (this.pending) this.retry();
+      });
+    }, wait);
+  },
+  /** 歷史還沒讀到時不能做的動作（備份、還原、重置）：擋下並說明；一直讀不到就放行，不讓人連備份都做不了 */
+  block() {
+    if (!this.pending || this.tries > this.GIVEUP) return false;
+    showToast("歷史資料還在讀取，請等一下再試", "error");
+    return true;
+  },
+  cancel() {
+    this.pending = false;
+    window.__archiveInIdb = false;
+    window.__hydrateRead = true;
+  },
+  // 用整份備份還原：以備份為準
+  stored(key) {
+    const v = FMStore.getJSON(key, null);
+    return Array.isArray(v) ? v : [];
+  },
+  union(base, mine) {
+    if (!mine.length) return base;
+    const have = new Set(mine.map(archiveMergeKey)), t = (e) => {
+      const d = e.shiftStart ? new Date(e.shiftStart).getTime() : Date.parse(String(e.date || "").replace(/\//g, "-"));
+      return isNaN(d) ? 0 : d;
+    };
+    return base.filter((e) => !have.has(archiveMergeKey(e))).concat(mine).sort((a, b) => t(a) - t(b));
+  },
+  /** initializeData 讀歸檔時：還沒讀到備援區＝主存檔裡有的先用；上次留下來沒接完的班次接回去 */
+  onLoad(list) {
+    const mine = this.stored(this.KEY);
+    this.json = null;
+    this.left = !this.pending && mine.length > 0;
+    if (!mine.length || !Array.isArray(list)) return list;
+    const have = new Set(list.map(archiveMergeKey));
+    return this.union(list, mine.filter((e) => !have.has(archiveMergeKey(e))));
+  },
+  /** 讀到之前的存檔：只存這段時間有的班次到主存檔（主存檔本來就有歸檔的舊資料照原位置存）；失敗回傳 false */
+  save() {
+    const k = FishMarketApp.config.STORAGE_KEYS.ARCHIVED_DATA, key = FMStore.get(k) !== null ? k : this.KEY, json = JSON.stringify(archivedDailyData);
+    if (json === this.json || !archivedDailyData.length && FMStore.get(key) === null) return true;
+    try {
+      try {
+        FMStore.set(key, json);
+      } catch (e) {
+        if (!SaveSlots.free()) throw e;
+        FMStore.set(key, json);
+      }
+      this.json = json;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  },
+  /** 歸檔確定寫進備援區了：主存檔的暫存可以拿掉 */
+  saved() {
+    if (this.pending || FMStore.get(this.KEY) === null) return;
+    try {
+      FMStore.remove(this.KEY);
+    } catch (e) {
+      fmErrLog("LateArchive.saved", e);
+    }
+  },
+  /** 晚到的備援區資料 */
+  arrive(idb) {
+    if (!this.pending) return;
+    const k = FishMarketApp.config.STORAGE_KEYS, idbTs = Number(idb.__savedAt) || 0, idbV = this.maxV([idb[SaveSlots.IDB.A], idb[SaveSlots.IDB.B]]);
+    if (this.openV && idbV ? idbV > this.openV : idbTs > this.openTs) {
+      const touched = JSON.stringify(allTransactions) !== this.openTx || shiftActive !== this.openShift || FMStore.get(this.KEY) !== null;
+      let again = false;
+      try {
+        again = sessionStorage.getItem("__fmLateReload") === "1";
+        sessionStorage.setItem("__fmLateReload", "1");
+      } catch (e) {
+        again = true;
+      }
+      if (!touched && !again) {
+        window.__coreDataReady = false;
+        try {
+          FMStore.remove("fishMarketSavedAt");
+        } catch (e) {
+          fmErrLog("LateArchive.arrive", e);
+        }
+        location.reload();
+        return;
+      }
+      this.keep(idb).then((ok) => {
+        if (!this.pending) return;
+        if (!ok) {
+          fmErrLog("LateArchive.keep", { message: "較新的那份沒存成還原點，先不寫備援區" });
+          this.retry();
+          return;
+        }
+        this.adopt(idb, k);
+        showGeneralConfirmation("⚠️ 找到另一份比較新的今日資料", "這次開 App 時手機讀取太慢，先用了比較舊的今日資料。<br><br>比較新的那份已經存成<b>還原點</b>（「開檔時較新的資料」），現在畫面上的也都還在。請核對今日交易有沒有少，需要時到「設定」→「自動還原點」查看。", () => {
+          try {
+            showAutoSnapshots();
+          } catch (e) {
+            fmErrLog("LateArchive", e);
+          }
+        }, () => {
+        });
+      });
+      return;
+    }
+    this.adopt(idb, k);
+  },
+  adopt(idb, k) {
+    this.pending = false;
+    window.__hydrateRead = true;
+    window.__archiveInIdb = true;
+    const mine = archivedDailyData, base = convertLegacyArchivedData(Array.isArray(idb[k.ARCHIVED_DATA]) ? idb[k.ARCHIVED_DATA] : []);
+    archivedDailyData = this.union(base, mine);
+    SaveSlots.boot(idb);
+    dropArchivedTransactionsFromToday();
+    if (FMStore.get(k.ARCHIVED_DATA) !== null && !FMStore.get(this.KEY)) FMStore.setQuiet(this.KEY, JSON.stringify(mine));
+    try {
+      FMStore.remove(k.ARCHIVED_DATA);
+    } catch (e) {
+      fmErrLog("LateArchive.adopt", e);
+    }
+    saveAllData({ type: "late_archive" });
+    try {
+      updateAllStatistics();
+    } catch (e) {
+      fmErrLog("LateArchive.adopt", e);
+    }
+    showToast(`歷史資料讀好了（${archivedDailyData.length} 班）`, "success");
+  },
+  /** 把備援區那份（比較新的今日資料）存成還原點 */
+  async keep(idb) {
+    const k = FishMarketApp.config.STORAGE_KEYS, b = buildFullBackupObject(), d = b.data, put = (n, key) => {
+      if (idb[key] !== void 0) d[n] = idb[key];
+    };
+    [
+      ["allTransactions", k.TRANSACTIONS],
+      ["itemLastPrices", k.ITEM_PRICES],
+      ["fishItems", k.FISH_ITEMS],
+      ["allOwners", k.OWNERS],
+      ["guestItems", k.GUEST_ITEMS],
+      ["archivedDailyData", k.ARCHIVED_DATA],
+      ["currentDayGuestSmallOrders", k.GUEST_ORDERS],
+      ["ownerSettlementCostsForDay", k.OWNER_COSTS],
+      ["dailyTransactionCounter", k.DAILY_COUNTER],
+      ["shiftActive", k.SHIFT_ACTIVE],
+      ["shiftStartTime", k.SHIFT_START_TIME],
+      ["monthLedger", "fishMarketMonthLedger"],
+      ["fixedGoods", "fishMarketFixedGoods"],
+      ["fishCats", "fishMarketFishCats"],
+      ["shiftSettings", k.SHIFT_SETTINGS],
+      ["ruleSettings", k.RULE_SETTINGS]
+    ].forEach((x) => put(...x));
+    return await takeAutoSnapshot("開檔時較新的資料", b) !== false;
   }
 };
 function confirmResetTodayData() {
@@ -6491,6 +6717,7 @@ function buildFullBackupObject() {
   };
 }
 async function exportFullBackup() {
+  if (LateArchive.block()) return;
   const backup = buildFullBackupObject();
   const today = /* @__PURE__ */ new Date();
   const pad = (n) => n.toString().padStart(2, "0");
@@ -6508,6 +6735,7 @@ async function exportFullBackup() {
   else if (result === "downloaded") showToast(`已匯出完整備份檔案：${filename}`, "success");
 }
 async function copyFullBackupAsText() {
+  if (LateArchive.block()) return;
   const copied = await copyTextToClipboard(JSON.stringify(buildFullBackupObject()));
   if (copied) {
     try {
@@ -6656,6 +6884,7 @@ function applyFullBackupData(d) {
   }
   window.__coreDataLoadFailed = false;
   window.__coreDataReady = true;
+  if (LateArchive.pending) LateArchive.cancel();
   allTransactions = d.allTransactions || [];
   itemLastPrices = d.itemLastPrices || {};
   fishItems = d.fishItems || fishItems;
@@ -6715,6 +6944,7 @@ function fmDataVersion() {
   return 3;
 }
 function processImportedBackupObject(parsed, opts) {
+  if (LateArchive.block()) return;
   if (parsed && !(opts && opts.versionOk) && (Number(parsed.dataVersion) || 1) > fmDataVersion()) {
     showGeneralConfirmation(
       "這份備份比 App 新",
