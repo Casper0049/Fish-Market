@@ -2645,11 +2645,10 @@ body.dark-mode #systemSettingsPageContent .reset-archived-btn { background: tran
 #kbSection .kb-seg button.is-on { border-color: var(--ui-primary); background: var(--ui-primary-tint); color: var(--ui-primary-text); font-weight: 700; }
 #kbSection .settings-option.kb-col { display: grid !important; grid-template-columns: 1fr !important; gap: 6px; align-items: stretch; }
 #acctSection .settings-option.kb-col { display: grid !important; grid-template-columns: 1fr !important; gap: 6px; align-items: stretch; }
-#acctSection .kb-seg { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
-#acctSection .kb-seg button { flex: 1 1 0 !important; width: auto !important; max-width: none !important; margin: 0 !important; min-height: 52px; padding: 6px 8px; border-radius: 10px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+#acctSection .kb-seg { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+#acctSection .kb-seg button { flex: 0 0 auto !important; width: 100% !important; max-width: none !important; height: auto !important; margin: 0 !important; min-height: 52px; padding: var(--sp-2); border-radius: 10px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
 #acctSection .kb-seg button small { font-size: var(--fs-12, 12px); font-weight: 400; color: var(--ui-text-2); line-height: 1.3; }
 #acctSection .kb-seg button.is-on { border-color: var(--ui-primary); background: var(--ui-primary-tint); color: var(--ui-primary-text); font-weight: 700; }
-#acctSection .acct-fixed { color: var(--ui-text-2); }
 #acctSection .acct-rate { display: flex; align-items: center; gap: var(--sp-3); }
 #acctSection .acct-rate button { width: 48px !important; min-height: 44px; margin: 0 !important; border-radius: 10px; font-size: var(--fs-20, 20px); }
 #acctSection .acct-rate b { min-width: 72px; text-align: center; font-size: var(--fs-20, 20px); font-variant-numeric: tabular-nums; }
@@ -4267,16 +4266,20 @@ const AmountCalculator = {
   //      amounts were returned. These are trivial calculations; compute directly. `cache`/clearCache() kept
   //      only so existing `.cache.clear()` calls keep working.
   cache: /* @__PURE__ */ new Map(),
-  /** v271：客人取整規則版本。2＝小數捨去、整數個位 0～1 捨、2～9 進到十元（業務 2026/12/21 確認）；1＝舊規則（小數連鎖進位） */
+  /** v271：客人取整規則版本。2＝小數捨去、整數個位 0～1 捨、2～9 進到十元（業務 2026/12/21 確認）；1＝舊規則（小數連鎖進位）；3＝客人同 2、貨主不開個位的 1 元（v289） */
   RULE_DEFAULT: 2,
+  /** v289：這個值是不是認得的取整版本（1、2、3）/ is this a known rounding rule */
+  isRule(r) {
+    return r === 1 || r === 2 || r === 3;
+  },
   /** v278：營業中這一班的設定（由 ShiftSettings 設定；沒設定過＝預設值）/ settings of the shift in business */
   _current: null,
-  /** v278：把設定整理成合法值（取整版本只有 1、2；抽成 0～30%）；不合法的用 fb（沒給＝預設）/ normalise a settings record */
+  /** v278：把設定整理成合法值（取整版本只有 1、2、3；抽成 0～30%）；不合法的用 fb（沒給＝預設）/ normalise a settings record */
   normSettings(x, fb) {
     const d = fb || { roundRule: this.RULE_DEFAULT, commissionRate: COMMISSION_RATE };
     const r = Number(x && x.roundRule), c = Number(x && x.commissionRate);
     return {
-      roundRule: r === 1 || r === 2 ? r : d.roundRule,
+      roundRule: this.isRule(r) ? r : d.roundRule,
       commissionRate: x && x.commissionRate !== null && x.commissionRate !== "" && Number.isFinite(c) && c >= 0 && c <= 0.3 ? c : d.commissionRate
     };
   },
@@ -4301,7 +4304,7 @@ const AmountCalculator = {
   ruleOfEntry(entry) {
     if (!entry) return this.RULE_NOW;
     const s = entry.settings;
-    if (s && (s.roundRule === 1 || s.roundRule === 2)) return s.roundRule;
+    if (s && this.isRule(s.roundRule)) return s.roundRule;
     if (entry.roundRule) return Number(entry.roundRule) || 1;
     return (entry.allTransactions || []).some((t) => this.ruleOf(t) >= 2) ? this.RULE_NOW : 1;
   },
@@ -4392,15 +4395,17 @@ const AmountCalculator = {
       const a = Math.round(raw || 0);
       return { customer: a, owner: a };
     }
-    return { customer: this.customerFromRaw(raw, rule), owner: this.ownerFromRaw(raw) };
+    return { customer: this.customerFromRaw(raw, rule), owner: this.ownerFromRaw(raw, rule) };
   },
   /** 秤重的客人價規則：一捨二入到十元（rule 見 RULE_NOW；沒給＝現在的）/ weight rule for the customer price */
   customerFromRaw(raw, rule) {
     return roundToTenYuan(raw || 0, rule);
   },
-  /** 秤重的貨主價規則：捨去小數 / weight rule for the owner price */
-  ownerFromRaw(raw) {
-    return Math.floor(raw || 0);
+  /** 秤重的貨主價規則：捨去小數；v289：模式三個位是 1 再捨去那 1 元（101.9 → 100）。rule 沒給＝現在的
+   *  weight rule for the owner price; rule 3 also drops a ones digit of 1 */
+  ownerFromRaw(raw, rule) {
+    const n = Math.floor(raw || 0);
+    return (rule === void 0 ? this.RULE_NOW : rule) >= 3 && n % 10 === 1 ? n - 1 : n;
   },
   /** 客人版金額：有入帳改過就用改過的，否則一捨二入到十元 / Customer amount: edited value if any, else round to 10 NTD */
   getCustomerAmount(transaction) {
@@ -4408,18 +4413,18 @@ const AmountCalculator = {
     if (transaction.customer?.amount !== void 0) return transaction.customer.amount;
     return transaction.roundedTotal || roundToTenYuan(transaction.rawTotal || 0, this.ruleOf(transaction));
   },
-  /** 貨主版金額【唯一規則】：有入帳改過就用改過的，否則原始金額捨去小數 / Owner amount (the single rule): edited value if any, else floor of raw */
+  /** 貨主版金額【唯一規則】：有入帳改過就用改過的，否則照這筆的取整版本從原始金額算 / Owner amount (the single rule): edited value if any, else from raw */
   getOwnerAmount(transaction) {
     if (transaction.ownerData?.amount !== void 0) return transaction.ownerData.amount;
     if (this.isFixed(transaction)) return this.fixedBase(transaction).owner;
-    return Math.floor(transaction.rawTotal || transaction.roundedTotal || 0);
+    return this.ownerFromRaw(transaction.rawTotal || transaction.roundedTotal || 0, this.ruleOf(transaction));
   },
   /** 原始版金額（未改單的客人金額）：一捨二入到十元 / Original (unedited) customer amount */
   getOriginalAmount(transaction) {
     if (this.isFixed(transaction)) return this.fixedBase(transaction).customer;
     return this.amountsFromRaw(this.mode(transaction), transaction.rawTotal, this.ruleOf(transaction)).customer;
   },
-  /** 原始版的貨主金額（未改單）：捨去小數 / Original (unedited) owner amount */
+  /** 原始版的貨主金額（未改單）/ Original (unedited) owner amount */
   getBaseOwnerAmount(transaction) {
     if (this.isFixed(transaction)) return this.fixedBase(transaction).owner;
     return this.amountsFromRaw(this.mode(transaction), transaction.rawTotal, this.ruleOf(transaction)).owner;
@@ -4509,7 +4514,7 @@ function convertLegacyTransaction(legacyTransaction) {
     }
     fmLog("轉換舊格式交易:", legacyTransaction.id);
     const customerAmount = legacyTransaction.roundedTotal || AmountCalculator.customerFromRaw(legacyTransaction.rawTotal, AmountCalculator.ruleOf(legacyTransaction));
-    const ownerAmount = AmountCalculator.ownerFromRaw(legacyTransaction.rawTotal || legacyTransaction.roundedTotal);
+    const ownerAmount = AmountCalculator.ownerFromRaw(legacyTransaction.rawTotal || legacyTransaction.roundedTotal, AmountCalculator.ruleOf(legacyTransaction));
     const baseData = {
       item: legacyTransaction.item,
       jin: legacyTransaction.jin,
@@ -4656,13 +4661,13 @@ function roundToTenYuan(amount, rule) {
 }
 function calculateCommissionAmount(totalRevenue, commissionRate) {
   try {
-    const rawCommission = totalRevenue * commissionRate;
+    const rawCommission = Math.round(totalRevenue * commissionRate * 1e6) / 1e6;
     const flooredCommission = Math.floor(rawCommission);
     fmLog(`分潤計算: ${totalRevenue} × ${commissionRate} = ${rawCommission} → ${flooredCommission}（捨去小數點）`);
     return flooredCommission;
   } catch (error) {
     console.error("分潤計算錯誤:", error);
-    return Math.floor(totalRevenue * commissionRate);
+    return Math.floor(Math.round(totalRevenue * commissionRate * 1e6) / 1e6);
   }
 }
 function splitWeight(weight) {
@@ -6594,7 +6599,7 @@ const ShiftSettings = {
   derive() {
     const base = this.latest() || AmountCalculator.normSettings(null);
     const L = allTransactions || [];
-    const r = L.find((t) => t && (Number(t.roundRule) === 1 || Number(t.roundRule) === 2));
+    const r = L.find((t) => t && AmountCalculator.isRule(Number(t.roundRule)));
     const c = L.find((t) => t && typeof t.commissionRate === "number");
     return AmountCalculator.normSettings({ roundRule: r ? Number(r.roundRule) : base.roundRule, commissionRate: c ? c.commissionRate : base.commissionRate }, base);
   },
@@ -6647,12 +6652,15 @@ function adoptTodayRoundRule() {
     t.roundRule = AmountCalculator.RULE_NOW;
     n++;
     if (AmountCalculator.mode(t) !== "weight") return;
-    if ((t.modifications || []).some((m) => m.target === "customer")) return;
-    const c = AmountCalculator.customerFromRaw(t.rawTotal || 0, t.roundRule);
-    t.roundedTotal = c;
-    if (t.customer) t.customer = { ...t.customer, amount: c };
-    if (t.customerData) t.customerData = { ...t.customerData, amount: c };
-    t.priceDifference = c - AmountCalculator.getOwnerAmount(t);
+    const entered = (side) => (t.modifications || []).some((m) => m.target === side);
+    if (!entered("customer")) {
+      const c = AmountCalculator.customerFromRaw(t.rawTotal || 0, t.roundRule);
+      t.roundedTotal = c;
+      if (t.customer) t.customer = { ...t.customer, amount: c };
+      if (t.customerData) t.customerData = { ...t.customerData, amount: c };
+    }
+    if (!entered("owner") && t.ownerData) t.ownerData = { ...t.ownerData, amount: AmountCalculator.ownerFromRaw(t.rawTotal || 0, t.roundRule) };
+    t.priceDifference = AmountCalculator.getCustomerAmount(t) - AmountCalculator.getOwnerAmount(t);
   });
   if (n) (currentDayGuestSmallOrders || []).forEach((o) => {
     o.totalAmount = guestOrderSum(o, allTransactions);
@@ -8626,11 +8634,11 @@ function loadSystemSettingsPage() {
                 <div class="settings-section" id="acctSection">
                     <h3>🧮 帳務設定</h3>
                     <p class="settings-hint">改了會用在<b>現在這一班</b>（整班重新計算）和<b>以後開的班</b>。已收班、匯入的過去班次一律照當時的設定，不會變。</p>
-                    <div class="settings-option kb-col"><label>客人收錢怎麼取整：</label><div class="kb-seg" id="acctRuleSeg">
-                        <button type="button" data-act="AcctSet.pick" data-args="[&quot;roundRule&quot;,2]" data-v="2">新版<small>小數捨去；個位 0～1 捨、2～9 進到十元</small></button>
-                        <button type="button" data-act="AcctSet.pick" data-args="[&quot;roundRule&quot;,1]" data-v="1">舊版<small>小數先連鎖進位，再一捨二入到十元</small></button>
+                    <div class="settings-option kb-col"><label>金額尾數怎麼算：</label><div class="kb-seg" id="acctRuleSeg">
+                        <button type="button" data-act="AcctSet.pick" data-args="[&quot;roundRule&quot;,1]" data-v="1">模式一<small>客人：小數也會進位，再看個位</small><small>貨主：只捨小數</small></button>
+                        <button type="button" data-act="AcctSet.pick" data-args="[&quot;roundRule&quot;,2]" data-v="2">模式二<small>客人：小數捨去，個位 0～1 捨、2～9 進到十元</small><small>貨主：只捨小數</small></button>
+                        <button type="button" data-act="AcctSet.pick" data-args="[&quot;roundRule&quot;,3]" data-v="3">模式三<small>客人：跟模式二一樣</small><small>貨主：捨小數，個位是 1 也捨（不開那 1 元）</small></button>
                     </div></div>
-                    <div class="settings-option kb-col"><label>貨主金額：</label><span class="acct-fixed">捨去小數（固定）</span></div>
                     <div class="settings-option kb-col"><label>抽成比例：</label><div class="acct-rate">
                         <button type="button" data-act="AcctSet.step" data-args="[-0.5]" aria-label="減少 0.5%">−</button><b id="acctRateVal">5%</b><button type="button" data-act="AcctSet.step" data-args="[0.5]" aria-label="增加 0.5%">＋</button>
                     </div></div>
@@ -8700,7 +8708,7 @@ const AcctSet = {
   },
   pick(k, v) {
     if (!this.draft) this.load();
-    if (k === "roundRule" && (v === 1 || v === 2)) this.draft.roundRule = v;
+    if (k === "roundRule" && AmountCalculator.isRule(v)) this.draft.roundRule = v;
     this.render();
   },
   step(d) {
@@ -8716,13 +8724,16 @@ const AcctSet = {
     const c = AmountCalculator.current();
     return !!this.draft && (c.roundRule !== this.draft.roundRule || c.commissionRate !== this.draft.commissionRate);
   },
+  modeName(r) {
+    return "模式" + ["一", "二", "三"][r - 1];
+  },
   desc(x) {
-    return `客人取整${x.roundRule === 1 ? "舊版" : "新版"}、抽成 ${AmountCalculator.pctText([x.commissionRate])}%`;
+    return `${this.modeName(x.roundRule)}、抽成 ${AmountCalculator.pctText([x.commissionRate])}%`;
   },
   /** 示意例子：同一筆在目前設定與新設定下各是多少 */
   demoRows(x) {
     const A = AmountCalculator, L = [["1 斤 2 兩 × 401", (1 + 2 / LIANG_PER_JIN) * 401], ["3 斤 4 兩 × 375", (3 + 4 / LIANG_PER_JIN) * 375], ["1 斤 × 301", 301]];
-    return L.map(([t, raw]) => ({ t, raw, c: A.customerFromRaw(raw, x.roundRule), o: A.ownerFromRaw(raw) }));
+    return L.map(([t, raw]) => ({ t, raw, c: A.customerFromRaw(raw, x.roundRule), o: A.ownerFromRaw(raw, x.roundRule) }));
   },
   render() {
     const sec = document.getElementById("acctSection");
@@ -8733,9 +8744,9 @@ const AcctSet = {
     if (rv) rv.textContent = AmountCalculator.pctText([d.commissionRate]) + "%";
     const now = this.demoRows(cur), nx = this.demoRows(d), ch = this.changed();
     const base = 12345, comNow = AmountCalculator.getCommissionAmount(base, cur.commissionRate), comNx = AmountCalculator.getCommissionAmount(base, d.commissionRate);
-    const rows = nx.map((r, i) => `<tr><td>${r.t}<br><small>原始 ${+r.raw.toFixed(4)}</small></td><td${now[i].c !== r.c ? ' class="is-chg"' : ""}>${M(r.c)}</td><td>${M(r.o)}</td><td>${r.c - r.o >= 0 ? "+" : ""}${r.c - r.o}</td></tr>`).join("");
+    const rows = nx.map((r, i) => `<tr><td>${r.t}<br><small>原始 ${+r.raw.toFixed(4)}</small></td><td${now[i].c !== r.c ? ' class="is-chg"' : ""}>${M(r.c)}</td><td${now[i].o !== r.o ? ' class="is-chg"' : ""}>${M(r.o)}</td><td>${r.c - r.o > 0 ? "+" : ""}${r.c - r.o}</td></tr>`).join("");
     const demo = document.getElementById("acctDemo");
-    if (demo) demo.innerHTML = `<h4>示意例子（${ch ? "照新設定" : "目前的設定"}）</h4><table><thead><tr><th>交易</th><th>客人付</th><th>貨主拿</th><th>價差</th></tr></thead><tbody>${rows}</tbody></table><p>抽成＝每位貨主的貨主金額合計 × ${AmountCalculator.pctText([d.commissionRate])}%，捨去小數。例：合計 ${M(base)} 元 → 抽成 ${M(comNx)} 元${comNx !== comNow ? `（目前 ${M(comNow)} 元）` : ""}</p>` + (ch && nx.some((r, i) => r.c !== now[i].c) ? `<p>標顏色的是跟目前設定不一樣的金額。</p>` : "");
+    if (demo) demo.innerHTML = `<h4>示意例子（${ch ? "照新設定" : "目前的設定"}）</h4><table><thead><tr><th>交易</th><th>客人付</th><th>貨主拿</th><th>價差</th></tr></thead><tbody>${rows}</tbody></table><p>抽成＝每位貨主的貨主金額合計 × ${AmountCalculator.pctText([d.commissionRate])}%，捨去小數。例：合計 ${M(base)} 元 → 抽成 ${M(comNx)} 元${comNx !== comNow ? `（目前 ${M(comNow)} 元）` : ""}</p>` + (ch && nx.some((r, i) => r.c !== now[i].c || r.o !== now[i].o) ? `<p>標顏色的是跟目前設定不一樣的金額。</p>` : "");
     const sb = document.getElementById("acctSaveBtn"), rb = document.getElementById("acctResetBtn");
     const act = sec.querySelector(".acct-actions");
     if (act) act.hidden = !ch;
@@ -8752,7 +8763,7 @@ const AcctSet = {
       return;
     }
     const cur = AmountCalculator.current(), d = { ...this.draft }, n = (allTransactions || []).length;
-    const scope = shiftActive || n ? `現在這一班的 <b>${n} 筆</b>會照新設定重新計算（客人入帳改過的金額保留）。` : "現在沒有營業中的班次；下次開班就用新設定。";
+    const scope = shiftActive || n ? `現在這一班的 <b>${n} 筆</b>會照新設定重新計算（客人入帳、貨主入帳改過的金額保留）。` : "現在沒有營業中的班次；下次開班就用新設定。";
     showGeneralConfirmation(
       "改帳務設定",
       `從「${this.desc(cur)}」<br>改成「<b>${this.desc(d)}</b>」<br><br>${scope}<br>以後開的班也用新設定。<br>已收班、匯入的過去班次<b>不會變</b>。`,
@@ -8863,7 +8874,7 @@ const SetGroups = {
     set("chk", n ? `錯誤紀錄 ${n} 筆` : "沒有錯誤紀錄");
     try {
       const c = AmountCalculator.current();
-      set("acct", `客人取整${c.roundRule === 1 ? "舊版" : "新版"}・抽成 ${AmountCalculator.pctText([c.commissionRate])}%`);
+      set("acct", `${AcctSet.modeName(c.roundRule)}・抽成 ${AmountCalculator.pctText([c.commissionRate])}%`);
     } catch (e) {
       fmErrLog("SetGroups.acct", e);
     }
@@ -9146,6 +9157,7 @@ function combineRevenueBreakdowns(list) {
     });
   });
   out.ownerRows = Object.values(byOwner);
+  out.rates = [...new Set(list.flatMap((b) => b.rates || []))].sort((x, y) => x - y);
   return out;
 }
 document.addEventListener("click", (e) => {
@@ -10435,7 +10447,7 @@ const ConfCards = {
     const E = escapeRevenueHtml, lump = data.pricingMode === "lump", fixed = data.pricingMode === "fixed";
     const g = (guestInput.value || "").trim(), pinned = isFieldPinned("guest") ? pinnedFields.guest || "" : null;
     const w = (Number(data.jin) || 0) + (Number(data.liang) || 0) / 16;
-    const calc = fixed ? `<div class="r"><span>數量</span><b>${data.qty} ${E(data.fixedUnit)}</b></div><div class="r"><span>每份</span><b>${data.fixedPrice} <small>元/${E(data.fixedUnit)}</small></b></div>` : lump ? `<div class="r"><span>計價</span><b>免秤</b></div>` : `<div class="r"><span>斤兩</span><b>${nkbWt(data.jin, data.liang) || "0斤"} <small>（${w.toFixed(2)}斤）</small></b></div><div class="r"><span>單價</span><b>${data.unitPrice} <small>元/斤</small></b></div>`;
+    const calc = fixed ? `<div class="r"><span>數量</span><b>${data.qty} ${E(data.fixedUnit)}</b></div><div class="r"><span>每份</span><b>${data.fixedPrice} <small>元/${E(data.fixedUnit)}</small></b></div>` : lump ? `<div class="r"><span>計價</span><b>免秤</b></div>` : `<div class="r"><span>斤兩</span><b>${nkbWt(data.jin, data.liang) || "0斤"} <small>（${+w.toFixed(4)}斤）</small></b></div><div class="r"><span>單價</span><b>${data.unitPrice} <small>元/斤</small></b></div>`;
     const differ = pinned != null && pinned !== g;
     const note = differ ? `<div class="gnote">這筆改成${g ? "「" + E(this.guestText(g).replace("👤 ", "")) + "」" : "不記客人"}，下一筆還是回到 📌${E(pinned ? this.guestText(pinned).replace("👤 ", "") : "不記客人")}<div class="gacts">${g ? `<button type="button" data-cgre="1">改釘${E(g === "客人" ? "下一個編號" : g)}</button>` : ""}<button type="button" data-cgun="1">解開釘選</button></div></div>` : "";
     box.innerHTML = `<div class="cc who"><div class="r"><span>貨主</span><b class="own">${E(data.owner || "")}</b></div><div class="r"><span>品項</span><b>${E(data.item || "")}</b></div></div><div class="cc calc">${calc}</div><div class="cc guest"><div class="r"><span>客人小單</span><button type="button" class="gpick${g ? "" : " is-none"}" data-cg="1">${E(this.guestText(g))} ▸</button><button type="button" class="gpin${pinned != null && pinned === g ? " on" : ""}" data-cgpin="1" aria-label="釘選客人">📌</button></div>${note}</div><div class="cc total"><span>總金額</span><b>${Number(data.roundedTotal || 0).toLocaleString("en-US")} 元</b></div>`;
@@ -12680,7 +12692,7 @@ function correctionRecord(transaction, beforeState, newData, newBaseData, sides,
       priceDifferenceAfter: sides.customerAmount - sides.ownerAmount
     },
     // 操作說明
-    description: AmountCalculator.isLump(transaction) ? `修正: 金額 ${beforeState.rawTotal} → ${newData.rawTotal}` : `修正: ${newData.jin + (newData.liang || 0) / 16 - (beforeState.jin + (beforeState.liang || 0) / 16) > 0 ? "+" : ""}${(newData.jin + (newData.liang || 0) / 16 - (beforeState.jin + (beforeState.liang || 0) / 16)).toFixed(2)}斤, 單價${newData.unitPrice - beforeState.unitPrice > 0 ? "+" : ""}${newData.unitPrice - beforeState.unitPrice}元, 金額${newData.rawTotal - beforeState.rawTotal > 0 ? "+" : ""}${(newData.rawTotal - beforeState.rawTotal).toFixed(2)}元`
+    description: AmountCalculator.isLump(transaction) ? `修正: 金額 ${beforeState.rawTotal} → ${newData.rawTotal}` : `修正: ${newData.jin + (newData.liang || 0) / 16 - (beforeState.jin + (beforeState.liang || 0) / 16) > 0 ? "+" : ""}${+(newData.jin + (newData.liang || 0) / 16 - (beforeState.jin + (beforeState.liang || 0) / 16)).toFixed(4)}斤, 單價${newData.unitPrice - beforeState.unitPrice > 0 ? "+" : ""}${newData.unitPrice - beforeState.unitPrice}元, 金額${newData.rawTotal - beforeState.rawTotal > 0 ? "+" : ""}${+(newData.rawTotal - beforeState.rawTotal).toFixed(4)}元`
   };
 }
 function applyProfitAdjustmentEdit(transaction, newData, context) {
@@ -12745,7 +12757,7 @@ function applyProfitAdjustmentEdit(transaction, newData, context) {
       syncBoth: false,
       // 同步標記
       // 操作說明（v197：免秤寫「客人版改單: 金額 100 → 130」）
-      description: AmountCalculator.isLump(transaction) ? `${context === "customer" ? "客人版" : "貨主版"}改單: 金額 ${beforeState.amount} → ${newAmount}` : `${context === "customer" ? "客人版" : "貨主版"}改單: ${changeDetails.weight.difference > 0 ? "+" : ""}${changeDetails.weight.difference.toFixed(2)}斤, 單價${changeDetails.unitPrice.difference > 0 ? "+" : ""}${changeDetails.unitPrice.difference}元, 價差${waterMoney > 0 ? "+" : ""}${waterMoney}元`
+      description: AmountCalculator.isLump(transaction) ? `${context === "customer" ? "客人版" : "貨主版"}改單: 金額 ${beforeState.amount} → ${newAmount}` : `${context === "customer" ? "客人版" : "貨主版"}改單: ${changeDetails.weight.difference > 0 ? "+" : ""}${+changeDetails.weight.difference.toFixed(4)}斤, 單價${changeDetails.unitPrice.difference > 0 ? "+" : ""}${changeDetails.unitPrice.difference}元, 價差${waterMoney > 0 ? "+" : ""}${waterMoney}元`
     }
   ];
   return { transaction: updatedTransaction, waterMoney };
@@ -13980,7 +13992,7 @@ function txCardView(transaction, options) {
       liang,
       price: pickDisplayField(gcd.unitPrice, transaction.unitPrice),
       amount: AmountCalculator.getCustomerAmount(gcv),
-      totalW: parseFloat(calculateTotalWeight(jin, liang).toFixed(3)).toString()
+      totalW: parseFloat(calculateTotalWeight(jin, liang).toFixed(4)).toString()
     };
   }
   if (options.editContext === "owner_settlement") {
@@ -13995,7 +14007,7 @@ function txCardView(transaction, options) {
       side: "owner",
       // v209：固定貨單價寫成本
       amount: pickDisplayField(ov.amount, AmountCalculator.getBaseOwnerAmount(cv)),
-      totalW: parseFloat((jin + (liang || 0) / 16).toFixed(3)).toString()
+      totalW: parseFloat((jin + (liang || 0) / 16).toFixed(4)).toString()
     };
   }
   return {
@@ -14004,7 +14016,7 @@ function txCardView(transaction, options) {
     liang: transaction.liang,
     price: transaction.unitPrice,
     amount: AmountCalculator.getOriginalAmount(transaction),
-    totalW: parseFloat(transaction.totalWeight.toFixed(3)).toString()
+    totalW: parseFloat(transaction.totalWeight.toFixed(4)).toString()
   };
 }
 function txCardHeaderHtml(transaction, options, checkboxHtml) {
@@ -15061,7 +15073,7 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
       const pr = r.fx ? TxText.fixedUnitPrice(r.t, "customer") : r.lump ? "—" : r.v.price;
       return `<div class="gn-row${i % 2 ? " is-z2" : ""}" data-tid="${E(String(r.t.id))}"${r.many ? ' data-many="1"' : ""}><div class="gn-gr"><span class="gn-no">${r.many ? r.many.map((x) => "#" + E(String(x.t.serialNumber || ""))).join("<br>") : `No.<br>${E(String(r.t.serialNumber || ""))}`}</span>
 <span class="gn-c" data-cell="item"><b class="gn-v">${E(r.v.item)}</b><small>${E(String(r.t.owner || "").replace("號貨主", "號"))}${r.many ? `<span class="gn-cnt">${r.many.length}筆</span>` : ""}</small></span>
-<span class="gn-c${r.lump ? " is-dim" : ""}" data-cell="weight"><b class="gn-v">${E(w)}</b>${r.fx || r.lump ? "" : `<small>${(r.w16 / 16).toFixed(2)}斤</small>`}</span>
+<span class="gn-c${r.lump ? " is-dim" : ""}" data-cell="weight"><b class="gn-v">${E(w)}</b>${r.fx || r.lump ? "" : `<small>${r.w16 / 16}斤</small>`}</span>
 <span class="gn-c${r.lump ? " is-dim" : ""}" data-cell="price"><b class="gn-v">${E(String(pr))}</b></span>
 <span class="gn-c is-amt" data-cell="amount"><b class="gn-v">${this.M(r.amt)}</b></span>${r.many ? "<span></span>" : '<button class="gn-rm" data-gn="rm">⋯</button>'}</div></div>`;
     }).join("");
@@ -16156,7 +16168,7 @@ const SettleNew = {
   row(t, i) {
     const v = txCardView(t, { editContext: "owner_settlement" }), fx = AmountCalculator.isFixed(t), lump = AmountCalculator.isLump(t), E = escapeRevenueHtml;
     const w = fx ? TxText.weight(t) : lump ? "免秤" : nkbWt(v.jin, v.liang) || "0斤";
-    const wsub = fx ? this._mixed ? "<small>📦 固定貨</small>" : "" : lump ? "" : `<small>${(Number(v.jin || 0) + Number(v.liang || 0) / 16).toFixed(2)}斤</small>`;
+    const wsub = fx ? this._mixed ? "<small>📦 固定貨</small>" : "" : lump ? "" : `<small>${+(Number(v.jin || 0) + Number(v.liang || 0) / 16).toFixed(4)}斤</small>`;
     const pr = fx ? `<b class="sn-v">${TxText.fixedUnitPrice(t, "owner")}</b><small>元/${E(t.fixed && t.fixed.unit || "包")}</small>` : lump ? '<b class="sn-v">—</b>' : `<b class="sn-v">${E(v.price)}</b><small>元/斤</small>`;
     return `<div class="sn-row${i % 2 ? " is-z2" : ""}" data-tid="${E(String(t.id))}"><span class="sn-no" data-cell="owner">No.<br>${E(String(t.serialNumber || ""))}</span><span class="sn-c" data-cell="item"><b class="sn-v">${E(v.item)}</b></span><span class="sn-c${lump ? " is-dim" : ""}" data-cell="weight"><b class="sn-v">${E(w)}</b>${wsub}</span><span class="sn-c${lump ? " is-dim" : ""}" data-cell="price">${pr}</span><span class="sn-c is-amt${this.own(t) ? " is-own" : ""}" data-cell="amount"><b class="sn-v">${(AmountCalculator.getOwnerAmount(t) || 0).toLocaleString("en-US")}</b></span></div>`;
   },
@@ -16426,11 +16438,14 @@ function showTodayTotalLedger(keep) {
   if (scrollEl && !wasOpen) scrollEl.scrollTop = 0;
   totalLedgerOverlay.classList.add("visible");
 }
-const REV_NAMES = { net: "淨收入", customer: "客人總付", owner: "貨主總收", commission: "抽成 5%", spread: "價差", fixed: "固定貨利潤" };
+const REV_NAMES = { net: "淨收入", customer: "客人總付", owner: "貨主總收", commission: "抽成", spread: "價差", fixed: "固定貨利潤" };
+function commissionLabel(rates, today) {
+  return rates && rates.length || today ? `抽成 ${AmountCalculator.pctText(rates)}%` : "抽成";
+}
 function revTilesHtml(b, ctx, show) {
   const V = (n) => show ? Number(n || 0).toLocaleString("en-US") : '<span class="accn-mask">＊＊＊</span>';
   const t = (k, n, cls, lab) => `<button type="button" class="accn-t${cls ? " " + cls : ""}" data-rdk="${k}" data-rdc="${escapeRevenueHtml(ctx)}"><span>${lab || REV_NAMES[k]}<i>›</i></span><b>${V(n)}</b></button>`;
-  return t("net", b.net, "is-net", `淨收入（抽成＋價差${b.hasFixed ? "＋固定貨" : ""}）`) + t("customer", b.customerTotal) + t("owner", b.ownerTotal) + t("commission", b.commission) + t("spread", b.spread) + (b.hasFixed ? t("fixed", b.fixedProfit, "is-wide", "📦 固定貨利潤（不抽成）") : "");
+  return t("net", b.net, "is-net", `淨收入（抽成＋價差${b.hasFixed ? "＋固定貨" : ""}）`) + t("customer", b.customerTotal) + t("owner", b.ownerTotal) + t("commission", b.commission, "", commissionLabel(b.rates, ctx === "today")) + t("spread", b.spread) + (b.hasFixed ? t("fixed", b.fixedProfit, "is-wide", "📦 固定貨利潤（不抽成）") : "");
 }
 function hideTotalLedger() {
   totalLedgerOverlay.classList.remove("visible");
@@ -16498,12 +16513,12 @@ function openRevenueDetail(kind, ctx) {
       "<th>貨主</th><th>貨主版金額</th><th>抽成</th>",
       R.map((r) => `<tr><td>${esc(r.owner)}</td><td>${fmt(r.ownerTotal)}</td><td>${fmt(r.commission)}</td></tr>`).join(""),
       `<tr class="revenue-detail-total-row"><td>合計</td><td>${fmt(b.ownerTotal)}</td><td>${fmt(b.commission)}</td></tr>`
-    ) + note(`每位貨主的貨主版金額 ×${AmountCalculator.pctText(b.rates || AmountCalculator.ratesOf(src.transactions || []))}%，各自捨去小數，跟貨主結算單上的抽成一致。`);
+    ) + note(`每位貨主的貨主版金額 ×${(b.rates || []).length || ctx === "today" ? AmountCalculator.pctText(b.rates) + "%" : "抽成比例"}，各自捨去小數，跟貨主結算單上的抽成一致。`);
   } else if (kind === "spread") {
     title = "總價差";
     const summary = `
                     <div class="revenue-detail-summary">
-                        <div><span>基本價差（客人一捨二入 vs 貨主捨去小數）</span><strong>${fmt(b.basicSpread)}</strong></div>
+                        <div><span>基本價差（客人取整 vs 貨主取整）</span><strong>${fmt(b.basicSpread)}</strong></div>
                         <div><span>客人改單價差（開高價給客人）</span><strong>${sign(b.customerAdjSpread)}</strong></div>
                         <div><span>貨主改單價差（貨主版調低）</span><strong>${sign(b.ownerAdjSpread)}</strong></div>
                         <div class="revenue-detail-total-row"><span>總價差</span><strong>${fmt(b.spread)}</strong></div>
@@ -16529,7 +16544,7 @@ function openRevenueDetail(kind, ctx) {
       "<th>送貨人</th><th>筆數</th><th>售價合計</th><th>成本合計</th><th>利潤</th>",
       FR.map((r) => `<tr><td>${esc(r.owner)}</td><td>${r.fixedCount}</td><td>${fmt(r.fixedCustomer)}</td><td>${fmt(r.fixedOwner)}</td><td>${fmt(r.fixedProfit)}</td></tr>`).join(""),
       `<tr class="revenue-detail-total-row"><td>合計</td><td>${b.fixedCount}</td><td>${fmt(FR.reduce((s, r) => s + r.fixedCustomer, 0))}</td><td>${fmt(FR.reduce((s, r) => s + r.fixedOwner, 0))}</td><td>${fmt(b.fixedProfit)}</td></tr>`
-    ) + note("固定貨不抽 5%，客人付的售價減掉給送貨人的成本，就是我們賺的；不算進價差。");
+    ) + note("固定貨不抽成，客人付的售價減掉給送貨人的成本，就是我們賺的；不算進價差。");
   } else if (kind === "net") {
     title = "淨收入（我們實際賺的）";
     body = b.hasFixed ? table(
@@ -16544,7 +16559,7 @@ function openRevenueDetail(kind, ctx) {
   } else {
     return;
   }
-  title = { customer: "客人總付", owner: "貨主總收", commission: "抽成 5%（各貨主各抽一次）", spread: "價差", fixed: "固定貨利潤（售價−成本，不抽成）", net: "淨收入（我們實際賺的）" }[kind] || title;
+  title = { customer: "客人總付", owner: "貨主總收", commission: commissionLabel(b.rates, ctx === "today") + "（各貨主各抽一次）", spread: "價差", fixed: "固定貨利潤（售價−成本，不抽成）", net: "淨收入（我們實際賺的）" }[kind] || title;
   closeRevenueDetail();
   window.__revDetailArgs = [kind, ctx];
   const overlay = document.createElement("div");
@@ -16817,6 +16832,7 @@ function generateArchiveOwnerSettlementsHTML(ownerSettlementSummaries, date) {
       totalRevenue: calculatedTotalSales,
       commissionAmount: calculatedCommission,
       commission: calculatedCommission,
+      commissionRates: AmountCalculator.ratesOf(ownerTransactions),
       // v209：結算框用算好的抽成（原本沒傳，結算框會用總額×5% 重算；有固定貨時會多抽）
       fixedOnly: AmountCalculator.isFixedOnly(ownerTransactions),
       // v209
@@ -17059,7 +17075,7 @@ const AuditNew = {
     const L = R.map((x) => x.t), b = computeRevenueBreakdown(L, orders), sh = !!this.st.show[k], V = (n) => sh ? `${this.M(n)} 元` : '<span class="an-mask">＊＊＊</span>';
     const C = R.reduce((s, x) => s + x.f.cust, 0), O = R.reduce((s, x) => s + x.f.own, 0), owners = new Set(L.map((t) => t.owner)).size;
     return `<div class="an-card" id="${k === "arch" ? "archiveStatsSummary" : "anTodayStats"}"><div class="an-sumh"><b>${L.length} 筆・${owners} 位貨主</b><button data-an="show" data-k="${k}">${sh ? "🙈 收起數字" : "👁 看數字"}</button></div>
-<div class="an-sg"><div><span>客人總付</span><b>${V(C)}</b></div><div><span>貨主總收</span><b>${V(O)}</b></div><div><span>抽成 5%</span><b>${V(b.commission)}</b></div><div><span>價差</span><b>${V(b.spread)}</b></div>${b.fixedProfit ? `<div><span>固定貨利潤</span><b>${V(b.fixedProfit)}</b></div><div></div>` : ""}
+<div class="an-sg"><div><span>客人總付</span><b>${V(C)}</b></div><div><span>貨主總收</span><b>${V(O)}</b></div><div><span>${commissionLabel(b.rates, k !== "arch")}</span><b>${V(b.commission)}</b></div><div><span>價差</span><b>${V(b.spread)}</b></div>${b.fixedProfit ? `<div><span>固定貨利潤</span><b>${V(b.fixedProfit)}</b></div><div></div>` : ""}
 <div class="an-net"><span>淨收入（抽成＋價差${b.fixedProfit ? "＋固定貨利潤" : ""}）</span><b>${V(b.net)}</b></div></div></div>`;
   },
   list(R, k) {
@@ -17327,8 +17343,12 @@ const MonthNew = {
   V(n) {
     return this.st.show ? `${this.M(n)}` : '<span class="mn-mask">＊＊＊</span>';
   },
+  /** v289：抽成的比例照這幾個月實際用到的寫；有月份明細已清除就查不到，只寫「抽成」 */
+  com(months) {
+    return months.some((x) => x.fromSummary) ? "抽成" : commissionLabel(AmountCalculator.ratesOf(months.flatMap((x) => (x.entries || []).flatMap((e) => e.allTransactions || []))));
+  },
   pct(a, b, word) {
-    if (!b) return "";
+    if (!(b > 0)) return "";
     const p = Math.round((a - b) / b * 100);
     return `<small class="${p >= 0 ? "mn-up" : "mn-dn"}">比${word} ${p >= 0 ? "＋" : "−"}${Math.abs(p)}%</small>`;
   },
@@ -17387,7 +17407,7 @@ const MonthNew = {
 ${mt.fromSummary ? `<div class="mn-note">這個月的明細已清除，只保留總數（${mt.shifts} 班、${mt.txCount} 筆）。要看明細請匯入「魚市場月結_${ymKey(y, m)}.json」。</div>` : ""}
 <div class="mn-card"><div class="mn-sumh"><span class="mn-st${done ? " is-ok" : ""}">${st}</span><button data-mn="show">${this.st.show ? "🙈 收起數字" : "👁 看數字"}</button></div>
 <div class="mn-big"><span>本月淨收入<small>抽成＋價差${mt.fixedProfit ? "＋固定貨利潤" : ""}</small></span><b>${this.V(mt.net)}${this.st.show ? " 元" : ""}${this.st.show ? this.pct(mt.net, pnet, cur ? "上月同期" : "上月") : ""}</b></div>
-<div class="mn-mini"><div><span>抽成 5%</span><b>${this.V(mt.commission)}</b></div><div><span>價差</span><b>${this.V(mt.spread)}</b></div><div><span>固定貨利潤</span><b>${this.V(mt.fixedProfit)}</b></div>
+<div class="mn-mini"><div><span>${this.com([mt])}</span><b>${this.V(mt.commission)}</b></div><div><span>價差</span><b>${this.V(mt.spread)}</b></div><div><span>固定貨利潤</span><b>${this.V(mt.fixedProfit)}</b></div>
 <div><span>開了幾天</span><b>${nd} 天</b></div><div><span>平均一天</span><b>${this.V(nd ? Math.round(mt.net / nd) : 0)}</b></div><div><span>最好的一天</span><b>${best ? `${m}/${+best.slice(8)}` : "—"}</b></div></div></div>
 ${mt.fromSummary || !dk.length ? dk.length ? "" : '<div class="mn-card"><p class="mn-scale">這個月沒有歸檔</p></div>' : `<div class="mn-seg"><button data-mn="view" data-v="cal" class="${this.st.view === "cal" ? "is-on" : ""}">月曆</button><button data-mn="view" data-v="list" class="${this.st.view === "list" ? "is-on" : ""}">一天一行</button></div>
 ${this.st.view === "cal" ? `<div class="mn-card"><div class="mn-cal">${"日一二三四五六".split("").map((w) => `<span class="mn-w">${w}</span>`).join("")}${cells}</div>
@@ -17417,7 +17437,7 @@ ${this.st.view === "cal" ? `<div class="mn-card"><div class="mn-cal">${"日一�
     return `<div class="mn-mh"><button class="mn-ib" data-mn="yv" data-v="-1" ${yy <= minY ? "disabled" : ""}>‹</button><b>${yy} 年</b><button class="mn-ib" data-mn="yv" data-v="1" ${yy >= now.getFullYear() ? "disabled" : ""}>›</button></div>
 <div class="mn-card"><div class="mn-sumh"><b>${T.d} 天有開・${have.length} 個月有資料</b><button data-mn="show">${this.st.show ? "🙈 收起數字" : "👁 看數字"}</button></div>
 <div class="mn-big"><span>今年淨收入</span><b>${this.V(T.net)}${this.st.show ? " 元" : ""}${this.st.show && P ? this.pct(T.net, P, "去年同期") : ""}</b></div>
-<div class="mn-mini"><div><span>抽成 5%</span><b>${this.V(T.com)}</b></div><div><span>價差</span><b>${this.V(T.spr)}</b></div><div><span>固定貨利潤</span><b>${this.V(T.fp)}</b></div>
+<div class="mn-mini"><div><span>${this.com(ms)}</span><b>${this.V(T.com)}</b></div><div><span>價差</span><b>${this.V(T.spr)}</b></div><div><span>固定貨利潤</span><b>${this.V(T.fp)}</b></div>
 <div><span>平均一個月</span><b>${this.V(have.length ? Math.round(T.net / have.length) : 0)}</b></div><div><span>平均一天</span><b>${this.V(T.d ? Math.round(T.net / T.d) : 0)}</b></div><div><span>最好的月</span><b>${best && best[0] ? best[1] + 1 + " 月" : "—"}</b></div></div></div>
 <div class="mn-card"><b>每個月淨收入</b> <small class="mn-scale">點一個月直接看月結</small>
 <div class="mn-yb">${ms.map((x, i) => `<button data-mn="gom" data-v="${i + 1}" class="${yy === now.getFullYear() && i === now.getMonth() ? "is-cur" : ""}" ${x.hasData ? "" : "disabled"}>${this.st.show && x.net ? `<small>${(x.net / 1e3).toFixed(1)}k</small>` : ""}<i class="mn-yh${this.step(Math.max(0, x.net), mx)}"></i></button>`).join("")}</div>
@@ -17430,7 +17450,7 @@ ${this.st.view === "cal" ? `<div class="mn-card"><div class="mn-cal">${"日一�
     document.getElementById("mnDayIn").innerHTML = `<h3>${m}/${+k.slice(8)}（${"日一二三四五六"[dt.getDay()]}）${L.length > 1 ? `${L.length} 班` : "這一班"}</h3>` + L.map((e) => {
       const t = archiveEntryTotals(e), key = archiveKeyOf(e), n = AuditNew.afterN(e);
       return `<p>${E(archiveShiftRangeText(e) || "")}・${t.count} 筆交易${n ? "・⚠ 歸檔後改過" : ""}</p>
-<div class="mn-row2"><span>抽成 5%</span><b>${M(t.commission)}</b></div><div class="mn-row2"><span>價差</span><b>${M(t.spread)}</b></div>${t.fixedProfit ? `<div class="mn-row2"><span>固定貨利潤</span><b>${M(t.fixedProfit)}</b></div>` : ""}<div class="mn-row2"><span>淨收入</span><b class="is-net">${M(t.net)}</b></div>
+<div class="mn-row2"><span>${commissionLabel(AmountCalculator.ratesOf(e.allTransactions))}</span><b>${M(t.commission)}</b></div><div class="mn-row2"><span>價差</span><b>${M(t.spread)}</b></div>${t.fixedProfit ? `<div class="mn-row2"><span>固定貨利潤</span><b>${M(t.fixedProfit)}</b></div>` : ""}<div class="mn-row2"><span>淨收入</span><b class="is-net">${M(t.net)}</b></div>
 <div class="mn-acts"><button data-mn="guest" data-v="${E(key)}">👥 客人小單</button><button class="is-p" data-mn="audit" data-v="${E(key)}">🔍 看這班的帳</button></div>`;
     }).join("") + '<button class="mn-cancel" data-mn="dayx">關閉</button>';
     document.getElementById("mnDay").hidden = false;
@@ -20577,7 +20597,7 @@ function ownerReportFigures(transactions, fridgeCost, iceCost, misc) {
   const totalRevenue = transactions.reduce((sum, t) => sum + AmountCalculator.getOwnerAmount(convertLegacyTransaction(t)), 0);
   const commission = AmountCalculator.totalCommission(transactions);
   const fc = AmountCalculator.costValue(fridgeCost), ic = AmountCalculator.costValue(iceCost), mc = miscTotal(misc);
-  return { totalRevenue, commission, fridgeCost: fc, iceCost: ic, miscCost: mc, miscNote: miscNotes(misc), netIncome: AmountCalculator.ownerNetReceive(totalRevenue, commission, fc, ic, mc), fixedOnly: AmountCalculator.isFixedOnly(transactions) };
+  return { totalRevenue, commission, commissionRates: AmountCalculator.ratesOf(transactions), fridgeCost: fc, iceCost: ic, miscCost: mc, miscNote: miscNotes(misc), netIncome: AmountCalculator.ownerNetReceive(totalRevenue, commission, fc, ic, mc), fixedOnly: AmountCalculator.isFixedOnly(transactions) };
 }
 function rptPrepareTodayOwner(data) {
   const ownerName = data.ownerName;
@@ -20593,7 +20613,8 @@ function rptPrepareTodayOwner(data) {
     ownerName,
     totalRevenue: f.totalRevenue,
     commission: f.commission,
-    // v200：結算表用同一個抽成
+    commissionRates: f.commissionRates,
+    // v200：結算表用同一個抽成；v289：比例也帶過去（原本沒帶，圖上一律寫 5%）
     fridgeCost: f.fridgeCost,
     iceCost: f.iceCost,
     miscCost: f.miscCost,
@@ -20642,7 +20663,8 @@ function rptPrepareArchivedOwner(data) {
     ownerName: summary.ownerName,
     totalRevenue: f.totalRevenue,
     commission: f.commission,
-    // v200：結算表用同一個抽成
+    commissionRates: f.commissionRates,
+    // v200：結算表用同一個抽成；v289：比例也帶過去（原本沒帶，圖上一律寫 5%）
     fridgeCost: f.fridgeCost,
     iceCost: f.iceCost,
     miscCost: f.miscCost,
@@ -20800,7 +20822,7 @@ function rptOwnerRows(list) {
   return (list || []).map((t) => {
     const cv = convertLegacyTransaction(t);
     const ov = cv.ownerData || cv;
-    const amount = AmountCalculator.isFixed(cv) ? AmountCalculator.getOwnerAmount(cv) : pickDisplayField(ov.amount, AmountCalculator.amountsFromRaw(AmountCalculator.mode(cv), cv.rawTotal || t.roundedTotal).owner);
+    const amount = AmountCalculator.isFixed(cv) ? AmountCalculator.getOwnerAmount(cv) : pickDisplayField(ov.amount, AmountCalculator.amountsFromRaw(AmountCalculator.mode(cv), cv.rawTotal || t.roundedTotal, AmountCalculator.ruleOf(cv)).owner);
     return TxText.rptCells(t, {
       serial: rptEsc(t.serialNumber || ""),
       item: rptEsc(pickDisplayField(ov.item, t.item)),
