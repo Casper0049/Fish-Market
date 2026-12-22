@@ -81,7 +81,16 @@ window.FMStore = (function() {
       "fishMarketShiftSettings",
       "fishMarketRuleSettings"
     ],
-    meta: ["fishMarketSavedAt", "fishMarketLastSnapshotAt", "fishMarketLastExportAt", "fishMarketLastPage"],
+    meta: [
+      "fishMarketSavedAt",
+      "fishMarketLastSnapshotAt",
+      "fishMarketLastExportAt",
+      "fishMarketLastPage",
+      "fishMarketSlotA",
+      "fishMarketSlotB",
+      "fishMarketSlotCheck"
+    ],
+    // v281：帶版本號的新存檔（A、B 兩格）與核對次數,
     prefs: ["darkMode", "fontSize", "keyboardOpacity", "fishMarketPinnedFields", "fmDebug", "fmKeyboardPrefs", "fmKbNewDefault"],
     log: ["fishMarketErrorLog"]
   };
@@ -5267,8 +5276,11 @@ function getCoreDataStorageKeys() {
     // v86
     "fishMarketFixedGoods",
     // v207：固定貨設定（總開關、品項）
-    "fishMarketFishCats"
+    "fishMarketFishCats",
     // v254：魚種分類
+    keys.SHIFT_SETTINGS,
+    keys.RULE_SETTINGS
+    // v281：抽成比例、取整版本。備援區一直有存，但主存檔不見時沒有讀回來，會變回預設 5%
   ];
 }
 function getPersistCache() {
@@ -5285,11 +5297,14 @@ function mirrorCoreDataToIndexedDB(savedAt, changedOnly, lsFailed) {
     Object.keys(changedOnly).forEach((k) => {
       payload2[k] = changedOnly[k].value;
     });
+    const slotAv = SaveSlots.av;
+    Object.assign(payload2, SaveSlots.forIdb(keys.ARCHIVED_DATA in changedOnly));
     idbSetMultiple(payload2).then(() => {
       const cache = getPersistCache();
       Object.keys(changedOnly).forEach((k) => {
         cache.idb[k] = changedOnly[k].json;
       });
+      if (keys.ARCHIVED_DATA in changedOnly) SaveSlots.confirm(slotAv);
       if (lsFailed) warnStorageFullOnce();
     }).catch((err) => {
       getPersistCache().idb = /* @__PURE__ */ Object.create(null);
@@ -5361,9 +5376,16 @@ function decideArchiveSource(raw, localOk, idbHas, idbValue, idbNewer) {
   return null;
 }
 async function hydrateFromIndexedDB() {
-  if (!window.indexedDB) return;
+  if (!window.indexedDB) {
+    try {
+      SaveSlots.check(null, Number(FMStore.get("fishMarketSavedAt")) || 0);
+    } catch (e) {
+      fmErrLog("SaveSlots.check", e);
+    }
+    return;
+  }
   const coreKeys = getCoreDataStorageKeys();
-  const idbData = await idbGetMultiple(coreKeys.concat(["__savedAt"]));
+  const idbData = await idbGetMultiple(coreKeys.concat(["__savedAt", SaveSlots.IDB.A, SaveSlots.IDB.B, SaveSlots.ARCH]));
   window.__archiveInIdb = true;
   const ARCH_KEY = FishMarketApp.config.STORAGE_KEYS.ARCHIVED_DATA;
   const idbTs = Number(idbData.__savedAt) || 0;
@@ -5408,6 +5430,11 @@ async function hydrateFromIndexedDB() {
       }
     }
   });
+  try {
+    SaveSlots.check(idbData, Math.max(idbTs, localTs));
+  } catch (e) {
+    fmErrLog("SaveSlots.check", e);
+  }
   if (idbNewer) {
     try {
       FMStore.set("fishMarketSavedAt", String(idbTs));
@@ -5510,7 +5537,7 @@ function showErrorLog() {
     return `${d.getMonth() + 1}/${d.getDate()} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
   };
   const esc = safeHtml;
-  box.innerHTML = `<h3>錯誤紀錄（${L.length} 筆）</h3><p class="snap-hint">程式出錯時會記在這裡（最近 50 筆，新的在上）。客戶手機有怪狀況時，按「複製」貼給開發者，或直接截圖。</p>` + (L.length ? L.map((x) => `<div class="snap-item errlog-item"><b>${fmt(x.at)}｜${esc(x.where)}</b><span>${esc(x.msg)}</span></div>`).join("") : '<p class="snap-hint">目前沒有錯誤紀錄 👍</p>') + '<button type="button" class="snap-item errlog-copy">📋 複製全部</button><button type="button" class="snap-item errlog-clear">🗑️ 清除紀錄</button><button type="button" class="snap-close">關閉</button>';
+  box.innerHTML = `<h3>錯誤紀錄（${L.length} 筆）</h3><p class="snap-hint">程式出錯時會記在這裡（最近 50 筆，新的在上）。客戶手機有怪狀況時，按「複製」貼給開發者，或直接截圖。</p>` + (L.length ? L.map((x) => `<div class="snap-item errlog-item"><b>${fmt(x.at)}｜${esc(x.where)}</b><span>${esc(x.msg)}</span></div>`).join("") : '<p class="snap-hint">目前沒有錯誤紀錄 👍</p>') + `<p class="snap-hint" data-slot-check>${esc(SaveSlots.summary())}</p><button type="button" class="snap-item errlog-copy">📋 複製全部</button><button type="button" class="snap-item errlog-clear">🗑️ 清除紀錄</button><button type="button" class="snap-close">關閉</button>`;
   ov.appendChild(box);
   document.body.appendChild(ov);
   ov.addEventListener("click", (e) => {
@@ -5887,7 +5914,7 @@ function persistCoreDataNow(opts) {
   const savedAt = Date.now();
   const failed = [];
   const cache = getPersistCache();
-  const changedForIdb = {};
+  const changedForIdb = {}, slotItems = [];
   const _archKey = FishMarketApp.config.STORAGE_KEYS.ARCHIVED_DATA;
   const _archSame = window.__archLastRef === archivedDailyData && window.__archLastLen === archivedDailyData.length && (cache.idb[_archKey] !== void 0 || cache.ls[_archKey] !== void 0);
   const _skipArch = !!(opts && opts.skipArchive) && _archSame;
@@ -5902,9 +5929,15 @@ function persistCoreDataNow(opts) {
       if (cache.idb[k] !== json) changedForIdb[k] = { value: v, json };
       return;
     }
+    if (k !== _archKey) slotItems.push([k, json]);
     if (cache.ls[k] !== json) {
       try {
-        FMStore.set(k, json);
+        try {
+          FMStore.set(k, json);
+        } catch (e) {
+          if (!SaveSlots.free()) throw e;
+          FMStore.set(k, json);
+        }
         cache.ls[k] = json;
       } catch (e) {
         failed.push(k);
@@ -5930,8 +5963,183 @@ function persistCoreDataNow(opts) {
   if (failed.length) {
     console.error("localStorage 寫入失敗（多半是空間不足）:", failed);
   }
+  try {
+    SaveSlots.write(slotItems, savedAt, _archKey in changedForIdb);
+  } catch (e) {
+    fmErrLog("SaveSlots.write", e);
+  }
   mirrorCoreDataToIndexedDB(savedAt, changedForIdb, failed.length > 0);
 }
+const SaveSlots = {
+  KEYS: { A: "fishMarketSlotA", B: "fishMarketSlotB" },
+  IDB: { A: "__slotA", B: "__slotB" },
+  ARCH: "__archVer",
+  STAT: "fishMarketSlotCheck",
+  MAX: 5e5,
+  // 內容超過這個字數（約 800 筆交易）就只寫備援區，主存檔的空間留給原本的資料
+  v: 0,
+  av: 0,
+  conf: 0,
+  cur: "",
+  other: null,
+  curAv: 0,
+  body: null,
+  rec: null,
+  localOff: false,
+  booted: false,
+  /** 校驗碼（53 位元，抓內容缺一段或被改；不是防人竄改）/ checksum */
+  sum(s) {
+    let a = 3735928559, b = 1103547991;
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      a = Math.imul(a ^ c, 2654435761);
+      b = Math.imul(b ^ c, 1597334677);
+    }
+    a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909);
+    b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909);
+    return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+  },
+  pack(v, at, av, body) {
+    return `FM1|${v}|${at}|${av}|${this.sum(`${v}|${at}|${av}|${body}`)}|${body}`;
+  },
+  /** 讀一格；格式不對、校驗碼不符＝null */
+  parse(s) {
+    const m = typeof s === "string" && /^FM1\|(\d+)\|(\d+)\|(\d+)\|([0-9a-z]+)\|/.exec(s);
+    if (!m) return null;
+    const body = s.slice(m[0].length);
+    return this.sum(`${m[1]}|${m[2]}|${m[3]}|${body}`) === m[4] ? { v: Number(m[1]), at: Number(m[2]), av: Number(m[3]), body } : null;
+  },
+  /** 目前要存的內容（歸檔以外）；items＝[[項目, JSON 字串], …] */
+  bodyOf(items) {
+    const k = FishMarketApp.config.STORAGE_KEYS;
+    const all = items.concat([
+      [k.SHIFT_ACTIVE, shiftActive ? "true" : "false"],
+      [k.SHIFT_START_TIME, JSON.stringify(shiftStartTime || null)],
+      [k.SHIFT_SETTINGS, FMStore.get(k.SHIFT_SETTINGS) || "null"],
+      [k.RULE_SETTINGS, FMStore.get(k.RULE_SETTINGS) || "null"]
+    ]);
+    return "{" + all.map(([n, j]) => JSON.stringify(n) + ":" + j).join(",") + "}";
+  },
+  /** 存檔時呼叫：寫主存檔那一格，備援區那一格由 forIdb 帶進同一次寫入 */
+  write(items, savedAt, archiveChanged) {
+    if (!this.booted) this.boot(null);
+    const body = this.bodyOf(items);
+    if (archiveChanged) this.av++;
+    const same = body === this.body && this.av === this.curAv;
+    if (!same) {
+      const keep = !!this.cur && this.curAv > this.conf && !!this.other && this.other.av <= this.conf;
+      if (!keep) {
+        this.other = this.cur ? { av: this.curAv } : null;
+        this.cur = this.cur === "A" ? "B" : "A";
+      }
+      this.v++;
+      this.curAv = this.av;
+      this.body = body;
+    }
+    this.rec = this.pack(this.v, savedAt, this.av, body);
+    if (this.localOff) return;
+    if (body.length > this.MAX) {
+      this.free();
+      return;
+    }
+    try {
+      FMStore.set(this.KEYS[this.cur], this.rec);
+    } catch (e) {
+      this.free();
+    }
+  },
+  /** 讓出主存檔的空間（原本的資料優先）；有讓出東西回傳 true。這次開檔期間只寫備援區 */
+  free() {
+    const had = [this.KEYS.A, this.KEYS.B].filter((k) => FMStore.get(k) !== null);
+    had.forEach((k) => {
+      try {
+        FMStore.remove(k);
+      } catch (e) {
+        fmErrLog("SaveSlots.free", e);
+      }
+    });
+    this.localOff = true;
+    return had.length > 0;
+  },
+  /** 跟原本的資料同一次寫進備援區的項目 */
+  forIdb(withArchive) {
+    if (!this.rec) return {};
+    const out = { [this.IDB[this.cur]]: this.rec };
+    if (withArchive) out[this.ARCH] = this.av;
+    return out;
+  },
+  confirm(av) {
+    if (av > this.conf) this.conf = av;
+  },
+  /** 用版本號挑：校驗碼對、版本號最大的；一樣大用主存檔。搭配的歸檔還沒存好的那份不選（除非沒有別份） */
+  pick(idb) {
+    const list = [];
+    for (const s of ["A", "B"]) {
+      const r = this.parse(FMStore.get(this.KEYS[s]));
+      if (r) list.push({ ...r, slot: s, from: "local" });
+    }
+    for (const s of ["A", "B"]) {
+      const r = this.parse(idb && idb[this.IDB[s]]);
+      if (r) list.push({ ...r, slot: s, from: "idb" });
+    }
+    const arch = idb && idb[this.ARCH] !== void 0 ? Number(idb[this.ARCH]) || 0 : null;
+    const ok = arch === null ? list : list.filter((r) => r.av <= arch);
+    const best = (ok.length ? ok : list).reduce((b, r) => !b || r.v > b.v ? r : b, null);
+    return { best, list, arch };
+  },
+  /** 開檔：接上版本號（兩邊最大的繼續加） */
+  boot(idb) {
+    const p = this.pick(idb);
+    this.booted = true;
+    if (p.arch !== null) {
+      this.confirm(p.arch);
+      this.av = Math.max(this.av, p.arch);
+    }
+    const top = p.list.reduce((b, r) => !b || r.v > b.v ? r : b, null);
+    if (top && top.v > this.v) {
+      this.v = top.v;
+      this.av = Math.max(this.av, top.av);
+      if (p.best && p.best !== top) {
+        this.cur = p.best.slot;
+        this.curAv = p.best.av;
+      } else {
+        this.cur = top.slot;
+        this.curAv = top.av;
+      }
+      const o = p.list.find((r) => r.slot !== this.cur);
+      this.other = o ? { av: o.av } : null;
+      this.body = null;
+    }
+    return p;
+  },
+  /** 開檔核對：原本用時間挑出來、等一下就要載入的資料，跟用版本號挑的是不是同一份 */
+  check(idb, oldTs) {
+    const p = this.boot(idb);
+    if (window.__coreDataReady) return null;
+    const st = Object.assign({ ok: 0, bad: 0, old: 0 }, FMStore.getJSON(this.STAT, null));
+    let kind = "none", keys = [];
+    if (p.best) {
+      const K = FishMarketApp.config.STORAGE_KEYS, fb = window.__hydrateFallback || {}, want = JSON.parse(p.best.body);
+      keys = Object.keys(want).filter((k) => {
+        let raw = k in fb ? JSON.stringify(fb[k]) : FMStore.get(k);
+        if (k === K.SHIFT_START_TIME && raw && raw[0] !== '"') raw = JSON.stringify(raw === "null" ? null : raw);
+        if (k === K.SHIFT_ACTIVE && !raw) raw = "false";
+        return (raw || "null") !== JSON.stringify(want[k]);
+      });
+      kind = !keys.length ? "ok" : p.list.some((r) => r.at === oldTs) ? "bad" : "old";
+      st[kind]++;
+      st.last = { at: Date.now(), kind, v: p.best.v, keys };
+      FMStore.setQuiet(this.STAT, JSON.stringify(st));
+      if (kind === "bad") fmErrLog("存檔核對", { message: `用版本號挑的跟用時間挑的不一樣：第 ${p.best.v} 版（${p.best.from === "local" ? "主存檔" : "備援區"}）；不同的項目 ${keys.join("、")}` });
+    }
+    return { kind, keys, best: p.best };
+  },
+  /** 錯誤紀錄畫面上的一行 */
+  summary() {
+    const s = FMStore.getJSON(this.STAT, null);
+    return s ? `新存檔核對：開檔 ${s.ok + s.bad} 次，一致 ${s.ok}、不一致 ${s.bad}（存檔第 ${this.v} 版）` : `新存檔核對：還沒核對過（存檔第 ${this.v} 版）`;
+  }
+};
 function confirmResetTodayData() {
   showGeneralConfirmation(
     "今日重置",
