@@ -5748,6 +5748,10 @@ function initializeData() {
     const rawArchivedData = loadFromStorage(keys.ARCHIVED_DATA, [], "歷史歸檔數據");
     archivedDailyData = convertLegacyArchivedData(rawArchivedData);
     if (archivedDailyData !== rawArchivedData) {
+    } else if (keys.ARCHIVED_DATA in _hfs && window.__archiveInIdb && !window.__archiveMigrateFromLocal) {
+      getPersistCache().idb[keys.ARCHIVED_DATA] = JSON.stringify(archivedDailyData);
+      window.__archLastRef = archivedDailyData;
+      window.__archLastLen = archivedDailyData.length;
     }
     ownerSettlementCostsForDay = loadFromStorage(keys.OWNER_COSTS, {}, "貨主當日費用");
     window.monthLedger = loadFromStorage("fishMarketMonthLedger", {}, "月結紀錄");
