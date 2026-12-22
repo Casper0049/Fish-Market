@@ -16766,8 +16766,8 @@ function generateArchiveOwnerSettlementsHTML(ownerSettlementSummaries, date) {
       // v229
       netReceiveAmount: _net,
       netIncome: _net,
-      meta: rptArchiveMeta(findArchive(date) || {})
-      // v93
+      meta: rptArchiveMeta(findArchive(date) || {}, true)
+      // v93；v283：畫面不寫產圖時間
     };
     fmLog("💰 貨主結算金額計算結果:", {
       ownerName: extraData.ownerName,
@@ -20039,9 +20039,10 @@ function rptTodayMeta() {
   const first = st ? rptShiftLine(st, null) : `日期 ${rptWhen(now, true).slice(0, -6)}`;
   return [first, `產圖 ${rptWhen(now, false)}`];
 }
-function rptArchiveMeta(entry) {
+function rptArchiveMeta(entry, onScreen) {
   const line = entry && entry.shiftStart ? rptShiftLine(entry.shiftStart, entry.shiftEnd) : "";
-  return [line || `日期 ${rptEsc(entry && entry.date || "")}`];
+  const first = line || `日期 ${rptEsc(entry && entry.date || "")}`;
+  return onScreen ? [first] : [first, `產圖 ${rptWhen(/* @__PURE__ */ new Date(), false)}`];
 }
 function rptOwnerShort(owner) {
   return rptEsc(String(owner || "").replace(/號貨主$/, "號"));
