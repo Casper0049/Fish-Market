@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, user-scalable=no" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
@@ -326,6 +326,11 @@ if (window.FMStore.practice.on) {
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.content = "#6d20c5";
   })();
+} else if (window.FMStore.get("darkMode") === "true") {
+  (function() {
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.content = "#1c1c1e";
+  })();
 }
 (function() {
   function resolve(path) {
@@ -469,6 +474,7 @@ if (window.FMStore.practice.on) {
         --ui-pin-bg: var(--p-orange-350-a18); --ui-pin-line: var(--p-orange-350); --ui-pin-text: var(--p-orange-350);
         --ui-card-used: var(--p-white-a06);
         --ui-card-cell-std: var(--p-gray-750); --ui-card-cell-std-bd: 1px solid var(--p-gray-700-dk);
+        --ui-primary: var(--p-blue-550-dk);
         --ui-primary-text: var(--p-blue-300-dk);
         --ui-primary-tint: var(--p-blue-300-dk-a18); --ui-primary-line: var(--p-blue-300-dk-a35);
         --ui-success-text: var(--p-green-500-dk);
@@ -690,6 +696,7 @@ if (window.FMStore.practice.on) {
         --p-purple-600-2: #6a4190;
         --p-pink-150: #f8bbd9;
         --p-blue-550-aa: #0071eb;
+        --p-blue-550-dk: #2d6fc1;
         --p-blue-300-dk: #72b8ff;
         --p-red-300-dk: #ff8a80;
         --p-red-650-aa: #b42318;
@@ -757,7 +764,15 @@ h1 {
             transform: translateY(0);
         }
     }
-:root {   --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif; color-scheme: light; --nav-h: 52px; }
+:root {   --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif; color-scheme: light; --nav-h: 52px;
+    --safe-b: max(0px, calc(env(safe-area-inset-bottom, 0px) - 12px));  }
+html { background-color: var(--p-white); }
+html:has(body.dark-mode) { background-color: var(--p-gray-800-2); }
+html:has(body.nav-hidden), html:has(#nkb.visible) { background-color: var(--p-gray-50); }
+html:has(body.dark-mode.nav-hidden), html:has(body.dark-mode #nkb.visible) { background-color: var(--p-gray-900); }
+html:has(.home-screen.visible), body:has(.home-screen.visible) { background-color: var(--p-blue-750); }
+html:has(body.dark-mode .home-screen.visible), body.dark-mode:has(.home-screen.visible) { background-color: var(--p-blue-950); }
+.ic { flex: none; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 html, body {  margin: 0; padding: 0; height: 100%; overflow-x: hidden; overscroll-behavior-x: none; }
 @media (max-width: 600px) {
     h1 {
@@ -815,7 +830,7 @@ html, body {  margin: 0; padding: 0; height: 100%; overflow-x: hidden; overscrol
 .lg-summary { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); padding: 0 var(--sp-3) var(--sp-2); }
 .lg-legend { display: grid; grid-template-columns: 36px 76px 40px 56px 1fr; gap: var(--sp-1); padding: var(--sp-1) 29px var(--sp-1) 37px; font-size: var(--fs-11);  border-top: 1px solid var(--ui-border); color: var(--ui-text-3); }
 .lg-scroll { flex: 1; overflow-y: auto; padding: var(--sp-1) var(--sp-3) var(--sp-4); -webkit-overflow-scrolling: touch; }
-.main-content-wrapper { flex-grow: 1; overflow: hidden; position: relative;  width: 100%; box-sizing: border-box; padding-bottom: calc(var(--nav-h) + 4px); }
+.main-content-wrapper { flex-grow: 1; overflow: hidden; position: relative;  width: 100%; box-sizing: border-box; padding-bottom: calc(var(--nav-h) + var(--safe-b) + 4px); }
 body.nav-hidden .main-content-wrapper { padding-bottom: 0; }
 .main-content-wrapper, .content-pages-container { overflow-x: hidden; overscroll-behavior-x: none; }
 .selection-container h2 { text-align: center; margin-bottom: var(--sp-5); font-size: var(--fs-24); }
@@ -1153,10 +1168,13 @@ html[data-ui-size="small"] :where(#ownerSettlementOverlay) .settlement-box, html
         position: fixed; inset: 0; z-index: var(--z-home); display: none;
         flex-direction: column; align-items: center; justify-content: center;
         padding: var(--sp-6); text-align: center; color: var(--ui-on-fill);
-        background: linear-gradient(165deg, var(--ui-primary) 0%, var(--p-blue-650) 55%, var(--p-blue-750) 100%);     }
+        background: linear-gradient(180deg, var(--ui-primary) 0%, var(--p-blue-650) 55%, var(--p-blue-750) 100%);     }
 .home-screen.visible { display: flex; }
 .home-content { width: 100%; display: flex; flex-direction: column; align-items: center; }
-.home-logo { font-size: var(--fs-76); line-height: 1; }
+.home-logo { margin-bottom: var(--sp-3); line-height: 1; }
+.home-logo .ic { display: block; width: 112px; height: 60px; }
+.home-start-btn, .home-secondary-btn, .home-skip-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; }
+.home-warning .ic { vertical-align: -0.15em; }
 .home-screen .home-title { font-size: var(--fs-28); margin: var(--sp-2) 0 var(--sp-1); font-weight: 800; letter-spacing: 1px; color: var(--ui-on-fill); text-shadow: 0 2px 8px var(--p-black-a25); }
 .home-date { font-size: var(--fs-17); font-weight: 600; margin-bottom: 44px; }
 .home-start-btn {
@@ -1178,11 +1196,12 @@ html[data-ui-size="small"] :where(#ownerSettlementOverlay) .settlement-box, html
         font-size: var(--fs-16); line-height: 1.6;
     }
 .home-skip-btn {
-        position: absolute; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-        padding: var(--sp-2) var(--sp-4); border-radius: var(--r-pill); font-size: var(--fs-16); cursor: pointer;
+        position: absolute; right: 20px; bottom: calc(20px + var(--safe-b));
+        min-height: var(--tap-b); padding: 0 var(--sp-4); border-radius: var(--r-pill); font-size: var(--fs-16); cursor: pointer;
         background: var(--p-white-a16); color: var(--ui-on-fill); border: 1px solid var(--p-white-a50);
     }
-body.dark-mode .home-screen { background: linear-gradient(165deg, var(--p-blue-850-2) 0%, var(--p-blue-900-2) 55%, var(--p-blue-950) 100%); color: var(--ui-text); }
+.home-skip-btn.is-left { right: auto; left: 20px; }
+body.dark-mode .home-screen { background: linear-gradient(180deg, var(--p-blue-850-2) 0%, var(--p-blue-900-2) 55%, var(--p-blue-950) 100%); color: var(--ui-text); }
 body.dark-mode .home-screen .home-title { color: var(--ui-text); text-shadow: none; }
 body.dark-mode .home-start-btn { background: var(--ui-primary); color: var(--ui-on-fill); box-shadow:var(--sh-lg); }
 body.dark-mode .home-secondary-btn { border-color: var(--p-white-a35); background: var(--p-white-a06); color: var(--ui-text); }
@@ -1260,7 +1279,7 @@ body.dark-mode .home-skip-btn { background: var(--p-white-a08); border-color: va
 #editTransactionOverlay[data-pricing="fixed"]:not([data-mode="profit_adjustment"]) .et-fixed-pnote,
 #editTransactionOverlay[data-pricing="fixed"][data-mode="profit_adjustment"] .et-fixed-wnote { display: flex; align-items: center; min-height: var(--tap-a); padding: 0 var(--sp-3); border-radius: var(--r-md); border: 1px solid var(--ui-primary-line); background: var(--ui-primary-tint); color: var(--ui-primary-text); font-weight: 700; }
 #editTransactionOverlay[data-pricing="lump"] .et-lump-note { display: flex; align-items: center; min-height: var(--tap-a); padding: 0 var(--sp-3); border-radius: var(--r-md); border: 1px solid var(--ui-warn-line); background: var(--ui-warn-tint); color: var(--ui-warn-text); font-weight: 700; }
-.undo-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--nav-h) + var(--sp-3) + env(safe-area-inset-bottom)); z-index: var(--z-undo); display: flex; align-items: center; gap: var(--sp-2); width: max-content; max-width: 92vw; padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4); border-radius: 999px; background: var(--ui-text); color: var(--ui-surface); box-shadow: var(--sh-md); overflow: hidden; }
+.undo-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--nav-h) + var(--sp-3) + var(--safe-b)); z-index: var(--z-undo); display: flex; align-items: center; gap: var(--sp-2); width: max-content; max-width: 92vw; padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4); border-radius: 999px; background: var(--ui-text); color: var(--ui-surface); box-shadow: var(--sh-md); overflow: hidden; }
 .undo-bar[hidden] { display: none; }
 .undo-bar.is-top { bottom: auto; top: calc(var(--sp-3) + env(safe-area-inset-top)); }
 .undo-bar .undo-text { min-width: 0; font-weight: 700; font-size: var(--fs-15); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1279,10 +1298,11 @@ body.dark-mode .home-skip-btn { background: var(--p-white-a08); border-color: va
 .mg-sheet .rd-sub, .mg-sheet .rd-empty { color: var(--ui-text-2); font-size: var(--fs-15); }
 #editTransactionOverlay .et-switch-link { margin-left: var(--sp-2); padding: 0; border: 0; background: transparent; color: var(--ui-warn-text); font-size: var(--fs-15); font-weight: 700; text-decoration: underline; }
 .wt-wrap::after { content: attr(data-unit); position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: var(--fs-14); font-weight: 800; opacity: 0.55; pointer-events: none; }
-.bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background-color: var(--ui-surface); box-shadow:var(--sh-md); display: flex; justify-content: space-around; align-items: center; z-index: var(--z-nav); padding-bottom: env(safe-area-inset-bottom);  height: var(--nav-h); transition: transform 0.25s ease; will-change: transform; }
+.bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background-color: var(--ui-surface); box-shadow:var(--sh-md); display: flex; justify-content: space-around; align-items: center; z-index: var(--z-nav); box-sizing: border-box; padding-bottom: var(--safe-b);  height: calc(var(--nav-h) + var(--safe-b)); transition: transform 0.25s ease; will-change: transform; }
 body.nav-hidden .bottom-nav { transform: translateY(calc(100% + env(safe-area-inset-bottom, 0px))); }
 .bottom-nav .nav-item { height: 100%; padding: 0; gap: var(--sp-1); font-size: var(--fs-11); }
 .bottom-nav .nav-item .icon { display: block; height: 22px; line-height: 22px; font-size: var(--fs-19); margin: 0; overflow: visible; }
+.bottom-nav .nav-item .icon .ic { display: block; width: 22px; height: 22px; }
 .bottom-nav .nav-item > span:not(.icon) { display: block; line-height: 13px; height: 13px; white-space: nowrap; }
 body.dark-mode .nav-item {
         color: var(--ui-text-2);
@@ -1660,7 +1680,7 @@ body.dark-mode :where(#editTransactionOverlay)[data-mode="profit_adjustment"] .e
 .floating-selection-buttons .floating-confirm-btn:disabled { background: var(--p-gray-500-a35); color: var(--p-white-a80); }
 .floating-selection-buttons .floating-selection-count { order: -1; flex: 1 0 100%; background: none; text-align: left; font-size: var(--fs-13); opacity: 0.75; padding: 0 2px; margin: 0; line-height: 1.2; min-height: 0; height: auto; }
 :where(#dailySummaryPageContent) .guest-order-panel, .guest-order-panel { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); margin: var(--sp-3) 0 var(--sp-1); padding: var(--sp-3) var(--sp-3); border-radius: var(--r-md); border: 1px solid var(--ui-border); border-left: 5px solid var(--ui-primary); background: var(--ui-primary-tint); background-image: none; box-shadow: none; }
-.floating-selection-buttons {  position: fixed; z-index: var(--z-nav); display: flex; backdrop-filter: blur(10px);  left: 12px; right: 12px; min-width: 0; padding: var(--sp-2); flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--sp-2); background: var(--ui-surface); color: var(--ui-text); border: 1px solid var(--ui-border); border-radius: var(--r-lg); box-shadow:var(--sh-lg); bottom: calc(var(--nav-h) + 12px); transition: bottom 0.25s ease; }
+.floating-selection-buttons {  position: fixed; z-index: var(--z-nav); display: flex; backdrop-filter: blur(10px);  left: 12px; right: 12px; min-width: 0; padding: var(--sp-2); flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--sp-2); background: var(--ui-surface); color: var(--ui-text); border: 1px solid var(--ui-border); border-radius: var(--r-lg); box-shadow:var(--sh-lg); bottom: calc(var(--nav-h) + var(--safe-b) + 12px); transition: bottom 0.25s ease; }
 body.nav-hidden .floating-selection-buttons { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
 .ds-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: var(--sp-1); min-height: 34px; padding: 0 var(--sp-3); margin: 0; border-radius: var(--r-pill); border: 1px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font-size: var(--fs-14); font-weight: 700; white-space: nowrap; box-shadow: none; }
 .ds-chip b { font-size: var(--fs-12); font-weight: 800; padding: 1px var(--sp-2); border-radius: var(--r-pill); background: var(--ui-surface-2); }
@@ -2201,6 +2221,9 @@ body.dark-mode .lg-item { color: var(--p-blue-250-2); }
 .accounting-nav-buttons.acc-hub { gap: var(--sp-2); }
 .acc-group-label { font-size: var(--fs-12); font-weight: 800; letter-spacing: 1px;  margin: var(--sp-2) var(--sp-1) 0; color: var(--ui-text-3); }
 .accounting-nav-buttons.acc-hub button.acc-card:active { transform: scale(0.985); background: var(--ui-surface); }
+.accounting-nav-buttons.acc-hub button.acc-card .acc-icon .ic { width: 26px; height: 26px; }
+.acc-hub .acc-card:not(.acc-go) .acc-icon { color: var(--ui-primary-text); }
+.acc-hub .acc-card.acc-end .acc-icon { color: var(--ui-danger-text); }
 .accounting-nav-buttons.acc-hub button.acc-card .acc-icon { margin: 0; font-size: var(--fs-26); width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: var(--r-md); background: var(--ui-primary-tint); flex: 0 0 auto; }
 .accounting-nav-buttons.acc-hub button.acc-card .acc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
 .acc-card .acc-title { font-size: var(--fs-17); font-weight: 800; }
@@ -2776,7 +2799,7 @@ body.dark-mode #systemSettingsPageContent .reset-archived-btn { background: tran
 #nkb { align-items: flex-end; background-color: transparent; }
 #nkb.visible { background-color: var(--p-black-a10); }
 #nkb .nkb-sheet { position: fixed; left: 0; right: 0; bottom: 0; max-height: 94vh; overflow-y: auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px;
-  padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); background: var(--ui-drawer); border-radius: 18px 18px 0 0; box-shadow: var(--sh-lg);
+  padding: 8px 8px calc(8px + var(--safe-b)); background: var(--ui-drawer); border-radius: 18px 18px 0 0; box-shadow: var(--sh-lg);
   transform: translateY(105%); transition: transform 0.2s cubic-bezier(.2,.8,.2,1); z-index: var(--z-keyboard-box); }
 #nkb.visible .nkb-sheet { transform: none; }
 #nkb.is-right .nkb-sheet, #nkb.is-dock .nkb-sheet { left: auto; top: 0; justify-content: flex-end; transform: translateX(105%); }
@@ -2857,7 +2880,7 @@ body.dark-mode #systemSettingsPageContent .reset-archived-btn { background: tran
 #acctSection .acct-actions { display: flex; gap: var(--sp-2); }
 #acctSection .acct-actions button { flex: 1 1 0; margin: 0 !important; }
 .fm-tick-host { position: relative; }
-input.fm-tick.fm-tick.fm-tick { position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; min-height: 0; max-width: none; margin: 0; padding: 0; border: 0; opacity: 0; flex: none; -webkit-tap-highlight-color: transparent; }
+input.fm-tick.fm-tick.fm-tick { position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; min-height: 0; max-width: none; margin: 0; padding: 0; border: 0; opacity: 0 !important;  flex: none; -webkit-tap-highlight-color: transparent; }
 #nkb .nkb-k .fm-tick { touch-action: none; }
 #nkb.is-scroll .fm-tick { display: none; }
 @media (prefers-reduced-motion: reduce) { #nkb .nkb-sheet, #nkb .nkb-k, #nkb .nkb-val.is-new, #nkb .nkb-lr.is-flash .nkb-k { transition: none; animation: none; } }
@@ -2989,11 +3012,13 @@ body:not(.nkb-side) #selectionOverlay.sel-big .selection-container { max-height:
 .conf-cards .cc .r { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 40px; font-size: var(--fs-18); }
 .conf-cards .cc .r + .r { border-top: 1px solid var(--ui-border); }
 .conf-cards .cc .r > span { color: var(--ui-text-2); font-size: var(--fs-14); }
-.conf-cards .cc .r b { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+.conf-cards .cc .r b { flex: 1; min-width: 0; white-space: nowrap; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
 .conf-cards .cc .r b small { font-weight: 400; font-size: var(--fs-13); color: var(--ui-text-2); }
 .conf-cards .cc.who b.own { color: var(--ui-owner-text); }
 .conf-cards .cc.guest { background: var(--ui-cust-tint); border-color: var(--ui-cust-line); }
-.conf-cards .cc.guest .gpick { flex: 1; min-height: 44px; border: 0; background: transparent; text-align: right; font-size: var(--fs-18); font-weight: 800; color: var(--ui-cust-text); }
+.conf-cards .cc .r > span { flex: none; }
+.conf-cards .cc.guest .gpick { flex: 1; min-width: 0; padding: 0 6px; white-space: nowrap; min-height: 44px; border: 0; background: transparent; text-align: right; font-size: var(--fs-18); font-weight: 800; color: var(--ui-cust-text); }
+.conf-cards .cc.guest .gpick small { font-size: var(--fs-13); font-weight: 600; }
 .conf-cards .cc.guest .gpick.is-none { color: var(--ui-text-2); font-weight: 700; }
 .conf-cards .cc.guest .gpin { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1.5px solid var(--ui-cust-line); background: var(--ui-surface); opacity: .5; font-size: 18px; }
 .conf-cards .cc.guest .gpin.on { opacity: 1; background: var(--ui-cust-text); }
@@ -3033,7 +3058,7 @@ body #transactionList .status-lights-container { cursor: pointer; min-height: 32
 .resettle-note[hidden] { display: none; }
 #selectionList .selection-list-item.sel-special { white-space: pre-line; line-height: 1.3; font-size: var(--fs-16); color: var(--ui-cust-text); background: var(--ui-cust-tint); border-color: var(--ui-cust-line); }
 :root { --sn-row: var(--ui-surface-2); --sn-row2: #d9e8fa; --sn-cell: var(--ui-surface); --sn-bg: var(--ui-surface-2); }
-body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #2f5584; --sn-cell: var(--ui-surface-2); --sn-bg: #232325; }
+body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #1a2e48; --sn-cell: var(--ui-surface-2); --sn-bg: #232325; }
 #ownerSettlementOverlay.sn-on .settlement-box { transform: none; width: 100%; max-width: 560px; height: 100%; max-height: none; margin: 0 auto; border-radius: 0; padding: 0; overflow: hidden; display: flex; flex-direction: column; background: var(--sn-bg); }
 #ownerSettlementOverlay.sn-on .settlement-box > :not(#settleNew) { display: none !important; }
 #ownerSettlementOverlay.sn-on.nkb-up .settlement-box { margin-top: 0; }
@@ -3128,8 +3153,6 @@ body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #2f5584; --sn-cell: var(--ui-surf
 .ec-bar { display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--ui-surface); border-top: 1px solid var(--ui-border); }
 .ec-bar button { flex: 1; min-height: 52px; border-radius: 14px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); font-weight: 800; font-size: 17px; color: var(--ui-text); }
 .ec-bar button.is-p { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
-#systemSettingsPageContent .sg-tools { display: flex; gap: 6px; margin: 0 0 var(--sp-3); }
-#systemSettingsPageContent .sg-tools button { font-size: 14px; min-height: 40px; padding: 0 12px; border-radius: var(--r-pill); border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text-2); font-size: 13px; font-weight: 700; }
 #systemSettingsPageContent .sg { margin: 0 0 10px; border-radius: 16px; background: var(--ui-surface); border: 1px solid var(--ui-border); overflow: hidden; }
 #systemSettingsPageContent .sg > summary { list-style: none; display: grid; grid-template-columns: 34px 1fr 18px; align-items: center; gap: 6px; min-height: 64px; padding: 8px 14px; cursor: pointer; text-align: left; }
 #systemSettingsPageContent .sg > summary::-webkit-details-marker { display: none; }
@@ -3144,6 +3167,16 @@ body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #2f5584; --sn-cell: var(--ui-surf
 #systemSettingsPageContent .sg-body > .settings-section > h3 { font-size: 15px; color: var(--ui-primary-text); }
 #systemSettingsPageContent .sg.is-warn { border: 1.5px solid var(--ui-warn-line); }
 #systemSettingsPageContent .sg.is-warn > summary b { color: var(--ui-warn-text); }
+#systemSettingsPageContent .sg-body > .settings-section:has(> details.sub), #systemSettingsPageContent #kbSection { margin: 0; padding: 0; }
+#systemSettingsPageContent .sub { scroll-margin-top: 8px; margin: 0 0 6px; border: 1px solid var(--ui-border); border-radius: 12px; background: var(--ui-surface); overflow: hidden; }
+#systemSettingsPageContent .sub > summary { list-style: none; display: grid; grid-template-columns: auto 1fr 14px; align-items: center; gap: 10px; min-height: 52px; padding: 6px 12px; background: var(--ui-surface-2); cursor: pointer; text-align: left; }
+#systemSettingsPageContent .sub > summary::-webkit-details-marker { display: none; }
+#systemSettingsPageContent .sub > summary b { font-size: 16px; color: var(--ui-text); white-space: nowrap; }
+#systemSettingsPageContent .sub > summary small { font-size: 13px; line-height: 1.35; color: var(--ui-text-2); text-align: right; }
+#systemSettingsPageContent .sub > summary .sg-ar { color: var(--ui-text-3); font-weight: 900; transition: transform .2s; }
+#systemSettingsPageContent .sub[open] > summary { border-bottom: 1px solid var(--ui-border); }
+#systemSettingsPageContent .sub[open] > summary .sg-ar { transform: rotate(90deg); }
+#systemSettingsPageContent .sub-body { padding: 8px 12px 4px; }
 #auditSystemOverlay.an-on .audit-system-box { transform: none; width: 100%; max-width: 560px; height: 100%; max-height: none; margin: 0 auto; border-radius: 0; padding: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--sn-bg); }
 #auditSystemOverlay.an-on .audit-system-box > h2, #auditSystemOverlay.an-on .audit-system-box > .confirmation-actions { display: none; }
 #auditSystemOverlay.an-on #auditSystemContent { flex: 1; min-height: 0; max-height: none !important; height: auto !important; margin: 0 !important; display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left; color: var(--ui-text); }
@@ -3309,7 +3342,7 @@ body.dark-mode #monthNew .mn-scale i.h1 { background: #22344a; } body.dark-mode 
 #monthNew .mn-sheet .mn-acts button { min-height: 50px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface-2); font-weight: 800; color: var(--ui-text); }
 #monthNew .mn-sheet .mn-acts button.is-p { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
 #monthNew .mn-sheet .mn-cancel { width: 100%; min-height: 48px; margin-top: 6px; border: 1.5px solid var(--ui-border); border-radius: 12px; background: var(--ui-surface); color: var(--ui-text); font-weight: 800; }
-#transactionList .ledger-transaction-item.is-compact { display: grid; grid-template-columns: 34px .75fr 1.1fr 1fr .95fr 1.1fr; gap: 4px; margin: 0 0 6px; padding: 4px 4px 2px; border: 0; border-radius: 12px; background: var(--sn-row); box-shadow: none; }
+#transactionList .ledger-transaction-item.is-compact { display: grid; grid-template-columns: 34px .75fr 1.1fr 1fr .95fr 1.1fr; gap: 4px; margin: 0 0 6px; padding: 4px 4px 6px; border: 0; border-radius: 12px; background: var(--sn-row); box-shadow: none; }
 #transactionList .ledger-transaction-item.is-compact:nth-child(even) { background: var(--sn-row2); }
 #transactionList .is-compact .transaction-item-header { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; margin: 0; padding: 0; border: 0; min-width: 0; }
 #transactionList .is-compact .transaction-item-header > div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; margin: 0; }
@@ -3331,12 +3364,12 @@ body.dark-mode #monthNew .mn-scale i.h1 { background: #22344a; } body.dark-mode 
 #transactionList .is-compact .total-amount-display { grid-column: 6; grid-row: 1; display: flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 0; overflow: hidden; margin: 0; padding: 0 8px 0 3px; border: 0; border-radius: 9px; background: var(--ui-success-tint); color: var(--ui-success-text); font-size: 16px; font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: none; }
 #transactionList .is-compact .total-amount-display::before { display: none; }
 body #transactionList .is-compact .total-amount-display { justify-content: flex-end; }
-#transactionList .is-compact .tx-foot { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 2px 0 38px; margin-top: 6px; }
+#transactionList .is-compact .tx-foot { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 0 0 0 38px; margin-top: 2px; }
 #transactionList .is-compact .tx-foot .tx-guest { position: static; margin: 0; min-width: 0; overflow: hidden; }
 #transactionList .is-compact .tx-foot .tx-sp { flex: 1; }
-#transactionList .is-compact .tx-foot .status-lights-container { margin: 0; }
+#transactionList .is-compact .tx-foot .status-lights-container { position: static; flex: none; margin: 0; padding: 0; border: 0; }
 #transactionList .is-compact .tx-foot .timestamp-top-right { flex: none; font-size: 12px; color: var(--ui-text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
-#transactionList .is-compact .tx-foot .edit-btn { min-width: 40px; min-height: 32px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--ui-text-2); font-size: 18px; font-weight: 900; box-shadow: none; }
+#transactionList .is-compact .tx-foot .edit-btn { flex: none; display: flex; align-items: center; justify-content: flex-end; min-width: var(--tap-b); min-height: var(--tap-b); margin: -3px 0; padding: 0 8px 0 0; line-height: 1; border: 0; border-radius: 8px; background: none; color: var(--ui-text-2); font-size: 18px; font-weight: 900; box-shadow: none; }
 .tx-colhead { display: none; }
 body .tx-colhead { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: 34px .75fr 1.1fr 1fr .95fr 1.1fr; gap: 4px; padding: 6px 4px 4px; margin: 0 0 4px; background: var(--ui-surface-2); font-size: 12px; color: var(--ui-text-2); text-align: center; }
 body .tx-colhead span:last-child { text-align: right; padding-right: 8px; }
@@ -3344,10 +3377,11 @@ body:not(.fsel) .guest-small-order-summary, body:not(.fsel) #dailySummaryPageCon
 body .toast-message { display: none !important; }
 :root { --nt-bg: #2c2c2e; --nt-fg: #fff; --nt-fix: #0a63c9; --nt-cust: #1a7f37; --nt-own: #a64b06; }
 body.dark-mode { --nt-bg: #e5e5ea; --nt-fg: #111; --nt-fix: #72b8ff; --nt-cust: #46cd68; --nt-own: #ffb340; }
-.undo-bar.nt-on { left: 0; right: 0; bottom: 0; top: auto; transform: none; width: auto; max-width: none; height: calc(var(--nav-h) + env(safe-area-inset-bottom)); padding: 0 6px env(safe-area-inset-bottom) 12px; border-radius: 0; gap: 8px; background: var(--nt-bg); color: var(--nt-fg); box-shadow: 0 -2px 12px rgba(0,0,0,.18); transition: top .2s ease, left .2s, right .2s, height .2s, border-radius .2s; }
+.undo-bar.nt-on { left: 0; right: 0; bottom: 0; top: auto; transform: none; width: auto; max-width: none; height: calc(var(--nav-h) + var(--safe-b)); padding: 0 6px var(--safe-b) 12px; border-radius: 0; gap: 8px; background: var(--nt-bg); color: var(--nt-fg); box-shadow: 0 -2px 12px rgba(0,0,0,.18); transition: top .2s ease, left .2s, right .2s, height .2s, border-radius .2s; }
 .undo-bar.nt-on.t-fix { background: var(--nt-fix); } .undo-bar.nt-on.t-cust { background: var(--nt-cust); } .undo-bar.nt-on.t-own { background: var(--nt-own); }
 .undo-bar.nt-on.is-docked { top: calc(env(safe-area-inset-top) + var(--nt-top)); bottom: auto; left: var(--nt-l); right: var(--nt-r); height: 56px; padding: 0 4px 0 12px; border-radius: 14px; }
 .undo-bar.nt-on .nt-tag { flex: none; font-size: 12px; font-weight: 900; padding: 2px 7px; border-radius: 7px; background: rgba(255,255,255,.22); white-space: nowrap; }
+.undo-bar.nt-on.t-sent { gap: 6px; padding-left: 8px; } .undo-bar.nt-on.t-sent .nt-tag { padding: 2px 5px; } .undo-bar.nt-on.t-sent .undo-restore { padding: 0 12px; }
 body.dark-mode .undo-bar.nt-on .nt-tag { background: rgba(0,0,0,.14); }
 .undo-bar.nt-on .nt-main { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
 .undo-bar.nt-on .undo-text { font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -3359,7 +3393,7 @@ body.dark-mode .undo-bar.nt-on .nt-tag { background: rgba(0,0,0,.14); }
 .undo-bar.nt-on .undo-restore { flex: none; min-height: 40px; padding: 0 14px; background: var(--nt-fg); color: var(--nt-bg); font-weight: 900; }
 .undo-bar.nt-on.t-fix .undo-restore { color: var(--nt-fix); } .undo-bar.nt-on.t-cust .undo-restore { color: var(--nt-cust); } .undo-bar.nt-on.t-own .undo-restore { color: var(--nt-own); }
 .undo-bar.nt-on .undo-ok { flex: none; min-width: 44px; min-height: 40px; padding: 0; background: none; color: var(--nt-fg); font-size: 18px; }
-.undo-bar.nt-on::after { bottom: env(safe-area-inset-bottom); }
+.undo-bar.nt-on::after { bottom: var(--safe-b); }
 .undo-bar.nt-on.is-docked::after { bottom: 0; }
 .undo-bar.nt-on.is-run::after { animation: undoShrink var(--nt-dur, 8s) linear forwards; }
 body #auditSystemOverlay .an-scroll, body #guestSmallOrderHistoryOverlay .gn-scroll, body #monthNew .mn-scroll, body #settleNew .sn-scroll, body #totalLedgerScroll { padding-bottom: calc(var(--nav-h) + 24px + env(safe-area-inset-bottom)) !important; }
@@ -3740,7 +3774,6 @@ ul#guestList.gt-on { list-style: none; padding: 0; }
 #inputPageContent.inn .inn-r small { color: var(--ui-text-3); font-size: 12px; } #inputPageContent.inn .inn-r em { font-style: normal; font-weight: 800; }
 #inputPageContent.inn .inn-recent[hidden] { display: none; }
 body .mn-seg button { min-height: 40px; }
-body .sg-tools button { min-height: 40px; }
 #editTransactionOverlay.etn .etn-head .etn-x { width: 44px; height: 44px; }
 body .gn-root .gn-seg button, body #transactionList .is-compact .tx-foot .edit-btn { position: relative; }
 body .gn-root .gn-seg button::after, body #transactionList .is-compact .tx-foot .edit-btn::after { content: ""; position: absolute; inset: -5px 0; }
@@ -3822,7 +3855,7 @@ html.is-practice {
     --p-blue-850-2: #2f144e;
     --p-blue-900-2: #230e3b;
     --p-blue-950: #12071e;
-    --p-blue-550-aa: #9551e2;
+    --p-blue-550-aa: #9551e2; --p-blue-550-dk: #8b51cd;
     --p-blue-300-dk: #c7a4f0;
     --p-blue-550-aa-a10: rgba(149, 81, 226, 0.1);
     --p-blue-550-aa-a25: rgba(149, 81, 226, 0.25);
@@ -3830,7 +3863,7 @@ html.is-practice {
     --p-blue-300-dk-a35: rgba(179, 131, 234, 0.35);
     --nt-fix: #8538de; --sn-row2: #ede1fa;
 }
-html.is-practice body.dark-mode { --nt-fix: #c7a4f0; --sn-row2: #6a39a2; }
+html.is-practice body.dark-mode { --nt-fix: #c7a4f0; --sn-row2: #3f265e; }
 html.is-practice #monthNew :is(.mn-cal button, .mn-scale i).h1 { background: #f1e9fb; }
 html.is-practice #monthNew :is(.mn-cal button, .mn-scale i).h2 { background: #e3d1f7; }
 html.is-practice #monthNew :is(.mn-cal button, .mn-scale i).h3 { background: #cbaaf1; }
@@ -3850,7 +3883,6 @@ html.is-practice .undo-bar.nt-on.is-docked { top: calc(env(safe-area-inset-top) 
 html.is-practice .fs-ov::before { top: var(--pr-h); }
 html.is-practice #editTransactionOverlay[class] .edit-box { max-height: calc(100vh - var(--pr-h) - 24px); }
 html.is-practice #editTransactionOverlay.nkb-up .edit-box, html.is-practice #ownerSettlementOverlay.nkb-up .settlement-box, html.is-practice #auditSystemOverlay.nkb-up .audit-system-box { max-height: calc(100vh - var(--nkb-h, 0px) - var(--pr-h) - 16px) !important; }
-html.is-practice .home-skip-btn.is-left { right: auto; left: 20px; }
 .pr-card { margin: 0 0 var(--sp-4); padding: var(--sp-4); border: 1.5px solid #9551e2; border-radius: var(--r-lg); background: var(--ui-surface); }
 .pr-card h3 { margin: 0 0 var(--sp-1); font-size: var(--fs-18); color: var(--ui-text); }
 .pr-card p { margin: 0 0 var(--sp-3); font-size: var(--fs-15); line-height: 1.5; color: var(--ui-text-2); }
@@ -3874,7 +3906,7 @@ html.is-practice .home-skip-btn.is-left { right: auto; left: 20px; }
 <!-- ====================================================================================
      畫面結構 Page structure
        ・首頁（開始班次）Home / start-shift screen
-       ・五個主頁面（左右滑動）Five main pages (swipe): 交易輸入 Input｜今日明細 Today｜管理 Management｜帳務 Accounting｜設定 Settings
+       ・五個主頁面（左右滑動）Five main pages (swipe): 交易輸入 Input｜今日明細 Today｜帳務 Accounting｜管理 Management｜設定 Settings
        ・各種彈窗（.visible 時顯示）Overlays & dialogs (shown when .visible): 選單、鍵盤、確認、編輯交易、貨主開單、總帳、客人小單、歸檔、查帳、月結算、圖片預覽
        ・底部導覽列 Bottom navigation bar
      多數頁面內容由主程式【04】頁面導覽與版面 動態產生。Most page content is rendered by main-script module [04].
@@ -3883,8 +3915,8 @@ html.is-practice .home-skip-btn.is-left { right: auto; left: 20px; }
 <div class="content-pages-container" id="contentPagesContainer">
 <div class="content" id="inputPageContent"></div>
 <div class="content" id="dailySummaryPageContent"></div>
-<div class="content" id="ownerFishManagePageContent"></div>
 <div class="content" id="accountingPageContent"></div>
+<div class="content" id="ownerFishManagePageContent"></div>
 <div class="content" id="systemSettingsPageContent"></div>
 </div>
 </div>
@@ -4100,25 +4132,43 @@ html.is-practice .home-skip-btn.is-left { right: auto; left: 20px; }
 </div>
 
 <div class="toast-message" id="toastMessage"></div>
+<!-- v297 自製圖示：24 格、線寬 2、顏色跟著文字（currentColor），白天、夜間、練習的紫色都不用另外畫。用法 fmIcon('名稱')，見【18-圖】src/ui/icons.js -->
+<svg hidden aria-hidden="true">
+<symbol id="i-input" viewBox="0 0 24 24"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M18.4 3.6a1.9 1.9 0 0 1 2.7 2.7L13 14.4 9.5 15l.6-3.5z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M5 3.5 7.3 5 9.7 3.5 12 5l2.3-1.5L16.7 5 19 3.5v17L16.7 19l-2.4 1.5L12 19l-2.3 1.5L7.3 19 5 20.5z"/><path d="M9 9.5h6M9 13.5h6"/></symbol>
+<symbol id="i-acct" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-4M12 16V6M17 16V9" stroke-width="3"/></symbol>
+<symbol id="i-manage" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-4 3-6 6.5-6s6.1 2 6.5 6"/><path d="M17 7h4.5M17 11h4.5M18.5 15h3"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h7M17 7h3M4 17h3M13 17h7"/><circle cx="14" cy="7" r="2.7"/><circle cx="10" cy="17" r="2.7"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.3"/><path d="M2 19.5c.4-3.8 2.7-5.7 6-5.7s5.6 1.9 6 5.7"/><path d="M15.5 5a3.3 3.3 0 0 1 0 6.2M17.5 14.2c2.5.5 4.1 2.3 4.5 5.3"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c.5-4.2 3.4-6.2 7.5-6.2s7 2 7.5 6.2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15.5" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+<symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M7 16.5a5 5 0 0 1 10 0"/><path d="M2.5 16.5h19M6 20.5h12M12 4.5V8M4.2 9.2l2.3 2.1M19.8 9.2l-2.3 2.1"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M12 5 1.8 9.8 12 14.5l10.2-4.7z"/><path d="M6 12v4.5c1.6 1.5 3.6 2.2 6 2.2s4.4-.7 6-2.2V12"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol>
+<symbol id="i-fish" viewBox="85 160 362 192"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M92 256a133 87 0 0 1 263.5-16L440 174v164l-84.5-66A133 87 0 0 1 92 256zm51-16a16 16 0 1 0 32 0 16 16 0 1 0-32 0z"/></symbol>
+</svg>
 <footer class="bottom-nav">
 <div class="nav-item active" data-page-index="0" id="navInput" data-act="showPage" data-args="[&quot;input&quot;]">
-<span class="icon">📝</span>
+<span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-input"/></svg></span>
 <span>交易輸入</span>
 </div>
 <div class="nav-item" data-page-index="1" id="navDailySummary" data-act="showPage" data-args="[&quot;daily_summary&quot;]">
-<span class="icon">🧾</span>
+<span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span>
 <span>今日明細</span>
 </div>
-<div class="nav-item" data-page-index="2" id="navOwnerFishManage" data-act="showPage" data-args="[&quot;owner_fish_manage&quot;]">
-<span class="icon">🧑‍🤝‍🧑🐟</span>
-<span>管理</span>
-</div>
-<div class="nav-item" data-page-index="3" id="navAccounting" data-act="showPage" data-args="[&quot;accounting&quot;]">
-<span class="icon">📊</span>
+<div class="nav-item" data-page-index="2" id="navAccounting" data-act="showPage" data-args="[&quot;accounting&quot;]">
+<span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-acct"/></svg></span>
 <span>帳務</span>
 </div>
+<div class="nav-item" data-page-index="3" id="navOwnerFishManage" data-act="showPage" data-args="[&quot;owner_fish_manage&quot;]">
+<span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-manage"/></svg></span>
+<span>管理</span>
+</div>
 <div class="nav-item" data-page-index="4" id="navSystemSettings" data-act="showPage" data-args="[&quot;system_settings&quot;]">
-<span class="icon">⚙️</span>
+<span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg></span>
 <span>設定</span>
 </div>
 </footer>
@@ -4356,8 +4406,9 @@ const FishMarketApp = {
     PAGE_INDICES: {
       "input": 0,
       "daily_summary": 1,
-      "owner_fish_manage": 2,
-      "accounting": 3,
+      "accounting": 2,
+      // v297：帳務和管理互換
+      "owner_fish_manage": 3,
       "system_settings": 4
     },
     TOTAL_PAGES: 5,
@@ -8081,30 +8132,30 @@ function renderHomeContent(state) {
   if (state === "ready") {
     const last = archivedDailyData[archivedDailyData.length - 1];
     main = `
-                    <button class="home-start-btn" data-act="startShiftFromHome">🌅 開始今日班次</button>
+                    <button class="home-start-btn" data-act="startShiftFromHome">${fmIcon("sunrise")}開始今日班次</button>
                     <p class="home-hint">開始班次後，才能輸入交易</p>
                     ${last ? `<p class="home-hint-small">上一班已歸檔：${typeof archiveShiftRangeText === "function" && archiveShiftRangeText(last) || last.date} ✓</p>` : ""}`;
   } else if (state === "pending") {
     const n = allTransactions.length;
     main = `
-                    <div class="home-warning">⚠️ 發現上一班還有 <strong>${n}</strong> 筆交易尚未歸檔</div>
-                    <button class="home-start-btn" data-act="resumeShiftFromHome">▶ 繼續上一班（${n} 筆）</button>
-                    <button class="home-secondary-btn" data-act="endShiftFromHome">🌙 先結束並歸檔上一班</button>`;
+                    <div class="home-warning">${fmIcon("warn")} 發現上一班還有 <strong>${n}</strong> 筆交易尚未歸檔</div>
+                    <button class="home-start-btn" data-act="resumeShiftFromHome">${fmIcon("play")}繼續上一班（${n} 筆）</button>
+                    <button class="home-secondary-btn" data-act="endShiftFromHome">${fmIcon("moon")}先結束並歸檔上一班</button>`;
   } else if (state === "stale") {
     const last = getLastShiftActivityTime();
     main = `
-                    <div class="home-warning">⚠️ 上一班還沒有按「結束班次」<br>最後一次活動：${last ? formatShiftTimestamp(new Date(last)) : "—"}</div>
-                    <button class="home-start-btn" data-act="resumeShiftFromHome">▶ 繼續這一班</button>
-                    <button class="home-secondary-btn" data-act="startShiftFromHome">🌅 結束上一班並開始新班次</button>`;
+                    <div class="home-warning">${fmIcon("warn")} 上一班還沒有按「結束班次」<br>最後一次活動：${last ? formatShiftTimestamp(new Date(last)) : "—"}</div>
+                    <button class="home-start-btn" data-act="resumeShiftFromHome">${fmIcon("play")}繼續這一班</button>
+                    <button class="home-secondary-btn" data-act="startShiftFromHome">${fmIcon("sunrise")}結束上一班並開始新班次</button>`;
   }
   return `
                 <div class="home-content">
-                    <div class="home-logo">🐟</div>
+                    <div class="home-logo">${fmIcon("fish")}</div>
                     <h1 class="home-title">魚市場銷售系統</h1>
                     <div class="home-date">${homeStateLabelDate()}</div>
                     ${main}
                 </div>
-                ${Practice.homeBtn()}<button class="home-skip-btn" data-act="skipHomeScreen">跳過 ›</button>`;
+                ${Practice.homeBtn(state)}<button class="home-skip-btn" data-act="skipHomeScreen">跳過 ›</button>`;
 }
 function showHomeScreen() {
   let el = document.getElementById("homeScreen");
@@ -8117,14 +8168,17 @@ function showHomeScreen() {
   const state = getHomeState();
   if (state === "running") {
     el.classList.remove("visible");
+    StatusBar.sync();
     return;
   }
   el.innerHTML = renderHomeContent(state);
   el.classList.add("visible");
+  StatusBar.sync();
 }
 function hideHomeScreen() {
   const el = document.getElementById("homeScreen");
   if (el) el.classList.remove("visible");
+  StatusBar.sync();
 }
 function refreshHomeScreen() {
   showHomeScreen();
@@ -8575,10 +8629,28 @@ const EndCheck = {
 <div class="ec-bar">${bad.length ? `<button data-ec="back">回去處理</button><button data-ec="force">照樣收班</button>` : `<button data-ec="back">取消</button><button class="is-p" data-ec="go">收班</button>`}</div></div>`;
   }
 };
+function fmIcon(name) {
+  return `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+}
+const StatusBar = {
+  color() {
+    if (Practice.on) return "#6d20c5";
+    const dark = document.body.classList.contains("dark-mode"), h = document.getElementById("homeScreen");
+    if (h && h.classList.contains("visible")) return dark ? "#10243d" : "#0071eb";
+    return dark ? "#1c1c1e" : "#0a6fd6";
+  },
+  sync() {
+    const m = document.querySelector('meta[name="theme-color"]'), c = this.color();
+    if (m && m.content !== c) m.content = c;
+  }
+};
 function updateAccountingPageSummary() {
   renderTodayRevenueCards();
 }
 function showPage(pageId) {
+  if (currentPageIndex === pageIndices.system_settings) {
+    if (pageId !== "system_settings") SetGroups.leave();
+  } else if (pageId === "system_settings") SetGroups.enter();
   if (pageId === "input" && getHomeState() !== "running") {
     showHomeScreen();
     return;
@@ -8876,16 +8948,16 @@ function loadAccountingPage() {
                     </div>
                 </div>
                 <div class="accounting-nav-buttons acc-hub">
-                    <button class="acc-card shift-start-btn acc-go" data-act="startNewShift"><span class="icon acc-icon">🌅</span><span class="acc-main"><span class="acc-title">開始今晚班次</span><span class="acc-sub">開新班次，之後的交易都記在這一班</span></span><span class="acc-chev">›</span></button>
+                    <button class="acc-card shift-start-btn acc-go" data-act="startNewShift"><span class="icon acc-icon">${fmIcon("sunrise")}</span><span class="acc-main"><span class="acc-title">開始今晚班次</span><span class="acc-sub">開新班次，之後的交易都記在這一班</span></span><span class="acc-chev">›</span></button>
                     <div class="acc-group-label">今日帳務</div>
-                    <button class="acc-card " data-act="showTodayTotalLedger"><span class="icon acc-icon">🧾</span><span class="acc-main"><span class="acc-title">今日結算總帳</span><span class="acc-sub">全部交易與營收一覽</span></span><span class="acc-chev">›</span></button>
-                    <button class="acc-card " data-act="showOwnerSettlementSelection"><span class="icon acc-icon">🧑‍🤝‍🧑</span><span class="acc-main"><span class="acc-title">按貨主開單</span><span class="acc-sub">有交易的貨主，結算冰箱費、冰錢</span></span><span class="acc-chev">›</span></button>
-                    <button class="acc-card " data-act="showGuestSmallOrderHistory"><span class="icon acc-icon">🧍</span><span class="acc-main"><span class="acc-title">今日歷史小單</span><span class="acc-sub">客人小單：合併、拆分、編輯、產圖</span></span><span class="acc-chev">›</span></button>
+                    <button class="acc-card " data-act="showTodayTotalLedger"><span class="icon acc-icon">${fmIcon("list")}</span><span class="acc-main"><span class="acc-title">今日結算總帳</span><span class="acc-sub">全部交易與營收一覽</span></span><span class="acc-chev">›</span></button>
+                    <button class="acc-card " data-act="showOwnerSettlementSelection"><span class="icon acc-icon">${fmIcon("people")}</span><span class="acc-main"><span class="acc-title">按貨主開單</span><span class="acc-sub">有交易的貨主，結算冰箱費、冰錢</span></span><span class="acc-chev">›</span></button>
+                    <button class="acc-card " data-act="showGuestSmallOrderHistory"><span class="icon acc-icon">${fmIcon("person")}</span><span class="acc-main"><span class="acc-title">今日歷史小單</span><span class="acc-sub">客人小單：合併、拆分、編輯、產圖</span></span><span class="acc-chev">›</span></button>
                     <div class="acc-group-label">查帳與統計</div>
-                    <button class="acc-card " data-act="showAuditSystem"><span class="icon acc-icon">🔍</span><span class="acc-main"><span class="acc-title">查帳核對</span><span class="acc-sub">今日與歸檔帳目，可篩選核對</span></span><span class="acc-chev">›</span></button>
-                    <button class="acc-card " data-act="showMonthlyCalendar"><span class="icon acc-icon">🗓️</span><span class="acc-main"><span class="acc-title">月結算查詢</span><span class="acc-sub">依班次統計當月營業額與淨收入</span></span><span class="acc-chev">›</span></button>
+                    <button class="acc-card " data-act="showAuditSystem"><span class="icon acc-icon">${fmIcon("search")}</span><span class="acc-main"><span class="acc-title">查帳核對</span><span class="acc-sub">今日與歸檔帳目，可篩選核對</span></span><span class="acc-chev">›</span></button>
+                    <button class="acc-card " data-act="showMonthlyCalendar"><span class="icon acc-icon">${fmIcon("calendar")}</span><span class="acc-main"><span class="acc-title">月結算查詢</span><span class="acc-sub">依班次統計當月營業額與淨收入</span></span><span class="acc-chev">›</span></button>
                     <div class="acc-group-label">收班</div>
-                    <button class="acc-card archive-btn acc-end" data-act="confirmEndOfDay"><span class="icon acc-icon">🌙</span><span class="acc-main"><span class="acc-title">結束班次並歸檔</span><span class="acc-sub">結算完畢後封存，今日資料清空</span></span><span class="acc-chev">›</span></button>
+                    <button class="acc-card archive-btn acc-end" data-act="confirmEndOfDay"><span class="icon acc-icon">${fmIcon("moon")}</span><span class="acc-main"><span class="acc-title">結束班次並歸檔</span><span class="acc-sub">結算完畢後封存，今日資料清空</span></span><span class="acc-chev">›</span></button>
                 </div>`;
   updateAccountingPageSummary();
   refreshShiftStatusIndicator();
@@ -8950,7 +9022,7 @@ function loadSystemSettingsPage() {
                 <h1 class="pg-head" data-cap="設定">系統設定</h1>
                 <div class="pr-card" id="practiceCard"></div>
                 <div class="settings-section">
-                    <h3>顯示設定</h3>
+                    <details class="sub" data-sub="disp"><summary><b>顯示</b><small id="sgSub-disp"></small><span class="sg-ar">›</span></summary><div class="sub-body">
                     <div class="settings-option so-row">
                         <label for="fontSizeSelect">文字大小：</label>
                         <select id="fontSizeSelect">
@@ -8963,15 +9035,19 @@ function loadSystemSettingsPage() {
                         <label for="darkModeToggle">夜間模式：</label>
                         <button id="darkModeToggle">切換模式</button>
                     </div>
+                    </div></details>
                 </div>
                 <div class="settings-section" id="kbSection">
-                    <h3>⌨️ 數字鍵盤</h3>
                     <div id="kbNewOpts">
+                    <details class="sub" data-sub="kb"><summary><b>鍵盤排列</b><small id="sgSub-kb"></small><span class="sg-ar">›</span></summary><div class="sub-body">
                         <div class="settings-option kb-col"><label>數字排列：</label><div class="kb-seg"><button type="button" data-act="setKbPref" data-args="[&quot;layout&quot;,&quot;calc&quot;]" data-kbk="layout" data-kbv="calc">計算機（789 在上）</button><button type="button" data-act="setKbPref" data-args="[&quot;layout&quot;,&quot;phone&quot;]" data-kbk="layout" data-kbv="phone">手機（123 在上）</button></div></div>
                         <div class="settings-option kb-col"><label>按鍵高度：</label><div class="kb-seg"><button type="button" data-act="setKbPref" data-args="[&quot;kh&quot;,&quot;56&quot;]" data-kbk="kh" data-kbv="56">小</button><button type="button" data-act="setKbPref" data-args="[&quot;kh&quot;,&quot;64&quot;]" data-kbk="kh" data-kbv="64">中</button><button type="button" data-act="setKbPref" data-args="[&quot;kh&quot;,&quot;72&quot;]" data-kbk="kh" data-kbv="72">大（手套）</button></div></div>
                         <div class="settings-option kb-col"><label>鍵盤與選單位置：</label><div class="kb-seg"><button type="button" data-act="setKbPref" data-args="[&quot;place&quot;,&quot;auto&quot;]" data-kbk="place" data-kbv="auto">自動</button><button type="button" data-act="setKbPref" data-args="[&quot;place&quot;,&quot;bottom&quot;]" data-kbk="place" data-kbv="bottom">下方</button><button type="button" data-act="setKbPref" data-args="[&quot;place&quot;,&quot;right&quot;]" data-kbk="place" data-kbv="right">右側</button></div><p class="settings-hint">自動：手機從下方出來，平板靠右邊（貨主、品項、客人選單也一樣）。</p></div>
                         <div class="settings-option kb-col"><label>點了兩數之後：</label><div class="kb-seg"><button type="button" data-act="setKbPref" data-args="[&quot;lgo&quot;,&quot;done&quot;]" data-kbk="lgo" data-kbv="done">再按完成</button><button type="button" data-act="setKbPref" data-args="[&quot;lgo&quot;,&quot;go&quot;]" data-kbk="lgo" data-kbv="go">直接下一步</button></div></div>
+                    </div></details>
+                    <details class="sub" data-sub="feel"><summary><b>聲音與震動</b><small id="sgSub-feel"></small><span class="sg-ar">›</span></summary><div class="sub-body">
                         ${Feel.rows()}
+                    </div></details>
                     </div>
                 </div>
                 <div class="settings-section" id="installSection">
@@ -8982,21 +9058,23 @@ function loadSystemSettingsPage() {
                     <p class="settings-hint" id="installHint"></p>
                 </div>
                 <div class="settings-section">
-                    <h3>💾 資料備份與復原</h3>
+                    <details class="sub" data-sub="bakout"><summary><b>匯出備份</b><small id="sgSub-bakout"></small><span class="sg-ar">›</span></summary><div class="sub-body">
                     <p class="settings-hint">資料只存在本機瀏覽器中，手機/平板萬一當機、重開機、或不小心被清除，備份檔案是唯一救援方式，建議定期匯出。</p>
                     <div class="settings-option">
                         <label>匯出完整備份（含所有歷史班次與設定）：</label>
                         <button data-act="exportFullBackup" class="backup-export-btn">📤 匯出備份</button>
                     </div>
+                    <p class="settings-hint">若上面的分享/下載按鈕沒反應（常見於某些瀏覽器），可以改用下面的「複製文字」方式備份，貼到LINE傳給自己或備忘錄保存；復原時到「從備份復原」貼回來即可。</p>
+                    <div class="settings-option">
+                        <label>複製備份文字（貼到LINE/備忘錄）：</label>
+                        <button data-act="copyFullBackupAsText" class="backup-export-btn">📋 複製備份文字</button>
+                    </div>
+                    </div></details>
+                    <details class="sub" data-sub="bakin"><summary><b>從備份復原</b><small id="sgSub-bakin"></small><span class="sg-ar">›</span></summary><div class="sub-body">
                     <div class="settings-option">
                         <label>從備份檔案復原：</label>
                         <button data-act="fmClickById" data-args="[&quot;backupFileInput&quot;]" class="backup-import-btn">📥 選擇檔案復原</button>
                         <input type="file" id="backupFileInput" accept="application/json" hidden data-change="importBackupFromFileInput" data-args="[{&quot;$&quot;:&quot;el&quot;}]">
-                    </div>
-                    <p class="settings-hint">若上面的分享/下載按鈕沒反應（常見於某些瀏覽器），可以改用下面的「複製文字」方式備份，貼到LINE傳給自己或備忘錄保存；復原時貼回來即可。</p>
-                    <div class="settings-option">
-                        <label>複製備份文字（貼到LINE/備忘錄）：</label>
-                        <button data-act="copyFullBackupAsText" class="backup-export-btn">📋 複製備份文字</button>
                     </div>
                     <div class="settings-option">
                         <label>貼上備份文字復原：</label>
@@ -9006,9 +9084,10 @@ function loadSystemSettingsPage() {
                         <textarea id="backupPasteTextarea" class="backup-paste-ta" rows="4" placeholder="把之前複製的備份文字貼在這裡"></textarea>
                         <button data-act="importBackupFromPasteBox" class="backup-import-btn backup-paste-btn">復原這段文字</button>
                     </div>
+                    </div></details>
                 </div>
                 <div class="settings-section">
-                    <h3>🛟 自動還原點</h3>
+                    <details class="sub" data-sub="snap"><summary><b>自動還原點</b><small id="sgSub-snap"></small><span class="sg-ar">›</span></summary><div class="sub-body">
                     <p class="settings-hint">系統會自動在開檔、每 2 小時、收班前、重置前各存一份完整資料（保留最近 12 份）。資料不見或按錯時可以從這裡救回。<br>⚠️ 還原點跟資料存在同一支手機裡，手機壞掉或瀏覽器被清除時救不回來，所以仍要定期「匯出備份」。</p>
                     <div class="settings-option">
                         <label>查看並還原：</label>
@@ -9019,6 +9098,7 @@ function loadSystemSettingsPage() {
                         <button data-act="showErrorLog" class="backup-import-btn">🧾 錯誤紀錄</button>
                     </div>
                     <p class="settings-hint">${window.__archiveInIdb === true ? "✅ 資料備援區可用：歸檔存在備援區，主存檔只放當晚資料，不會被塞滿。" : "⚠️ 這個瀏覽器無法使用資料備援區：所有資料只存在主存檔、而且當機時保護較弱。請每天匯出備份，並考慮改用其他瀏覽器開啟。"}</p>
+                    </div></details>
                 </div>
                 <div class="settings-section">
                     <h3>🔧 歷史營收統計校正</h3>
@@ -9029,7 +9109,7 @@ function loadSystemSettingsPage() {
                     </div>
                 </div>
                 <div class="settings-section">
-                    <h3>🧑‍🤝‍🧑 管理資料重置</h3>
+                    <details class="sub" data-sub="rsroster"><summary><b>管理名單</b><small id="sgSub-rsroster"></small><span class="sg-ar">›</span></summary><div class="sub-body">
                     <p class="settings-hint">只影響「管理」頁的名單，不會動到今日交易或歷史歸檔。⭐ 常客貨主和他們的常用魚種一律保留（號碼牌每次收班會自動清掉，貨主恢復預設時也會清）。</p>
                     <div class="settings-option">
                         <label>號碼貨主恢復預設（1～30 號；1～10 號在場、11～30 號離場）：</label>
@@ -9043,9 +9123,10 @@ function loadSystemSettingsPage() {
                         <label>客人清單恢復預設（自己加的客人會清掉）：</label>
                         <button data-act="confirmResetGuestsToDefault" class="reset-today-btn">客人恢復預設</button>
                     </div>
+                    </div></details>
                 </div>
                 <div class="settings-section">
-                    <h3>數據管理</h3>
+                    <details class="sub" data-sub="rsdata"><summary><b>交易與歸檔</b><small id="sgSub-rsdata"></small><span class="sg-ar">›</span></summary><div class="sub-body">
                     <div class="settings-option">
                         <label>今日重置（清除今日交易、小單、冰箱費冰錢；不影響管理名單）：</label>
                         <button data-act="confirmResetTodayData" class="reset-today-btn">今日重置</button>
@@ -9058,6 +9139,7 @@ function loadSystemSettingsPage() {
                         <label>全部重置（清除所有數據）：</label>
                         <button data-act="confirmResetAllData" class="reset-all-btn">全部重置</button>
                     </div>
+                    </div></details>
                 </div>
                 <div class="settings-section" id="rosterSection">
                     <h3>名單檔案</h3>
@@ -9120,6 +9202,7 @@ function loadSystemSettingsPage() {
     document.body.classList.toggle("dark-mode");
     const newDarkModeState = document.body.classList.contains("dark-mode");
     FMStore.setQuiet("darkMode", newDarkModeState);
+    StatusBar.sync();
     showToast(`夜間模式已${newDarkModeState ? "開啟" : "關閉"}`, "info");
   });
 }
@@ -9134,6 +9217,7 @@ function applyUiScale(size) {
 }
 function applyInitialSettings() {
   if (FMStore.get("darkMode") === "true") document.body.classList.add("dark-mode");
+  StatusBar.sync();
   applyUiScale(FMStore.get("fontSize") || "medium");
 }
 function _pageW() {
@@ -9271,13 +9355,6 @@ const SetGroups = {
   root() {
     return document.getElementById("systemSettingsPageContent");
   },
-  open() {
-    try {
-      return JSON.parse(FMStore.get("fmSetOpen") || "[]");
-    } catch (e) {
-      return [];
-    }
-  },
   sync() {
     const r = this.root();
     if (!r) return;
@@ -9291,38 +9368,58 @@ const SetGroups = {
     const r = this.root(), secs = [...r.querySelectorAll(":scope > .settings-section")];
     if (secs.length < 10) return;
     const err = r.querySelector('[data-act="showErrorLog"]'), errOpt = err && err.closest(".settings-option");
-    const op = this.open();
-    const tools = document.createElement("div");
-    tools.className = "sg-tools";
-    tools.innerHTML = '<button type="button" data-sg="all">全部展開</button><button type="button" data-sg="none">全部收起</button>';
-    tools.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-sg]");
-      if (!b) return;
-      r.querySelectorAll("details.sg").forEach((d) => {
-        d.open = b.dataset.sg === "all";
-      });
-    });
-    r.insertBefore(tools, secs[0]);
     this.G.forEach((g) => {
       const d = document.createElement("details");
       d.className = "sg" + (g.warn ? " is-warn" : "");
       d.dataset.sg = g.k;
-      d.open = op.includes(g.k);
       d.innerHTML = `<summary><span class="sg-i">${g.i}</span><span><b>${g.t}</b><small id="sgSum-${g.k}"></small></span><span class="sg-ar">›</span></summary><div class="sg-body"></div>`;
       const body = d.querySelector(".sg-body");
       g.sec.forEach((n) => body.appendChild(secs[n]));
       if (g.k === "chk" && errOpt) secs[5].appendChild(errOpt);
-      d.addEventListener("toggle", () => {
-        const s = new Set(this.open());
-        d.open ? s.add(g.k) : s.delete(g.k);
-        FMStore.setQuiet("fmSetOpen", JSON.stringify([...s]));
-      });
+      d.querySelectorAll("details.sub").forEach((x) => x.addEventListener("toggle", () => {
+        if (!x.open) return;
+        d.querySelectorAll("details.sub").forEach((y) => {
+          if (y !== x) y.open = false;
+        });
+        const a = x.getBoundingClientRect(), v = r.getBoundingClientRect();
+        if (a.top < v.top || a.bottom > v.bottom) x.scrollIntoView({ block: "start", behavior: "smooth" });
+      }));
       r.appendChild(d);
     });
     const fs = document.getElementById("fontSizeSelect"), dm = document.getElementById("darkModeToggle");
     if (fs) fs.addEventListener("change", () => this.sum());
     if (dm) dm.addEventListener("click", () => setTimeout(() => this.sum(), 0));
     r.classList.add("sg-on");
+  },
+  /** v297：離開設定頁。等換頁動畫走完再收，才不會看到一半跳一下 */
+  leave() {
+    if (typeof AcctSet !== "undefined" && AcctSet.draft && (AcctSet.changed() || AcctSet.bad)) {
+      AcctSet.reset();
+      showToast("帳務設定沒套用，維持原設定", "warning");
+    }
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.close(), 350);
+  },
+  /** v297：從別頁進到設定頁：帳務設定一律從目前的設定開始 */
+  enter() {
+    if (this._t) this.close();
+    try {
+      AcctSet.load();
+    } catch (e) {
+      fmErrLog("AcctSet.load", e);
+    }
+  },
+  close() {
+    clearTimeout(this._t);
+    this._t = 0;
+    const r = this.root();
+    if (!r) return;
+    r.querySelectorAll("details").forEach((d) => {
+      d.open = false;
+    });
+    const pb = document.getElementById("backupPasteBox");
+    if (pb) pb.hidden = true;
+    r.scrollTop = 0;
   },
   sum() {
     const set = (k, t) => {
@@ -9331,6 +9428,17 @@ const SetGroups = {
     };
     const p = kbPrefs(), fz = { small: "小", medium: "中", large: "大" }[FMStore.get("fontSize") || "medium"] || "中";
     const kb = `新鍵盤・${p.layout === "phone" ? "手機排列" : "計算機排列"}・按鍵${{ 56: "小", 64: "中", 72: "大" }[p.kh] || "中"}・位置${{ auto: "自動", bottom: "下方", right: "右側" }[p.place] || "自動"}${{ 0: "・按鍵音關", 1: "・按鍵音小", 3: "・按鍵音大" }[Feel.pref("vol")] || ""}`;
+    const sub = (k, t) => {
+      const e = document.getElementById("sgSub-" + k);
+      if (e) e.textContent = t;
+    };
+    sub("disp", `${fz}字・${document.body.classList.contains("dark-mode") ? "夜間" : "白天"}`);
+    sub("kb", `${p.layout === "phone" ? "手機" : "計算機"}・按鍵${{ 56: "小", 64: "中", 72: "大" }[p.kh] || "中"}・位置${{ auto: "自動", bottom: "下方", right: "右側" }[p.place] || "自動"}`);
+    sub("feel", `按鍵音${{ 0: "關", 1: "小", 3: "大" }[Feel.pref("vol")] || "中"}${Feel.canBuzz() ? `・震動${{ 1: "每個鍵", 2: "重要的鍵", 0: "關" }[Feel.pref("hap")] || ""}` : ""}`);
+    sub("bakin", "選檔案或貼上文字");
+    sub("snap", "保留最近 12 份");
+    sub("rsdata", "今日、歸檔、全部");
+    sub("rsroster", "貨主、魚種、客人");
     set("look", `${fz}字・${document.body.classList.contains("dark-mode") ? "夜間" : "白天"}・${kb}`);
     const last = Number(FMStore.get("fishMarketLastExportAt")) || 0, days = last ? Math.floor((Date.now() - last) / 864e5) : null;
     try {
@@ -9339,6 +9447,7 @@ const SetGroups = {
     } catch (e) {
       fmErrLog("Roster.cnt", e);
     }
+    sub("bakout", days == null ? "還沒備份過" : days === 0 ? "今天備份過 ✓" : `上次 ${days} 天前`);
     set("bak", days == null ? "還沒匯出過備份（建議備份）" : days === 0 ? "今天備份過 ✓" : `上次備份 ${days} 天前${days >= 3 ? "（建議備份）" : ""}`);
     const tx = (id) => ((document.getElementById(id) || {}).textContent || "").trim();
     set("inst", [tx("installMode"), tx("persistState") && `資料保護：${tx("persistState")}`, tx("storageUse") && `用了 ${tx("storageUse")}`].filter((x) => x && x !== "…").join("・") || "開啟方式、資料保護、已用空間");
@@ -9605,8 +9714,12 @@ const Practice = {
     else if (m) el.innerHTML = `<h3>🎓 練習模式</h3><p>有一次練習還沒結束：${this.when(m.at)}開始的${this.countText(m)}。</p><div class="pr-btns">${b("resume", "is-primary is-wide", "繼續練習")}${b("askStart", "is-neutral", "重新練習")}${b("askEnd", "is-neutral", "結束練習")}</div>`;
     else el.innerHTML = `<h3>🎓 練習模式</h3><p>功能跟正式版一樣，名單照現在的，怎麼按都不會動到正式的帳。收班後才能進去。</p><div class="pr-btns">${b("askStart", "is-primary is-wide", "開始練習")}</div>`;
   },
-  homeBtn() {
-    return this.on ? '<button class="home-skip-btn is-left" data-act="Practice.askEnd">結束練習</button>' : "";
+  /** 首頁左下角：練習中＝結束練習；正式版只有可以開新班時才放（v297） */
+  homeBtn(state) {
+    const b = (act, t) => `<button class="home-skip-btn is-left" data-act="Practice.${act}">${t}</button>`;
+    if (this.on) return b("askEnd", "結束練習");
+    if (state !== "ready") return "";
+    return FMStore.practice.info() ? b("resume", fmIcon("cap") + "繼續練習") : b("askStart", fmIcon("cap") + "練習模式");
   },
   // ── 匯出、匯入、產圖
   wrap(o) {
@@ -9660,7 +9773,11 @@ const FitText = {
     ".lg-row .lg-a",
     "#settleNew .sn-net b",
     "#transactionList .is-compact .tx-foot .tx-guest",
-    "#selectionOverlay .os-nm b"
+    "#selectionOverlay .os-nm b",
+    ".conf-cards .cc .r b",
+    ".conf-cards .gpick",
+    ".undo-bar.t-sent .undo-text",
+    ".undo-bar.t-sent .nt-sub"
   ].join(","),
   NAME: [
     "#transactionList .is-compact .grid-item.top-left .field-value",
@@ -11635,7 +11752,7 @@ const ConfCards = {
     const calc = fixed ? `<div class="r"><span>數量</span><b>${data.qty} ${E(data.fixedUnit)}</b></div><div class="r"><span>每份</span><b>${data.fixedPrice} <small>元/${E(data.fixedUnit)}</small></b></div>` : lump ? `<div class="r"><span>計價</span><b>免秤</b></div>` : `<div class="r"><span>斤兩</span><b>${nkbWt(data.jin, data.liang) || "0斤"} <small>（${+w.toFixed(4)}斤）</small></b></div><div class="r"><span>單價</span><b>${data.unitPrice} <small>元/斤</small></b></div>`;
     const differ = pinned != null && pinned !== g;
     const note = differ ? `<div class="gnote">這筆改成${g ? "「" + E(this.guestText(g).replace("👤 ", "")) + "」" : "不記客人"}，下一筆還是回到 📌${E(pinned ? this.guestText(pinned).replace("👤 ", "") : "不記客人")}<div class="gacts">${g ? `<button type="button" data-cgre="1">改釘${E(g === "客人" ? "下一個編號" : g)}</button>` : ""}<button type="button" data-cgun="1">解開釘選</button></div></div>` : "";
-    box.innerHTML = `<div class="cc who"><div class="r"><span>貨主</span><b class="own">${E(data.owner || "")}</b></div><div class="r"><span>品項</span><b>${E(data.item || "")}</b></div></div><div class="cc calc">${calc}</div><div class="cc guest"><div class="r"><span>客人小單</span><button type="button" class="gpick${g ? "" : " is-none"}" data-cg="1">${E(this.guestText(g))} ▸</button><button type="button" class="gpin${pinned != null && pinned === g ? " on" : ""}" data-cgpin="1" aria-label="釘選客人">📌</button></div>${note}</div><div class="cc total"><span>總金額</span><b>${Number(data.roundedTotal || 0).toLocaleString("en-US")} 元</b></div>`;
+    box.innerHTML = `<div class="cc who"><div class="r"><span>貨主</span><b class="own">${E(data.owner || "")}</b></div><div class="r"><span>品項</span><b>${E(data.item || "")}</b></div></div><div class="cc calc">${calc}</div><div class="cc guest"><div class="r"><span>客人小單</span><button type="button" class="gpick${g ? "" : " is-none"}" data-cg="1">${g === "客人" ? "<small>下一個編號</small> " + E(generateGuestNumber("客人")) : E(this.guestText(g))} ▸</button><button type="button" class="gpin${pinned != null && pinned === g ? " on" : ""}" data-cgpin="1" aria-label="釘選客人">📌</button></div>${note}</div><div class="cc total"><span>總金額</span><b>${Number(data.roundedTotal || 0).toLocaleString("en-US")} 元</b></div>`;
     Feel.deck([ov.querySelector('[data-act="addTransaction"]'), cancel, box.querySelector(".gpin")], (b) => b !== cancel);
   },
   refresh() {
@@ -11712,7 +11829,7 @@ const SentCard = {
     clearTimeout(this.timer);
     this.timer = null;
     const amt = Number(AmountCalculator.getCustomerAmount(tx) || 0).toLocaleString("en-US");
-    Notice.setBase({ kind: "sent", type: "sent", tag: "✓ 送出", text: `No.${tx.serialNumber}　${nkbShortOwner(tx.owner)}　${tx.item}`, sub: (order ? "👤 " + (order.guestName || "") + "・" : "") + how, amt, undo: () => this.undo(), onExpire: () => {
+    Notice.setBase({ kind: "sent", type: "sent", tag: `✓ No.${tx.serialNumber}`, text: `${nkbShortOwner(tx.owner)}・${tx.item}`, sub: (order ? (order.guestName || "") + "・" : "") + how, amt, undo: () => this.undo(), onExpire: () => {
       if (this.rec && this.rec.tx === tx) this.rec = null;
     }, seconds: 8 });
   },
