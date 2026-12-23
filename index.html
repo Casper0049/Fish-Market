@@ -3163,6 +3163,7 @@ body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #1a2e48; --sn-cell: var(--ui-surf
 #systemSettingsPageContent .sg[open] > summary .sg-ar { transform: rotate(90deg); }
 #systemSettingsPageContent .sg[open] > summary { border-bottom: 1px solid var(--ui-border); }
 #systemSettingsPageContent .sg-body { padding: 8px 10px 4px; }
+#systemSettingsPageContent .sg:not([open]) > .sg-body { display: none; }
 #systemSettingsPageContent .sg-body > .settings-section { border: 0; margin: 0 0 6px; padding: 6px 4px; background: none; }
 #systemSettingsPageContent .sg-body > .settings-section > h3 { font-size: 15px; color: var(--ui-primary-text); }
 #systemSettingsPageContent .sg.is-warn { border: 1.5px solid var(--ui-warn-line); }
@@ -5867,6 +5868,7 @@ async function hydrateFromIndexedDB() {
       }
       return;
     }
+    if (idbHas && idbData[key] === null && raw === null) return;
     if (idbHas && (idbNewer || !localOk)) {
       try {
         FMStore.set(key, JSON.stringify(idbData[key]));
