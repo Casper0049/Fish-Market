@@ -960,6 +960,14 @@ html[data-ui-size="small"] :where(#ownerSettlementOverlay) .settlement-box, html
 .ui-dialog.is-fixed #confirmTotalAmount { font-size: var(--fs-20); line-height: 1.35; }
 #selectionOverlay.os-mode .selection-list { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 58px; }
 #selectionOverlay.os-mode .selection-list-item { font-size: var(--fs-17); white-space: normal; }
+#selectionOverlay.os-mode .selection-list-item:has(.os-nm) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 6px; min-width: 0; line-height: 1.25; }
+.os-nm { display: flex; max-width: 100%; }
+.os-nm b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: inherit; }
+.os-nm i { flex: none; font-style: normal; }
+.os-st { max-width: 100%; font-size: 13px; font-weight: 700; white-space: nowrap; color: var(--ui-text-2); }
+@media (max-width: 350px) { .os-st { font-size: 11px; } }
+.os-st.is-done { color: var(--ui-success-text); }
+.os-st.is-re { color: var(--ui-warn-text); }
 .keyboard-overlay .keypad-button { padding: 0; font-size: var(--fs-30); font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
 @media (max-width: 600px) {
 .selection-list-item {
@@ -1959,6 +1967,7 @@ body.dark-mode .lg-item { color: var(--p-blue-250-2); }
         padding: var(--sp-2) var(--sp-1); border-bottom: 1px solid var(--ui-border); text-align: right; white-space: nowrap;
     }
 .revenue-detail-table th:first-child, .revenue-detail-table td:first-child { text-align: left; }
+.revenue-detail-table .rev-pct { margin-left: 2px; font-size: var(--fs-13, 13px); color: var(--ui-text-2); white-space: nowrap; }
 .revenue-detail-table th { color: var(--ui-text-3); font-weight: 600; }
 .revenue-detail-total-row { font-weight: 700; background: var(--ui-surface-2); }
 .revenue-detail-table tfoot td { background: var(--ui-surface-2); font-weight: 700; }
@@ -2653,7 +2662,17 @@ body.dark-mode #systemSettingsPageContent .reset-archived-btn { background: tran
 #acctSection .kb-seg button.is-on { border-color: var(--ui-primary); background: var(--ui-primary-tint); color: var(--ui-primary-text); font-weight: 700; }
 #acctSection .acct-rate { display: flex; align-items: center; gap: var(--sp-3); }
 #acctSection .acct-rate button { width: 48px !important; min-height: 44px; margin: 0 !important; border-radius: 10px; font-size: var(--fs-20, 20px); }
-#acctSection .acct-rate b { min-width: 72px; text-align: center; font-size: var(--fs-20, 20px); font-variant-numeric: tabular-nums; }
+.rate-in { display: inline-flex; align-items: center; gap: 4px; font-size: 20px; font-weight: 700; color: var(--ui-text); }
+.rate-in input { width: 72px !important; min-height: 44px; margin: 0 !important; padding: 0 6px !important; text-align: center; font-size: 20px !important; font-weight: 700; font-variant-numeric: tabular-nums; border: 1.5px solid var(--ui-border); border-radius: 10px; background: var(--ui-surface); color: var(--ui-text); }
+.or-day { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--ui-text-2); }
+.or-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 12px; }
+.or-seg button { min-height: 52px; margin: 0; padding: 6px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font-size: 16px; }
+.or-seg button.is-on { border-color: var(--ui-primary); background: var(--ui-primary-tint); color: var(--ui-primary-text); font-weight: 700; }
+.or-rate { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.or-rate[hidden] { display: none; }
+.or-rate button { width: 52px; min-height: 48px; margin: 0; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font-size: 20px; }
+.ro-sub { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: -4px 0 8px 14px; color: var(--ui-text); font-size: 14px; font-weight: 600; }
+.ro-sub input { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; accent-color: var(--ui-primary); }
 #acctSection .acct-demo { margin: var(--sp-3) 0; padding: var(--sp-3); border-radius: 10px; border: 1px solid var(--ui-border); background: var(--ui-surface-2); }
 #acctSection .acct-demo h4 { margin: 0 0 var(--sp-2); font-size: var(--fs-14, 14px); color: var(--ui-text-2); font-weight: 600; }
 #acctSection .acct-demo table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -2967,6 +2986,7 @@ body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #2f5584; --sn-cell: var(--ui-surf
 #auditSystemContent .an-cost label { display: flex; align-items: center; gap: 6px; }
 #auditSystemContent .an-cost input { width: 84px; min-height: 44px; box-sizing: border-box; padding: 0 8px; border: 1px solid var(--ui-border); border-radius: 10px; background: var(--ui-surface); color: var(--ui-text); font-size: 16px; font-weight: 700; text-align: right; }
 #auditSystemContent .an-cost span { margin-left: auto; }
+#auditSystemContent .an-cost .an-rate { min-height: 44px; margin: 0; padding: 0 14px; border: 1px solid var(--ui-border); border-radius: 10px; background: var(--ui-surface); color: var(--ui-primary-text); font-size: 15px; font-weight: 700; }
 #auditSystemContent .an-cost b { margin: 0 2px 0 6px; font-size: 17px; }
 #auditSystemContent .an-no .supplement-badge { display: block; margin: 2px 0 0; font-size: 11px; }
 #auditSystemContent .an-warn { margin: 0 0 10px; padding: 8px 12px; border-radius: 12px; background: var(--ui-warn-tint); color: var(--ui-warn-text); font-size: 14px; font-weight: 700; }
@@ -4279,13 +4299,13 @@ const AmountCalculator = {
   },
   /** v278：營業中這一班的設定（由 ShiftSettings 設定；沒設定過＝預設值）/ settings of the shift in business */
   _current: null,
-  /** v278：把設定整理成合法值（取整版本只有 1、2、3；抽成 0～30%）；不合法的用 fb（沒給＝預設）/ normalise a settings record */
+  /** v278：把設定整理成合法值（取整版本只有 1、2、3；抽成 0～100%，v292 起畫面上只能設整數 1～100，以前設過的 7.5%、0% 照留）；不合法的用 fb（沒給＝預設）/ normalise a settings record */
   normSettings(x, fb) {
     const d = fb || { roundRule: this.RULE_DEFAULT, commissionRate: COMMISSION_RATE };
     const r = Number(x && x.roundRule), c = Number(x && x.commissionRate);
     return {
       roundRule: this.isRule(r) ? r : d.roundRule,
-      commissionRate: x && x.commissionRate !== null && x.commissionRate !== "" && Number.isFinite(c) && c >= 0 && c <= 0.3 ? c : d.commissionRate
+      commissionRate: x && x.commissionRate !== null && x.commissionRate !== "" && Number.isFinite(c) && c >= 0 && c <= 1 ? c : d.commissionRate
     };
   },
   /** v278：設定營業中這一班用的設定，回傳整理後的值 / set the current shift's settings */
@@ -4316,20 +4336,42 @@ const AmountCalculator = {
   /** v273：沒記抽成比例的舊交易、舊班次一律當 5%（業務 2026/12/22：只補設定，不重算歷史）/ legacy default */
   LEGACY_RATE: 0.05,
   /** v273：營業中這一班的抽成比例（之後設定頁改的就是這個）/ commission rate of the shift in business now */
-  rateNow() {
-    return this.current().commissionRate;
+  rateNow(owner) {
+    const r = owner !== void 0 && this.ownerRateNow ? this.ownerRateNow(owner) : null;
+    return r === null ? this.current().commissionRate : r;
   },
-  // v278：讀這一班的設定
+  // v278：讀這一班的設定；v292：給了貨主，常客有自己的抽成就用他的
+  /** v292：查常客現在自己設的抽成；沒設回 null（由 ShiftSettings 接上貨主名單）/ hook: a regular's own rate now, or null */
+  ownerRateNow: null,
+  /** v292：常客自己的抽成是不是合法（0～100%，不含 0）；不合法、沒設回 null＝照設定頁 / a valid own rate, or null */
+  ownRate(r) {
+    return typeof r === "number" && Number.isFinite(r) && r > 0 && r <= 1 ? r : null;
+  },
+  /** v292：從「名字 → 比例」的紀錄查某位貨主；沒有回 null / look up an owner in a name → rate record */
+  rateIn(by, owner) {
+    return by && typeof by === "object" && Object.prototype.hasOwnProperty.call(by, owner) ? this.ownRate(by[owner]) : null;
+  },
   _rateOverride: null,
   /** v273：這筆用哪個抽成比例：在 withRate 裡＝那一班的；否則＝這筆自己記的；沒記＝舊的 5% / rate of a transaction */
   rateOf(transaction) {
-    if (this._rateOverride !== null) return this._rateOverride;
+    const v = this._rateOverride;
+    if (v !== null) {
+      if (typeof v === "number") return v;
+      const own = this.rateIn(v.by, transaction && transaction.owner);
+      return own === null ? v.base : own;
+    }
     const r = transaction && transaction.commissionRate;
     return typeof r === "number" && Number.isFinite(r) && r >= 0 ? r : this.LEGACY_RATE;
   },
-  /** v273：某一班的抽成比例：收班時記的；沒記的舊班＝5% / rate of an archived shift */
-  rateOfEntry(entry) {
+  /** v292：某一班的整份抽成紀錄 { base: 那一班的比例, by: 有自己抽成的常客 }，交給 withRate / a shift's full rate record */
+  ratesOfEntry(entry) {
+    return { base: this.rateOfEntry(entry), by: entry && entry.settings && entry.settings.ownerRates || null };
+  },
+  /** v273：某一班的抽成比例：收班時記的；沒記的舊班＝5%；v292：給了貨主，先看那一班記的個別抽成 / rate of an archived shift */
+  rateOfEntry(entry, owner) {
     const s = entry && entry.settings;
+    const own = owner === void 0 ? null : this.rateIn(s && s.ownerRates, owner);
+    if (own !== null) return own;
     if (s && typeof s.commissionRate === "number" && Number.isFinite(s.commissionRate) && s.commissionRate >= 0) return s.commissionRate;
     const r = entry && entry.commissionRate;
     return typeof r === "number" && Number.isFinite(r) && r >= 0 ? r : this.LEGACY_RATE;
@@ -4350,12 +4392,13 @@ const AmountCalculator = {
     });
     return [...set].sort((a, b) => a - b);
   },
-  /** v278：比例的顯示文字（5、7.5）；好幾種就用「／」連起來；沒有就用 fb / percent text of rates */
+  /** v278：比例的顯示文字（5、7.5）；好幾種就用「／」連起來，超過三種寫「3～10」（v292）；沒有就用 fb / percent text of rates */
   pctText(rates, fb) {
     const L = rates && rates.length ? rates : [fb === void 0 ? this.rateNow() : fb];
-    return L.map((r) => String(+(r * 100).toFixed(2))).join("／");
+    const T = L.map((r) => String(+(r * 100).toFixed(2)));
+    return T.length > 3 ? `${T[0]}～${T[T.length - 1]}` : T.join("／");
   },
-  /** v273：用某一班的比例算一段（歸檔加總、自動校正）；rate 是 null 就照每筆自己的 / run fn with a shift's rate */
+  /** v273：用某一班的比例算一段（歸檔加總、自動校正）；rate 是 null 就照每筆自己的；v292：也收 ratesOfEntry 的整份紀錄 / run fn with a shift's rate */
   withRate(rate, fn) {
     if (rate === null || rate === void 0) return fn();
     const prev = this._rateOverride;
@@ -4774,9 +4817,17 @@ function computeRevenueBreakdown(transactions, guestSmallOrders) {
     }
   });
   const commissionOf = AmountCalculator.commissionByOwner(transactions || []);
+  const ratesBy = {};
+  Object.entries((transactions || []).reduce((m, t) => {
+    (m[String(t.owner)] = m[String(t.owner)] || []).push(t);
+    return m;
+  }, {})).forEach(([k, L]) => {
+    ratesBy[k] = AmountCalculator.ratesOf(L);
+  });
   const ownerRows = Object.keys(ownerMap).map((k) => {
     const r = ownerMap[k];
     r.commission = commissionOf[r.owner] || 0;
+    r.rates = ratesBy[r.owner] || [];
     r.spread = r.customerTotal - r.ownerTotal - r.fixedProfit;
     r.earned = r.commission + r.spread + r.fixedProfit;
     return r;
@@ -5909,6 +5960,11 @@ function initializeData() {
 }
 function saveAllData(changeContext = {}) {
   try {
+    ShiftSettings.syncRates();
+  } catch (e) {
+    fmErrLog("saveAllData:rates", e);
+  }
+  try {
     (currentDayGuestSmallOrders || []).forEach((o) => {
       o.totalAmount = guestOrderSum(o, allTransactions);
     });
@@ -6605,7 +6661,7 @@ const ShiftSettings = {
     const base = this.latest() || AmountCalculator.normSettings(null);
     const L = allTransactions || [];
     const r = L.find((t) => t && AmountCalculator.isRule(Number(t.roundRule)));
-    const c = L.find((t) => t && typeof t.commissionRate === "number");
+    const c = L.find((t) => t && typeof t.commissionRate === "number" && this.ownerRate(t.owner) === null);
     return AmountCalculator.normSettings({ roundRule: r ? Number(r.roundRule) : base.roundRule, commissionRate: c ? c.commissionRate : base.commissionRate }, base);
   },
   /** 套用為營業中這一班的設定，並存起來 */
@@ -6622,9 +6678,84 @@ const ShiftSettings = {
   startShift() {
     return this.apply(this.latest() || AmountCalculator.current());
   },
-  /** 這一班的設定紀錄（收班時存進歸檔） */
+  /** 這一班的設定紀錄（收班時存進歸檔）；v292：有常客設了自己的抽成就一起記 ownerRates（名字 → 比例），沒人設就不加欄位 */
   record() {
-    return AmountCalculator.current();
+    const by = {}, base = AmountCalculator.rateNow();
+    (allTransactions || []).forEach((t) => {
+      if (t && AmountCalculator.ownRate(t.commissionRate) !== null && t.commissionRate !== base && !AmountCalculator.isFixed(t) && !getOwnerByName(t.owner)) by[t.owner] = t.commissionRate;
+    });
+    allOwners.forEach((o) => {
+      const r = this.ownerRate(o.name);
+      if (r !== null) by[o.name] = r;
+    });
+    return { ...AmountCalculator.current(), ...Object.keys(by).length ? { ownerRates: by } : {} };
+  },
+  /** v292：這位貨主現在自己設的抽成；只有常客能設，號碼貨主、送貨人、沒設的回 null＝照設定頁（拿了號碼牌也一樣，單都記在常客名下） */
+  ownerRate(name) {
+    const o = getOwnerByName(name);
+    return isNamedOwner(o) ? AmountCalculator.ownRate(o.commissionRate) : null;
+  },
+  /** v292：營業中每一筆的比例＝這位貨主現在該用的（換貨主、復原、改抽成之後都一致；每次存檔前跑）。貨主已從名單刪掉的不動。回傳改了幾筆 */
+  syncRates() {
+    let n = 0;
+    (allTransactions || []).forEach((t) => {
+      if (!t || !getOwnerByName(t.owner)) return;
+      const own = this.ownerRate(t.owner), want = own === null ? AmountCalculator.rateNow() : own;
+      if (t.commissionRate === want || own === null && typeof t.commissionRate !== "number") return;
+      t.commissionRate = want;
+      n++;
+    });
+    return n;
+  },
+  /** v292：設定常客自己的抽成（null＝照設定頁）；營業中這一班整班跟著改，歸檔不動 */
+  setOwnerRate(o, rate) {
+    if (!isNamedOwner(o)) return 0;
+    const r = AmountCalculator.ownRate(rate);
+    if (r === null) delete o.commissionRate;
+    else o.commissionRate = r;
+    const n = this.syncRates();
+    saveAllData();
+    updateAllStatistics();
+    return n;
+  },
+  /** v292：在歸檔裡改貨主、補登時，這位貨主在那一班的比例。改過名的用舊名字找，找到就用新名字也記一份，之後重算才對得上；當天沒設＝那一班的比例 */
+  entryOwnerRate(entry, name) {
+    const A = AmountCalculator, by = entry && entry.settings && entry.settings.ownerRates;
+    if (by && A.rateIn(by, name) === null) {
+      const o = getOwnerByName(name), old = (isNamedOwner(o) && Array.isArray(o.aka) ? o.aka : []).find((x) => A.rateIn(by, x) !== null);
+      if (old !== void 0) by[name] = by[old];
+    }
+    return A.rateOfEntry(entry, name);
+  },
+  /** v292：歸檔裡這位貨主能不能改那一班的抽成：常客才行（名單已經刪掉、改過名的也算）；號碼貨主、送貨人不行 */
+  canSetEntryRate(name) {
+    const o = getOwnerByName(name);
+    return o ? isNamedOwner(o) : !/^\d+\s*號貨主$/.test(String(name));
+  },
+  /** v292：改一班歸檔裡某位常客的抽成（null＝照那一班的比例）。只動那一班、那一位；現在的設定、別班都不動。留一筆歸檔後修改紀錄 */
+  setEntryOwnerRate(entry, name, rate) {
+    const A = AmountCalculator;
+    if (!entry || !Array.isArray(entry.allTransactions) || !this.canSetEntryRate(name)) return 0;
+    const from = A.rateOfEntry(entry, name), r = A.ownRate(rate);
+    if (!entry.settings) entry.settings = { roundRule: A.ruleOfEntry(entry), commissionRate: A.rateOfEntry(entry) };
+    const by = { ...entry.settings.ownerRates || {} };
+    if (r === null) delete by[name];
+    else by[name] = r;
+    if (Object.keys(by).length) entry.settings.ownerRates = by;
+    else delete entry.settings.ownerRates;
+    const to = A.rateOfEntry(entry, name);
+    let n = 0;
+    entry.allTransactions = entry.allTransactions.map((t) => convertLegacyTransaction(t));
+    entry.allTransactions.forEach((t) => {
+      if (t.owner === name) {
+        t.commissionRate = to;
+        n++;
+      }
+    });
+    (entry.modificationLog = entry.modificationLog || []).push({ type: "commissionRate", owner: name, from, to, at: (/* @__PURE__ */ new Date()).toISOString() });
+    recalculateArchivedDayTotals(entry);
+    saveAllData();
+    return n;
   },
   /** 改設定：存成最新設定（之後的班沿用），營業中這一班立即套用並重算；歸檔一筆都不動。回傳 { settings, changed: 重算的筆數 } */
   change(next) {
@@ -6635,11 +6766,15 @@ const ShiftSettings = {
     let changed = 0;
     (allTransactions || []).forEach((t) => {
       if (!t) return;
-      if (AmountCalculator.ruleOf(t) !== v.roundRule) {
+      const redo = AmountCalculator.ruleOf(t) !== v.roundRule;
+      if (redo) {
         delete t.roundRule;
         changed++;
-      } else if (t.commissionRate !== v.commissionRate) changed++;
-      t.commissionRate = v.commissionRate;
+      }
+      const own = this.ownerRate(t.owner), gone = !getOwnerByName(t.owner) && typeof t.commissionRate === "number" && t.commissionRate !== prev.commissionRate;
+      const want = own !== null ? own : gone ? t.commissionRate : v.commissionRate;
+      if (!redo && t.commissionRate !== want) changed++;
+      t.commissionRate = want;
     });
     adoptTodayRoundRule();
     (currentDayGuestSmallOrders || []).forEach((o) => {
@@ -6650,6 +6785,7 @@ const ShiftSettings = {
     return { settings: v, changed };
   }
 };
+AmountCalculator.ownerRateNow = (name) => ShiftSettings.ownerRate(name);
 function adoptTodayRoundRule() {
   let n = 0;
   (allTransactions || []).forEach((t) => {
@@ -6909,7 +7045,7 @@ function checkBooksHealth() {
     });
   };
   day("今日", allTransactions || [], currentDayGuestSmallOrders || [], null);
-  (archivedDailyData || []).forEach((e) => AmountCalculator.withRate(AmountCalculator.rateOfEntry(e), () => day(archiveShiftLabel(e) || e.date || "歸檔", e.allTransactions || [], e.guestSmallOrders || [], e)));
+  (archivedDailyData || []).forEach((e) => AmountCalculator.withRate(AmountCalculator.ratesOfEntry(e), () => day(archiveShiftLabel(e) || e.date || "歸檔", e.allTransactions || [], e.guestSmallOrders || [], e)));
   return report;
 }
 function repairBooks(report) {
@@ -7056,7 +7192,7 @@ function restoreShiftWarning() {
   return `<br><br><strong class="restore-warn">⚠️ 目前這一班還有 ${n} 筆交易沒歸檔，整支還原會把它們清掉。</strong><br>只是想看舊帳的話，請按「取消」，改選「只加入歸檔」。`;
 }
 function fmDataVersion() {
-  return 3;
+  return 4;
 }
 function processImportedBackupObject(parsed, opts) {
   if (LateArchive.block()) return;
@@ -7100,7 +7236,7 @@ function processImportedBackupObject(parsed, opts) {
   if (parsed && parsed.type === "fishMarketFullBackup" && parsed.data) {
     showGeneralConfirmation(
       "確認復原完整備份",
-      "這會覆蓋目前系統上所有資料（今日交易、歷史班次、貨主／魚種／客人清單），確定要復原嗎？" + restoreShiftWarning(),
+      "這會覆蓋目前系統上所有資料（今日交易、歷史班次、貨主／魚種／客人清單），常客自己的抽成也會換成備份那時的。確定要復原嗎？" + restoreShiftWarning(),
       // v207：這一班還有交易時醒目提醒
       () => snapshotBeforeRisk("復原備份前", () => {
         if (applyFullBackupData(parsed.data) === false) return;
@@ -7167,7 +7303,7 @@ function importBackupFromPasteBox() {
 const Roster = {
   cnt() {
     const F = getFixedGoods();
-    return { fish: fishItems.length, cats: getFishCats().list.length, named: allOwners.filter(isNamedOwner).length, fixed: allOwners.filter(isFixedOwner).length, fixedItems: F.items.filter((i) => fixedItemOwner(i)).length, guests: guestItems.filter((g) => g && g.name).length };
+    return { fish: fishItems.length, cats: getFishCats().list.length, named: allOwners.filter(isNamedOwner).length, fixed: allOwners.filter(isFixedOwner).length, fixedItems: F.items.filter((i) => fixedItemOwner(i)).length, guests: guestItems.filter((g) => g && g.name).length, rates: allOwners.filter((o) => ShiftSettings.ownerRate(o.name) !== null).length };
   },
   build(parts) {
     const out = { type: "fishMarketRoster", version: 1, dataVersion: fmDataVersion(), exportedAt: (/* @__PURE__ */ new Date()).toISOString(), parts: {} };
@@ -7176,7 +7312,7 @@ const Roster = {
     if (parts.people) {
       const F = getFixedGoods();
       out.parts.people = {
-        named: allOwners.filter(isNamedOwner).map((o) => ({ name: o.name, ...o.enabled === false ? { enabled: false } : {}, fishList: OwnerFish.list(o).map((x) => ({ name: x.name, ...flags(x), ...OwnerFish.gid(o, x) ? { g: x.g } : {} })), ...OwnerFish.groups(o).length ? { fishGroups: OwnerFish.groups(o).map((g) => ({ id: g.id, name: g.name || "" })) } : {} })),
+        named: allOwners.filter(isNamedOwner).map((o) => ({ name: o.name, ...o.enabled === false ? { enabled: false } : {}, ...parts.rates && ShiftSettings.ownerRate(o.name) !== null ? { commissionRate: o.commissionRate } : {}, fishList: OwnerFish.list(o).map((x) => ({ name: x.name, ...flags(x), ...OwnerFish.gid(o, x) ? { g: x.g } : {} })), ...OwnerFish.groups(o).length ? { fishGroups: OwnerFish.groups(o).map((g) => ({ id: g.id, name: g.name || "" })) } : {} })),
         fixed: allOwners.filter(isFixedOwner).map((o) => ({ name: o.name, ...o.enabled === false ? { enabled: false } : {}, items: F.items.filter((i) => i.ownerId === o.id).map((i) => ({ name: i.name, unit: i.unit, cost: i.cost, profit: i.profit, ...i.enabled === false ? { enabled: false } : {} })) }))
       };
     }
@@ -7219,6 +7355,7 @@ const Roster = {
     this.sheet(`<h3>匯出名單檔案</h3><p class="sp-tip">傳給員工或另一支手機，對方匯入後就不用再一條一條建。不含交易和帳。</p>
                     ${this.opt("fish", "魚種", `總魚池 ${c.fish} 條・分類 ${c.cats} 個（含釘選、停用）`, true, !c.fish)}
                     ${this.opt("people", "常客與送貨人", `常客 ${c.named} 位（含魚單）・送貨人 ${c.fixed} 位（固定貨 ${c.fixedItems} 項、價錢）`, true, !(c.named + c.fixed))}
+                    ${c.rates ? `<label class="ro-sub"><input type="checkbox" id="roRates" checked><span>附上常客自己的抽成（${c.rates} 位）。不想讓對方看到就取消</span></label>` : ""}
                     ${this.opt("guests", "客人", `${c.guests} 位`, true, !c.guests)}
                     <p class="sp-tip">號碼貨主不放（每支手機都有）。</p>
                     <div class="fc-acts"><button type="button" class="sp-close" data-ro="x">取消</button><button type="button" class="sp-close ro-ok" data-ro="exp">匯出</button></div>`);
@@ -7229,11 +7366,12 @@ const Roster = {
       parts[i.dataset.rp] = true;
     });
     if (!Object.keys(parts).length) return;
+    const rt = document.getElementById("roRates"), noRate = parts.people && rt && !rt.checked;
     this.close();
     const d = /* @__PURE__ */ new Date(), pad = (n) => String(n).padStart(2, "0");
     const names = { fish: "魚種", people: "常客", guests: "客人" };
     const filename = `魚市場名單_${Object.keys(parts).map((k) => names[k]).join("")}_${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
-    const r = await downloadJsonFile(filename, this.build(parts));
+    const r = await downloadJsonFile(filename, this.build({ ...parts, rates: !noRate }));
     if (r === "shared") showToast(`已開啟分享選單：${filename}`, "success");
     else if (r === "downloaded") showToast(`已匯出名單檔案：${filename}`, "success");
     else if (r === "copied") showToast("已把名單文字複製到剪貼簿", "info");
@@ -7276,7 +7414,7 @@ const Roster = {
       R.fish = { add, newCats, mergeCats, same: items.length - items.filter((x) => !have.has(this.nm(x))).length };
     }
     if (P.people) {
-      const named = [], fixed = [], fixedMore = [], skip = [], same = [];
+      const named = [], fixed = [], fixedMore = [], skip = [], same = [], rateDiff = [];
       const isNum = (n) => /^\d+(號貨主)?$/.test(n);
       (P.people.named || []).forEach((x) => {
         const n = this.nm(x);
@@ -7284,9 +7422,12 @@ const Roster = {
         const ex = allOwners.find((o) => o.name === n);
         if (!ex) {
           const fishGroups = (Array.isArray(x.fishGroups) ? x.fishGroups : []).filter((g) => g && typeof g.id === "string" && g.id).map((g) => ({ id: g.id, name: this.nm(g) })), ids = new Set(fishGroups.map((g) => g.id));
-          named.push({ name: n, enabled: x.enabled !== false, fishGroups, fishList: (x.fishList || []).filter((f) => this.nm(f)).map((f) => ({ name: this.nm(f), pinned: !!f.pinned, ...f.pinned && Number.isFinite(f.star) ? { star: f.star } : {}, ...ids.has(f.g) ? { g: f.g } : {}, enabled: f.enabled !== false })) });
-        } else if (isNamedOwner(ex)) same.push(n);
-        else skip.push(n);
+          named.push({ name: n, enabled: x.enabled !== false, rate: AmountCalculator.ownRate(x.commissionRate), fishGroups, fishList: (x.fishList || []).filter((f) => this.nm(f)).map((f) => ({ name: this.nm(f), pinned: !!f.pinned, ...f.pinned && Number.isFinite(f.star) ? { star: f.star } : {}, ...ids.has(f.g) ? { g: f.g } : {}, enabled: f.enabled !== false })) });
+        } else if (isNamedOwner(ex)) {
+          same.push(n);
+          const r = AmountCalculator.ownRate(x.commissionRate);
+          if (r !== null && r !== ShiftSettings.ownerRate(n)) rateDiff.push({ name: n, file: r, own: ShiftSettings.ownerRate(n) });
+        } else skip.push(n);
       });
       const goodItem = (i) => this.nm(i) && wholeNumber(i.cost) != null && wholeNumber(i.profit) != null;
       const cleanItem = (i) => ({ name: this.nm(i), unit: typeof i.unit === "string" && i.unit.replace(/[<>&"']/g, "").trim() ? i.unit.replace(/[<>&"']/g, "").trim().slice(0, 4) : "包", cost: wholeNumber(i.cost), profit: wholeNumber(i.profit), enabled: i.enabled !== false });
@@ -7301,7 +7442,7 @@ const Roster = {
           else same.push(n);
         } else skip.push(n);
       });
-      R.people = { named, fixed, fixedMore, skip, same };
+      R.people = { named, fixed, fixedMore, skip, same, rateDiff };
     }
     if (Array.isArray(P.guests)) {
       const have = new Set(guestItems.map((g) => g && g.name)), add = uniq(P.guests.map((g) => this.nm(g)).filter((n) => n && !have.has(n)));
@@ -7331,7 +7472,9 @@ const Roster = {
       const P = R.people, n = P.named.length + P.fixed.length + P.fixedMore.length;
       const t = [P.named.length ? `新增常客 ${P.named.length} 位（附魚單）` : "", P.fixed.length ? `新增送貨人 ${P.fixed.length} 位（固定貨 ${P.fixed.reduce((s, x) => s + x.items.length, 0)} 項）` : "", P.fixedMore.length ? `已有的送貨人補 ${P.fixedMore.reduce((s, x) => s + x.items.length, 0)} 項固定貨` : "", P.same.length ? `已經有 ${P.same.length} 位不動` : ""].filter(Boolean).join("・") || "全部都有了";
       const warn = P.skip.length ? `<span class="ro-warn">跳過：${P.skip.map(escapeRevenueHtml).join("、")}（這支手機已有同名但是不同種貨主）</span>` : "";
-      h += this.opt("people", "常客與送貨人", t + this.list([...P.named, ...P.fixed].map((x) => x.name)) + warn, true, !n);
+      const pc = (r) => AmountCalculator.pctText([r]) + "%", rated = P.named.filter((x) => x.rate !== null);
+      const rates = (rated.length ? `<span class="ro-names">自己的抽成：${rated.slice(0, 12).map((x) => `${escapeRevenueHtml(x.name)} ${pc(x.rate)}`).join("、")}${rated.length > 12 ? ` …等 ${rated.length} 位` : ""}</span>` : "") + (P.rateDiff.length ? `<span class="ro-warn">抽成不一樣，這支手機的不會改：${P.rateDiff.map((x) => `${escapeRevenueHtml(x.name)}（檔案 ${pc(x.file)}，這裡${x.own === null ? "照設定頁" : " " + pc(x.own)}）`).join("、")}</span>` : "");
+      h += this.opt("people", "常客與送貨人", t + this.list([...P.named, ...P.fixed].map((x) => x.name)) + rates + warn, true, !n);
     }
     if (R.guests) h += this.opt("guests", "客人", (R.guests.add.length ? `新增 ${R.guests.add.length} 位` : "全部都有了") + this.list(R.guests.add), true, !R.guests.add.length);
     h += `<div class="fc-acts"><button type="button" class="sp-close" data-ro="x">取消</button><button type="button" class="sp-close ro-ok" data-ro="imp">匯入</button></div>`;
@@ -7394,7 +7537,7 @@ const Roster = {
         x.fishList.forEach((f) => {
           extraFish += ensureFish(f.name);
         });
-        allOwners.push({ name: x.name, id, kind: "named", enabled: x.enabled, isActiveForDay: false, todayTag: null, fishList: x.fishList.map((f) => ({ ...f })), ...x.fishGroups.length ? { fishGroups: x.fishGroups } : {} });
+        allOwners.push({ name: x.name, id, kind: "named", enabled: x.enabled, isActiveForDay: false, todayTag: null, ...x.rate !== null ? { commissionRate: x.rate } : {}, fishList: x.fishList.map((f) => ({ ...f })), ...x.fishGroups.length ? { fishGroups: x.fishGroups } : {} });
       });
       const Fg = getFixedGoods(), newId = () => "fx_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       P.fixed.forEach((x) => {
@@ -8667,8 +8810,9 @@ function loadSystemSettingsPage() {
                         <button type="button" data-act="AcctSet.pick" data-args="[&quot;roundRule&quot;,3]" data-v="3">模式三<small>客人：跟模式二一樣</small><small>貨主：捨小數，個位是 1 也捨（不開那 1 元）</small></button>
                     </div></div>
                     <div class="settings-option kb-col"><label>抽成比例：</label><div class="acct-rate">
-                        <button type="button" data-act="AcctSet.step" data-args="[-0.5]" aria-label="減少 0.5%">−</button><b id="acctRateVal">5%</b><button type="button" data-act="AcctSet.step" data-args="[0.5]" aria-label="增加 0.5%">＋</button>
-                    </div></div>
+                        <button type="button" data-act="AcctSet.step" data-args="[-1]" aria-label="減少 1%">−</button><span class="rate-in"><input type="text" id="acctRateVal" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="抽成比例（%）" data-input="AcctSet.type" data-args="[{&quot;$&quot;:&quot;value&quot;}]">%</span><button type="button" data-act="AcctSet.step" data-args="[1]" aria-label="增加 1%">＋</button>
+                    </div><p class="rn-err" id="acctRateErr" hidden>請打 1 到 100 的整數</p>
+                    <p class="settings-hint">常客要用不一樣的抽成，到「管理 → 貨主」按住他的名字設定。</p></div>
                     <div class="acct-demo" id="acctDemo"></div>
                     <div class="settings-option acct-actions" hidden>
                         <button type="button" data-act="AcctSet.save" class="backup-export-btn" id="acctSaveBtn">套用</button>
@@ -8728,9 +8872,24 @@ function _overlayOpen() {
 }
 const AcctSet = {
   draft: null,
-  MAX: 30,
+  MIN: 1,
+  MAX: 100,
+  BIG: 30,
+  // v292：整數 1～100%（Casper）；超過 30% 套用前再問一次，避免 5 打成 50
+  bad: false,
+  /** v292：打進來的字 → 比例；不是 1～100 的整數回 null（全形數字也收） */
+  parsePct(v) {
+    const s = String(v).replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 65248)).trim();
+    return /^\d{1,3}$/.test(s) && Number(s) >= this.MIN && Number(s) <= this.MAX ? Number(s) / 100 : null;
+  },
+  /** v292：−／＋ 每次 1%；以前設的 7.5% 按 ＋ 到 8、按 − 到 7 */
+  stepRate(rate, d) {
+    const p = Math.round(rate * 1e3) / 10;
+    return Math.min(this.MAX, Math.max(this.MIN, d > 0 ? Math.floor(p) + 1 : Math.ceil(p) - 1)) / 100;
+  },
   load() {
     this.draft = AmountCalculator.current();
+    this.bad = false;
     this.render();
   },
   pick(k, v) {
@@ -8740,9 +8899,17 @@ const AcctSet = {
   },
   step(d) {
     if (!this.draft) this.load();
-    const pct = Math.round(this.draft.commissionRate * 1e3) / 10 + Number(d);
-    this.draft.commissionRate = Math.min(this.MAX, Math.max(0, Math.round(pct * 10) / 10)) / 100;
+    this.draft.commissionRate = this.stepRate(this.draft.commissionRate, Number(d));
+    this.bad = false;
     this.render();
+  },
+  /** v292：直接打數字；打到一半或不是 1～100 的整數＝先不能套用 */
+  type(v) {
+    if (!this.draft) this.load();
+    const r = this.parsePct(v);
+    this.bad = r === null;
+    if (r !== null) this.draft.commissionRate = r;
+    this.render(true);
   },
   reset() {
     this.load();
@@ -8762,13 +8929,15 @@ const AcctSet = {
     const A = AmountCalculator, L = [["1 斤 2 兩 × 401", (1 + 2 / LIANG_PER_JIN) * 401], ["3 斤 4 兩 × 375", (3 + 4 / LIANG_PER_JIN) * 375], ["1 斤 × 301", 301]];
     return L.map(([t, raw]) => ({ t, raw, c: A.customerFromRaw(raw, x.roundRule), o: A.ownerFromRaw(raw, x.roundRule) }));
   },
-  render() {
+  render(typing) {
     const sec = document.getElementById("acctSection");
     if (!sec || !this.draft) return;
     const cur = AmountCalculator.current(), d = this.draft, M = (n2) => Number(n2).toLocaleString("en-US");
     sec.querySelectorAll("#acctRuleSeg [data-v]").forEach((b) => b.classList.toggle("is-on", Number(b.dataset.v) === d.roundRule));
     const rv = document.getElementById("acctRateVal");
-    if (rv) rv.textContent = AmountCalculator.pctText([d.commissionRate]) + "%";
+    if (rv && !typing) rv.value = AmountCalculator.pctText([d.commissionRate]);
+    const er = document.getElementById("acctRateErr");
+    if (er) er.hidden = !this.bad;
     const now = this.demoRows(cur), nx = this.demoRows(d), ch = this.changed();
     const base = 12345, comNow = AmountCalculator.getCommissionAmount(base, cur.commissionRate), comNx = AmountCalculator.getCommissionAmount(base, d.commissionRate);
     const rows = nx.map((r, i) => `<tr><td>${r.t}<br><small>原始 ${+r.raw.toFixed(4)}</small></td><td${now[i].c !== r.c ? ' class="is-chg"' : ""}>${M(r.c)}</td><td${now[i].o !== r.o ? ' class="is-chg"' : ""}>${M(r.o)}</td><td>${r.c - r.o > 0 ? "+" : ""}${r.c - r.o}</td></tr>`).join("");
@@ -8776,24 +8945,28 @@ const AcctSet = {
     if (demo) demo.innerHTML = `<h4>示意例子（${ch ? "照新設定" : "目前的設定"}）</h4><table><thead><tr><th>交易</th><th>客人付</th><th>貨主拿</th><th>價差</th></tr></thead><tbody>${rows}</tbody></table><p>抽成＝每位貨主的貨主金額合計 × ${AmountCalculator.pctText([d.commissionRate])}%，捨去小數。例：合計 ${M(base)} 元 → 抽成 ${M(comNx)} 元${comNx !== comNow ? `（目前 ${M(comNow)} 元）` : ""}</p>` + (ch && nx.some((r, i) => r.c !== now[i].c || r.o !== now[i].o) ? `<p>標顏色的是跟目前設定不一樣的金額。</p>` : "");
     const sb = document.getElementById("acctSaveBtn"), rb = document.getElementById("acctResetBtn");
     const act = sec.querySelector(".acct-actions");
-    if (act) act.hidden = !ch;
+    if (act) act.hidden = !ch && !this.bad;
+    if (sb) sb.disabled = this.bad;
     const n = (allTransactions || []).length, nowEl = document.getElementById("acctNow");
-    if (nowEl) nowEl.textContent = `目前：${this.desc(cur)}。` + (ch ? `還沒套用：${this.desc(d)}。` : "");
+    if (nowEl) nowEl.textContent = `目前：${this.desc(cur)}。` + (ch && !this.bad ? `還沒套用：${this.desc(d)}。` : "");
     try {
       SetGroups.sum();
     } catch (e) {
     }
   },
   save() {
+    if (this.bad) return;
     if (!this.changed()) {
       showToast("設定沒有改變", "info");
       return;
     }
-    const cur = AmountCalculator.current(), d = { ...this.draft }, n = (allTransactions || []).length;
+    const cur = AmountCalculator.current(), d = { ...this.draft }, n = (allTransactions || []).length, own = allOwners.filter((o) => ShiftSettings.ownerRate(o.name) !== null).length;
+    const big = d.commissionRate !== cur.commissionRate && d.commissionRate * 100 > this.BIG ? `⚠️ <b>抽成 ${AmountCalculator.pctText([d.commissionRate])}% 比較高，請確認沒有打錯。</b><br><br>` : "";
+    const ownNote = own && d.commissionRate !== cur.commissionRate ? `<br>有 ${own} 位常客設了自己的抽成，<b>不會跟著變</b>。` : "";
     const scope = shiftActive || n ? `現在這一班的 <b>${n} 筆</b>會照新設定重新計算（客人入帳、貨主入帳改過的金額保留）。` : "現在沒有營業中的班次；下次開班就用新設定。";
     showGeneralConfirmation(
       "改帳務設定",
-      `從「${this.desc(cur)}」<br>改成「<b>${this.desc(d)}</b>」<br><br>${scope}<br>以後開的班也用新設定。<br>已收班、匯入的過去班次<b>不會變</b>。`,
+      `${big}從「${this.desc(cur)}」<br>改成「<b>${this.desc(d)}</b>」<br><br>${scope}<br>以後開的班也用新設定。<br>已收班、匯入的過去班次<b>不會變</b>。${ownNote}`,
       () => {
         try {
           const r = ShiftSettings.change(d);
@@ -8901,7 +9074,7 @@ const SetGroups = {
     set("chk", n ? `錯誤紀錄 ${n} 筆` : "沒有錯誤紀錄");
     try {
       const c = AmountCalculator.current();
-      set("acct", `${AcctSet.modeName(c.roundRule)}・抽成 ${AmountCalculator.pctText([c.commissionRate])}%`);
+      set("acct", `${AcctSet.modeName(c.roundRule)}・抽成 ${AmountCalculator.pctText([c.commissionRate])}%${((n2) => n2 ? `・${n2} 位常客另設` : "")(allOwners.filter((o) => ShiftSettings.ownerRate(o.name) !== null).length)}`);
     } catch (e) {
       fmErrLog("SetGroups.acct", e);
     }
@@ -9181,6 +9354,7 @@ function combineRevenueBreakdowns(list) {
       Object.keys(r).forEach((k) => {
         if (typeof r[k] === "number") o[k] = (o[k] || 0) + r[k];
       });
+      o.rates = [.../* @__PURE__ */ new Set([...o.rates || [], ...r.rates || []])].sort((x, y) => x - y);
     });
   });
   out.ownerRows = Object.values(byOwner);
@@ -10861,8 +11035,8 @@ function createTransactionObject(transactionData) {
       // 保持為客人版金額
       roundRule: Number(transactionData.roundRule) || AmountCalculator.RULE_NOW,
       // v271：客人取整用哪一版
-      commissionRate: typeof transactionData.commissionRate === "number" ? transactionData.commissionRate : AmountCalculator.rateNow(),
-      // v273：抽成比例跟著單走
+      commissionRate: typeof transactionData.commissionRate === "number" ? transactionData.commissionRate : AmountCalculator.rateNow(transactionData.owner.trim()),
+      // v273：抽成比例跟著單走；v292：常客有自己的就用他的
       // 新的雙金額系統欄位
       base: { ...baseData },
       // 基礎資料（深拷貝）
@@ -11078,6 +11252,7 @@ function displaySelectionList(data, searchTerm, onSelectCallback) {
     const li = document.createElement("li");
     li.className = `selection-list-item ${item.pinned ? "pinned" : ""} ${item.enabled === false || item.isActiveForDay === false ? "disabled-for-day" : ""}${item.fixedId ? " sel-fixed" : ""}${item.special ? " sel-special" : ""}`;
     li.textContent = (item.label || item.name) + ((currentSelectionType === "fish" || currentSelectionType === "guest") && item.enabled === false ? "（已停用）" : "");
+    if (item.html) li.innerHTML = item.html;
     if (item.special) li.dataset.sp = String(data.indexOf(item));
     if (!(currentSelectionType === "owner" && (item.enabled === false || item.isActiveForDay === false))) {
       li.addEventListener("click", () => pickSelectionItem(item, onSelectCallback));
@@ -11925,7 +12100,8 @@ function editOwnerChoices() {
     const ownersThatDay = new Set((archEntry && archEntry.allTransactions || []).map((t) => t.owner));
     return allOwners.filter((o) => o.enabled || ownersThatDay.has(o.name));
   }
-  return allOwners.filter((o) => o.enabled && o.isActiveForDay && ownerVisibleInPickers(o));
+  const held = getNamedOwnerTagMap();
+  return allOwners.filter((o) => o.enabled && o.isActiveForDay && ownerVisibleInPickers(o)).map((o) => isNumberOwner(o) && held[o.id] ? { id: o.id, name: o.name, label: `${o.name}（今日是${held[o.id].name}）`, enabled: true, isActiveForDay: false } : o);
 }
 function handleEditInputClick(event) {
   try {
@@ -12423,7 +12599,7 @@ function saveArchiveSupplementTransaction(owner, item, jin, liang, unitPrice, lu
   const rawTotal = isLump ? lumpAmount : totalWeight * unitPrice;
   const savedCounter = dailyTransactionCounter;
   const fx = fixed ? { pricingMode: "fixed", qty: fixed.qty, fixedItemId: fixed.it.id, fixedUnit: fixed.it.unit || "包", fixedPrice: fixedItemPrice(fixed.it), fixedCost: Number(fixed.it.cost) || 0, roundedTotal: fixedItemPrice(fixed.it) * fixed.qty } : null;
-  const t = createTransactionObject(fx ? { owner, item, jin: 0, liang: 0, unitPrice: fx.fixedPrice, rawTotal: fx.roundedTotal, totalWeightInJin: 0, roundRule: AmountCalculator.ruleOfEntry(entry), commissionRate: AmountCalculator.rateOfEntry(entry), ...fx } : { owner, item, jin, liang, unitPrice, rawTotal, totalWeightInJin: totalWeight, roundRule: AmountCalculator.ruleOfEntry(entry), commissionRate: AmountCalculator.rateOfEntry(entry), ...isLump ? { roundedTotal: lumpAmount, pricingMode: "lump" } : {} });
+  const t = createTransactionObject(fx ? { owner, item, jin: 0, liang: 0, unitPrice: fx.fixedPrice, rawTotal: fx.roundedTotal, totalWeightInJin: 0, roundRule: AmountCalculator.ruleOfEntry(entry), commissionRate: ShiftSettings.entryOwnerRate(entry, owner), ...fx } : { owner, item, jin, liang, unitPrice, rawTotal, totalWeightInJin: totalWeight, roundRule: AmountCalculator.ruleOfEntry(entry), commissionRate: ShiftSettings.entryOwnerRate(entry, owner), ...isLump ? { roundedTotal: lumpAmount, pricingMode: "lump" } : {} });
   dailyTransactionCounter = savedCounter;
   FMStore.setQuiet("fishMarketDailyTransactionCounter", JSON.stringify(savedCounter));
   if (!t) {
@@ -12517,6 +12693,10 @@ async function saveTxEdit({ transactionId, archiveDate, editMode, context, newDa
     if (!updated) return null;
   } else {
     return null;
+  }
+  if (archiveDate && updated.owner !== convertedTransaction.owner) {
+    const e = findArchive(archiveDate);
+    if (e) updated.commissionRate = ShiftSettings.entryOwnerRate(e, updated.owner);
   }
   targetArray[transactionIndex] = updated;
   if (editMode === "correction" && !archiveDate && !AmountCalculator.isLump(updated)) itemLastPrices[newData.item] = newData.unitPrice;
@@ -15920,8 +16100,9 @@ function showOwnerSettlementSelection() {
   const owners = [...countByOwner.entries()].map(([name, count]) => {
     const info = allOwners.find((o) => String(o.name) === name);
     const numeric = isPersonOwner(info) ? -1e5 + info.id : info && typeof info.id === "number" ? info.id : parseInt(name, 10) || 99999;
-    const st = needsResettle(name) ? "\n⚠ 要重新結算" : isOwnerSettled(name) ? "\n✓ 已結算" : "";
-    return { id: numeric, name, label: `${isNamedOwner(info) ? ownerNameWithTag(name) : name}（${count} 筆）${st}`, enabled: true, isActiveForDay: true };
+    const [cls, st] = needsResettle(name) ? ["is-re", "⚠ 要重新結算"] : isOwnerSettled(name) ? ["is-done", "✓ 已結算"] : ["", "還沒結算"];
+    const tag = isNamedOwner(info) && info.todayTag ? `${info.todayTag}號牌・` : "", E = escapeRevenueHtml;
+    return { id: numeric, name, html: `<span class="os-nm"><b>${E(name)}</b><i>(${count}筆)</i></span><small class="os-st ${cls}">${E(tag)}${st}</small>`, enabled: true, isActiveForDay: true };
   }).sort((a, b) => a.id - b.id || a.name.localeCompare(b.name, "zh-TW", { numeric: true }));
   showSelectionOverlay("owner", null, (selectedOwnerName) => {
     hideSelectionOverlay();
@@ -16045,7 +16226,7 @@ function openOwnerSettlementModal(ownerName) {
       }
       const need = needsResettle(ownerName), c = ownerSettlementCostsForDay[ownerName];
       rn.hidden = !need;
-      rn.textContent = need ? `⚠ 結算後帳有改過：當時貨主 ${Number(c.settledTotal || 0).toLocaleString("en-US")} 元，現在 ${ownerSettledTotal(ownerName).toLocaleString("en-US")} 元，請重新確認結算` : "";
+      rn.textContent = need ? resettleText(ownerName) : "";
     }
     {
       let badge = document.getElementById("settlementOwnerTagBadge");
@@ -16115,6 +16296,7 @@ function calculateSettlementFinalAmount() {
     ownerSettlementCostsForDay[ownerName] = {
       settledAt: _prevSettle.settledAt,
       settledTotal: _prevSettle.settledTotal,
+      ..._prevSettle.settledRate ? { settledRate: _prevSettle.settledRate } : {},
       ..._prevSettle.misc ? { misc: _prevSettle.misc } : {},
       ..._prevSettle.noIceOk ? { noIceOk: true } : {},
       // v229
@@ -16164,7 +16346,7 @@ function finalizeOwnerSettlement() {
   const fridgeCost = readCostInput(document.getElementById("manualFridgeCostInput"));
   const iceCost = readCostInput(document.getElementById("iceCostInput"));
   const _pv = ownerSettlementCostsForDay[ownerName] || {};
-  ownerSettlementCostsForDay[ownerName] = { fridgeCost, iceCost, ...cleanMisc(_pv.misc).length ? { misc: cleanMisc(_pv.misc) } : {}, ..._pv.noIceOk && !fridgeCost && !iceCost ? { noIceOk: true } : {}, settledAt: (/* @__PURE__ */ new Date()).toISOString(), settledTotal: ownerSettledTotal(ownerName) };
+  ownerSettlementCostsForDay[ownerName] = { fridgeCost, iceCost, ...cleanMisc(_pv.misc).length ? { misc: cleanMisc(_pv.misc) } : {}, ..._pv.noIceOk && !fridgeCost && !iceCost ? { noIceOk: true } : {}, settledAt: (/* @__PURE__ */ new Date()).toISOString(), settledTotal: ownerSettledTotal(ownerName), settledRate: ownerRateText(ownerName) };
   if (owner && currentSettlementOwner && currentSettlementOwner.name === ownerName) {
     owner.isActiveForDay = false;
     Presence.syncTags();
@@ -16184,7 +16366,15 @@ function isOwnerSettled(owner) {
 }
 function needsResettle(owner) {
   const c = ownerSettlementCostsForDay[owner];
-  return !!(c && c.settledAt && c.settledTotal !== ownerSettledTotal(owner));
+  return !!(c && c.settledAt && (c.settledTotal !== ownerSettledTotal(owner) || c.settledRate && c.settledRate !== ownerRateText(owner)));
+}
+function ownerRateText(owner) {
+  const r = AmountCalculator.ratesOf(allTransactions.filter((t) => t.owner === owner));
+  return r.length ? AmountCalculator.pctText(r) + "%" : "";
+}
+function resettleText(owner) {
+  const c = ownerSettlementCostsForDay[owner] || {}, M = (n) => Number(n || 0).toLocaleString("en-US"), now = ownerSettledTotal(owner);
+  return c.settledTotal !== now ? `⚠ 結算後帳有改過：當時貨主 ${M(c.settledTotal)} 元，現在 ${M(now)} 元，請重新確認結算` : `⚠ 結算後抽成有改過：當時 ${c.settledRate}，現在 ${ownerRateText(owner)}，請重新確認結算`;
 }
 const SettleNew = {
   owner: null,
@@ -16326,7 +16516,7 @@ const SettleNew = {
     const sc0 = b.querySelector(".sn-scroll"), keep = sc0 ? sc0.scrollTop : 0;
     b.innerHTML = `<div class="sn-head"><h2><small>貨主結算</small>${E(this.owner)}${tag}</h2><span class="sn-chip ${re ? "is-re" : done ? "is-done" : ""}" id="snChip">${re ? "⚠ 要重新結算" : done ? "✓ 已結算" : "還沒結算"}</span><button class="sn-ib" data-sn="img" title="產圖">📄</button><button class="sn-ib" data-sn="close" title="關閉">✕</button></div>
 <div class="sn-scroll">
-${re ? `<div class="sn-re" id="snRe">⚠ 結算後帳有改過：當時貨主 ${M(c.settledTotal)} 元，現在 ${M(f.sales)} 元，請重新確認結算</div>` : ""}
+${re ? `<div class="sn-re" id="snRe">${E(resettleText(this.owner))}</div>` : ""}
 <div class="sn-card" id="snSum"><div class="sn-r"><span>今日 ${f.L.length} 筆　${allFixed ? "成本合計" : "銷售"}</span><b>${M(f.sales)} 元</b></div>
 <div class="sn-r"><span>${allFixed ? "分潤（固定貨不抽）" : `分潤 ${AmountCalculator.pctText(AmountCalculator.ratesOf(f.L))}%`}</span><b class="${f.com ? "is-minus" : ""}">${f.com ? "−" : ""}${M(f.com)} 元</b></div>
 <div class="sn-r"><span>冰箱費</span><b class="${f.fr ? "is-minus" : ""}">${f.fr ? "−" : ""}${M(f.fr)} 元</b></div>
@@ -16617,6 +16807,7 @@ function openRevenueDetail(kind, ctx) {
   const table = (head, rows, total) => `<div class="rev-detail-scroll"><table class="revenue-detail-table"><thead><tr>${head}</tr></thead><tbody>${rows || noData}</tbody><tfoot>${total}</tfoot></table></div>`;
   const note = (t) => `<p class="revenue-detail-note">${t}</p>`;
   const R = b.ownerRows;
+  const mix = (b.rates || []).length > 1;
   let title = "", body = "";
   if (kind === "customer") {
     title = "實際總營收（客人付的錢）";
@@ -16634,11 +16825,12 @@ function openRevenueDetail(kind, ctx) {
     ) + note("已扣掉基本價差與貨主改單價差，貨主只看得到這個數字。");
   } else if (kind === "commission") {
     title = "總抽成（各貨主各抽一次）";
+    const pc = (v) => mix ? `<td>${v}</td>` : "";
     body = table(
-      "<th>貨主</th><th>貨主版金額</th><th>抽成</th>",
-      R.map((r) => `<tr><td>${esc(r.owner)}</td><td>${fmt(r.ownerTotal)}</td><td>${fmt(r.commission)}</td></tr>`).join(""),
-      `<tr class="revenue-detail-total-row"><td>合計</td><td>${fmt(b.ownerTotal)}</td><td>${fmt(b.commission)}</td></tr>`
-    ) + note(`每位貨主的貨主版金額 ×${(b.rates || []).length || ctx === "today" ? AmountCalculator.pctText(b.rates) + "%" : "抽成比例"}，各自捨去小數，跟貨主結算單上的抽成一致。`);
+      `<th>貨主</th><th>貨主版金額</th>${mix ? "<th>比例</th>" : ""}<th>抽成</th>`,
+      R.map((r) => `<tr><td>${esc(r.owner)}</td><td>${fmt(r.ownerTotal)}</td>${pc((r.rates || []).length ? AmountCalculator.pctText(r.rates) + "%" : "—")}<td>${fmt(r.commission)}</td></tr>`).join(""),
+      `<tr class="revenue-detail-total-row"><td>合計</td><td>${fmt(b.ownerTotal)}</td>${pc("")}<td>${fmt(b.commission)}</td></tr>`
+    ) + note(`每位貨主的貨主版金額 ×${(b.rates || []).length > 1 ? "各自的比例 " : ""}${(b.rates || []).length || ctx === "today" ? AmountCalculator.pctText(b.rates) + "%" : "抽成比例"}，各自捨去小數，跟貨主結算單上的抽成一致。`);
   } else if (kind === "spread") {
     title = "總價差";
     const summary = `
@@ -16672,13 +16864,14 @@ function openRevenueDetail(kind, ctx) {
     ) + note("固定貨不抽成，客人付的售價減掉給送貨人的成本，就是我們賺的；不算進價差。");
   } else if (kind === "net") {
     title = "淨收入（我們實際賺的）";
+    const nm = (r) => esc(r.owner) + (mix && (r.rates || []).length ? `<small class="rev-pct">(${AmountCalculator.pctText(r.rates)}%)</small>` : "");
     body = b.hasFixed ? table(
       "<th>貨主</th><th>抽成</th><th>價差</th><th>固定貨</th><th>合計</th>",
-      R.map((r) => `<tr><td>${esc(r.owner)}</td><td>${fmt(r.commission)}</td><td>${fmt(r.spread)}</td><td>${fmt(r.fixedProfit)}</td><td>${fmt(r.earned)}</td></tr>`).join(""),
+      R.map((r) => `<tr><td>${nm(r)}</td><td>${fmt(r.commission)}</td><td>${fmt(r.spread)}</td><td>${fmt(r.fixedProfit)}</td><td>${fmt(r.earned)}</td></tr>`).join(""),
       `<tr class="revenue-detail-total-row"><td>合計</td><td>${fmt(b.commission)}</td><td>${fmt(b.spread)}</td><td>${fmt(b.fixedProfit)}</td><td>${fmt(b.net)}</td></tr>`
     ) + note("淨收入＝抽成＋價差＋固定貨利潤。冰箱費、冰錢是貨主的成本（我們先代墊、開單時扣回），不計入。") : table(
       "<th>貨主</th><th>抽成</th><th>價差</th><th>合計</th>",
-      R.map((r) => `<tr><td>${esc(r.owner)}</td><td>${fmt(r.commission)}</td><td>${fmt(r.spread)}</td><td>${fmt(r.earned)}</td></tr>`).join(""),
+      R.map((r) => `<tr><td>${nm(r)}</td><td>${fmt(r.commission)}</td><td>${fmt(r.spread)}</td><td>${fmt(r.earned)}</td></tr>`).join(""),
       `<tr class="revenue-detail-total-row"><td>合計</td><td>${fmt(b.commission)}</td><td>${fmt(b.spread)}</td><td>${fmt(b.net)}</td></tr>`
     ) + note("淨收入＝抽成＋價差。冰箱費、冰錢是貨主的成本（我們先代墊、開單時扣回），不計入。");
   } else {
@@ -16706,7 +16899,7 @@ function openRevenueDetail(kind, ctx) {
 function recalculateArchivedDayTotals(archivedEntry) {
   fmLog("[recalculateArchivedDayTotals] 觸發", { archivedEntry });
   if (!archivedEntry) return;
-  return AmountCalculator.withRate(AmountCalculator.rateOfEntry(archivedEntry), () => recalcArchivedDayTotalsAtRate(archivedEntry));
+  return AmountCalculator.withRate(AmountCalculator.ratesOfEntry(archivedEntry), () => recalcArchivedDayTotalsAtRate(archivedEntry));
 }
 function recalcArchivedDayTotalsAtRate(archivedEntry) {
   archivedEntry.allTransactions = archivedEntry.allTransactions.map((t) => convertLegacyTransaction(t));
@@ -16757,7 +16950,7 @@ function repairArchivedTotals() {
     const summaries = entry.ownerSettlementSummaries || [];
     const fridge = summaries.reduce((s, x) => s + (x.fridgeCost || 0), 0);
     const ice = summaries.reduce((s, x) => s + (x.iceCost || 0), 0);
-    const totals = computeArchiveDayTotals(entry.allTransactions, fridge, ice, AmountCalculator.rateOfEntry(entry));
+    const totals = computeArchiveDayTotals(entry.allTransactions, fridge, ice, AmountCalculator.ratesOfEntry(entry));
     const changed = totals.totalDailyRevenue !== entry.totalDailyRevenue || totals.totalCommission !== entry.totalCommission || totals.totalPriceDifference !== entry.totalPriceDifference || (totals.totalFixedProfit || 0) !== (entry.totalFixedProfit || 0) || totals.totalNetRevenue !== entry.totalNetRevenue;
     if (changed) diffs.push({ entry, totals });
   });
@@ -16978,7 +17171,7 @@ function generateArchiveOwnerSettlementsHTML(ownerSettlementSummaries, date) {
       finalExtraData: extraData
     });
     const _sn = escapeRevenueHtml(String(ownerSummary.ownerName || "").replace(/\s/g, "")), _an = fmArgs(String(ownerSummary.ownerName || ""));
-    const _cost = `<div class="an-cost"><label for="archived-fridge-cost-${_sn}">冰箱費<input type="number" min="0" step="1" inputmode="numeric" id="archived-fridge-cost-${_sn}" value="${AmountCalculator.costValue(ownerSummary.fridgeCost)}" data-input="updateArchivedOwnerCost" data-args="${_an}"></label><label for="archived-ice-cost-${_sn}">冰錢<input type="number" min="0" step="1" inputmode="numeric" id="archived-ice-cost-${_sn}" value="${AmountCalculator.costValue(ownerSummary.iceCost)}" data-input="updateArchivedOwnerCost" data-args="${_an}"></label><span>實拿<b id="archived-net-receive-${_sn}">${_net}</b>元</span></div>`;
+    const _cost = `<div class="an-cost"><label for="archived-fridge-cost-${_sn}">冰箱費<input type="number" min="0" step="1" inputmode="numeric" id="archived-fridge-cost-${_sn}" value="${AmountCalculator.costValue(ownerSummary.fridgeCost)}" data-input="updateArchivedOwnerCost" data-args="${_an}"></label><label for="archived-ice-cost-${_sn}">冰錢<input type="number" min="0" step="1" inputmode="numeric" id="archived-ice-cost-${_sn}" value="${AmountCalculator.costValue(ownerSummary.iceCost)}" data-input="updateArchivedOwnerCost" data-args="${_an}"></label><span>實拿<b id="archived-net-receive-${_sn}">${_net}</b>元</span>${ownerTransactions.some((t) => !AmountCalculator.isFixed(t)) && ShiftSettings.canSetEntryRate(ownerSummary.ownerName) ? `<button type="button" class="an-rate" data-arate="${escapeRevenueHtml(String(ownerSummary.ownerName))}" data-akey="${escapeRevenueHtml(String(date))}">抽成 ${AmountCalculator.pctText(AmountCalculator.ratesOf(ownerTransactions))}%　改</button>` : ""}</div>`;
     return _cost + renderPaginatedOwnerStatementHTML(
       ownerTransactions,
       1,
@@ -17738,7 +17931,7 @@ async function exportMonthFile(y, m) {
   }
   const summary = computeMonthSummary(entries);
   const filename = `魚市場月結_${key}.json`;
-  const result = await downloadJsonFile(filename, { type: "fishMarketMonthBackup", version: 1, month: key, exportedAt: (/* @__PURE__ */ new Date()).toISOString(), summary, shifts: entries });
+  const result = await downloadJsonFile(filename, { type: "fishMarketMonthBackup", version: 1, dataVersion: fmDataVersion(), month: key, exportedAt: (/* @__PURE__ */ new Date()).toISOString(), summary, shifts: entries });
   if (result === "shared" || result === "downloaded" || result === "copied") {
     const L = getMonthLedger();
     L.exports[key] = { at: Date.now(), sig: monthSignature(entries) };
@@ -18242,14 +18435,14 @@ const MgOwnerGrid = {
     }
     const n = Presence.present().length;
     bar.innerHTML = `<div class="og-acts"><button type="button" data-ogb="def">照預設在場</button><button type="button" data-ogb="set">設定預設</button><button type="button" data-ogb="off">全部離場</button><span class="og-n">在場 ${n}</span></div>`;
-    mgHint("mgOwnerHint", "點一下＝在場／離場・<b>按住</b>＝選項（改名、號碼牌、魚單、禁用…）");
+    mgHint("mgOwnerHint", "點一下＝在場／離場・<b>按住</b>＝選項（改名、號碼牌、抽成、魚單、禁用…）");
     MgPress.bind(list, "[data-og]", (b) => {
       const o = allOwners.find((x) => String(x.id) === b.dataset.og);
       if (o && !this.defMode) this.menu(o);
     });
     const r = MgAdd.range(MgAdd.text("owner"));
     const rows = r ? OwnerGrid.list("all").filter((o) => isNumberOwner(o) && o.id >= r[0] && o.id <= r[1]) : term ? OwnerGrid.list("all", term) : OwnerGrid.list(mgOwnerFilter, "", mgOwnerMore);
-    list.innerHTML = OwnerGrid.html(rows);
+    list.innerHTML = OwnerGrid.html(rows, true);
     MgAdd.sync("owner", rows.length);
   },
   click(e) {
@@ -18288,7 +18481,7 @@ const MgOwnerGrid = {
       } }] : [],
       ...!num ? [{ label: "✏️ 改名", run: () => RenameSheet.owner(o) }] : [],
       // v260
-      ...named ? [{ label: `🏷 今日號碼牌${o.todayTag ? `（${o.todayTag}號）` : ""}`, run: () => openOwnerTagPicker(o.id) }, { label: `🐟 ${o.name}的魚單（${(o.fishList || []).filter((f) => f.enabled !== false).length} 種）`, run: () => FishSort.open(o) }] : [],
+      ...named ? [{ label: `🏷 今日號碼牌${o.todayTag ? `（${o.todayTag}號）` : ""}`, run: () => openOwnerTagPicker(o.id) }, { label: OwnerRateSheet.label(o), run: () => OwnerRateSheet.open(o) }, { label: `🐟 ${o.name}的魚單（${(o.fishList || []).filter((f) => f.enabled !== false).length} 種）`, run: () => FishSort.open(o) }] : [],
       ...num && o.enabled ? [{ label: ownerDefaultPresent(o) ? "📅 改成每班預設離場" : "📅 改成每班預設在場", run: () => toggleOwnerDefaultPresent(o.id) }] : [],
       { label: o.enabled ? "⚫ 禁用（之後都不出現在選單）" : "🔵 重新啟用", run: () => toggleOwnerEnabled(o.id) },
       { label: "❌ 刪除", danger: true, run: () => confirmDeleteOwner(o.id) }
@@ -19424,6 +19617,7 @@ function renameOwner(o, nv) {
   const old = o.name;
   let n = 0;
   o.name = nv;
+  if (isNamedOwner(o)) o.aka = [.../* @__PURE__ */ new Set([old, ...Array.isArray(o.aka) ? o.aka : []])].filter((x) => x !== nv).slice(0, 10);
   allTransactions.forEach((t) => {
     if (t.owner === old) {
       t.owner = nv;
@@ -19475,6 +19669,146 @@ function renameFish(old, nv) {
   }
   showToast(`已改名：${old} → ${nv}${n ? `（今天 ${n} 筆跟著改）` : ""}`, "success");
 }
+const OwnerRateSheet = {
+  st: null,
+  pct(r) {
+    return AmountCalculator.pctText([r]) + "%";
+  },
+  label(o) {
+    const r = ShiftSettings.ownerRate(o.name);
+    return `💰 抽成（${r === null ? `照設定頁 ${this.pct(AmountCalculator.rateNow())}` : "自己設 " + this.pct(r)}）`;
+  },
+  open(o) {
+    if (!isNamedOwner(o)) return;
+    this.show({ o, name: o.name, base: AmountCalculator.rateNow(), was: ShiftSettings.ownerRate(o.name) });
+  },
+  /** 歸檔：改那一班某位常客的抽成 */
+  openArchive(key, name) {
+    const e = findArchive(key);
+    if (!e || !ShiftSettings.canSetEntryRate(name)) return;
+    this.show({ e, key, name, base: AmountCalculator.rateOfEntry(e), was: AmountCalculator.rateIn(e.settings && e.settings.ownerRates, name) });
+  },
+  show(st) {
+    const r = st.was;
+    this.st = { ...st, own: r !== null, rate: r === null ? st.base : r, bad: false };
+    if (r === null) this.st.rate = Math.min(1, Math.max(0.01, Math.round(this.st.rate * 100) / 100));
+    let el = document.getElementById("ownerRateSheet");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "ownerRateSheet";
+      el.className = "sp-sheet";
+      document.body.appendChild(el);
+      el.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-or]");
+        if (e.target === el) return this.close();
+        if (!b || !this.st) return;
+        const k = b.dataset.or, S = this.st;
+        if (k === "x") return this.close();
+        if (k === "ok") return this.ok();
+        if (k === "base") S.own = false;
+        if (k === "own") S.own = true;
+        if (k === "-" || k === "+") {
+          S.rate = AcctSet.stepRate(S.rate, k === "+" ? 1 : -1);
+          S.bad = false;
+        }
+        this.sync();
+      });
+      el.addEventListener("input", (e) => {
+        if (e.target.id !== "orIn" || !this.st) return;
+        const v = AcctSet.parsePct(e.target.value);
+        this.st.bad = v === null;
+        if (v !== null) this.st.rate = v;
+        this.sync(true);
+      });
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && e.target.id === "orIn") {
+          e.preventDefault();
+          this.ok();
+        }
+      });
+    }
+    el.innerHTML = `<div class="sp-sheet-in"><h3>${escapeRevenueHtml(st.name)}的抽成${st.e ? `<small class="or-day">${escapeRevenueHtml(archiveShiftLabel(st.e) || st.e.date || "")}</small>` : ""}</h3>
+                    <div class="or-seg"><button type="button" data-or="base">${st.e ? "照那一班" : "照設定頁"}（${this.pct(st.base)}）</button><button type="button" data-or="own">自己設</button></div>
+                    <div class="or-rate" id="orRate"><button type="button" data-or="-" aria-label="減少 1%">−</button><span class="rate-in"><input type="text" id="orIn" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="抽成（%）">%</span><button type="button" data-or="+" aria-label="增加 1%">＋</button></div>
+                    <p class="rn-err" id="orErr"></p><div class="rn-note" id="orNote"></div>
+                    <div class="fc-acts"><button type="button" class="sp-close" data-or="x">取消</button><button type="button" class="sp-close rn-ok" data-or="ok">套用</button></div></div>`;
+    el.hidden = false;
+    this.sync();
+  },
+  close() {
+    const el = document.getElementById("ownerRateSheet");
+    if (el) el.hidden = true;
+    this.st = null;
+  },
+  next() {
+    return this.st.own ? this.st.rate : this.st.base;
+  },
+  /** 今天的抽成、實拿：現在 → 改完（算法跟結算同一套） */
+  today() {
+    const A = AmountCalculator, { name, e } = this.st, L = (e ? e.allTransactions : allTransactions).filter((t) => t.owner === name).map((t) => convertLegacyTransaction(t));
+    const s = e && (e.ownerSettlementSummaries || []).find((x) => x.ownerName === name), c = (e ? s && { fridgeCost: s.fridgeCost, iceCost: s.iceCost, misc: s.miscItems } : ownerSettlementCostsForDay[name]) || {};
+    const total = L.reduce((a2, t) => a2 + (A.getOwnerAmount(t) || 0), 0), com = (r) => A.withRate(r, () => A.totalCommission(L)), net = (x) => A.ownerNetReceive(total, x, c.fridgeCost, c.iceCost, miscTotal(c.misc));
+    const a = com(e ? A.rateOfEntry(e, name) : null), b = com(this.next());
+    return { n: L.length, total, com: [a, b], net: [net(a), net(b)] };
+  },
+  sync(typing) {
+    const S = this.st, el = document.getElementById("ownerRateSheet");
+    if (!S || !el) return;
+    const bad = S.own && S.bad, M = (n) => Number(n).toLocaleString("en-US"), T = this.today();
+    el.querySelectorAll(".or-seg [data-or]").forEach((b) => {
+      const on = b.dataset.or === "own" === S.own;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on);
+    });
+    document.getElementById("orRate").hidden = !S.own;
+    if (!typing && !S.bad) document.getElementById("orIn").value = String(Math.round(S.rate * 100));
+    document.getElementById("orErr").textContent = bad ? "請打 1 到 100 的整數" : "";
+    const arrow = (p) => p[0] === p[1] ? `${M(p[0])} 元` : `${M(p[0])} → <b>${M(p[1])}</b> 元`;
+    document.getElementById("orNote").innerHTML = (bad ? "" : T.n ? `${S.e ? "這一班" : "今天"} ${T.n} 筆、貨主金額 ${M(T.total)} 元：<br>抽成 ${arrow(T.com)}<br>實拿 ${arrow(T.net)}<br>` : "今天還沒有他的單。<br>") + (S.e ? "只改這一班的這一位；其他班、現在的設定都不會變。" : `${S.own ? "設定頁改抽成時，他不會跟著變。" : "設定頁改抽成時，他會跟著變。"}<br>拿了號碼牌也一樣。已收班的不會變。`);
+    el.querySelector('[data-or="ok"]').disabled = bad;
+  },
+  ok() {
+    const S = this.st;
+    if (!S || S.own && S.bad) return;
+    const { o, e, key, name, was } = S, to = S.own ? S.rate : null;
+    if (was === to) return this.close();
+    const warn = [];
+    if (S.own && S.rate * 100 > AcctSet.BIG) warn.push(`抽成 <b>${this.pct(S.rate)}</b> 比較高，請確認沒有打錯。`);
+    const T = this.today();
+    if (e) warn.push(`${safeHtml(archiveShiftLabel(e) || "")}<br>${safeHtml(name)}這一班的抽成改成 <b>${this.pct(this.next())}</b>，${T.net[0] === T.net[1] ? "實拿不變" : `實拿從 ${T.net[0].toLocaleString("en-US")} 變成 <b>${T.net[1].toLocaleString("en-US")} 元</b>`}。這一班已經收班，跟貨主的差額要自己處理。`);
+    else if (isOwnerSettled(o.name) && T.com[0] !== T.com[1]) warn.push(`${safeHtml(o.name)}今天已經結算過，實拿會從 ${T.net[0].toLocaleString("en-US")} 變成 <b>${T.net[1].toLocaleString("en-US")} 元</b>，要重新結算。`);
+    const go = () => {
+      this.close();
+      if (e) {
+        ShiftSettings.setEntryOwnerRate(e, name, to);
+        try {
+          refreshRelatedUI(key);
+        } catch (x) {
+          fmErrLog("OwnerRateSheet", x);
+        }
+        return showToast(`${name}這一班的抽成改成 ${this.pct(AmountCalculator.rateOfEntry(e, name))}，月結、年結跟著變（傳過的結算圖要重新產圖）`, "success");
+      }
+      ShiftSettings.setOwnerRate(o, to);
+      try {
+        refreshAfterTxChange(null);
+      } catch (e2) {
+        fmErrLog("OwnerRateSheet", e2);
+      }
+      displayOwners();
+      showToast(`${o.name}的抽成：${to === null ? `照設定頁 ${this.pct(AmountCalculator.rateNow())}` : this.pct(to)}${T.n ? `（今天 ${T.n} 筆已重算，傳過的結算圖要重新產圖）` : ""}`, "success");
+    };
+    if (!warn.length) return go();
+    const el = document.getElementById("ownerRateSheet");
+    el.hidden = true;
+    showGeneralConfirmation("確認抽成", warn.join("<br><br>") + "<br><br>確定要套用嗎？", go, () => {
+      if (this.st === S) el.hidden = false;
+    });
+  }
+};
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-arate]");
+  if (b) OwnerRateSheet.openArchive(b.dataset.akey, b.dataset.arate);
+});
 const OwnerFish = {
   list(o) {
     if (!Array.isArray(o.fishList)) o.fishList = [];
@@ -20284,13 +20618,14 @@ const OwnerGrid = {
       return true;
     }).sort((a, b) => (isPersonOwner(a) ? 1 : 0) - (isPersonOwner(b) ? 1 : 0) || (isFixedOwner(a) ? 1 : 0) - (isFixedOwner(b) ? 1 : 0) || (isNumberOwner(a) ? a.id - b.id : a.name.localeCompare(b.name, "zh-TW", { numeric: true })));
   },
-  html(rows) {
+  html(rows, showRate) {
     if (!rows.length) return '<div class="mg-empty">沒有符合的貨主</div>';
     const tagMap = getNamedOwnerTagMap(), state = Presence.states();
     const tile = (o) => {
       const num = isNumberOwner(o), st = state(o), on = st === "on" || st === "held", hold = num ? tagMap[o.id] : null;
       const sub = !o.enabled ? "禁用" : hold ? "牌：" + hold.name : isFixedOwner(o) && !fixedGoodsOn() ? "固定貨關閉中" : on ? isNamedOwner(o) && o.todayTag ? `在場・${o.todayTag}號牌` : "在場" : "—";
-      return `<button type="button" class="og-t${on ? " is-on" : ""}${num ? "" : " is-wide"}${!o.enabled ? " is-dis" : ""}${MgAdd.lit.has(String(o.id)) ? " is-lit" : ""}" data-og="${o.id}">${num ? o.id : `<b class="og-nm">${escapeRevenueHtml(o.name)}</b><i class="og-mk">${isFixedOwner(o) ? "📦" : "⭐"}</i>`}${num && o.enabled && ownerDefaultPresent(o) ? '<i class="og-def">●</i>' : ""}<small>${escapeRevenueHtml(sub)}</small></button>`;
+      const own = showRate && o.enabled && !hold ? ShiftSettings.ownerRate(o.name) : null, pct = own === null ? "" : AmountCalculator.pctText([own]) + "%";
+      return `<button type="button" class="og-t${on ? " is-on" : ""}${num ? "" : " is-wide"}${!o.enabled ? " is-dis" : ""}${MgAdd.lit.has(String(o.id)) ? " is-lit" : ""}" data-og="${o.id}">${num ? o.id : `<b class="og-nm">${escapeRevenueHtml(o.name)}</b><i class="og-mk">${isFixedOwner(o) ? "📦" : "⭐"}</i>`}${num && o.enabled && ownerDefaultPresent(o) ? '<i class="og-def">●</i>' : ""}<small>${escapeRevenueHtml(!pct ? sub : sub === "—" ? pct : `${sub.replace(/^在場・/, "")},${pct}`)}</small></button>`;
     };
     const nums = rows.filter(isNumberOwner), ppl = rows.filter((o) => !isNumberOwner(o));
     if (!ppl.length) return `<div class="og-grid">${nums.map(tile).join("")}</div>`;
