@@ -89,11 +89,13 @@ window.FMStore = (function() {
       "fishMarketSlotA",
       "fishMarketSlotB",
       "fishMarketSlotCheck",
-      "fishMarketArchivePending"
+      "fishMarketArchivePending",
+      "fmPractice",
+      "fmPracticeTrash"
     ],
     // v281：帶版本號的新存檔（A、B 兩格）與核對次數,
-    prefs: ["darkMode", "fontSize", "keyboardOpacity", "fishMarketPinnedFields", "fmDebug", "fmKeyboardPrefs", "fmKbNewDefault"],
-    log: ["fishMarketErrorLog"]
+    prefs: ["darkMode", "fontSize", "keyboardOpacity", "fishMarketPinnedFields", "fmDebug", "fmKeyboardPrefs", "fmKbNewDefault", "fmQuickEditHint", "fmSetOpen"],
+    log: ["fishMarketErrorLog", "fmErrSeenAt"]
   };
   var ALL = {};
   Object.keys(KEYS).forEach(function(g) {
@@ -101,26 +103,185 @@ window.FMStore = (function() {
       ALL[k] = g;
     });
   });
+  var MARK = "fmPractice", TRASH = "fmPracticeTrash", SES = "__fmPractice", GO = "__fmPracticeGo", pid = "", dead = false, left = false;
+  function raw(k, fb) {
+    try {
+      var v = JSON.parse(localStorage.getItem(k));
+      return v == null ? fb : v;
+    } catch (e) {
+      return fb;
+    }
+  }
+  function ses(k, v) {
+    try {
+      if (v === void 0) return sessionStorage.getItem(k) || "";
+      if (v) sessionStorage.setItem(k, v);
+      else sessionStorage.removeItem(k);
+      return sessionStorage.getItem(k) || "";
+    } catch (e) {
+      return "";
+    }
+  }
+  function mark() {
+    var m = raw(MARK, null);
+    return m && typeof m === "object" && m.id ? m : null;
+  }
+  var was = ses(SES), cur = was && mark();
+  if (cur && String(cur.id) === was) pid = was;
+  else if (was) ses(SES, "");
+  var P = pid ? "pr:" + pid + ":" : "";
+  function drop(keepId) {
+    var del = [], keep = keepId ? "pr:" + keepId + ":" : null;
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k.indexOf("pr:") === 0 && !(keep && k.indexOf(keep) === 0)) del.push(k);
+    }
+    del.forEach(function(k2) {
+      localStorage.removeItem(k2);
+    });
+    return del.length > 0;
+  }
+  function put(k, v) {
+    if (dead) return;
+    try {
+      localStorage.setItem(P + k, v);
+    } catch (e) {
+      if (P || !drop("")) throw e;
+      localStorage.setItem(k, v);
+    }
+  }
+  function trash(id) {
+    var L = raw(TRASH, []);
+    if (!Array.isArray(L)) L = [];
+    if (id && L.indexOf(id) < 0) L.push(id);
+    return L;
+  }
+  var practice = {
+    on: !!pid,
+    id: pid,
+    dbOf: function(id) {
+      return "FishMarketPractice-" + id;
+    },
+    info: mark,
+    can: function() {
+      return window.__fmStorageMode === "local" && ses("__fmPracticeTry", "1") === "1";
+    },
+    /** 開始新的一次：items＝{鑰匙: 字串}。存不下就全部收回，回傳 false */
+    begin: function(items) {
+      var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6), old = mark();
+      try {
+        if (old) localStorage.setItem(TRASH, JSON.stringify(trash(old.id)));
+        drop("");
+        Object.keys(items).forEach(function(k) {
+          localStorage.setItem("pr:" + id + ":" + k, items[k]);
+        });
+        localStorage.setItem(MARK, JSON.stringify({ id, at: Date.now(), used: Date.now(), n: 0, s: 0 }));
+        if (ses(SES, id) !== id) throw new Error("sessionStorage");
+        return true;
+      } catch (e) {
+        try {
+          drop("");
+          localStorage.removeItem(MARK);
+        } catch (e2) {
+        }
+        ses(SES, "");
+        return false;
+      }
+    },
+    /** 記下最後使用時間和筆數（重開時的選擇畫面要寫） */
+    touch: function(n, s) {
+      var m = mark();
+      if (!pid || dead || left || !m || m.id !== pid) return;
+      m.used = Date.now();
+      m.n = n;
+      m.s = s;
+      delete m.skip;
+      try {
+        localStorage.setItem(MARK, JSON.stringify(m));
+      } catch (e) {
+      }
+    },
+    resume: function() {
+      var m = mark();
+      return !!m && ses(SES, String(m.id)) === String(m.id);
+    },
+    /** 回正式版、練習留著；skip＝之後打開不用再問 */
+    leave: function() {
+      var m = mark();
+      ses(SES, "");
+      left = true;
+      if (m) {
+        m.skip = 1;
+        try {
+          localStorage.setItem(MARK, JSON.stringify(m));
+        } catch (e) {
+        }
+      }
+    },
+    /** 結束：練習的鑰匙全部清掉，資料庫記到待清單（again＝重新開檔後馬上開始新的一次） */
+    end: function(again) {
+      var m = mark(), id = pid || m && m.id;
+      if (pid) dead = true;
+      ses(SES, "");
+      if (again) ses(GO, "1");
+      drop(m && m.id !== id ? m.id : "");
+      if (m && m.id === id) localStorage.removeItem(MARK);
+      try {
+        localStorage.setItem(TRASH, JSON.stringify(trash(id)));
+      } catch (e) {
+      }
+    },
+    isDead: function() {
+      return dead;
+    },
+    takeGo: function() {
+      var g = ses(GO) === "1";
+      if (g) ses(GO, "");
+      return g;
+    },
+    /** 正式版開檔：清掉沒人用的練習鑰匙，回傳還沒刪掉的資料庫編號 */
+    sweep: function() {
+      var m = mark();
+      drop(m ? m.id : "");
+      return trash();
+    },
+    swept: function(id) {
+      var L = trash().filter(function(x) {
+        return x !== id;
+      });
+      try {
+        if (L.length) localStorage.setItem(TRASH, JSON.stringify(L));
+        else localStorage.removeItem(TRASH);
+      } catch (e) {
+      }
+    }
+  };
   return {
     KEYS,
+    practice,
+    dbName: pid ? practice.dbOf(pid) : "FishMarketAppDB",
     groupOf: function(k) {
       return ALL[k] || null;
     },
     get: function(k) {
-      return localStorage.getItem(k);
+      return localStorage.getItem(P + k);
     },
-    set: function(k, v) {
-      localStorage.setItem(k, v);
-    },
+    set: put,
     remove: function(k) {
-      localStorage.removeItem(k);
+      localStorage.removeItem(P + k);
     },
     clear: function() {
+      if (P) {
+        drop("none");
+        return;
+      }
+      var m = mark(), L = trash(m && m.id);
       localStorage.clear();
+      if (L.length) localStorage.setItem(TRASH, JSON.stringify(L));
     },
     setQuiet: function(k, v) {
       try {
-        localStorage.setItem(k, v);
+        put(k, v);
         return true;
       } catch (e) {
         console.warn("主存檔寫入失敗（稍後由正常存檔補寫）:", k, e && e.name);
@@ -129,8 +290,8 @@ window.FMStore = (function() {
     },
     getJSON: function(k, fallback) {
       try {
-        var raw = localStorage.getItem(k);
-        return raw == null ? fallback : JSON.parse(raw);
+        var s = localStorage.getItem(P + k);
+        return s == null ? fallback : JSON.parse(s);
       } catch (e) {
         return fallback;
       }
@@ -140,6 +301,8 @@ window.FMStore = (function() {
       try {
         for (var i = 0; i < localStorage.length; i++) {
           var k = localStorage.key(i);
+          if (P ? k.indexOf(P) !== 0 : k.indexOf("pr:") === 0) continue;
+          k = k.slice(P.length);
           if (!ALL[k] && k.indexOf("__") !== 0) out.push(k);
         }
       } catch (e) {
@@ -157,6 +320,13 @@ window.fmLog = (function() {
   return on ? console.log.bind(console) : function() {
   };
 })();
+if (window.FMStore.practice.on) {
+  document.documentElement.classList.add("is-practice");
+  (function() {
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.content = "#6d20c5";
+  })();
+}
 (function() {
   function resolve(path) {
     var parts = String(path).split("."), obj = window, owner = window;
@@ -3628,6 +3798,77 @@ body .gn-root .gn-seg button::after, body #transactionList .is-compact .tx-foot 
 #editTransactionOverlay.etn .edit-actions .save-btn { flex: 1; min-height: 52px; border-radius: 14px; font-size: 18px; font-weight: 800; }
 #editTransactionOverlay.etn[data-etn="cust"] .edit-actions .save-btn { background: var(--nt-cust); border-color: var(--nt-cust); color: var(--nt-fg); }
 #editTransactionOverlay.etn[data-etn="own"] .edit-actions .save-btn { background: var(--nt-own); border-color: var(--nt-own); color: var(--nt-fg); }
+html.is-practice {
+    --pr-h: 24px;
+    --p-cyan-250: #d4b9f3;
+    --p-blue-100: #eae5f1;
+    --p-blue-150-4: #dcd3e5;
+    --p-blue-250: #c9bed6;
+    --p-blue-250-2: #ccacf1;
+    --p-blue-300-3: #b4a7c4;
+    --p-blue-350-2: #b586eb;
+    --p-blue-450-3: #a673e0;
+    --p-blue-50-4: #f9f5fd;
+    --p-blue-500-a15: rgba(157, 95, 229, 0.15);
+    --p-blue-500-a40: rgba(157, 95, 229, 0.4);
+    --p-blue-500-a50: rgba(157, 95, 229, 0.5);
+    --p-blue-500-a95: rgba(157, 95, 229, 0.95);
+    --p-blue-600: #7d2adc;
+    --p-blue-600-3: #8537de;
+    --p-blue-600-4: #7c28dc;
+    --p-blue-650: #7622d5;
+    --p-blue-650-6: #6d20c5;
+    --p-blue-750: #551999;
+    --p-blue-800: #3b116b;
+    --p-blue-850-2: #2f144e;
+    --p-blue-900-2: #230e3b;
+    --p-blue-950: #12071e;
+    --p-blue-550-aa: #9551e2;
+    --p-blue-300-dk: #c7a4f0;
+    --p-blue-550-aa-a10: rgba(149, 81, 226, 0.1);
+    --p-blue-550-aa-a25: rgba(149, 81, 226, 0.25);
+    --p-blue-300-dk-a18: rgba(179, 131, 234, 0.18);
+    --p-blue-300-dk-a35: rgba(179, 131, 234, 0.35);
+    --nt-fix: #8538de; --sn-row2: #ede1fa;
+}
+html.is-practice body.dark-mode { --nt-fix: #c7a4f0; --sn-row2: #6a39a2; }
+html.is-practice #monthNew :is(.mn-cal button, .mn-scale i).h1 { background: #f1e9fb; }
+html.is-practice #monthNew :is(.mn-cal button, .mn-scale i).h2 { background: #e3d1f7; }
+html.is-practice #monthNew :is(.mn-cal button, .mn-scale i).h3 { background: #cbaaf1; }
+html.is-practice #monthNew :is(.mn-cal button, .mn-scale i).h4 { background: #ad79e9; }
+html.is-practice body.dark-mode #monthNew :is(.mn-cal button, .mn-scale i).h1 { background: #3e2857; }
+html.is-practice body.dark-mode #monthNew :is(.mn-cal button, .mn-scale i).h2 { background: #592d8c; }
+html.is-practice body.dark-mode #monthNew :is(.mn-cal button, .mn-scale i).h3 { background: #7939c1; }
+html.is-practice body.dark-mode #monthNew :is(.mn-cal button, .mn-scale i).h4 { background: #9664d1; }
+.pr-bar { position: fixed; top: 0; left: 0; right: 0; height: calc(var(--pr-h) + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); box-sizing: border-box; z-index: 2147482000; display: flex; align-items: center; justify-content: center; gap: 8px; background: repeating-linear-gradient(135deg, #6d20c5 0 14px, #551999 14px 28px); color: var(--ui-on-fill); font-size: 13px; line-height: 1; white-space: nowrap; pointer-events: none; }
+.pr-bar b { font-weight: 900; letter-spacing: 2px; }
+html.is-practice body { padding-top: var(--pr-h); box-sizing: border-box; }
+html.is-practice :is(.confirmation-overlay, .edit-transaction-overlay, .owner-settlement-overlay, .archived-details-overlay, #guestSmallOrderHistoryOverlay, #monthlyCalendarOverlay, #totalLedgerOverlay, #imageDisplayOverlay, #auditSystemOverlay, .guest-selection-overlay, .merge-confirmation-overlay, .delete-small-order-overlay, .edit-data-confirmation-overlay, .dual-edit-mode-overlay, .selection-overlay, .selection-container, .keyboard-overlay, .home-screen, .ui-sheet-overlay, .mg-sheet-overlay, .qe-ask, .sp-ov, .sp-sheet, .le-ov, .ec-ov, .an-sheet, .mn-sheet, .gn-sheet, .sn-sheet) { top: var(--pr-h); height: auto; bottom: 0; }
+html.is-practice .toast-message { top: calc(env(safe-area-inset-top, 0px) + var(--pr-h) + 14px); }
+html.is-practice .sent-card { top: calc(var(--pr-h) + 8px + env(safe-area-inset-top)); }
+html.is-practice .undo-bar.is-top { top: calc(var(--sp-3) + var(--pr-h) + env(safe-area-inset-top)); }
+html.is-practice .undo-bar.nt-on.is-docked { top: calc(env(safe-area-inset-top) + var(--nt-top) + var(--pr-h)); }
+html.is-practice .fs-ov::before { top: var(--pr-h); }
+html.is-practice #editTransactionOverlay[class] .edit-box { max-height: calc(100vh - var(--pr-h) - 24px); }
+html.is-practice #editTransactionOverlay.nkb-up .edit-box, html.is-practice #ownerSettlementOverlay.nkb-up .settlement-box, html.is-practice #auditSystemOverlay.nkb-up .audit-system-box { max-height: calc(100vh - var(--nkb-h, 0px) - var(--pr-h) - 16px) !important; }
+html.is-practice .home-skip-btn.is-left { right: auto; left: 20px; }
+.pr-card { margin: 0 0 var(--sp-4); padding: var(--sp-4); border: 1.5px solid #9551e2; border-radius: var(--r-lg); background: var(--ui-surface); }
+.pr-card h3 { margin: 0 0 var(--sp-1); font-size: var(--fs-18); color: var(--ui-text); }
+.pr-card p { margin: 0 0 var(--sp-3); font-size: var(--fs-15); line-height: 1.5; color: var(--ui-text-2); }
+.pr-btns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.pr-btns .ui-btn { width: 100%; min-height: 48px; margin: 0; }
+.pr-btns .is-wide { grid-column: 1 / -1; }
+.pr-btns .is-primary { background: #7622d5; border-color: #7622d5; color: var(--ui-on-fill); }
+.pr-ask { position: fixed; inset: 0; z-index: 2147482500; display: flex; align-items: center; justify-content: center; padding: var(--sp-5); overflow-y: auto; background: var(--ui-surface-2); color: var(--ui-text); }
+.pr-ask-box { width: min(100%, 420px); text-align: center; }
+.pr-ask h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-24, 24px); color: var(--ui-text); }
+.pr-ask p { margin: 0 0 var(--sp-5); font-size: var(--fs-16); line-height: 1.6; }
+.pr-ask .pr-ask-note { margin: var(--sp-4) 0 0; font-size: var(--fs-14); color: var(--ui-text-2); }
+.pr-pick { display: block; width: 100%; min-height: 84px; margin: 0 0 var(--sp-3); padding: var(--sp-3); border: 0; border-radius: var(--r-lg); color: var(--ui-on-fill); font: inherit; cursor: pointer; }
+.pr-pick b { display: block; font-size: 22px; line-height: 1.4; }
+.pr-pick small { display: block; font-size: 14px; line-height: 1.5; }
+.pr-pick.is-go { background: #7622d5; }
+.pr-pick.is-real { background: #0062cc; }
 </style>
 </head>
 <body>
@@ -4200,7 +4441,7 @@ const defaultGuestItems = [
   { name: "林金蘭" },
   { name: "轉角" }
 ];
-const IDB_NAME = "FishMarketAppDB";
+const IDB_NAME = FMStore.dbName;
 const IDB_VERSION = 1;
 const IDB_STORE = "kv";
 let idbInstance = null;
@@ -5002,6 +5243,11 @@ let mgOwnerMore = null, mgFishMore = null;
 document.addEventListener("DOMContentLoaded", async () => {
   window.currentEditMode = "correction";
   window.currentEditContext = "general";
+  try {
+    Practice.boot();
+  } catch (e) {
+    fmErrLog("Practice.boot", e);
+  }
   const bootStep = (name, fn) => {
     try {
       fn();
@@ -5095,7 +5341,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     },
     start() {
       try {
-        if ("BroadcastChannel" in window) this.bc = new BroadcastChannel("fmTabGuard");
+        if ("BroadcastChannel" in window) this.bc = new BroadcastChannel("fmTabGuard" + (FMStore.practice.on ? "-practice" : ""));
       } catch (e) {
         this.bc = null;
       }
@@ -5221,6 +5467,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     showPage(getHomeState() === "running" && savedPage && pageIndices[savedPage] !== void 0 ? savedPage : "input");
   });
   bootStep("refreshHomeScreen", () => refreshHomeScreen());
+  bootStep("Practice.ready", () => Practice.ready());
   if (window.__fmStorageMode && window.__fmStorageMode !== "local") setTimeout(() => showToast("目前的環境不允許存檔，這次輸入的資料關掉後不會保存。請用瀏覽器或主畫面的 App 打開。", "error"), 800);
   document.querySelectorAll(".confirmation-overlay, .edit-transaction-overlay, .owner-settlement-overlay, .archived-details-overlay, .selection-overlay, .keyboard-overlay, #imageDisplayOverlay").forEach((overlay) => {
     overlay.addEventListener("click", function(event) {
@@ -5285,6 +5532,10 @@ const RPT_ITEM_COLS = [
 ];
 function openFishMarketIndexedDB() {
   return new Promise((resolve, reject) => {
+    if (FMStore.practice.isDead()) {
+      reject(new Error("練習已經結束"));
+      return;
+    }
     if (!window.indexedDB) {
       reject(new Error("此瀏覽器不支援 IndexedDB"));
       return;
@@ -5753,6 +6004,7 @@ async function showAutoSnapshots() {
   }));
 }
 function remindBackupIfNeeded() {
+  if (FMStore.practice.on) return;
   const last = Number(FMStore.get("fishMarketLastExportAt")) || 0;
   if (Date.now() - last < 3 * 24 * 3600 * 1e3) return;
   setTimeout(() => {
@@ -6138,6 +6390,7 @@ function persistCoreDataNow(opts) {
   if (failed.length) {
     console.error("localStorage 寫入失敗（多半是空間不足）:", failed);
   }
+  Practice.touch();
   try {
     SaveSlots.write(slotItems, savedAt, _archKey in changedForIdb);
   } catch (e) {
@@ -6925,7 +7178,8 @@ async function copyTextToClipboard(text) {
   return false;
 }
 async function downloadJsonFile(filename, dataObject) {
-  const text = JSON.stringify(dataObject);
+  const text = JSON.stringify(Practice.wrap(dataObject));
+  filename = Practice.fileName(filename);
   const result = await shareOrDownloadFile(filename, text, "application/json");
   if (result === "failed") {
     const copied = await copyTextToClipboard(text);
@@ -6997,7 +7251,7 @@ async function exportFullBackup() {
 }
 async function copyFullBackupAsText() {
   if (LateArchive.block()) return;
-  const copied = await copyTextToClipboard(JSON.stringify(buildFullBackupObject()));
+  const copied = await copyTextToClipboard(JSON.stringify(Practice.wrap(buildFullBackupObject())));
   if (copied) {
     try {
       FMStore.set("fishMarketLastExportAt", String(Date.now()));
@@ -7208,6 +7462,8 @@ function fmDataVersion() {
 }
 function processImportedBackupObject(parsed, opts) {
   if (LateArchive.block()) return;
+  parsed = Practice.unwrap(parsed);
+  if (!parsed) return;
   if (parsed && !(opts && opts.versionOk) && (Number(parsed.dataVersion) || 1) > fmDataVersion()) {
     showGeneralConfirmation(
       "這份備份比 App 新",
@@ -7618,6 +7874,8 @@ function rosterImportFromInput(input) {
     } catch (e) {
       return showToast("這個檔案讀不懂（不是名單檔案）", "error");
     }
+    obj = Practice.unwrap(obj);
+    if (!obj) return;
     if (obj && obj.type === "fishMarketRoster") return Roster.preview(obj);
     if (obj && (obj.type === "fishMarketFullBackup" || obj.type === "fishMarketMonthBackup" || obj.type === "fishMarketShiftBackup")) return showToast("這是備份檔，請用上面「備份與還原」的「選擇檔案復原」", "info");
     showToast("這個檔案不是名單檔案", "error");
@@ -7847,7 +8105,7 @@ function renderHomeContent(state) {
                     <div class="home-date">${homeStateLabelDate()}</div>
                     ${main}
                 </div>
-                <button class="home-skip-btn" data-act="skipHomeScreen">跳過 ›</button>`;
+                ${Practice.homeBtn()}<button class="home-skip-btn" data-act="skipHomeScreen">跳過 ›</button>`;
 }
 function showHomeScreen() {
   let el = document.getElementById("homeScreen");
@@ -8691,6 +8949,7 @@ async function requestDataProtection() {
 function loadSystemSettingsPage() {
   document.getElementById("systemSettingsPageContent").innerHTML = `
                 <h1 class="pg-head" data-cap="設定">系統設定</h1>
+                <div class="pr-card" id="practiceCard"></div>
                 <div class="settings-section">
                     <h3>顯示設定</h3>
                     <div class="settings-option so-row">
@@ -8838,6 +9097,7 @@ function loadSystemSettingsPage() {
   } catch (e) {
     fmErrLog("loadSystemSettingsPage", e);
   }
+  Practice.card();
   try {
     refreshKbSettings();
   } catch (e) {
@@ -9094,6 +9354,296 @@ const SetGroups = {
     set("reset", "小心使用：清掉的資料拿不回來，重置前先備份");
   }
 };
+const Practice = {
+  AWAY: 3 * 3600 * 1e3,
+  busy: false,
+  get on() {
+    return FMStore.practice.on;
+  },
+  when(ms) {
+    const d = new Date(ms), p = (n) => String(n).padStart(2, "0"), day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+    const diff = Math.round((day(/* @__PURE__ */ new Date()) - day(d)) / 864e5);
+    return `${diff === 0 ? "今天" : diff === 1 ? "昨天" : `${d.getMonth() + 1} 月 ${d.getDate()} 日`} ${p(d.getHours())}:${p(d.getMinutes())} `;
+  },
+  countText(m) {
+    return m.n || m.s ? `，有 ${[m.n ? `${m.n} 筆交易` : "", m.s ? `${m.s} 班歸檔` : ""].filter(Boolean).join("、")}` : "，還沒有交易";
+  },
+  counts() {
+    const s = archivedDailyData.length;
+    return { s, n: allTransactions.length + archivedDailyData.reduce((a, e) => a + (e && e.allTransactions || []).length, 0) };
+  },
+  touch() {
+    if (!this.on || !window.__coreDataReady) return;
+    const c = this.counts();
+    FMStore.practice.touch(c.n, c.s);
+  },
+  /** 開檔最前面：該問的先問（遮住整個畫面） */
+  boot() {
+    const m = FMStore.practice.info(), P = FMStore.practice;
+    if (this.on) {
+      this.bar();
+      if (m && Date.now() - m.used > this.AWAY) this.ask();
+      let hid = 0;
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          hid = Date.now();
+          this.touch();
+        } else if (hid && Date.now() - hid > this.AWAY) this.ask(hid);
+      });
+      return;
+    }
+    const go = P.takeGo();
+    this._go = go;
+    if (m && !m.skip && !go && FMStore.get(FishMarketApp.config.STORAGE_KEYS.SHIFT_ACTIVE) !== "true") this.ask();
+  },
+  /** 開檔最後 */
+  ready() {
+    if (this.on) return;
+    P_sweep();
+    if (this._go) {
+      this._go = false;
+      this.start();
+    }
+    function P_sweep() {
+      if (!window.indexedDB) return;
+      FMStore.practice.sweep().forEach((id) => {
+        Practice.dropDb(id);
+      });
+    }
+  },
+  dropDb(id) {
+    return new Promise((res) => {
+      const t = setTimeout(() => res(false), 1500);
+      try {
+        const r = indexedDB.deleteDatabase(FMStore.practice.dbOf(id));
+        r.onsuccess = () => {
+          clearTimeout(t);
+          FMStore.practice.swept(id);
+          res(true);
+        };
+        r.onerror = () => {
+          clearTimeout(t);
+          res(false);
+        };
+      } catch (e) {
+        clearTimeout(t);
+        res(false);
+      }
+    });
+  },
+  bar() {
+    if (document.getElementById("practiceBar")) return;
+    const b = document.createElement("div");
+    b.id = "practiceBar";
+    b.className = "pr-bar";
+    b.setAttribute("role", "status");
+    b.innerHTML = "<b>練習中</b><span>不會動到正式的帳</span>";
+    document.body.appendChild(b);
+  },
+  /** 選擇畫面：繼續練習／回正式版 */
+  ask(usedAt) {
+    if (document.getElementById("practiceAsk")) return;
+    const m = FMStore.practice.info();
+    if (!m) return;
+    const long = Date.now() - (usedAt || m.used) > this.AWAY;
+    const go = `<button type="button" class="pr-pick is-go" data-pr="go"><b>繼續練習</b><small>接著上次的練習，紫色畫面</small></button>`;
+    const real = `<button type="button" class="pr-pick is-real" data-pr="real"><b>回正式版</b><small>真的要記帳按這個，藍色畫面</small></button>`;
+    const o = document.createElement("div");
+    o.id = "practiceAsk";
+    o.className = "pr-ask";
+    o.setAttribute("role", "dialog");
+    o.innerHTML = `<div class="pr-ask-box"><h2>上次的練習還沒結束</h2><p>練習是${this.when(m.at)}開始的${this.countText(m)}。</p>${long ? real + go : go + real}<p class="pr-ask-note">選「回正式版」，練習的資料會先留著，之後可以到「設定」繼續或結束。</p></div>`;
+    o.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-pr]");
+      if (!b || this.busy) return;
+      if (b.dataset.pr === "go") {
+        if (this.on) {
+          this.touch();
+          o.remove();
+        } else this.resume();
+      } else if (this.on) this.leave();
+      else {
+        FMStore.practice.leave();
+        o.remove();
+        this.card();
+      }
+    });
+    document.body.appendChild(o);
+  },
+  /** 等備援區把前面排隊的寫入做完（同一個資料庫照順序做，讀得到就是寫完了） */
+  async settle() {
+    try {
+      persistCoreDataNow();
+    } catch (e) {
+      fmErrLog("Practice.settle", e);
+    }
+    if (!window.indexedDB) return;
+    await Promise.race([idbGetMultiple(["__savedAt"]).catch(() => {
+    }), new Promise((r) => setTimeout(r, 5e3))]);
+  },
+  /** 可不可以進練習；不行就回傳原因 */
+  why() {
+    if (!FMStore.practice.can()) return "這個開法不能存檔，沒辦法練習。請用主畫面的 App 打開。";
+    if (window.__coreDataLoadFailed || !window.__coreDataReady) return "資料還沒讀好，請重新打開 App 再試。";
+    if (shiftActive || allTransactions.length) return "正式的班還沒收班，收班後才能練習。";
+    return "";
+  },
+  seed() {
+    const o = {}, put = (k, v) => {
+      if (v !== void 0 && v !== null) o[k] = JSON.stringify(v);
+    };
+    put("fishMarketFishItems", fishItems);
+    put("fishMarketGuestItems", guestItems);
+    put("fishMarketItemLastPrices", itemLastPrices);
+    put("fishMarketOwners", allOwners.map((x) => ({ ...x, todayTag: null })));
+    put("fishMarketFixedGoods", getFixedGoods());
+    put("fishMarketFishCats", getFishCats());
+    put(ShiftSettings.LATEST, ShiftSettings.latest());
+    put("fishMarketTransactions", []);
+    put("fishMarketArchivedDailyData", []);
+    FMStore.KEYS.prefs.forEach((k) => {
+      const v = FMStore.get(k);
+      if (v !== null && k !== "fishMarketPinnedFields") o[k] = v;
+    });
+    o.fishMarketSavedAt = String(Date.now());
+    return o;
+  },
+  async start() {
+    if (this.on || this.busy || LateArchive.block()) return;
+    const no = this.why();
+    if (no) {
+      showToast(no, "error");
+      return;
+    }
+    this.busy = true;
+    await this.settle();
+    if (shiftActive || allTransactions.length) {
+      this.busy = false;
+      showToast(this.why(), "error");
+      return;
+    }
+    if (!FMStore.practice.begin(this.seed())) {
+      this.busy = false;
+      showToast("手機空間不夠，沒辦法開始練習。正式的資料沒有動到。", "error");
+      this.card();
+      return;
+    }
+    location.reload();
+  },
+  askStart() {
+    const no = this.why();
+    if (no) {
+      showToast(no, "error");
+      return;
+    }
+    const m = FMStore.practice.info();
+    showGeneralConfirmation("開始練習", `會換成紫色畫面，名單和設定跟現在一樣，交易和歸檔是空的。<br><br>練習時怎麼按都不會動到正式的帳和名單。<br><br><b>真的要記帳時，請先回正式版。</b>${m ? "<br><br>上次沒結束的練習會清掉。" : ""}`, () => {
+      this.start();
+    }, () => {
+    });
+  },
+  async resume() {
+    if (this.on || this.busy || LateArchive.block()) return;
+    if (window.__coreDataReady) {
+      const no = this.why();
+      if (no) {
+        showToast(no, "error");
+        return;
+      }
+      this.busy = true;
+      await this.settle();
+    } else if (FMStore.get(FishMarketApp.config.STORAGE_KEYS.SHIFT_ACTIVE) === "true") return;
+    if (!FMStore.practice.resume()) {
+      this.busy = false;
+      showToast("這個開法不能練習，請用主畫面的 App 打開。", "error");
+      return;
+    }
+    location.reload();
+  },
+  async leave() {
+    if (!this.on || this.busy) return;
+    this.busy = true;
+    this.touch();
+    await this.settle();
+    FMStore.practice.leave();
+    location.reload();
+  },
+  askEnd(again) {
+    const c = this.on ? this.counts() : FMStore.practice.info();
+    if (!c) return;
+    const what = c.n || c.s ? `這次練習的 ${[c.n ? `${c.n} 筆交易` : "", c.s ? `${c.s} 班歸檔` : ""].filter(Boolean).join("、")}` : "這次練習的資料";
+    showGeneralConfirmation(again ? "重新練習" : "結束練習", `${what}會全部清掉，拿不回來。<br><br>練習時新增或改過的<b>貨主、魚種、客人、設定也不會留下</b>，正式版要用的話，回去再加一次。<br><br>${again ? "清掉後，照正式版現在的名單重新開始。" : "正式版的帳和名單都跟練習前一樣。"}`, () => {
+      this.end(again);
+    }, () => {
+    });
+  },
+  async end(again) {
+    if (this.busy) return;
+    this.busy = true;
+    const id = this.on ? FMStore.practice.id : (FMStore.practice.info() || {}).id, wasOn = this.on;
+    FMStore.practice.end(again && wasOn);
+    if (wasOn) try {
+      idbInstance && idbInstance.close();
+      idbInstance = null;
+    } catch (e) {
+    }
+    if (window.indexedDB) await this.dropDb(id);
+    if (wasOn) {
+      location.reload();
+      return;
+    }
+    this.busy = false;
+    this.card();
+    showToast("練習的資料已經清掉", "success");
+  },
+  /** 設定頁最上面那一塊 */
+  card() {
+    const el = document.getElementById("practiceCard");
+    if (!el) return;
+    const b = (act, cls, t, args) => `<button type="button" class="ui-btn ${cls}" data-act="Practice.${act}"${args ? ` data-args="${args}"` : ""}>${t}</button>`;
+    const m = FMStore.practice.info();
+    if (this.on) el.innerHTML = `<h3>🎓 練習中</h3><p>怎麼按都不會動到正式的帳和名單。結束後，練習的資料會全部清掉。</p><div class="pr-btns">${b("askEnd", "is-primary is-wide", "結束練習")}${b("askEnd", "is-neutral", "重新練習", "[true]")}${b("leave", "is-neutral", "先回正式版")}</div>`;
+    else if (m) el.innerHTML = `<h3>🎓 練習模式</h3><p>有一次練習還沒結束：${this.when(m.at)}開始的${this.countText(m)}。</p><div class="pr-btns">${b("resume", "is-primary is-wide", "繼續練習")}${b("askStart", "is-neutral", "重新練習")}${b("askEnd", "is-neutral", "結束練習")}</div>`;
+    else el.innerHTML = `<h3>🎓 練習模式</h3><p>功能跟正式版一樣，名單照現在的，怎麼按都不會動到正式的帳。收班後才能進去。</p><div class="pr-btns">${b("askStart", "is-primary is-wide", "開始練習")}</div>`;
+  },
+  homeBtn() {
+    return this.on ? '<button class="home-skip-btn is-left" data-act="Practice.askEnd">結束練習</button>' : "";
+  },
+  // ── 匯出、匯入、產圖
+  wrap(o) {
+    return this.on ? { type: "fishMarketPractice", note: "練習模式匯出的檔案，不是正式的帳", exportedAt: (/* @__PURE__ */ new Date()).toISOString(), content: o } : o;
+  },
+  fileName(n) {
+    return this.on ? `練習_${n}` : n;
+  },
+  unwrap(o) {
+    if (!o || o.type !== "fishMarketPractice") return o;
+    if (this.on) return o.content;
+    showGeneralConfirmation("這是練習的檔案", "這個檔案是練習模式匯出的，不是正式的帳，所以沒有匯入。<br><br>正式版的資料一個都沒動。", () => {
+    }, () => {
+    });
+    return null;
+  },
+  stamp(canvas) {
+    if (!this.on) return;
+    const c = canvas.getContext("2d"), w = canvas.width, h = canvas.height, fs = Math.max(56, Math.round(w / 7));
+    c.save();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.fillStyle = "rgba(109, 32, 197, 0.2)";
+    c.font = `900 ${fs}px sans-serif`;
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    for (let y = fs * 0.9, r = 0; y < h + fs; y += fs * 1.9, r++) for (let x = r % 2 ? w * 0.5 : 0; x <= w + 1; x += w * 0.5) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(-Math.PI / 9);
+      c.fillText("練習", 0, 0);
+      c.restore();
+    }
+    c.restore();
+  }
+};
+window.Practice = Practice;
 const FitText = {
   NUM: [
     "#transactionList .is-compact .total-amount-display",
@@ -15199,7 +15749,7 @@ const TxHistory = {
     };
     const box = document.getElementById("qeAsk");
     document.getElementById("qeAskTitle").textContent = `No.${t.serialNumber} 修改紀錄`;
-    document.getElementById("qeAskSub").textContent = rows.length ? `共 ${rows.length} 次（藍＝修正錯誤、綠＝客人入帳、橘＝貨主入帳）` : "";
+    document.getElementById("qeAskSub").textContent = rows.length ? `共 ${rows.length} 次（${Practice.on ? "紫" : "藍"}＝修正錯誤、綠＝客人入帳、橘＝貨主入帳）` : "";
     document.getElementById("qeAskModes").innerHTML = `<div class="qe-hist">${rows.length ? rows.map((x) => `<div class="hr k-${x.k}"><b>${x.name}</b><span>${E(x.text)}${x.note ? `（${E(x.note)}）` : ""}</span><small>${tm(x.ts)}</small></div>`).join("") : '<div class="empty">這筆沒有改過</div>'}</div>`;
     box.onclick = (e) => {
       if (e.target === box || e.target.id === "qeAskCancel") {
@@ -17777,7 +18327,7 @@ const AuditNew = {
 ${op2 ? `<div class="an-det">時間 <b>${hm(t.timestamp)}</b>　客人 <b>${x.g ? E(x.g) : "沒記客人"}</b> <button type="button" class="an-gq" data-an="gq" data-tid="${t.id}">${x.g ? "改客人" : "＋ 加到客人小單"}</button><br>${com}${nh ? `<br>改過 ${nh} 次：點有顏色的格子看紀錄` : ""}</div>` : ""}</div>`;
     }).join("");
     return `<div class="an-fl">${pills}</div><div class="an-fl">${opills}</div>
-<div class="an-leg"><span><i class="l-c"></i>客人入帳</span><span><i class="l-o"></i>貨主入帳</span><span><i class="l-x"></i>單號藍底＝修正過</span><span>點一下看明細・點兩下改</span></div>
+<div class="an-leg"><span><i class="l-c"></i>客人入帳</span><span><i class="l-o"></i>貨主入帳</span><span><i class="l-x"></i>單號${Practice.on ? "紫" : "藍"}底＝修正過</span><span>點一下看明細・點兩下改</span></div>
 <div class="an-rh"><span>單號</span><span>品項／貨主</span><span>重量／單價</span><span>客人</span><span>貨主</span></div>${rows || '<div class="an-empty">沒有符合的交易</div>'}`;
   },
   tabs() {
@@ -21194,7 +21744,7 @@ function downloadReportImage() {
       const _n = /* @__PURE__ */ new Date(), _p = (v) => String(v).padStart(2, "0");
       const timestamp = `${_n.getFullYear()}-${_p(_n.getMonth() + 1)}-${_p(_n.getDate())}-${_p(_n.getHours())}-${_p(_n.getMinutes())}-${_p(_n.getSeconds())}`;
       const cleanTitle = title.replace(/[^\w\u4e00-\u9fa5\s-]/g, "").trim();
-      a.download = `${cleanTitle}_${timestamp}.jpg`;
+      a.download = Practice.fileName(`${cleanTitle}_${timestamp}.jpg`);
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -21856,6 +22406,7 @@ async function captureElementAsImage(element, title) {
       canvasWidth: canvas.width,
       canvasHeight: canvas.height
     });
+    Practice.stamp(canvas);
     element.style.opacity = "0";
     element.style.zIndex = "var(--z-under)";
     downloadControls.forEach((control, index) => {
@@ -21943,7 +22494,7 @@ function showImagePreview(imageUrl, title) {
   const pad = (n) => n.toString().padStart(2, "0");
   const dateStr = now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate());
   const cleanTitle = (title || "報表").replace(/\s+/g, "").replace(/[<>:"/\\|?*]/g, "-");
-  const filename = `${dateStr}${cleanTitle}.jpg`;
+  const filename = Practice.fileName(`${dateStr}${cleanTitle}.jpg`);
   capturedImage.oncontextmenu = function(e) {
     e.preventDefault();
     const a = document.createElement("a");
