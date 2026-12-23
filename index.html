@@ -2625,8 +2625,10 @@ body.dark-mode #systemSettingsPageContent .reset-archived-btn { background: tran
 #nkb.kh-56 .nkb-pad { grid-template-rows: repeat(4, 56px); }
 #nkb.kh-72 .nkb-pad { grid-template-rows: repeat(4, 72px); }
 #nkb .nkb-k { border: 0; border-radius: 12px; background: var(--ui-surface); color: var(--ui-text); font-size: 28px; font-weight: 600; box-shadow: 0 2px 0 var(--ui-border);
-  -webkit-user-select: none; user-select: none; touch-action: manipulation; transition: transform 0.06s, background 0.06s, box-shadow 0.06s; }
-#nkb .nkb-k.dn { background: var(--ui-primary-tint); transform: translateY(2px) scale(0.97); box-shadow: none; }
+  -webkit-user-select: none; user-select: none; touch-action: none; transition: transform 0.16s, background 0.16s, box-shadow 0.16s, filter 0.16s; }
+#nkb.is-scroll .nkb-k { touch-action: manipulation; }
+#nkb .nkb-k.dn { background: var(--ui-primary-tint); transform: translateY(2px) scale(0.96); box-shadow: none; transition: none; }
+#nkb .nkb-k.is-done.dn, #nkb .nkb-k.is-reset.dn, #nkb .nkb-k.is-half.dn, #nkb .nkb-k.is-li.is-cur.dn { filter: brightness(0.88); }
 #nkb .nkb-k.is-sm { font-size: 20px; }
 #nkb .nkb-k.is-reset { background: var(--ui-warn-tint); color: var(--ui-warn-text); font-size: 20px; }
 #nkb .nkb-k.is-done { grid-column: 4; grid-row: 2 / 5; background: var(--ui-primary); color: var(--ui-on-fill); font-size: 24px; }
@@ -9529,14 +9531,19 @@ const NKB = {
     const r = this.$("nkb");
     if (!r || r.dataset.bound) return;
     r.dataset.bound = "1";
-    r.addEventListener("pointerdown", (e) => {
-      const b = e.target.closest(".nkb-k");
-      if (b) b.classList.add("dn");
+    r.addEventListener("pointerdown", (e) => this.press(e));
+    ["pointerup", "pointercancel"].forEach((t) => document.addEventListener(t, (e) => this.lift(e)));
+    document.addEventListener("visibilitychange", () => {
+      this.held.clear();
+      if (this.late) {
+        clearTimeout(this.late.timer);
+        this.late = null;
+      }
+      r.querySelectorAll(".nkb-k.dn").forEach((b) => b.classList.remove("dn"));
     });
-    const up = () => r.querySelectorAll(".nkb-k.dn").forEach((b) => b.classList.remove("dn"));
-    ["pointerup", "pointercancel", "pointerleave"].forEach((t) => r.addEventListener(t, up));
     r.addEventListener("click", (e) => {
       if (e.target === r) {
+        if (e.detail && !this.bgDown) return;
         this.close();
         if (window.__qe) QuickEdit.cancel();
         return;
@@ -9544,6 +9551,7 @@ const NKB = {
       const b = e.target.closest("[data-nk],[data-nl],#nkbMode,[data-nj],[data-nq]");
       if (!b || !this.s) return;
       e.stopPropagation();
+      if (b.classList.contains("nkb-k")) return this.tapped(b, e);
       try {
         navigator.vibrate && navigator.vibrate(10);
       } catch (x) {
@@ -9560,9 +9568,99 @@ const NKB = {
         return this.disp();
       }
       if (b.id === "nkbMode") return this.mode();
-      if (b.dataset.nl !== void 0) return this.liang(+b.dataset.nl);
-      this.key(b.dataset.nk);
     });
+  },
+  // v291 按鍵手感：瀏覽器在兩指重疊、手指滑一下時不會送 click，數字就漏掉。所以數字、兩數、⌫ 手指碰到就算；
+  // 會換畫面或清掉的鍵（完成、歸零、設定「直接下一步」時的兩數）放開才算，滑開就不算。
+  // 鍵盤高過螢幕、要捲動時，每個鍵都放開才算（不然捲一下就打進數字）。沒有手指的 click（輔助工具、測試）照舊。
+  held: /* @__PURE__ */ new Map(),
+  // 按著的手指：pointerId → { b 按鍵, d 按鍵內容, s 按下時的欄位, t 時間, slow 放開才算, fired 已經算過 }
+  eat: /* @__PURE__ */ new Set(),
+  // 這些鍵已經算過，接著來的 click 不要再算一次
+  late: null,
+  // 放開了、在等 click 的鍵（等 90 毫秒，沒來就自己算）
+  bgDown: false,
+  isNext(d) {
+    return d.nk === "done" || d.nl !== void 0 && kbPrefs().lgo === "go";
+  },
+  act(d) {
+    try {
+      navigator.vibrate && navigator.vibrate(10);
+    } catch (x) {
+    }
+    if (d.nl !== void 0) return this.liang(+d.nl);
+    this.key(d.nk);
+  },
+  press(e) {
+    if (e.pointerType === "mouse" && e.button) return;
+    this.bgDown = e.target === this.$("nkb");
+    const from = this.settle();
+    const b = e.target.closest(".nkb-k");
+    if (!b || !this.s) return;
+    const d = { ...b.dataset }, slow = d.nk === "reset" || this.isNext(d) || this.$("nkb").classList.contains("is-scroll");
+    const h = { b, d, s: this.s, t: performance.now(), slow, fired: false };
+    b.classList.add("dn");
+    this.held.set(e.pointerId, h);
+    if (slow) this.eat.delete(b);
+    else this.eat.add(b);
+    const go = () => {
+      if (from && from === this.s) {
+        h.s = null;
+        return;
+      }
+      h.s = this.s;
+      if (!slow && h.s) this.act(d);
+    };
+    if (from) setTimeout(go, 0);
+    else go();
+  },
+  lift(e) {
+    const h = this.held.get(e.pointerId);
+    if (!h) return;
+    this.held.delete(e.pointerId);
+    const off = () => {
+      if (![...this.held.values()].some((x) => x.b === h.b)) h.b.classList.remove("dn");
+    };
+    const left = 80 - (performance.now() - h.t);
+    if (left > 0) setTimeout(off, left);
+    else off();
+    if (!h.slow || h.fired || e.type === "pointercancel") return;
+    const q = h.b.getBoundingClientRect(), M = 12;
+    if (e.clientX < q.left - M || e.clientX > q.right + M || e.clientY < q.top - M || e.clientY > q.bottom + M) return;
+    this.late = { h, timer: setTimeout(() => this.settle(), 90) };
+  },
+  fire(h) {
+    h.fired = true;
+    this.eat.add(h.b);
+    if (h.s && h.s === this.s && this.$("nkb").classList.contains("visible")) this.act(h.d);
+  },
+  settle() {
+    const list = [];
+    if (this.late) {
+      clearTimeout(this.late.timer);
+      list.push(this.late.h);
+      this.late = null;
+    }
+    this.held.forEach((h) => {
+      if (h.slow && !h.fired && !this.$("nkb").classList.contains("is-scroll")) list.push(h);
+    });
+    let from = null;
+    list.forEach((h) => {
+      if (this.isNext(h.d) && h.s) from = h.s;
+      this.fire(h);
+    });
+    return from;
+  },
+  tapped(b, e) {
+    if (e.detail && this.eat.delete(b)) return;
+    if (this.late && this.late.h.b === b) {
+      clearTimeout(this.late.timer);
+      const h = this.late.h;
+      this.late = null;
+      h.fired = true;
+      if (h.s !== this.s) return;
+    }
+    this.act(b.dataset);
   },
   open(el) {
     let f = fieldOf(el);
@@ -9741,6 +9839,8 @@ const NKB = {
     if (oth) html += `<span class="nkb-box nkb-oth ${oth.cls}"><small>${oth.label}</small><b>${oth.v}</b></span>`;
     this.$("nkbDisp").innerHTML = html;
     s.anim = false;
+    const sh = this.$("nkbSheet");
+    this.$("nkb").classList.toggle("is-scroll", sh.scrollHeight > sh.clientHeight + 1);
     this.$("nkbLr").querySelectorAll("[data-nl]").forEach((b) => b.classList.toggle("is-cur", s.lsel != null && +b.dataset.nl === s.lsel));
     const note = this.$("nkbNote");
     const dk = this.$("nkbPad").querySelector('[data-nk="done"]');
