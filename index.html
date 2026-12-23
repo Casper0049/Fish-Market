@@ -6330,7 +6330,7 @@ function warnCoreLoadFailedOnce() {
           fmErrLog("persistCoreDataNow", e);
         }
       }, () => {
-      });
+      }, "no");
     } catch (e) {
       fmErrLog("persistCoreDataNow", e);
     }
@@ -6348,7 +6348,7 @@ function warnSaveLost() {
         return;
       }
       showGeneralConfirmation("⚠️ 資料存不進去", "手機的儲存空間滿了，主存檔和備援區<b>都寫不進去</b>。<br><br>剛剛輸入的資料只在畫面上，<b>關掉 App 就會不見</b>。<br><br>請馬上到「設定」→「匯出備份」存一份，再清出手機空間。<br><br>要現在匯出嗎？", () => exportFullBackup(), () => {
-      });
+      }, "alarm");
     } catch (e) {
       fmErrLog("warnSaveLost", e);
     }
@@ -6364,7 +6364,7 @@ function warnStorageFullOnce() {
         return;
       }
       showGeneralConfirmation("⚠️ 儲存空間快滿了", "手機瀏覽器的儲存空間快滿了，這筆資料已改存到備援區，不會不見。<br><br>請盡快到「設定」→「匯出備份」，把資料存一份到手機檔案或 LINE。<br><br>要現在匯出嗎？", () => exportFullBackup(), () => {
-      });
+      }, "no");
     } catch (e) {
       fmErrLog("persistCoreDataNow", e);
     }
@@ -7441,7 +7441,7 @@ function showBackupProblems(list, what) {
   const L = list.slice(0, 5).map((x) => "• " + escapeRevenueHtml(x)).join("<br>") + (list.length > 5 ? `<br>…等 ${list.length} 個問題` : "");
   showGeneralConfirmation("這份備份格式不對", `${what}沒有匯入，手機上的資料一個都沒動。<br><br>${L}<br><br>請確認是本系統匯出的完整檔案（沒有被改過、沒有只複製一半）。`, () => {
   }, () => {
-  });
+  }, "no");
 }
 function applyFullBackupData(d) {
   const _bad = fullBackupProblems(d);
@@ -7522,7 +7522,8 @@ function processImportedBackupObject(parsed, opts) {
       "這份備份是用比較新的版本做的，這支 App 可能看不懂裡面的新資料，金額有可能算錯。<br><br>建議先把 App 更新到最新版再匯入。確定還是要匯入嗎？",
       () => processImportedBackupObject(parsed, { ...opts || {}, versionOk: true }),
       () => {
-      }
+      },
+      "no"
     );
     return;
   }
@@ -7561,9 +7562,12 @@ function processImportedBackupObject(parsed, opts) {
       () => snapshotBeforeRisk("復原備份前", () => {
         if (applyFullBackupData(parsed.data) === false) return;
         showToast("完整備份已復原！", "success");
+        Feel.play("stamp");
         runImportHealthCheck("完整備份");
       }),
-      () => showToast("已取消復原。", "info")
+      () => showToast("已取消復原。", "info"),
+      "warn"
+      // v298：會蓋掉現在的資料
     );
     return;
   }
@@ -7578,9 +7582,12 @@ function processImportedBackupObject(parsed, opts) {
       () => {
         applyShiftBackup(entry, existingIndex);
         showToast(`班次「${key}」已復原至歷史紀錄！`, "success");
+        Feel.play("stamp");
         runImportHealthCheck(`班次「${key}」`);
       },
-      () => showToast("已取消復原。", "info")
+      () => showToast("已取消復原。", "info"),
+      existingIndex > -1 ? "warn" : ""
+      // v298
     );
     return;
   }
@@ -7618,7 +7625,10 @@ function importBackupFromFileInput(input) {
 function importBackupFromPasteBox() {
   const t = (document.getElementById("backupPasteTextarea") || {}).value || "";
   if (t.trim()) importBackupFromText(t.trim());
-  else showToast("請先貼上備份文字", "info");
+  else {
+    showToast("請先貼上備份文字", "info");
+    Feel.no();
+  }
 }
 const Roster = {
   cnt() {
@@ -8103,7 +8113,8 @@ function startNewShift(onStarted) {
       () => {
         window.__prepNext = false;
         showToast("已取消開始新班次。", "info");
-      }
+      },
+      "big"
     );
     return;
   }
@@ -8216,7 +8227,8 @@ function endShiftFromHome() {
       if (had) _remindAfterArchive();
     },
     // v98：首頁收班也提醒備份
-    () => showToast("已取消操作。", "info")
+    () => showToast("已取消操作。", "info"),
+    "big"
   );
 }
 function skipHomeScreen() {
@@ -8236,7 +8248,7 @@ function confirmEndOfDay() {
     const had = allTransactions.length > 0;
     finalizeDayAndArchive();
     if (had) _remindAfterArchive();
-  }, () => showToast("已取消操作。", "info"));
+  }, () => showToast("已取消操作。", "info"), "big");
 }
 function uniqueShiftRangeKey(shiftStart, shiftEnd) {
   let key = buildShiftRangeKey(shiftStart, shiftEnd);
@@ -8365,6 +8377,7 @@ function finalizeDayAndArchive() {
   SaveSlots.moved = true;
   resetTodayAfterArchive();
   saveAllData();
+  Feel.fx("saved");
   try {
     exportShiftToFile(archivedDataEntry);
   } catch (exportError) {
@@ -9330,6 +9343,7 @@ const AcctSet = {
           const r = ShiftSettings.change(d);
           this.load();
           showToast(`帳務設定已套用：${this.desc(r.settings)}${r.changed ? `（重算 ${r.changed} 筆）` : ""}`, "success");
+          Feel.play("stamp");
         } catch (e) {
           fmErrLog("AcctSet.save", e);
           showToast("套用失敗，設定沒有改變", "error");
@@ -9685,7 +9699,7 @@ const Practice = {
     showGeneralConfirmation(again ? "重新練習" : "結束練習", `${what}會全部清掉，拿不回來。<br><br>練習時新增或改過的<b>貨主、魚種、客人、設定也不會留下</b>，正式版要用的話，回去再加一次。<br><br>${again ? "清掉後，照正式版現在的名單重新開始。" : "正式版的帳和名單都跟練習前一樣。"}`, () => {
       this.end(again);
     }, () => {
-    });
+    }, "warn");
   },
   async end(again) {
     if (this.busy) return;
@@ -9735,7 +9749,7 @@ const Practice = {
     if (this.on) return o.content;
     showGeneralConfirmation("這是練習的檔案", "這個檔案是練習模式匯出的，不是正式的帳，所以沒有匯入。<br><br>正式版的資料一個都沒動。", () => {
     }, () => {
-    });
+    }, "no");
     return null;
   },
   stamp(canvas) {
@@ -10106,7 +10120,11 @@ document.addEventListener("click", (e) => {
   if (t.closest("#monthNew")) {
     if (!/本月|抽成|價差|固定貨/.test(lab) || /今年/.test(lab)) return;
     const ym = MonthNew.ym(), mt = getMonthTotals(ym[0], ym[1]);
-    if (mt.fromSummary) return showToast("這個月的明細已清除，只剩總數", "info");
+    if (mt.fromSummary) {
+      showToast("這個月的明細已清除，只剩總數", "info");
+      Feel.no();
+      return;
+    }
     return openRevenueDetail(k, `month:${ym[0]}-${ym[1]}`);
   }
   const ctx = AuditNew.st.tab === "today" ? "today" : AuditNew.st.day ? "archive:" + AuditNew.st.day : null;
@@ -10303,8 +10321,21 @@ const FEEL_SND = /* @__PURE__ */ (() => {
     no(c, o, t) {
       tone(c, o, t, "triangle", 620, 620, 0.45, 0.07);
       tone(c, o, t + 0.1, "triangle", 415, 415, 0.45, 0.1);
-    }
+    },
     // 嘟嘟：被擋下來
+    warn(c, o, t) {
+      tone(c, o, t, "triangle", 330, 330, 0.6, 0.16, 8e-3);
+      tone(c, o, t + 0.2, "triangle", 262, 262, 0.6, 0.28, 8e-3);
+    },
+    // 警示：要按下去之前先注意（v298）
+    alarm(c, o, t) {
+      [0, 0.17, 0.34].forEach((d) => tone(c, o, t + d, "triangle", 620, 415, 0.6, 0.13));
+    },
+    // 資料存不進去：連三聲（v298）
+    ready(c, o, t) {
+      tone(c, o, t, "sine", 1320, 1320, 0.3, 0.16, 4e-3);
+    }
+    // 輕輕一聲：圖好了、長按的選單跳出來（v298）
   };
 })();
 const Feel = {
@@ -10318,16 +10349,23 @@ const Feel = {
   ],
   ac: null,
   out: null,
+  born: 0,
+  mark: null,
+  last: null,
   pinT: null,
+  noAt: -1e9,
   at: /* @__PURE__ */ new WeakMap(),
   pref(k) {
     const v = kbPrefs()[k], row = this.ROWS.find((r) => r[0] === k);
     return row[2].some((o) => o[0] === v) ? v : NKB_DEFAULTS[k];
   },
   // 存的值不認得就用預設
+  // iPhone 切到背景或鎖螢幕再回來，舊的聲音通道可能叫不醒，或說自己在放其實沒聲音（WebKit 263627、276687、291892）。
+  // 所以離開時就丟掉，回來後手指點第一下重開一個；那一下的聲音等通道開好馬上補放（v298）
   unlock() {
     if (this.pref("vol") === "0") return;
     try {
+      if (this.ac && this.dead()) this.drop();
       if (!this.ac) {
         const A = window.AudioContext || window.webkitAudioContext;
         if (!A) return;
@@ -10335,26 +10373,61 @@ const Feel = {
           if ("audioSession" in navigator) navigator.audioSession.type = "ambient";
         } catch (e) {
         }
-        this.ac = new A({ latencyHint: "interactive" });
-        this.out = this.ac.createGain();
-        this.out.connect(this.ac.destination);
+        const c2 = this.ac = new A({ latencyHint: "interactive" });
+        this.out = c2.createGain();
+        this.out.connect(c2.destination);
+        this.born = performance.now();
+        c2.onstatechange = () => this.flush(c2);
       }
-      if (this.ac.state !== "running") {
-        const p = this.ac.resume();
-        if (p && p.catch) p.catch(() => {
+      const c = this.ac;
+      if (c.state !== "running") {
+        const p = c.resume();
+        if (p && p.then) p.then(() => this.flush(c)).catch(() => {
         });
       }
     } catch (e) {
     }
   },
-  play(name, pitch = 1) {
-    const v = this.pref("vol");
-    if (v === "0" || !this.ac || this.ac.state !== "running") return;
+  dead() {
+    const c = this.ac, n = performance.now(), m = this.mark;
+    if (c.state !== "running") return n - this.born > 400;
+    if (m && m.c === c && n - m.n < 600) return false;
+    this.mark = { c, n, t: c.currentTime };
+    return !!m && m.c === c && (c.currentTime - m.t) * 1e3 < 50;
+  },
+  drop() {
+    const c = this.ac;
+    this.ac = this.out = this.mark = null;
+    if (!c) return;
     try {
-      this.out.gain.value = this.VOL[v];
-      FEEL_SND[name](this.ac, this.out, this.ac.currentTime, pitch);
+      c.onstatechange = null;
+      const p = c.close();
+      if (p && p.catch) p.catch(() => {
+      });
     } catch (e) {
     }
+  },
+  flush(c) {
+    const l = this.last;
+    if (!l || c !== this.ac || c.state !== "running" || l.c === c || performance.now() - l.n > 600) return;
+    this.emit(l);
+  },
+  emit(l) {
+    const v = this.pref("vol");
+    if (v === "0") return;
+    l.c = this.ac;
+    try {
+      this.out.gain.value = this.VOL[v];
+      FEEL_SND[l.name](this.ac, this.out, this.ac.currentTime, l.pitch);
+    } catch (e) {
+    }
+  },
+  play(name, pitch = 1) {
+    const on = !!this.ac && this.ac.state === "running";
+    if (!on && name.endsWith("Up")) return;
+    const l = { name, pitch, n: performance.now(), c: null };
+    if (!name.endsWith("Up")) this.last = l;
+    if (on) this.emit(l);
   },
   // 鍵盤：⌫ 同一種聲音低一點、兩數高一點
   key(d) {
@@ -10369,6 +10442,9 @@ const Feel = {
     this.play(s === "same" ? this.pref("snd") : s);
   },
   no() {
+    const n = performance.now();
+    if (n - this.noAt < 150) return;
+    this.noAt = n;
     this.play("no");
     if (this.pref("hap") !== "0") this.vib([30, 60, 30]);
   },
@@ -10377,6 +10453,10 @@ const Feel = {
     this.play(name === "key" ? this.pref("snd") : name);
     this.buzz(name !== "key");
   },
+  tap(on) {
+    this.play(this.pref("snd"), on ? 1 : 0.78);
+  },
+  // v298：連著點的格子（勾選交易、貨主在場），點上一聲、取消低一點；不震
   pin(on) {
     clearTimeout(this.pinT);
     this.pinT = setTimeout(() => this.fx(on ? "pinOn" : "pinOff"), 0);
@@ -10392,7 +10472,7 @@ const Feel = {
     const h = this.pref("hap");
     return h === "1" || h === "2" && !!big;
   },
-  // big＝完成、歸零、送出、釘選
+  // big＝完成、歸零、送出、釘選；v298：確認結算、建立小單、儲存、收班、紅色視窗的確定
   buzz(big) {
     if (this.wants(big)) this.vib(10);
   },
@@ -10423,7 +10503,7 @@ const Feel = {
     });
   },
   rows() {
-    return this.ROWS.filter((r) => r[0] !== "hap" || this.canBuzz()).map(([k, label, opts]) => `<div class="settings-option kb-col"><label>${label}</label><div class="kb-seg">${opts.map(([v, t]) => `<button type="button" data-act="setKbPref" data-args="${fmArgs(k, v)}" data-kbk="${k}" data-kbv="${v}">${t}</button>`).join("")}</div></div>`).join("") + '<p class="settings-hint">iPhone 開靜音時沒有按鍵音。「重要的鍵」是完成、歸零、送出和釘選。震動的強弱由手機決定，不能調。</p>';
+    return this.ROWS.filter((r) => r[0] !== "hap" || this.canBuzz()).map(([k, label, opts]) => `<div class="settings-option kb-col"><label>${label}</label><div class="kb-seg">${opts.map(([v, t]) => `<button type="button" data-act="setKbPref" data-args="${fmArgs(k, v)}" data-kbk="${k}" data-kbv="${v}">${t}</button>`).join("")}</div></div>`).join("") + '<p class="settings-hint">iPhone 開靜音時沒有聲音。「重要的鍵」是完成、歸零、送出、釘選，還有儲存、結算、收班這類確定的按鈕。震動的強弱由手機決定，不能調。</p>';
   },
   preview(k) {
     if (k === "hap") return this.buzz(true);
@@ -10449,12 +10529,9 @@ const Feel = {
 };
 ["touchend", "click"].forEach((t) => document.addEventListener(t, () => Feel.unlock(), { capture: true, passive: true }));
 document.addEventListener("visibilitychange", () => {
-  try {
-    if (Feel.ac) (document.hidden ? Feel.ac.suspend() : Feel.ac.resume()).catch(() => {
-    });
-  } catch (e) {
-  }
+  if (document.hidden) Feel.drop();
 });
+window.addEventListener("pagehide", () => Feel.drop());
 ["input", "change"].forEach((t) => document.addEventListener(t, (e) => {
   if (e.target.classList && e.target.classList.contains("fm-tick")) e.stopImmediatePropagation();
 }, true));
@@ -11852,6 +11929,7 @@ const SentCard = {
     const i = allTransactions.findIndex((t) => t.id === r.tx.id);
     if (i === -1) {
       showToast("這筆已經不在今日帳，不能復原", "warning");
+      Feel.no();
       return;
     }
     allTransactions.splice(i, 1);
@@ -11893,6 +11971,7 @@ const SentCard = {
     const nd = calculateAndDisplayTotal();
     if (nd) displayTransactionConfirmationDetails(nd);
     showToast(`No.${r.tx.serialNumber} 拿回來了，改好再送出`, "info");
+    Feel.play("stamp");
   }
 };
 document.addEventListener("click", (e) => {
@@ -13047,10 +13126,12 @@ function handleEditSelectionClick(event) {
     const adding = !!window.isArchiveAddMode && !window.editingTransactionId;
     if (isEditingFixed() && !adding) {
       showToast("固定貨的貨主、品項不能改；選錯了請按「品項選錯了？」刪掉重開", "info");
+      Feel.no();
       return;
     }
     if (inputId === "editOwner" && window.currentEditMode === "profit_adjustment") {
       showToast("入帳只能調整斤兩、單價；要更換貨主請用「修正錯誤」", "info");
+      Feel.no();
       return;
     }
     const onPicked = (name, picked) => {
@@ -13443,6 +13524,7 @@ function openEditTransactionModal(transactionId, archiveDate = null, editMode = 
     fmErrLog("EditNew", e);
   }
   editTransactionOverlay.classList.add("visible");
+  Feel.deck([editTransactionOverlay.querySelector('[data-act="saveEditedTransaction"]')]);
   setTimeout(() => {
     if (typeof enhanceEditTransactionVirtualKeyboard === "function") enhanceEditTransactionVirtualKeyboard();
   }, 100);
@@ -13602,6 +13684,7 @@ function openArchiveAddTransaction(date) {
     fmErrLog("EditNew", e);
   }
   editTransactionOverlay.classList.add("visible");
+  Feel.deck([editTransactionOverlay.querySelector('[data-act="saveEditedTransaction"]')]);
 }
 function saveArchiveSupplementTransaction(owner, item, jin, liang, unitPrice, lumpAmount = null, fixed = null) {
   const isLump = lumpAmount !== null;
@@ -13642,6 +13725,7 @@ function saveArchiveSupplementTransaction(owner, item, jin, liang, unitPrice, lu
   refreshRelatedUI(entry.date);
   hideEditTransactionOverlay();
   showToast(`已補登交易 No.${t.serialNumber}，總帳與統計已同步更新！`, "success");
+  Feel.fx("saved");
   try {
     GuestNew.afterSupplement(entry, t);
   } catch (e) {
@@ -13844,6 +13928,7 @@ function finishEditSave({ editMode, context, editingTransactionId: editingTransa
   updateAllStatistics();
   refreshRelatedUI(editingFromArchiveDate2);
   hideEditTransactionOverlay();
+  if (!window.__qe || /Owner|Item/.test(window.__qe.field)) Feel.fx("stamp");
 }
 function applyBasicCorrection(transaction, newData) {
   const base = correctionBase(newData);
@@ -14687,6 +14772,7 @@ const UndoEdit = {
     if (i === -1) {
       this.stack.pop();
       showToast(`No.${rec.tx.serialNumber || ""} 已經不在今日帳（刪掉或收班了），不能復原`, "warning");
+      Feel.no();
       if (this.stack.length) this.show();
       else this.clear();
       return;
@@ -14713,6 +14799,7 @@ const UndoEdit = {
     saveAllData({ scope: "today", type: "transaction_edit_undo", transactionId: rec.tx.id });
     refreshAfterTxChange(null);
     showToast(`已復原：${rec.label}`, "success");
+    Feel.play("stamp");
     if (this.stack.length) this.show();
     else this.clear();
   },
@@ -14756,6 +14843,7 @@ const QuickEdit = {
     if (cell === "owner" || cell === "item") {
       if (fixed) {
         showToast("固定貨的貨主、品項不能改；選錯了請按「編輯」→「品項選錯了？」", "info");
+        Feel.no();
         return;
       }
       field = this.FIELD[cell];
@@ -14940,6 +15028,7 @@ const QeSelTabs = {
     if (DblTap.hit("daily", key, c)) {
       if (btn && btn.disabled) {
         showToast("這筆現在不能改", "info");
+        Feel.no();
         return;
       }
       QuickEdit.start(tid, cell, li);
@@ -14998,6 +15087,7 @@ const UndoDelete = {
     const l = this.list();
     l.unshift(rec);
     this.saveList(l);
+    Feel.play("down");
     if (!(opts && opts.silent)) this.show(rec);
     return rec;
   },
@@ -15043,6 +15133,7 @@ const UndoDelete = {
     refreshAfterTxChange(today ? null : rec.scope);
     if (today && typeof syncAllDisplaysAfterSmallOrderChange === "function") syncAllDisplaysAfterSmallOrderChange();
     showToast(`已復原：${rec.label}`, "success");
+    Feel.play("stamp");
     return true;
   },
   /** 跳出倒數小組件 / shows the countdown bar */
@@ -15629,6 +15720,7 @@ function bindTransactionCheckboxEvents(items) {
           }
           if (checkbox && !checkbox.disabled) {
             checkbox.checked = !checkbox.checked;
+            Feel.tap(checkbox.checked);
             const isMobile = window.innerWidth <= 768;
             if (checkbox.checked) {
               listItem.classList.add("floating-selected");
@@ -15648,6 +15740,7 @@ function bindTransactionCheckboxEvents(items) {
       });
       checkbox.addEventListener("change", function() {
         if (isFloatingSelectionMode) {
+          Feel.tap(this.checked);
           const isMobile = window.innerWidth <= 768;
           if (this.checked) {
             listItem.classList.add("floating-selected");
@@ -16098,6 +16191,7 @@ function showGuestSelectionModal(selectedTransactionIds, selectedTransactions, t
                 </div>
             `;
   document.body.appendChild(guestSelectionOverlay);
+  Feel.deck([guestSelectionOverlay.querySelector(".confirm-guest-btn")]);
   window.currentPreviewTransactions = selectedTransactions;
   window.isMergeMode = false;
   setTimeout(() => {
@@ -16168,6 +16262,7 @@ function showMergeConfirmationModal(guestName, selectedTransactionIds, totalAmou
                 </div>
             `;
   document.body.appendChild(mergeConfirmOverlay);
+  Feel.deck(mergeConfirmOverlay.querySelectorAll(".merge-btn, .new-order-btn"));
   setTimeout(() => mergeConfirmOverlay.classList.add("visible"), 10);
 }
 function mergeToExistingOrder(guestName, transactionIdsStr, totalAmount) {
@@ -16191,6 +16286,7 @@ function mergeToExistingOrder(guestName, transactionIdsStr, totalAmount) {
     closeMergeRelatedModals();
     syncAllDisplaysAfterSmallOrderChange();
     showToast(`已合併到 ${guestName} 的現有小單，新增 ${totalAmount} 元！`, "success");
+    Feel.fx("stamp");
   }
 }
 function createNewGuestSmallOrder(guestName, transactionIdsParam, totalAmount) {
@@ -16220,6 +16316,7 @@ function createNewGuestSmallOrder(guestName, transactionIdsParam, totalAmount) {
   closeMergeRelatedModals();
   syncAllDisplaysAfterSmallOrderChange();
   showToast(`客人小單已建立！${guestName} - ${totalAmount} 元`, "success");
+  Feel.fx("saved");
 }
 function setTransactionMerge(on) {
   window.isMergeMode = !!on;
@@ -16432,7 +16529,8 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
     s.innerHTML = `<div><h3>${E(title)}</h3>${sub ? `<p>${E(sub)}</p>` : ""}${opts.map((o, i) => `<button class="gn-opt${o[2] ? " " + o[2] : ""}" data-gs="${i}"><span>${E(o[0])}</span><small>${E(o[1] || "")}</small></button>`).join("")}<button class="gn-cancel" data-gs="x">取消</button></div>`;
     s.hidden = false;
   },
-  save(X, snap, label, firstTx) {
+  save(X, snap, label, firstTx, snd = "stamp") {
+    Feel.play(snd);
     if (X.key) {
       try {
         recalculateArchivedDayTotals(X.e);
@@ -16558,7 +16656,11 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
     if (a === "img") return generateReportImage("guest_small_order", { orderId: o.id, mergeMode: !!this.st.mg[o.id] });
     if (a === "mgo") {
       const P = X.orders.filter((x) => this.st.picked.includes(x.id));
-      if (P.length < 2) return showToast("至少選兩張小單", "info");
+      if (P.length < 2) {
+        showToast("至少選兩張小單", "info");
+        Feel.no();
+        return;
+      }
       return this.mergeAsk(X, P, (nm) => {
         if (nm) return this.merge(X, P.map((x) => x.id), nm);
         const names = [...new Set(P.map((x) => x.guestName))];
@@ -16574,7 +16676,7 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
         const snap = X.key ? null : this.snap(), f = X.txs.find((t) => (o.transactionIds || []).includes(t.id));
         this.setOrders(X, X.orders.filter((x) => x !== o));
         if (!X.key && activePinnedGuestOrderId === o.id) activePinnedGuestOrderId = null;
-        this.save(X, snap, `已刪除小單 ${o.guestName}，交易還在`, f ? { before: JSON.parse(JSON.stringify(f)) } : null);
+        this.save(X, snap, `已刪除小單 ${o.guestName}，交易還在`, f ? { before: JSON.parse(JSON.stringify(f)) } : null, "down");
       })]
     ]);
     if (a === "rm") {
@@ -16597,12 +16699,24 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
     }
     const r = c.closest(".gn-row"), key = r.dataset.tid + "|" + c.dataset.cell, now = Date.now();
     if (DblTap.hit("guest", key, c)) {
-      if (r.dataset.many) return showToast("合併顯示的那一行不能直接改：切回「一筆一行」再改", "info");
+      if (r.dataset.many) {
+        showToast("合併顯示的那一行不能直接改：切回「一筆一行」再改", "info");
+        Feel.no();
+        return;
+      }
       const X = this.cur(), t = X.txs.find((x) => String(x.id) === r.dataset.tid);
       if (!t) return;
       const lump = AmountCalculator.isLump(t) && !AmountCalculator.isFixed(t), cell = c.dataset.cell;
-      if (cell === "amount" && !lump) return showToast("秤重的金額是算出來的：改重量或單價", "info");
-      if (lump && cell !== "amount" && cell !== "item") return showToast("免秤這筆只有金額可以改：點兩下金額", "info");
+      if (cell === "amount" && !lump) {
+        showToast("秤重的金額是算出來的：改重量或單價", "info");
+        Feel.no();
+        return;
+      }
+      if (lump && cell !== "amount" && cell !== "item") {
+        showToast("免秤這筆只有金額可以改：點兩下金額", "info");
+        Feel.no();
+        return;
+      }
       QuickEdit.start(t.id, cell, null, { arch: X.key || null, custFirst: true });
       return;
     }
@@ -17086,6 +17200,7 @@ function readCostInput(el) {
   if (raw !== "" && Number(raw) !== v) {
     el.value = String(v);
     showToast("冰箱費、冰錢只能打 0 以上的整數", "warning");
+    Feel.no();
   }
   return v;
 }
@@ -17115,6 +17230,7 @@ function showOwnerSettlementSelection() {
   });
   if (countByOwner.size === 0) {
     showToast("今日沒有任何貨主有交易紀錄可供開單。", "info");
+    Feel.no();
     return;
   }
   const owners = [...countByOwner.entries()].map(([name, count]) => {
@@ -17373,6 +17489,7 @@ function finalizeOwnerSettlement() {
   }
   saveAllData({ scope: "today" });
   showToast(`${ownerName} 的結算已完成！`, "success");
+  Feel.fx("saved");
   hideOwnerSettlementOverlay();
   if (currentPageIndex === pageIndices.owner_fish_manage) {
   }
@@ -17600,6 +17717,7 @@ ${f.L.length ? `<div class="sn-rh"><span>單號</span><span>品項</span><span>$
 <div class="sn-sheet" id="snOwnAsk" hidden><div><h3 id="snOwnT"></h3><p>改了貨主，這筆就會移到別的貨主的單，從這張單拿掉。</p><button class="sn-opt is-p" data-sn="oy"><span>選別的貨主</span><small>修正錯誤</small></button><button class="sn-cancel" data-sn="on">取消</button></div></div>`;
     const sc1 = b.querySelector(".sn-scroll");
     if (sc1) sc1.scrollTop = keep;
+    Feel.deck([document.getElementById("snGo")]);
     b.querySelector("details").addEventListener("toggle", (e) => {
       this.opened = e.target.open;
       if (this.opened) this.fit();
@@ -17740,9 +17858,17 @@ ${f.L.length ? `<div class="sn-rh"><span>單號</span><span>品項</span><span>$
       if (cell === "owner") return;
       if (cell === "amount") {
         if (lump) return this.qe(tid, "amount");
-        return showToast(fx ? "固定貨的金額是 數量 × 成本：改數量或成本" : "秤重的金額是算出來的：改重量或單價", "info");
+        {
+          showToast(fx ? "固定貨的金額是 數量 × 成本：改數量或成本" : "秤重的金額是算出來的：改重量或單價", "info");
+          Feel.no();
+          return;
+        }
       }
-      if (lump && (cell === "weight" || cell === "price")) return showToast("免秤這筆只有金額可以改：點兩下金額", "info");
+      if (lump && (cell === "weight" || cell === "price")) {
+        showToast("免秤這筆只有金額可以改：點兩下金額", "info");
+        Feel.no();
+        return;
+      }
       return this.qe(tid, cell);
     }
     if (cell === "amount" && c.classList.contains("is-own")) this.oneT = setTimeout(() => TxHistory.open(tid), 360);
@@ -18954,6 +19080,7 @@ async function exportMonthFile(y, m) {
   const kept = getMonthLedger().summaries[key];
   if (!entries.length) {
     showToast(`${y} 年 ${m} 月沒有班次明細可以匯出`, "info");
+    Feel.no();
     return;
   }
   if (kept && kept.cleared && entries.length < kept.shifts) {
@@ -19497,6 +19624,7 @@ const MgOwnerGrid = {
     if (!o) return;
     if (this.defMode) {
       toggleOwnerDefaultPresent(o.id, true);
+      Feel.tap(ownerDefaultPresent(o));
       return displayOwners();
     }
     if (!o.enabled) return this.menu(o);
@@ -19937,11 +20065,9 @@ const MgPress = {
         t = null;
         b.classList.remove("is-press");
         root.__mgpAt = Date.now();
-        try {
-          navigator.vibrate && navigator.vibrate(15);
-        } catch (_) {
-        }
         onLong(b);
+        if (document.querySelector(".mg-sheet-overlay")) Feel.play("ready");
+        if (Feel.pref("hap") !== "0") Feel.vib(15);
       }, 500);
     });
     root.addEventListener("pointermove", (e) => {
@@ -20083,7 +20209,11 @@ const MgAdd = {
       return o ? o.name : k;
     }, names = keys.map(nameOf);
     const used = allTransactions.some((t) => names.includes(tab === "owner" ? t.owner : tab === "fish" ? t.item : t.guest)) || tab === "guest" && currentDayGuestSmallOrders.some((o) => names.includes(o.guestName)) || tab === "owner" && getFixedGoods().items.some((it) => keys.includes(it.ownerId));
-    if (used) return showToast("已經用過了，不能復原；要拿掉請按住它再選刪除", "info");
+    if (used) {
+      showToast("已經用過了，不能復原；要拿掉請按住它再選刪除", "info");
+      Feel.no();
+      return;
+    }
     if (tab === "owner") {
       allOwners = allOwners.filter((o) => !keys.includes(o.id));
       Presence.syncTags();
@@ -21673,9 +21803,17 @@ const OwnerGrid = {
   },
   setPresent(o, on, ask) {
     if (!o) return;
-    if (!o.enabled) return showToast("這位貨主停用中，先到「看資料」重新啟用", "info");
+    if (!o.enabled) {
+      showToast("這位貨主停用中，先到「看資料」重新啟用", "info");
+      Feel.no();
+      return;
+    }
     const h = Presence.holder(o);
-    if (h) return showToast(`${o.id} 號今天是${h.name}的號碼牌，要改請點「${h.name}」`, "info");
+    if (h) {
+      showToast(`${o.id} 號今天是${h.name}的號碼牌，要改請點「${h.name}」`, "info");
+      Feel.no();
+      return;
+    }
     if (isFixedOwner(o) && on && !fixedGoodsOn()) {
       return showGeneralConfirmation("固定貨目前關著", `要打開固定貨，讓${safeHtml(o.name)}在場嗎？<br>有上架品項的固定貨貨主會一起在場，直到關掉。`, () => {
         toggleFixedGoodsSwitch();
@@ -21689,6 +21827,7 @@ const OwnerGrid = {
     if (!on && Presence.hasTx(o)) return toggleOwnerActiveForDay(o.id);
     o.isActiveForDay = on;
     delete o.tagAuto;
+    Feel.tap(on);
     if (!on && isNamedOwner(o)) o.todayTag = null;
     Presence.syncTags();
     saveAllData();
@@ -22545,6 +22684,7 @@ async function captureElementAsImage(element, title) {
     const imageUrl = canvas.toDataURL("image/jpeg", 0.9);
     showImagePreview(imageUrl, title);
     showToast("✅ 圖片生成成功！", "success");
+    Feel.play("ready");
   } catch (error) {
     console.error("圖片生成失敗:", error);
     showToast("圖片生成失敗，請稍後再試。", "error");
@@ -22842,15 +22982,16 @@ function showToast(message, type = "info") {
   toastMessage.classList.add("show");
   clearTimeout(toastTimeout);
   toastTimeout = setTimeout(() => toastMessage.classList.remove("show"), 3e3);
+  if (type === "error") Feel.no();
   Notice.flash(message, type);
 }
-function showGeneralConfirmation(title, message, onConfirm, onCancel) {
+function showGeneralConfirmation(title, message, onConfirm, onCancel, feel) {
+  const red = /警告|注意|重置|刪除|清除/.test(String(title));
   document.getElementById("generalConfirmTitle").textContent = title;
   try {
-    const _warn = /警告|注意|重置|刪除|清除/.test(String(title));
-    document.getElementById("generalConfirmBox").classList.toggle("is-danger", _warn);
-    document.getElementById("generalConfirmOK").classList.toggle("is-danger", _warn);
-    document.getElementById("generalConfirmOK").classList.toggle("is-primary", !_warn);
+    document.getElementById("generalConfirmBox").classList.toggle("is-danger", red);
+    document.getElementById("generalConfirmOK").classList.toggle("is-danger", red);
+    document.getElementById("generalConfirmOK").classList.toggle("is-primary", !red);
   } catch (e) {
     fmErrLog("showGeneralConfirmation", e);
   }
@@ -22861,7 +23002,11 @@ function showGeneralConfirmation(title, message, onConfirm, onCancel) {
   const newCancelBtn = cancelBtn.cloneNode(true);
   confirmBtn.parentNode.replaceChild(newConfirmBtn, confirmBtn);
   cancelBtn.parentNode.replaceChild(newCancelBtn, cancelBtn);
+  const f = feel || (red ? "warn" : ""), big = f === "warn" || f === "big";
+  newConfirmBtn.querySelectorAll(".fm-tick").forEach((x) => x.remove());
+  if (big) Feel.deck([newConfirmBtn]);
   newConfirmBtn.addEventListener("click", () => {
+    if (big) Feel.buzz(true);
     if (onConfirm) onConfirm();
     hideGeneralConfirmation();
   });
@@ -22870,6 +23015,8 @@ function showGeneralConfirmation(title, message, onConfirm, onCancel) {
     hideGeneralConfirmation();
   });
   generalConfirmationOverlay.classList.add("visible");
+  if (f === "no") Feel.no();
+  else if (f && f !== "big") Feel.play(f);
 }
 function hideGeneralConfirmation() {
   generalConfirmationOverlay.classList.remove("visible");
