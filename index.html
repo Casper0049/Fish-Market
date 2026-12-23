@@ -10352,6 +10352,7 @@ const Feel = {
   born: 0,
   mark: null,
   last: null,
+  hush: null,
   pinT: null,
   noAt: -1e9,
   at: /* @__PURE__ */ new WeakMap(),
@@ -10369,15 +10370,13 @@ const Feel = {
       if (!this.ac) {
         const A = window.AudioContext || window.webkitAudioContext;
         if (!A) return;
-        try {
-          if ("audioSession" in navigator) navigator.audioSession.type = "ambient";
-        } catch (e) {
-        }
+        this.wake();
         const c2 = this.ac = new A({ latencyHint: "interactive" });
         this.out = c2.createGain();
         this.out.connect(c2.destination);
         this.born = performance.now();
         c2.onstatechange = () => this.flush(c2);
+        setTimeout(() => this.kick(c2), 350);
       }
       const c = this.ac;
       if (c.state !== "running") {
@@ -10387,6 +10386,57 @@ const Feel = {
       }
     } catch (e) {
     }
+  },
+  wake() {
+    try {
+      if ("audioSession" in navigator) {
+        navigator.audioSession.type = "auto";
+        navigator.audioSession.type = "ambient";
+      }
+    } catch (e) {
+    }
+    if (!this.sw()) return;
+    try {
+      if (!this.hush) {
+        const n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = (o, s) => {
+          for (let i = 0; i < s.length; i++) b[o + i] = s.charCodeAt(i);
+        };
+        w(0, "RIFF");
+        v.setUint32(4, 36 + n, true);
+        w(8, "WAVEfmt ");
+        v.setUint32(16, 16, true);
+        v.setUint16(20, 1, true);
+        v.setUint16(22, 1, true);
+        v.setUint32(24, 8e3, true);
+        v.setUint32(28, 8e3, true);
+        v.setUint16(32, 1, true);
+        v.setUint16(34, 8, true);
+        w(36, "data");
+        v.setUint32(40, n, true);
+        b.fill(128, 44);
+        this.hush = URL.createObjectURL(new Blob([b], { type: "audio/wav" }));
+      }
+      const p = new Audio(this.hush).play();
+      if (p && p.catch) p.catch(() => {
+      });
+    } catch (e) {
+    }
+  },
+  kick(c) {
+    if (c !== this.ac || c.state !== "running") return;
+    const t = c.currentTime;
+    setTimeout(() => {
+      if (c !== this.ac || c.state !== "running" || c.currentTime > t) return;
+      try {
+        c.suspend().catch(() => {
+        });
+        setTimeout(() => {
+          if (c === this.ac) c.resume().catch(() => {
+          });
+        }, 250);
+      } catch (e) {
+      }
+    }, 150);
   },
   dead() {
     const c = this.ac, n = performance.now(), m = this.mark;
@@ -10832,6 +10882,15 @@ const NKB = {
   },
   late: null,
   // 放開了、在等 click 的鍵（等 90 毫秒，沒來就自己算）
+  going: null,
+  // v298a：已經要換到下一格、還沒開好的那一格；這時按的數字要等下一格開好，不能加進舊的（12 斤變 129 斤）
+  leave(el) {
+    const s = this.going = this.s;
+    setTimeout(() => {
+      if (this.going === s) this.going = null;
+      setInputFocus(el);
+    }, 0);
+  },
   bgDown: false,
   kid(d) {
     return d.nl !== void 0 ? "L" + d.nl : d.nk;
@@ -10848,7 +10907,7 @@ const NKB = {
   press(e) {
     if (e.pointerType === "mouse" && e.button) return;
     this.bgDown = e.target === this.$("nkb");
-    const from = this.settle();
+    const from = this.settle() || (this.going === this.s ? this.going : null);
     const b = e.target.closest(".nkb-k");
     if (!b || !this.s) return;
     const d = { ...b.dataset }, slow = d.nk === "reset" || this.isNext(d) || this.$("nkb").classList.contains("is-scroll");
@@ -11207,7 +11266,7 @@ const NKB = {
     if (f.kind === "jin") this.write();
     const ad = NKB_ADAPTERS[f.where] || NKB_ADAPTERS.settle;
     const nextId = ad.nextAfter(f, s);
-    if (nextId) return setTimeout(() => setInputFocus(this.$(nextId)), 0);
+    if (nextId) return this.leave(this.$(nextId));
     this.close();
     if (window.__qe) QuickEdit.commit();
   },
@@ -11235,7 +11294,7 @@ const NKB = {
       this.close();
       return setTimeout(() => el.click(), 0);
     }
-    setTimeout(() => setInputFocus(el), 0);
+    this.leave(el);
   },
   sum() {
     const s = this.s, d = nkbSummary(s);
