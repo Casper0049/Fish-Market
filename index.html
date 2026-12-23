@@ -2682,6 +2682,10 @@ body.dark-mode #systemSettingsPageContent .reset-archived-btn { background: tran
 #acctSection .acct-demo p { margin: var(--sp-2) 0 0; font-size: var(--fs-13, 13px); color: var(--ui-text-2); }
 #acctSection .acct-actions { display: flex; gap: var(--sp-2); }
 #acctSection .acct-actions button { flex: 1 1 0; margin: 0 !important; }
+.fm-tick-host { position: relative; }
+input.fm-tick.fm-tick.fm-tick { position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; min-height: 0; max-width: none; margin: 0; padding: 0; border: 0; opacity: 0; flex: none; -webkit-tap-highlight-color: transparent; }
+#nkb .nkb-k .fm-tick { touch-action: none; }
+#nkb.is-scroll .fm-tick { display: none; }
 @media (prefers-reduced-motion: reduce) { #nkb .nkb-sheet, #nkb .nkb-k, #nkb .nkb-val.is-new, #nkb .nkb-lr.is-flash .nkb-k { transition: none; animation: none; } }
 body:not(.nkb-side) #selectionOverlay { align-items: flex-end; }
 body:not(.nkb-side) #selectionOverlay .selection-container { top: auto; bottom: 0; left: 0; right: 0; width: 100%; max-width: none; height: auto; max-height: min(78vh, 640px);
@@ -8701,6 +8705,7 @@ function loadSystemSettingsPage() {
                         <div class="settings-option kb-col"><label>按鍵高度：</label><div class="kb-seg"><button type="button" data-act="setKbPref" data-args="[&quot;kh&quot;,&quot;56&quot;]" data-kbk="kh" data-kbv="56">小</button><button type="button" data-act="setKbPref" data-args="[&quot;kh&quot;,&quot;64&quot;]" data-kbk="kh" data-kbv="64">中</button><button type="button" data-act="setKbPref" data-args="[&quot;kh&quot;,&quot;72&quot;]" data-kbk="kh" data-kbv="72">大（手套）</button></div></div>
                         <div class="settings-option kb-col"><label>鍵盤與選單位置：</label><div class="kb-seg"><button type="button" data-act="setKbPref" data-args="[&quot;place&quot;,&quot;auto&quot;]" data-kbk="place" data-kbv="auto">自動</button><button type="button" data-act="setKbPref" data-args="[&quot;place&quot;,&quot;bottom&quot;]" data-kbk="place" data-kbv="bottom">下方</button><button type="button" data-act="setKbPref" data-args="[&quot;place&quot;,&quot;right&quot;]" data-kbk="place" data-kbv="right">右側</button></div><p class="settings-hint">自動：手機從下方出來，平板靠右邊（貨主、品項、客人選單也一樣）。</p></div>
                         <div class="settings-option kb-col"><label>點了兩數之後：</label><div class="kb-seg"><button type="button" data-act="setKbPref" data-args="[&quot;lgo&quot;,&quot;done&quot;]" data-kbk="lgo" data-kbv="done">再按完成</button><button type="button" data-act="setKbPref" data-args="[&quot;lgo&quot;,&quot;go&quot;]" data-kbk="lgo" data-kbv="go">直接下一步</button></div></div>
+                        ${Feel.rows()}
                     </div>
                 </div>
                 <div class="settings-section" id="installSection">
@@ -9058,7 +9063,7 @@ const SetGroups = {
       if (e) e.textContent = t;
     };
     const p = kbPrefs(), fz = { small: "小", medium: "中", large: "大" }[FMStore.get("fontSize") || "medium"] || "中";
-    const kb = `新鍵盤・${p.layout === "phone" ? "手機排列" : "計算機排列"}・按鍵${{ 56: "小", 64: "中", 72: "大" }[p.kh] || "中"}・位置${{ auto: "自動", bottom: "下方", right: "右側" }[p.place] || "自動"}`;
+    const kb = `新鍵盤・${p.layout === "phone" ? "手機排列" : "計算機排列"}・按鍵${{ 56: "小", 64: "中", 72: "大" }[p.kh] || "中"}・位置${{ auto: "自動", bottom: "下方", right: "右側" }[p.place] || "自動"}${{ 0: "・按鍵音關", 1: "・按鍵音小", 3: "・按鍵音大" }[Feel.pref("vol")] || ""}`;
     set("look", `${fz}字・${document.body.classList.contains("dark-mode") ? "夜間" : "白天"}・${kb}`);
     const last = Number(FMStore.get("fishMarketLastExportAt")) || 0, days = last ? Math.floor((Date.now() - last) / 864e5) : null;
     try {
@@ -9232,6 +9237,7 @@ var InputNew = {
     const r = c.querySelector(".realtime-total-display");
     if (r && !r.querySelector(".inn-f")) r.insertAdjacentHTML("afterbegin", '<span class="inn-f">總金額<small></small></span>');
     if (b && !c.querySelector(".inn-recent")) b.insertAdjacentHTML("afterend", '<div class="inn-recent" hidden><h4>剛剛記的</h4><div></div></div>');
+    Feel.deck([b, ...c.querySelectorAll(".pin-button")]);
   },
   paintSoon() {
     if (this.paintQ) return;
@@ -9297,9 +9303,10 @@ document.addEventListener("click", (e) => {
   const c = document.getElementById("inputPageContent");
   if (!c || !c.classList.contains("inn")) return;
   const g = e.target.closest && e.target.closest("#inputPageContent.inn > .form-group");
-  if (!g || e.target.closest("input,button")) return;
-  const i = [...g.querySelectorAll("input")].find((x) => x.offsetParent && !x.disabled);
-  if (i) i.click();
+  if (!g || e.target.closest("button")) return;
+  const i = e.target.closest("input") || [...g.querySelectorAll("input")].find((x) => x.offsetParent && !x.disabled && !x.classList.contains("fm-tick"));
+  if (i && !i.disabled && e.isTrusted) Feel.fx("key");
+  if (i && i !== e.target) i.click();
 });
 const AccNew = {
   st: { open: false, show: false },
@@ -9475,7 +9482,284 @@ function validateInputElement(inputElement) {
     return { isValid: false, error: "驗證過程中發生錯誤" };
   }
 }
-const NKB_DEFAULTS = { style: "new", layout: "calc", kh: "64", place: "auto", lgo: "done" };
+const FEEL_SND = /* @__PURE__ */ (() => {
+  let nb = null;
+  const noise = (c) => {
+    if (!nb || nb.sampleRate !== c.sampleRate) {
+      nb = c.createBuffer(1, c.sampleRate * 0.4, c.sampleRate);
+      const d = nb.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    return nb;
+  };
+  const env = (c, out, t, peak, len, atk = 1e-3) => {
+    const g = c.createGain();
+    g.gain.setValueAtTime(1e-4, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + atk);
+    g.gain.exponentialRampToValueAtTime(1e-4, t + len);
+    g.connect(out);
+    return g;
+  };
+  const hiss = (c, o, t, f0, f1, q, peak, len, atk) => {
+    const s = c.createBufferSource(), f = c.createBiquadFilter();
+    s.buffer = noise(c);
+    f.type = "bandpass";
+    f.Q.value = q;
+    f.frequency.setValueAtTime(f0, t);
+    f.frequency.exponentialRampToValueAtTime(f1, t + len);
+    s.connect(f).connect(env(c, o, t, peak, len, atk));
+    s.start(t, Math.random() * 0.1);
+    s.stop(t + len + 0.02);
+  };
+  const tone = (c, o, t, type, f0, f1, peak, len, atk) => {
+    const s = c.createOscillator();
+    s.type = type;
+    s.frequency.setValueAtTime(f0, t);
+    s.frequency.exponentialRampToValueAtTime(f1, t + len);
+    s.connect(env(c, o, t, peak, len, atk));
+    s.start(t);
+    s.stop(t + len + 0.02);
+  };
+  const vary = (p) => p * (0.94 + Math.random() * 0.12);
+  return {
+    brown(c, o, t, p) {
+      const r = vary(p);
+      hiss(c, o, t, 3200 * r, 2400 * r, 1.2, 1.2, 0.018);
+      tone(c, o, t, "triangle", 360 * r, 170 * r, 0.45, 0.035);
+    },
+    // 茶軸
+    brownUp(c, o, t) {
+      hiss(c, o, t, 4e3, 3400, 1.6, 0.4, 0.012);
+    },
+    blue(c, o, t, p) {
+      const r = vary(p);
+      hiss(c, o, t, 5200 * r, 4600 * r, 2.5, 1.7, 0.012);
+      hiss(c, o, t + 0.014, 3400 * r, 2600 * r, 1.4, 1, 0.018);
+      tone(c, o, t + 0.014, "triangle", 420 * r, 220 * r, 0.3, 0.03);
+    },
+    // 青軸
+    blueUp(c, o, t) {
+      hiss(c, o, t, 5600, 4800, 2.5, 1, 0.01);
+    },
+    red(c, o, t, p) {
+      const r = vary(p);
+      hiss(c, o, t, 1300 * r, 800 * r, 1.1, 1.2, 0.028);
+      tone(c, o, t, "triangle", 430 * r, 190 * r, 0.6, 0.055);
+    },
+    // 紅軸
+    redUp(c, o, t) {
+      hiss(c, o, t, 1900, 1500, 1.4, 0.35, 0.014);
+    },
+    stamp(c, o, t) {
+      hiss(c, o, t, 1500, 700, 0.9, 1.1, 0.052);
+      tone(c, o, t, "triangle", 400, 150, 0.7, 0.11);
+      hiss(c, o, t + 0.075, 2600, 2e3, 1.5, 0.4, 0.02);
+    },
+    // 蓋章
+    bell(c, o, t) {
+      [[2093, 0.32, 0.55], [4430, 0.16, 0.35], [6300, 0.08, 0.2]].forEach(([f, p, l]) => tone(c, o, t, "sine", f, f, p, l));
+      hiss(c, o, t, 6e3, 5e3, 2, 0.4, 0.01);
+    },
+    // 櫃台鈴
+    swoosh(c, o, t) {
+      hiss(c, o, t, 3800, 500, 1.1, 0.9, 0.2, 0.03);
+    },
+    // 唰
+    down(c, o, t) {
+      tone(c, o, t, "triangle", 520, 170, 0.75, 0.16);
+      hiss(c, o, t, 900, 500, 1, 0.3, 0.02);
+    },
+    // 咚
+    send(c, o, t) {
+      tone(c, o, t, "triangle", 700, 1050, 0.4, 0.07);
+      hiss(c, o, t, 2600, 3400, 1.4, 0.35, 0.03);
+    },
+    // 送出：輕輕往上，還有一步
+    saved(c, o, t) {
+      tone(c, o, t, "triangle", 1047, 1047, 0.4, 0.1);
+      tone(c, o, t + 0.075, "triangle", 1568, 1568, 0.45, 0.2);
+    },
+    // 登登：真的記進明細
+    pinOn(c, o, t) {
+      hiss(c, o, t, 3600, 2800, 1.6, 0.9, 0.012);
+      tone(c, o, t + 0.03, "triangle", 1320, 1320, 0.35, 0.06);
+    },
+    pinOff(c, o, t) {
+      tone(c, o, t, "triangle", 760, 480, 0.4, 0.07);
+    },
+    no(c, o, t) {
+      tone(c, o, t, "triangle", 620, 620, 0.45, 0.07);
+      tone(c, o, t + 0.1, "triangle", 415, 415, 0.45, 0.1);
+    }
+    // 嘟嘟：被擋下來
+  };
+})();
+const Feel = {
+  VOL: { 1: 0.15, 2: 0.4, 3: 0.8 },
+  ROWS: [
+    ["vol", "按鍵音：", [["0", "關"], ["1", "小"], ["2", "中"], ["3", "大"]]],
+    ["snd", "一般鍵的聲音：", [["brown", "茶軸"], ["blue", "青軸"], ["red", "紅軸"]]],
+    ["sdone", "「完成」的聲音：", [["stamp", "蓋章"], ["bell", "櫃台鈴"], ["same", "同一般鍵"]]],
+    ["sreset", "「歸零」的聲音：", [["swoosh", "唰"], ["down", "咚"], ["same", "同一般鍵"]]],
+    ["hap", "震動：", [["1", "每個鍵"], ["2", "重要的鍵"], ["0", "關"]]]
+  ],
+  ac: null,
+  out: null,
+  pinT: null,
+  at: /* @__PURE__ */ new WeakMap(),
+  pref(k) {
+    const v = kbPrefs()[k], row = this.ROWS.find((r) => r[0] === k);
+    return row[2].some((o) => o[0] === v) ? v : NKB_DEFAULTS[k];
+  },
+  // 存的值不認得就用預設
+  unlock() {
+    if (this.pref("vol") === "0") return;
+    try {
+      if (!this.ac) {
+        const A = window.AudioContext || window.webkitAudioContext;
+        if (!A) return;
+        try {
+          if ("audioSession" in navigator) navigator.audioSession.type = "ambient";
+        } catch (e) {
+        }
+        this.ac = new A({ latencyHint: "interactive" });
+        this.out = this.ac.createGain();
+        this.out.connect(this.ac.destination);
+      }
+      if (this.ac.state !== "running") {
+        const p = this.ac.resume();
+        if (p && p.catch) p.catch(() => {
+        });
+      }
+    } catch (e) {
+    }
+  },
+  play(name, pitch = 1) {
+    const v = this.pref("vol");
+    if (v === "0" || !this.ac || this.ac.state !== "running") return;
+    try {
+      this.out.gain.value = this.VOL[v];
+      FEEL_SND[name](this.ac, this.out, this.ac.currentTime, pitch);
+    } catch (e) {
+    }
+  },
+  // 鍵盤：⌫ 同一種聲音低一點、兩數高一點
+  key(d) {
+    if (d.nk === "reset" && this.pref("sreset") !== "same") this.play(this.pref("sreset"));
+    else this.play(this.pref("snd"), d.nk === "back" ? 0.78 : d.nl !== void 0 ? 1.15 : 1);
+  },
+  up() {
+    this.play(this.pref("snd") + "Up");
+  },
+  done() {
+    const s = this.pref("sdone");
+    this.play(s === "same" ? this.pref("snd") : s);
+  },
+  no() {
+    this.play("no");
+    if (this.pref("hap") !== "0") this.vib([30, 60, 30]);
+  },
+  // 其他按鈕：聲音加震動
+  fx(name) {
+    this.play(name === "key" ? this.pref("snd") : name);
+    this.buzz(name !== "key");
+  },
+  pin(on) {
+    clearTimeout(this.pinT);
+    this.pinT = setTimeout(() => this.fx(on ? "pinOn" : "pinOff"), 0);
+  },
+  // 改釘＝先拔再釘，只響最後那一聲
+  vib(p) {
+    try {
+      navigator.vibrate && navigator.vibrate(p);
+    } catch (e) {
+    }
+  },
+  wants(big) {
+    const h = this.pref("hap");
+    return h === "1" || h === "2" && !!big;
+  },
+  // big＝完成、歸零、送出、釘選
+  buzz(big) {
+    if (this.wants(big)) this.vib(10);
+  },
+  sw() {
+    return "switch" in HTMLInputElement.prototype;
+  },
+  canBuzz() {
+    return this.sw() || typeof navigator.vibrate === "function";
+  },
+  deck(list, isBig) {
+    if (!this.sw()) return;
+    list.forEach((h) => {
+      if (!h) return;
+      const old = h.querySelector(":scope > .fm-tick"), on = this.wants(isBig ? isBig(h) : true);
+      if (!on) {
+        if (old) old.remove();
+        return;
+      }
+      if (old) return;
+      if (getComputedStyle(h).position === "static") h.classList.add("fm-tick-host");
+      const i = document.createElement("input");
+      i.type = "checkbox";
+      i.className = "fm-tick";
+      i.tabIndex = -1;
+      i.setAttribute("switch", "");
+      i.setAttribute("aria-hidden", "true");
+      h.appendChild(i);
+    });
+  },
+  rows() {
+    return this.ROWS.filter((r) => r[0] !== "hap" || this.canBuzz()).map(([k, label, opts]) => `<div class="settings-option kb-col"><label>${label}</label><div class="kb-seg">${opts.map(([v, t]) => `<button type="button" data-act="setKbPref" data-args="${fmArgs(k, v)}" data-kbk="${k}" data-kbv="${v}">${t}</button>`).join("")}</div></div>`).join("") + '<p class="settings-hint">iPhone 開靜音時沒有按鍵音。「重要的鍵」是完成、歸零、送出和釘選。震動的強弱由手機決定，不能調。</p>';
+  },
+  preview(k) {
+    if (k === "hap") return this.buzz(true);
+    if (!["vol", "snd", "sdone", "sreset"].includes(k)) return;
+    this.unlock();
+    if (!this.ac) return;
+    const go = () => {
+      if (k === "sdone") this.done();
+      else if (k === "sreset") this.key({ nk: "reset" });
+      else {
+        this.key({});
+        setTimeout(() => this.key({}), 130);
+        setTimeout(() => this.key({}), 260);
+      }
+    };
+    if (this.ac.state === "running") go();
+    else {
+      const p = this.ac.resume();
+      if (p && p.then) p.then(go).catch(() => {
+      });
+    }
+  }
+};
+["touchend", "click"].forEach((t) => document.addEventListener(t, () => Feel.unlock(), { capture: true, passive: true }));
+document.addEventListener("visibilitychange", () => {
+  try {
+    if (Feel.ac) (document.hidden ? Feel.ac.suspend() : Feel.ac.resume()).catch(() => {
+    });
+  } catch (e) {
+  }
+});
+["input", "change"].forEach((t) => document.addEventListener(t, (e) => {
+  if (e.target.classList && e.target.classList.contains("fm-tick")) e.stopImmediatePropagation();
+}, true));
+document.addEventListener("pointerdown", (e) => {
+  if (e.target.classList && e.target.classList.contains("fm-tick")) Feel.at.delete(e.target.parentElement);
+}, true);
+document.addEventListener("click", (e) => {
+  const i = e.target;
+  if (!i.classList || !i.classList.contains("fm-tick") || i.closest("#nkb")) return;
+  e.stopImmediatePropagation();
+  const h = i.parentElement, now = performance.now();
+  if (now - (Feel.at.get(h) || -1e9) < 700) return;
+  Feel.at.set(h, now);
+  setTimeout(() => {
+    if (h.isConnected && !h.disabled) h.click();
+  }, 70);
+}, true);
+const NKB_DEFAULTS = { style: "new", layout: "calc", kh: "64", place: "auto", lgo: "done", vol: "2", snd: "brown", sdone: "stamp", sreset: "swoosh", hap: "1" };
 /* @__PURE__ */ (function kbMoveToNew() {
 })();
 function kbPrefs() {
@@ -9490,6 +9774,7 @@ function setKbPref(k, v) {
   currentActiveInput = null;
   refreshKbSettings();
   applyKbBodyClass();
+  Feel.preview(k);
 }
 function isCostInputForNkb(t) {
   return !!(t && t.tagName === "INPUT" && (t.id === "iceCostInput" || t.id === "manualFridgeCostInput" || /^archived-(fridge|ice)-cost-/.test(t.id)));
@@ -9717,7 +10002,7 @@ const NKB = {
     });
     r.addEventListener("click", (e) => {
       if (e.target === r) {
-        if (e.detail && !this.bgDown) return;
+        if (this.isFinger(e) && !this.bgDown) return;
         this.close();
         if (window.__qe) QuickEdit.cancel();
         return;
@@ -9726,10 +10011,7 @@ const NKB = {
       if (!b || !this.s) return;
       e.stopPropagation();
       if (b.classList.contains("nkb-k")) return this.tapped(b, e);
-      try {
-        navigator.vibrate && navigator.vibrate(10);
-      } catch (x) {
-      }
+      Feel.fx("key");
       if (b.dataset.nj) return this.jump(b.dataset.nj);
       if (b.dataset.nq) {
         const s = this.s;
@@ -9749,19 +10031,27 @@ const NKB = {
   // 鍵盤高過螢幕、要捲動時，每個鍵都放開才算（不然捲一下就打進數字）。沒有手指的 click（輔助工具、測試）照舊。
   held: /* @__PURE__ */ new Map(),
   // 按著的手指：pointerId → { b 按鍵, d 按鍵內容, s 按下時的欄位, t 時間, slow 放開才算, fired 已經算過 }
-  eat: /* @__PURE__ */ new Set(),
-  // 這些鍵已經算過，接著來的 click 不要再算一次
+  eat: /* @__PURE__ */ new Map(),
+  // 手指處理過的鍵 → 時間；之後 0.7 秒內同一鍵的 click 都是同一下，不再算。記內容不記元件（換格會重畫按鍵）
+  // v293：不能靠 click 的 detail 判斷，也不能只擋一次——iPhone 的震動開關放開時會自己送 click，detail 是 0，也可能來兩次
+  ate(d) {
+    this.eat.set(this.kid(d), performance.now());
+  },
+  isFinger(e) {
+    return e.isTrusted || !!(e.target.classList && e.target.classList.contains("fm-tick"));
+  },
   late: null,
   // 放開了、在等 click 的鍵（等 90 毫秒，沒來就自己算）
   bgDown: false,
+  kid(d) {
+    return d.nl !== void 0 ? "L" + d.nl : d.nk;
+  },
   isNext(d) {
     return d.nk === "done" || d.nl !== void 0 && kbPrefs().lgo === "go";
   },
   act(d) {
-    try {
-      navigator.vibrate && navigator.vibrate(10);
-    } catch (x) {
-    }
+    Feel.buzz(d.nk === "done" || d.nk === "reset");
+    if (!this.isNext(d)) Feel.key(d);
     if (d.nl !== void 0) return this.liang(+d.nl);
     this.key(d.nk);
   },
@@ -9775,8 +10065,8 @@ const NKB = {
     const h = { b, d, s: this.s, t: performance.now(), slow, fired: false };
     b.classList.add("dn");
     this.held.set(e.pointerId, h);
-    if (slow) this.eat.delete(b);
-    else this.eat.add(b);
+    if (slow) this.eat.delete(this.kid(d));
+    else this.ate(d);
     const go = () => {
       if (from && from === this.s) {
         h.s = null;
@@ -9792,12 +10082,14 @@ const NKB = {
     const h = this.held.get(e.pointerId);
     if (!h) return;
     this.held.delete(e.pointerId);
+    this.ate(h.d);
     const off = () => {
       if (![...this.held.values()].some((x) => x.b === h.b)) h.b.classList.remove("dn");
     };
     const left = 80 - (performance.now() - h.t);
     if (left > 0) setTimeout(off, left);
     else off();
+    if (!h.slow && e.type !== "pointercancel") Feel.up();
     if (!h.slow || h.fired || e.type === "pointercancel") return;
     const q = h.b.getBoundingClientRect(), M = 12;
     if (e.clientX < q.left - M || e.clientX > q.right + M || e.clientY < q.top - M || e.clientY > q.bottom + M) return;
@@ -9805,7 +10097,7 @@ const NKB = {
   },
   fire(h) {
     h.fired = true;
-    this.eat.add(h.b);
+    this.ate(h.d);
     if (h.s && h.s === this.s && this.$("nkb").classList.contains("visible")) this.act(h.d);
   },
   settle() {
@@ -9826,8 +10118,10 @@ const NKB = {
     return from;
   },
   tapped(b, e) {
-    if (e.detail && this.eat.delete(b)) return;
-    if (this.late && this.late.h.b === b) {
+    const mine = this.late && this.late.h.b === b, tick = e.target.classList.contains("fm-tick");
+    if (mine && tick) return;
+    if (!mine && this.isFinger(e) && performance.now() - (this.eat.get(this.kid(b.dataset)) || -1e9) < 700) return;
+    if (mine) {
       clearTimeout(this.late.timer);
       const h = this.late.h;
       this.late = null;
@@ -9964,7 +10258,7 @@ const NKB = {
     }
   },
   render() {
-    const s = this.s, f = s.f, p = kbPrefs();
+    const s = this.s, f = s.f, p = kbPrefs(), r = this.$("nkb");
     this.$("nkbTitle").textContent = (f.where === "settle" && s.el.id.indexOf("archived-") === 0 ? "歸檔｜" : this.CTX[f.ctx] || "") + (f.kind === "jin" ? "重量" : f.label);
     const m = this.$("nkbMode");
     const lumpOk = f.where === "input" && (f.kind === "jin" || f.kind === "lump") && !(typeof getInputMode === "function" && getInputMode() === "fixed");
@@ -9980,6 +10274,7 @@ const NKB = {
     const d = p.layout === "phone" ? ["1", "2", "3", "4", "5", "6", "7", "8", "9"] : ["7", "8", "9", "4", "5", "6", "1", "2", "3"];
     const k = (x, c, t) => `<button type="button" class="nkb-k${c ? " " + c : ""}" data-nk="${x}">${t || x}</button>`;
     this.$("nkbPad").innerHTML = d.slice(0, 3).map((x) => k(x)).join("") + k("back", "is-sm", "⌫") + d.slice(3, 6).map((x) => k(x)).join("") + k("done", "is-done", "完成") + d.slice(6, 9).map((x) => k(x)).join("") + k("reset", "is-reset", "歸零") + k("0") + k("00");
+    Feel.deck(r.querySelectorAll(".nkb-k"), (b) => b.dataset.nk === "done" || b.dataset.nk === "reset");
     this.qp();
     this.disp();
   },
@@ -10020,7 +10315,7 @@ const NKB = {
     const dk = this.$("nkbPad").querySelector('[data-nk="done"]');
     if (dk) {
       dk.classList.toggle("is-sure", !!s.sure);
-      dk.textContent = s.sure ? "確定" : "完成";
+      dk.firstChild.nodeValue = s.sure ? "確定" : "完成";
     }
     note.classList.toggle("is-warn", !!s.warn);
     note.classList.toggle("is-caution", !s.warn && !!s.sure);
@@ -10096,18 +10391,12 @@ const NKB = {
     lr.classList.add("is-flash");
     this.s.warn = msg;
     this.disp();
-    try {
-      navigator.vibrate && navigator.vibrate([30, 60, 30]);
-    } catch (e) {
-    }
+    Feel.no();
   },
   warn(msg) {
     this.s.warn = msg;
     this.disp();
-    try {
-      navigator.vibrate && navigator.vibrate([30, 60, 30]);
-    } catch (e) {
-    }
+    Feel.no();
   },
   done() {
     const s = this.s, f = s.f;
@@ -10119,14 +10408,12 @@ const NKB = {
         s.sure = r.confirm;
         s.caution = r.msg;
         this.disp();
-        try {
-          navigator.vibrate && navigator.vibrate([20, 40, 20]);
-        } catch (e) {
-        }
+        Feel.no();
         return;
       }
       if (r.onOk) r.onOk();
     }
+    Feel.done();
     if (f.kind === "jin") this.write();
     const ad = NKB_ADAPTERS[f.where] || NKB_ADAPTERS.settle;
     const nextId = ad.nextAfter(f, s);
@@ -10143,6 +10430,7 @@ const NKB = {
     if (r && r.confirm && s.sure !== r.confirm) {
       s.sure = r.confirm;
       s.caution = r.msg;
+      Feel.no();
       return this.disp();
     }
     if (r && r.confirm && r.onOk) r.onOk();
@@ -10603,6 +10891,7 @@ function showPriceAnomalyConfirmation(item, currentPrice, lastPrice, transaction
     const message = `「${escapeRevenueHtml(item)}」這次單價 ${currentPrice} 元/斤，跟上次 ${lastPrice} 元/斤 差很多，確定沒打錯嗎？`;
     const onConfirm = () => {
       try {
+        Feel.fx("send");
         displayTransactionConfirmationDetails(transactionData);
       } catch (error) {
         console.error("確認異常單價後顯示確認詳情時發生錯誤:", error);
@@ -10660,11 +10949,13 @@ function showTransactionConfirmation() {
       if (typeof showToast === "function") {
         showToast(`請填寫完整的交易資訊：${errorMessage}`, "error");
       }
+      Feel.no();
       return;
     }
     const _pOk = (document.getElementById("unitPriceInput") || {}).dataset && document.getElementById("unitPriceInput").dataset.anomalyOk === String(transactionData.unitPrice);
     const priceCheck = _pOk || transactionData.pricingMode === "lump" || transactionData.pricingMode === "fixed" ? { isAnomalous: false } : checkPriceAnomaly(transactionData.item, transactionData.unitPrice);
     if (priceCheck.isAnomalous) {
+      Feel.no();
       showPriceAnomalyConfirmation(
         transactionData.item,
         transactionData.unitPrice,
@@ -10672,6 +10963,7 @@ function showTransactionConfirmation() {
         transactionData
       );
     } else {
+      Feel.fx("send");
       displayTransactionConfirmationDetails(transactionData);
     }
   } catch (error) {
@@ -10750,6 +11042,7 @@ const ConfCards = {
     const differ = pinned != null && pinned !== g;
     const note = differ ? `<div class="gnote">這筆改成${g ? "「" + E(this.guestText(g).replace("👤 ", "")) + "」" : "不記客人"}，下一筆還是回到 📌${E(pinned ? this.guestText(pinned).replace("👤 ", "") : "不記客人")}<div class="gacts">${g ? `<button type="button" data-cgre="1">改釘${E(g === "客人" ? "下一個編號" : g)}</button>` : ""}<button type="button" data-cgun="1">解開釘選</button></div></div>` : "";
     box.innerHTML = `<div class="cc who"><div class="r"><span>貨主</span><b class="own">${E(data.owner || "")}</b></div><div class="r"><span>品項</span><b>${E(data.item || "")}</b></div></div><div class="cc calc">${calc}</div><div class="cc guest"><div class="r"><span>客人小單</span><button type="button" class="gpick${g ? "" : " is-none"}" data-cg="1">${E(this.guestText(g))} ▸</button><button type="button" class="gpin${pinned != null && pinned === g ? " on" : ""}" data-cgpin="1" aria-label="釘選客人">📌</button></div>${note}</div><div class="cc total"><span>總金額</span><b>${Number(data.roundedTotal || 0).toLocaleString("en-US")} 元</b></div>`;
+    Feel.deck([ov.querySelector('[data-act="addTransaction"]'), cancel, box.querySelector(".gpin")], (b) => b !== cancel);
   },
   refresh() {
     const d = calculateAndDisplayTotal();
@@ -10775,7 +11068,10 @@ const ConfCards = {
       else if (g) {
         if (pinned != null) togglePin("guest", pinned);
         togglePin("guest", g);
-      } else showToast("先選客人再釘選", "info");
+      } else {
+        showToast("先選客人再釘選", "info");
+        Feel.no();
+      }
     } else if (b.dataset.cgre) {
       if (pinned != null) togglePin("guest", pinned);
       togglePin("guest", g);
@@ -11114,6 +11410,7 @@ function addTransaction() {
       const errorMessage = "交易資料驗證失敗：\n" + validation.errors.join("\n");
       console.error(errorMessage);
       showToast(errorMessage, "error");
+      Feel.no();
       return;
     }
     const __sentSnap = SentCard.before();
@@ -11130,6 +11427,7 @@ function addTransaction() {
       autoCreateOrMergeGuestSmallOrder(transaction, transactionData.guest.trim());
     }
     saveAllData({ scope: "today", type: "transaction_add" });
+    Feel.fx("saved");
     updateAllStatistics();
     window.__quietReset = !!__sentSnap;
     try {
@@ -11145,6 +11443,7 @@ function addTransaction() {
   } catch (error) {
     console.error("新增交易時發生嚴重錯誤:", error);
     showToast("新增交易失敗，請稍後再試或聯繫技術支援", "error");
+    Feel.no();
     try {
       hideTransactionConfirmation();
     } catch (uiError) {
@@ -11284,6 +11583,7 @@ function sortSelectionData(list) {
   return list;
 }
 function pickSelectionItem(item, onSelectCallback) {
+  Feel.fx("key");
   if (item.isOtherPool) {
     selectionFishOwnerList = null;
     displaySelectionList(visibleSelectionItems(fishItems), "", onSelectCallback);
@@ -11479,6 +11779,7 @@ function savePinnedFields() {
 function togglePin(field, value) {
   if (pinnedFields[field] == null && !String(value == null ? "" : value).trim()) {
     showToast("欄位還是空的，先選好再釘選", "info");
+    Feel.no();
     return;
   }
   if (pinnedFields[field] === value) {
@@ -11492,6 +11793,7 @@ function togglePin(field, value) {
   }
   savePinnedFields();
   updatePinUI();
+  Feel.pin(pinnedFields[field] !== null);
 }
 function togglePinFromInput(field, inputId) {
   togglePin(field, (document.getElementById(inputId) || {}).value);
