@@ -643,7 +643,7 @@ html, body {  margin: 0; padding: 0; height: 100%; overflow-x: hidden; overscrol
 .lg-btn { padding: var(--sp-2) var(--sp-3); border: none; border-radius: var(--r-sm); background: var(--ui-primary-tint); color: var(--ui-primary-text); font-weight: 700; font-size: var(--fs-14); cursor: pointer; white-space: nowrap; }
 .lg-close { width: 36px; height: 36px; border: none; border-radius: 50%; background: var(--p-gray-500-a18); color: inherit; font-size: var(--fs-15); cursor: pointer; flex: 0 0 auto; }
 .lg-summary { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); padding: 0 var(--sp-3) var(--sp-2); }
-.lg-legend { display: grid; grid-template-columns: 36px 66px 40px 50px 1fr; gap: var(--sp-1); padding: var(--sp-1) 29px var(--sp-1) 37px; font-size: var(--fs-11);  border-top: 1px solid var(--ui-border); color: var(--ui-text-3); }
+.lg-legend { display: grid; grid-template-columns: 36px 76px 40px 56px 1fr; gap: var(--sp-1); padding: var(--sp-1) 29px var(--sp-1) 37px; font-size: var(--fs-11);  border-top: 1px solid var(--ui-border); color: var(--ui-text-3); }
 .lg-scroll { flex: 1; overflow-y: auto; padding: var(--sp-1) var(--sp-3) var(--sp-4); -webkit-overflow-scrolling: touch; }
 .main-content-wrapper { flex-grow: 1; overflow: hidden; position: relative;  width: 100%; box-sizing: border-box; padding-bottom: calc(var(--nav-h) + 4px); }
 body.nav-hidden .main-content-wrapper { padding-bottom: 0; }
@@ -960,7 +960,7 @@ html[data-ui-size="small"] :where(#ownerSettlementOverlay) .settlement-box, html
 .ui-dialog.is-fixed #confirmTotalAmount { font-size: var(--fs-20); line-height: 1.35; }
 #selectionOverlay.os-mode .selection-list { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 58px; }
 #selectionOverlay.os-mode .selection-list-item { font-size: var(--fs-17); white-space: normal; }
-#selectionOverlay.os-mode .selection-list-item:has(.os-nm) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 6px; min-width: 0; line-height: 1.25; }
+#selectionOverlay .selection-list-item:has(.os-nm) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 6px; min-width: 0; line-height: 1.25; }
 .os-nm { display: flex; max-width: 100%; }
 .os-nm b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: inherit; }
 .os-nm i { flex: none; font-style: normal; }
@@ -1945,16 +1945,18 @@ body.dark-mode .shift-status-indicator.shift-inactive { background: var(--ui-sur
 .lg-card { border: 1px solid var(--ui-border); border-radius: var(--r-md); background: var(--ui-surface); overflow: hidden; }
 .lg-card-head { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-2); background: var(--p-gray-500-a08); }
 .lg-serial { font-weight: 800; color: var(--ui-primary-text); font-size: var(--fs-14); white-space: nowrap; }
-.lg-who { flex: 1; min-width: 0; font-weight: 700; font-size: var(--fs-15); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
-.lg-who small { font-weight: 500;  font-size: var(--fs-13); color: var(--ui-text-3); }
+.lg-who { flex: 1; min-width: 0; line-height: 1.25; }
+.lg-nm { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-weight: 700; font-size: var(--fs-15); }
+.lg-who small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; font-size: var(--fs-13); color: var(--ui-text-3); }
 .lg-item { padding: var(--sp-1) var(--sp-2); border-radius: var(--r-pill); background: var(--ui-primary-tint); color: var(--ui-primary-text); font-size: var(--fs-13); font-weight: 700; white-space: nowrap; }
 .lg-edit { width: 34px; height: 34px; border: none; border-radius: var(--r-sm); background: var(--ui-surface-2); font-size: var(--fs-15); cursor: pointer; flex: 0 0 auto; }
 .lg-rows { padding: 2px var(--sp-2) var(--sp-2); }
-.lg-row { display: grid; grid-template-columns: 36px 66px 40px 50px 1fr; gap: var(--sp-1); align-items: center; padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-2); border-left: 4px solid var(--p-gray-350); margin-top: var(--sp-1); border-radius: var(--r-xs); font-size: var(--fs-13); font-variant-numeric: tabular-nums; background: var(--p-gray-500-a06); }
+.lg-row { display: grid; grid-template-columns: 36px 76px 40px 56px 1fr; gap: var(--sp-1); align-items: center; padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-2); border-left: 4px solid var(--p-gray-350); margin-top: var(--sp-1); border-radius: var(--r-xs); font-size: var(--fs-13); font-variant-numeric: tabular-nums; background: var(--p-gray-500-a06); }
 .lg-row.lg-customer { border-left-color: var(--ui-cust-text); background: var(--ui-cust-tint); }
 .lg-row.lg-owner { border-left-color: var(--ui-owner-text); background: var(--ui-owner-tint); }
 .lg-label { font-weight: 800; line-height: 1.15; }
 .lg-label small { display: block; font-size: var(--fs-10); font-weight: 600;  white-space: nowrap; color: var(--ui-text-2); }
+.lg-w, .lg-p, .lg-a { min-width: 0; white-space: nowrap; }
 .lg-p, .lg-a, .lg-note { text-align: right; }
 .lg-a { font-weight: 800; }
 .lg-note { font-size: var(--fs-11);  line-height: 1.25; white-space: nowrap; color: var(--ui-text-2); }
@@ -2278,6 +2280,8 @@ body.dark-mode #auditSystemOverlay select { background-image: none; border: 1px 
     .of-tip { font-size:var(--fs-13);  margin:0 0 var(--sp-2); color: var(--ui-text-3); }
 .tag-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: var(--sp-2) 0; }
 .tag-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 52px; padding: 4px 2px; border: 1.5px solid var(--ui-border); border-radius: 10px; background: var(--ui-surface); color: var(--ui-text); font: inherit; cursor: pointer; }
+.tag-cell { position: relative; }
+.tag-cell i { position: absolute; top: 2px; right: 5px; font-size: 12px; font-style: normal; line-height: 1; }
 .tag-cell b { font-size: 18px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .tag-cell small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; line-height: 1.2; color: var(--ui-text-3); }
 .tag-cell.is-mine { border-color: var(--ui-primary); background: var(--ui-primary); color: var(--ui-on-fill); }
@@ -2868,6 +2872,7 @@ body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #2f5584; --sn-cell: var(--ui-surf
 .sn-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--ui-surface); border-bottom: 1px solid var(--ui-border); }
 #settleNew .sn-head h2 { display: block; flex: 1; margin: 0; padding: 0; font-size: 22px; font-weight: 800; color: var(--ui-owner-text); line-height: 1.2; min-width: 0; text-align: left; background: none; border: 0; }
 #settleNew .sn-head h2 small { display: block; font-size: 13px; color: var(--ui-text-2); font-weight: 400; }
+#settleNew .sn-head h2 .sn-nm { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
 .sn-chip { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border-radius: var(--r-pill); font-size: 13px; font-weight: 800; background: var(--ui-surface-2); color: var(--ui-text-2); white-space: nowrap; }
 .sn-chip.is-done { background: var(--ui-success-tint); color: var(--ui-success-text); }
 .sn-chip.is-re { background: var(--ui-warn-tint); color: var(--ui-warn-text); }
@@ -3074,7 +3079,7 @@ body .floating-selection-buttons.fs-away { display: none; }
 #monthNew .mn-ib:disabled { opacity: .35; }
 #monthNew .mn-card { background: var(--ui-surface); border-radius: 16px; padding: 8px 12px; margin-bottom: 10px; }
 #monthNew .mn-sumh { display: flex; justify-content: space-between; align-items: center; min-height: 40px; gap: 8px; }
-#monthNew .mn-sumh > button { min-height: 40px; border: 0; background: none; color: var(--ui-primary-text); font-weight: 800; }
+#monthNew .mn-sumh > button { white-space: nowrap; min-height: 40px; border: 0; background: none; color: var(--ui-primary-text); font-weight: 800; }
 #monthNew .mn-st { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: var(--r-pill); font-size: 13px; font-weight: 800; background: var(--ui-warn-tint); color: var(--ui-warn-text); }
 #monthNew .mn-st.is-ok { background: var(--ui-success-tint); color: var(--ui-success-text); }
 #monthNew .mn-big { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--ui-success-tint); margin: 4px 0 6px; }
@@ -3158,10 +3163,10 @@ body.dark-mode #monthNew .mn-scale i.h1 { background: #22344a; } body.dark-mode 
 #transactionList .is-compact .total-amount-display::before { display: none; }
 body #transactionList .is-compact .total-amount-display { justify-content: flex-end; }
 #transactionList .is-compact .tx-foot { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 2px 0 38px; margin-top: 6px; }
-#transactionList .is-compact .tx-foot .tx-guest { position: static; margin: 0; }
+#transactionList .is-compact .tx-foot .tx-guest { position: static; margin: 0; min-width: 0; overflow: hidden; }
 #transactionList .is-compact .tx-foot .tx-sp { flex: 1; }
 #transactionList .is-compact .tx-foot .status-lights-container { margin: 0; }
-#transactionList .is-compact .tx-foot .timestamp-top-right { font-size: 12px; color: var(--ui-text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#transactionList .is-compact .tx-foot .timestamp-top-right { flex: none; font-size: 12px; color: var(--ui-text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
 #transactionList .is-compact .tx-foot .edit-btn { min-width: 40px; min-height: 32px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--ui-text-2); font-size: 18px; font-weight: 900; box-shadow: none; }
 .tx-colhead { display: none; }
 body .tx-colhead { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: 34px .75fr 1.1fr 1fr .95fr 1.1fr; gap: 4px; padding: 6px 4px 4px; margin: 0 0 4px; background: var(--ui-surface-2); font-size: 12px; color: var(--ui-text-2); text-align: center; }
@@ -3196,7 +3201,7 @@ body .revenue-dashboard-panel.accn-on { padding: 0; background: none; background
 .accn-l small { display: block; font-size: 12px; color: var(--ui-text-2); font-weight: 700; }
 .accn-n { font-size: 24px; font-weight: 900; color: var(--ui-success-text); font-variant-numeric: tabular-nums; }
 .accn-mask { letter-spacing: 2px; color: var(--ui-text-3, var(--ui-text-2)); font-weight: 700; }
-.accn-eye { min-width: 44px; min-height: 40px; border-radius: 10px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font-size: 15px; font-weight: 800; padding: 0 10px; }
+.accn-eye { white-space: nowrap; min-width: 44px; min-height: 40px; border-radius: 10px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font-size: 15px; font-weight: 800; padding: 0 10px; }
 .accn-ar { color: var(--ui-text-2); font-size: 14px; }
 .accn-g { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 12px 12px; }
 .accn-t { border: 0; border-radius: 12px; background: var(--ui-surface-2); padding: 8px 10px; min-height: 64px; text-align: left; color: var(--ui-text); }
@@ -3214,7 +3219,8 @@ body .revenue-dashboard-panel.accn-on { padding: 0; background: none; background
 #totalLedgerOverlay.lgn-on .lg-title { font-size: 20px; font-weight: 800; color: var(--ui-text); }
 #totalLedgerOverlay.lgn-on .lg-btn { min-height: 44px; border-radius: 12px; }
 #totalLedgerOverlay.lgn-on .lg-close { width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font-size: 18px; }
-#totalLedgerOverlay.lgn-on .lg-legend, #totalLedgerOverlay.lgn-on .lg-scroll { padding-left: 14px; padding-right: 14px; }
+#totalLedgerOverlay.lgn-on .lg-scroll { padding-left: 14px; padding-right: 14px; }
+#totalLedgerOverlay.lgn-on .lg-legend { padding-left: 35px; padding-right: 27px; }
 #totalLedgerOverlay.lgn-on .lgn-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; font-size: 13px; color: var(--ui-text-2); }
 #totalLedgerOverlay.lgn-on .accn-g { padding: 0 0 8px; }
 #totalLedgerOverlay.lgn-on .lg-row { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
@@ -3332,6 +3338,7 @@ ul#ownerList.og-on, ul#fishList.fg-on { list-style: none; padding: 0; }
 .rn-note { margin: 4px 0 10px; padding: 10px 12px; border-radius: 12px; background: var(--ui-primary-tint); color: var(--ui-text); font-size: 13px; line-height: 1.55; }
 .fc-acts .rn-ok { background: var(--ui-primary); color: var(--ui-on-fill); }
 [data-fit] { font-size: var(--fit-fs) !important; }
+[data-fit="2"] { white-space: normal !important; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; line-height: 1.2; }
 [data-fitm] { white-space: nowrap !important; display: block !important; -webkit-line-clamp: none !important; }
 #transactionList .is-compact .grid-item.top-left .field-value, #transactionList .is-compact .grid-item.top-right .field-value { white-space: normal; word-break: break-all; line-height: 1.12; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 #inputPageContent .inn-f small { text-overflow: clip; }
@@ -3483,6 +3490,7 @@ ul#guestList.gt-on { list-style: none; padding: 0; }
 .gn-root .gn-oh .gn-nm { flex: 1; min-width: 0; }
 .gn-root .gn-oh .gn-nm b { font-size: 18px; }
 .gn-root .gn-oh .gn-nm small { display: block; font-size: 12px; color: var(--ui-text-2); }
+.gn-root .gn-oh .gn-nm small:not(.gn-mf) { white-space: nowrap; }
 .gn-root .gn-oh .gn-tot { font-size: 22px; font-weight: 900; color: var(--ui-success-text); font-variant-numeric: tabular-nums; }
 .gn-root .gn-oh .gn-ib { min-width: 40px; min-height: 40px; border-radius: 10px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); font-size: 16px; }
 .gn-root .gn-chk { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--ui-text-3); flex: none; }
@@ -9096,11 +9104,26 @@ const FitText = {
     "#auditSystemContent .an-c .an-v",
     "#inputPageContent .inn-f small",
     "#inputPageContent .inn-r small",
-    ".gn-root .gn-c small",
     ".og-t .og-nm",
-    "#settleNew .sn-c .sn-v"
+    "#settleNew .sn-c .sn-v",
+    ".lg-row .lg-w",
+    ".lg-row .lg-p",
+    ".lg-row .lg-a",
+    "#settleNew .sn-net b",
+    "#transactionList .is-compact .tx-foot .tx-guest",
+    "#selectionOverlay .os-nm b"
   ].join(","),
-  NAME: ["#transactionList .is-compact .grid-item.top-left .field-value", "#transactionList .is-compact .grid-item.top-right .field-value"].join(","),
+  NAME: [
+    "#transactionList .is-compact .grid-item.top-left .field-value",
+    "#transactionList .is-compact .grid-item.top-right .field-value",
+    ".lg-who .lg-nm",
+    "#settleNew .sn-head h2 .sn-nm",
+    ".gn-root .gn-oh .gn-nm b"
+  ].join(","),
+  SMALL: [".og-t small", ".tag-cell small", "#auditSystemContent .an-c small", ".gn-root .gn-oh .gn-nm small:not(.gn-mf)", ".gn-root .gn-c small"].join(","),
+  // v294：格子裡本來就是小字的那一行，沒數字的最小 8px
+  BOX: "#editOwner, #editItem",
+  // v294：改單的貨主、品項是輸入框，量的是框裡的字
   q: 0,
   run() {
     if (this.q) return;
@@ -9113,26 +9136,40 @@ const FitText = {
       }
     });
   },
+  zoom(e) {
+    const w = e.offsetWidth, z = w ? e.getBoundingClientRect().width / w : 1, k = [1, 1.12, 0.9].find((x) => Math.abs(z - x) < 0.02);
+    return k || z || 1;
+  },
+  // v263：除掉 zoom（大字 1.12、小字 0.9）；v294：offsetWidth 是整數，窄格子會差 1%，直接用設定的那個倍數
   need(e) {
     const r = document.createRange();
     r.selectNodeContents(e);
     const rs = [...r.getClientRects()];
     if (!rs.length) return 0;
-    const w = Math.max(...rs.map((x) => x.right)) - Math.min(...rs.map((x) => x.left)), z = e.offsetWidth ? e.getBoundingClientRect().width / e.offsetWidth : 1;
-    return w / (z || 1);
+    return (Math.max(...rs.map((x) => x.right)) - Math.min(...rs.map((x) => x.left))) / this.zoom(e);
   },
-  // v263：除掉 zoom（大字 1.12、小字 0.9）
+  inner(b) {
+    const st = getComputedStyle(b), pad = parseFloat(st.paddingLeft) + parseFloat(st.paddingRight), w = b.getBoundingClientRect().width / this.zoom(b) - parseFloat(st.borderLeftWidth) - parseFloat(st.borderRightWidth);
+    return (Math.abs(w - b.clientWidth) < 1 ? w : b.clientWidth) - pad;
+  },
+  // v294：帶小數的寬度（clientWidth 是整數，差半點就會變「…」）
   avail(e) {
-    const cw = (b) => {
-      const st = getComputedStyle(b);
-      return b.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
-    };
-    const inl = getComputedStyle(e).display.startsWith("inline"), p = e.parentElement;
-    return inl || !p ? cw(p || e) : Math.min(cw(e), cw(p));
+    const p = e.parentElement;
+    return !p || getComputedStyle(e).display.startsWith("inline") ? this.inner(p || e) : Math.min(this.inner(e), this.inner(p));
   },
   // v263：也不能超過外框
+  boxNeed(e) {
+    const st = getComputedStyle(e), c = this.cv = this.cv || document.createElement("canvas").getContext("2d");
+    c.font = `${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;
+    return c.measureText(e.value).width + (parseFloat(st.letterSpacing) || 0) * e.value.length + 1;
+  },
+  boxAvail(e) {
+    const st = getComputedStyle(e);
+    return e.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+  },
   all() {
-    const nums = [...document.querySelectorAll(this.NUM)], names = [...document.querySelectorAll(this.NAME)], isName = new Set(names);
+    const smalls = [...document.querySelectorAll(this.SMALL)], isSmall = new Set(smalls), boxes = [...document.querySelectorAll(this.BOX)], isBox = new Set(boxes);
+    const nums = [...document.querySelectorAll(this.NUM)].concat(smalls, boxes), names = [...document.querySelectorAll(this.NAME)], isName = new Set(names);
     const els = nums.concat(names);
     els.forEach((e) => {
       if (e.hasAttribute("data-fit")) {
@@ -9144,15 +9181,15 @@ const FitText = {
     const plan = [];
     els.forEach((e) => {
       if (!e.getClientRects().length) return;
-      const n = this.need(e), a = this.avail(e);
-      if (a > 4 && n > a + 0.5) plan.push([e, parseFloat(getComputedStyle(e).fontSize), a / n]);
+      const box = isBox.has(e), n = box ? this.boxNeed(e) : this.need(e), a = box ? this.boxAvail(e) : this.avail(e);
+      if (a > 4 && n > a + 0.1) plan.push([e, parseFloat(getComputedStyle(e).fontSize), a / n]);
     });
     names.forEach((e) => e.removeAttribute("data-fitm"));
     const set = (e, f) => {
       e.style.setProperty("--fit-fs", f + "px");
       e.setAttribute("data-fit", "");
     };
-    const floor = (e) => isName.has(e) || !/[0-9]/.test(e.textContent) ? 11 : 7.5;
+    const floor = (e) => (isSmall.has(e) || isBox.has(e)) && !/[0-9]/.test(e.textContent) ? 8 : isName.has(e) || !/[0-9]/.test(e.textContent) ? 11 : 7.5;
     plan.forEach(([e, fs, k]) => {
       const f = Math.max(floor(e), Math.floor(fs * k * 10 - 3) / 10);
       if (f < fs) set(e, f);
@@ -9161,9 +9198,17 @@ const FitText = {
     plan.forEach(([e]) => {
       if (floor(e) > 7.5 || !e.hasAttribute("data-fit")) return;
       const n = this.need(e), a = this.avail(e);
-      if (n > a + 0.5) again.push([e, parseFloat(getComputedStyle(e).fontSize), a / n]);
+      if (n > a + 0.1) again.push([e, parseFloat(getComputedStyle(e).fontSize), a / n]);
     });
     again.forEach(([e, fs, k]) => set(e, Math.max(7.5, Math.floor(fs * k * 10 - 3) / 10)));
+    plan.filter(([e]) => isSmall.has(e) && this.need(e) > this.avail(e) + 0.1).forEach(([e]) => {
+      set(e, 10);
+      e.setAttribute("data-fit", "2");
+    });
+    [10, 9].forEach((f) => {
+      const cut = plan.filter(([e]) => isName.has(e) && e.scrollHeight > e.clientHeight + 1);
+      cut.forEach(([e]) => set(e, f));
+    });
   },
   init() {
     if (this.mo || !document.body) return;
@@ -11551,6 +11596,7 @@ function displaySelectionList(data, searchTerm, onSelectCallback) {
     const li = document.createElement("li");
     li.className = `selection-list-item ${item.pinned ? "pinned" : ""} ${item.enabled === false || item.isActiveForDay === false ? "disabled-for-day" : ""}${item.fixedId ? " sel-fixed" : ""}${item.special ? " sel-special" : ""}`;
     li.textContent = (item.label || item.name) + ((currentSelectionType === "fish" || currentSelectionType === "guest") && item.enabled === false ? "（已停用）" : "");
+    if (item.sub) li.innerHTML = `<span class="os-nm"><b>${escapeRevenueHtml(selCats ? selOwnerTop(item) : item.name)}</b></span><span class="os-st">${escapeRevenueHtml(item.sub)}</span>`;
     if (item.html) li.innerHTML = item.html;
     if (item.special) li.dataset.sp = String(data.indexOf(item));
     if (!(currentSelectionType === "owner" && (item.enabled === false || item.isActiveForDay === false))) {
@@ -11822,6 +11868,9 @@ function currentSelectionData() {
   return selectionFishOwnerList || visibleSelectionItems(fishItems);
 }
 let selCats = null, selCatKey = null, selSubKey = "all";
+function selOwnerTop(it) {
+  return String(it.name).replace(/號貨主$/, "號");
+}
 function selShortOwner(it) {
   const o = getOwnerByName(it.name);
   return isNumberOwner(o) ? { ...it, label: String(it.label || it.name).replace(/號貨主/, "號") } : it;
@@ -12403,7 +12452,7 @@ function editOwnerChoices() {
     return allOwners.filter((o) => o.enabled || ownersThatDay.has(o.name));
   }
   const held = getNamedOwnerTagMap();
-  return allOwners.filter((o) => o.enabled && o.isActiveForDay && ownerVisibleInPickers(o)).map((o) => isNumberOwner(o) && held[o.id] ? { id: o.id, name: o.name, label: `${o.name}（今日是${held[o.id].name}）`, enabled: true, isActiveForDay: false } : o);
+  return allOwners.filter((o) => o.enabled && o.isActiveForDay && ownerVisibleInPickers(o)).map((o) => isNumberOwner(o) && held[o.id] ? { id: o.id, name: o.name, label: `${o.name}（今日是${held[o.id].name}）`, sub: held[o.id].name, enabled: true, isActiveForDay: false } : o);
 }
 function handleEditInputClick(event) {
   try {
@@ -14748,7 +14797,7 @@ function createThreeVersionTransactionItem(transaction) {
     li.innerHTML = `
                     <div class="lg-card-head">
                         <span class="lg-serial">No.${transaction.serialNumber || ""}</span>
-                        <span class="lg-who">${mgEsc(ownerNameWithTag(transaction.owner))}${guestDisplay ? `<small> / ${mgEsc(guestDisplay)}</small>` : ""}</span>
+                        <span class="lg-who"><b class="lg-nm">${mgEsc(ownerNameWithTag(transaction.owner))}</b>${guestDisplay ? `<small class="lg-gu">${mgEsc(guestDisplay)}</small>` : ""}</span>
                         <span class="lg-item">${mgEsc(itemName)}</span>
                         <button type="button" class="lg-edit" data-act="showTransactionEditOptions" data-args="${fmArgs(String(transaction.id))}" title="編輯交易">✏️</button>
                     </div>
@@ -16805,7 +16854,7 @@ const SettleNew = {
     const re = needsResettle(this.owner), done = isOwnerSettled(this.owner);
     this._mixed = f.L.some((t) => AmountCalculator.isFixed(t)) && !f.L.every((t) => AmountCalculator.isFixed(t));
     const allFixed = f.L.length && f.L.every((t) => AmountCalculator.isFixed(t));
-    const o = getOwnerByName(this.owner), tag = isNamedOwner(o) && o.todayTag ? `（${E(String(o.todayTag))}號牌）` : "";
+    const o = getOwnerByName(this.owner), tag = isNamedOwner(o) && o.todayTag ? `・${E(String(o.todayTag))}號牌` : "";
     const cnt = currentFridgeCostCounts || {};
     this.cntSave = Object.assign({}, cnt);
     const btns = [...document.querySelectorAll("#ownerSettlementOverlay .fridge-cost-options button")].map((x) => AmountCalculator.costValue(x.dataset.cost));
@@ -16816,7 +16865,7 @@ const SettleNew = {
     const mnames = miscNotes(misc);
     const open = this.opened ? " open" : "";
     const sc0 = b.querySelector(".sn-scroll"), keep = sc0 ? sc0.scrollTop : 0;
-    b.innerHTML = `<div class="sn-head"><h2><small>貨主結算</small>${E(this.owner)}${tag}</h2><span class="sn-chip ${re ? "is-re" : done ? "is-done" : ""}" id="snChip">${re ? "⚠ 要重新結算" : done ? "✓ 已結算" : "還沒結算"}</span><button class="sn-ib" data-sn="img" title="產圖">📄</button><button class="sn-ib" data-sn="close" title="關閉">✕</button></div>
+    b.innerHTML = `<div class="sn-head"><h2><small>貨主結算${tag}</small><span class="sn-nm">${E(this.owner)}</span></h2><span class="sn-chip ${re ? "is-re" : done ? "is-done" : ""}" id="snChip">${re ? "⚠ 要重新結算" : done ? "✓ 已結算" : "還沒結算"}</span><button class="sn-ib" data-sn="img" title="產圖">📄</button><button class="sn-ib" data-sn="close" title="關閉">✕</button></div>
 <div class="sn-scroll">
 ${re ? `<div class="sn-re" id="snRe">${E(resettleText(this.owner))}</div>` : ""}
 <div class="sn-card" id="snSum"><div class="sn-r"><span>今日 ${f.L.length} 筆　${allFixed ? "成本合計" : "銷售"}</span><b>${M(f.sales)} 元</b></div>
@@ -18950,9 +18999,9 @@ function buildOwnerPickerItems() {
       return;
     }
     if (isNamedOwner(o)) {
-      items.push({ id: -1e5 + o.id, name: o.name, label: o.todayTag ? `${o.name}（${o.todayTag}號牌）` : o.name, enabled: true, isActiveForDay: true });
+      items.push({ id: -1e5 + o.id, name: o.name, label: o.todayTag ? `${o.name}（${o.todayTag}號牌）` : o.name, sub: o.todayTag ? `${o.todayTag}號牌` : "", enabled: true, isActiveForDay: true });
     } else if (tagMap[o.id]) {
-      items.push({ id: o.id, name: o.name, label: `${o.name}（今日是${tagMap[o.id].name}）`, enabled: true, isActiveForDay: false });
+      items.push({ id: o.id, name: o.name, label: `${o.name}（今日是${tagMap[o.id].name}）`, sub: tagMap[o.id].name, enabled: true, isActiveForDay: false });
     } else {
       items.push(o);
     }
@@ -19043,9 +19092,9 @@ function openOwnerTagPicker(ownerId) {
     const other = tagMap[num.id] && tagMap[num.id].id !== owner.id ? tagMap[num.id] : null;
     const mine = owner.todayTag === num.id;
     const blocked = !!other || !mine && allTransactions.some((t) => t.owner === num.name);
-    const sub = mine ? `✓ ${owner.name}` : other ? other.name : "";
+    const sub = mine ? owner.name : other ? other.name : "";
     b.className = "tag-cell" + (mine ? " is-mine" : "") + (blocked ? " is-off" : "");
-    b.innerHTML = `<b>${num.id}</b><small>${escapeRevenueHtml(sub) || "&nbsp;"}</small>`;
+    b.innerHTML = `${mine ? "<i>✓</i>" : ""}<b>${num.id}</b><small>${escapeRevenueHtml(sub) || "&nbsp;"}</small>`;
     if (blocked) b.disabled = true;
     else b.addEventListener("click", () => apply(num.id));
     wrap.appendChild(b);
@@ -19471,9 +19520,10 @@ function wholeNumber(raw) {
   const n = Number(s);
   return Number.isSafeInteger(n) ? n : null;
 }
+const OWNER_NAME_MAX = 5;
 function ownerNameProblem(name) {
   if (!name) return "請輸入名稱！";
-  if (name.length > 10) return "名稱太長了（最多 10 個字）";
+  if ([...name].length > OWNER_NAME_MAX) return `貨主名稱太長了（最多 ${OWNER_NAME_MAX} 個字）`;
   if (/^\d+(號貨主)?$/.test(name)) return "名稱不能只是數字（會跟號碼貨主搞混）";
   if (allOwners.some((o) => o.name === name)) return `「${name}」已存在！`;
   return null;
@@ -19670,7 +19720,7 @@ function openFixedItemForm(itemId, mode) {
                 <label class="fx-field"><span>品名（規格寫進名稱，例：明蝦 13尾）</span><input type="text" id="fxName" maxlength="12" value="${mgEsc(v.name)}" placeholder="例如：鮮蚵"></label>
                 <div class="fx-field"><span>單位</span><div class="fx-unit-row"><input type="text" id="fxUnit" maxlength="3" value="${mgEsc(v.unit || "包")}">${["包", "盒", "袋", "箱"].map((u) => `<button type="button" class="mg-chip fx-unit" data-unit="${u}">${u}</button>`).join("")}</div></div>
                 <label class="fx-field"><span>送貨人（固定貨貨主，必填）</span><select id="fxOwner"><option value="">請選擇</option>${ownerOpts}<option value="__new">＋ 新增送貨人…</option></select></label>
-                <label class="fx-field" id="fxNewOwnerWrap" hidden><span>新送貨人名稱</span><input type="text" id="fxNewOwner" maxlength="10" placeholder="例如：蚵仔阿伯"></label>
+                <label class="fx-field" id="fxNewOwnerWrap" hidden><span>新送貨人名稱</span><input type="text" id="fxNewOwner" placeholder="例如：蚵仔阿伯"></label>
                 <div class="fx-money">
                     <label class="fx-field"><span>成本</span><input type="number" inputmode="numeric" min="0" step="1" id="fxCost" value="${v.cost === "" ? "" : v.cost}"></label>
                     <label class="fx-field"><span>利潤</span><input type="number" inputmode="numeric" min="0" step="1" id="fxProfit" value="${v.profit === "" ? "" : v.profit}"></label>
@@ -20925,7 +20975,7 @@ const OwnerGrid = {
     const tagMap = getNamedOwnerTagMap(), state = Presence.states();
     const tile = (o) => {
       const num = isNumberOwner(o), st = state(o), on = st === "on" || st === "held", hold = num ? tagMap[o.id] : null;
-      const sub = !o.enabled ? "禁用" : hold ? "牌：" + hold.name : isFixedOwner(o) && !fixedGoodsOn() ? "固定貨關閉中" : on ? isNamedOwner(o) && o.todayTag ? `在場・${o.todayTag}號牌` : "在場" : "—";
+      const sub = !o.enabled ? "禁用" : hold ? hold.name : isFixedOwner(o) && !fixedGoodsOn() ? "固定貨關閉中" : on ? isNamedOwner(o) && o.todayTag ? `在場・${o.todayTag}號牌` : "在場" : "—";
       const own = showRate && o.enabled && !hold ? ShiftSettings.ownerRate(o.name) : null, pct = own === null ? "" : AmountCalculator.pctText([own]) + "%";
       return `<button type="button" class="og-t${on ? " is-on" : ""}${num ? "" : " is-wide"}${!o.enabled ? " is-dis" : ""}${MgAdd.lit.has(String(o.id)) ? " is-lit" : ""}" data-og="${o.id}">${num ? o.id : `<b class="og-nm">${escapeRevenueHtml(o.name)}</b><i class="og-mk">${isFixedOwner(o) ? "📦" : "⭐"}</i>`}${num && o.enabled && ownerDefaultPresent(o) ? '<i class="og-def">●</i>' : ""}<small>${escapeRevenueHtml(!pct ? sub : sub === "—" ? pct : `${sub.replace(/^在場・/, "")},${pct}`)}</small></button>`;
     };
