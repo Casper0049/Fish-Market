@@ -2503,7 +2503,7 @@ body.dark-mode .mg-tab.active { color: var(--p-blue-350-2); }
 :is(#imageCaptureContainer, .rpt-inline) .rpt-sum { margin-top: 16px; border: 1px solid var(--p-blue-150-4); border-radius: 10px; padding: 12px 14px 10px; background: var(--p-white); }
 :is(#imageCaptureContainer, .rpt-inline) .rpt-sum-title { font-size: var(--fs-14); font-weight: 700; color: var(--p-blue-600); margin-bottom: 6px; }
 :is(#imageCaptureContainer, .rpt-inline) .rpt-sum-row { display: flex; justify-content: space-between; font-size: var(--fs-16); color: var(--p-gray-950); padding: 4px 0; }
-:is(#imageCaptureContainer, .rpt-inline) .rpt-sum-row span:last-child { font-weight: 700; }
+:is(#imageCaptureContainer, .rpt-inline) .rpt-sum-row span:last-child { font-weight: 700; flex: none; white-space: nowrap; margin-left: 12px; }
 :is(#imageCaptureContainer, .rpt-inline) .rpt-sum-row.sub { border-top: 1px dashed var(--p-blue-250); color: var(--p-gray-800); }
 :is(#imageCaptureContainer, .rpt-inline) .rpt-sum-total { display: flex; justify-content: space-between; align-items: baseline; margin: 10px -14px -10px; padding: 12px 14px; border-radius: 0 0 9px 9px;
     background: var(--p-blue-600); color: var(--p-white); font-size: var(--fs-18); font-weight: 800; }
@@ -3077,6 +3077,7 @@ body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #2f5584; --sn-cell: var(--ui-surf
 .sn-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
 .sn-chips button { min-height: 48px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); font-weight: 800; font-size: 17px; line-height: 1.1; }
 .sn-chips button.is-on { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
+#settleNew .sn-chips button.is-on, #settleNew .sn-bar .sn-go { color: var(--ui-on-fill); }
 .sn-chips button small { display: block; font-size: 12px; font-weight: 700; }
 .sn-sum { font-size: 14px; color: var(--ui-text-2); margin: 2px 2px 4px; }
 .sn-fld { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 52px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); font-size: 19px; font-weight: 800; }
@@ -3085,11 +3086,9 @@ body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #2f5584; --sn-cell: var(--ui-surf
 .sn-mrow { display: grid; grid-template-columns: 92px 1fr 40px; gap: 6px; align-items: center; margin-bottom: 6px; }
 .sn-mrow .sn-mamt { min-height: 46px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); font-weight: 800; font-size: 18px; text-align: right; padding: 0 10px; }
 .sn-mrow .sn-mamt.is-on { border-color: var(--ui-primary); box-shadow: var(--sh-ring); }
-.sn-nt { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-.sn-nt::-webkit-scrollbar { display: none; }
-.sn-nt button { flex: none; min-height: 40px; padding: 0 10px; border-radius: 20px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); font-size: 14px; font-weight: 700; white-space: nowrap; }
-.sn-nt button.is-on { background: var(--ui-primary-tint); border-color: var(--ui-primary-line); color: var(--ui-primary-text); }
-.sn-nt input { flex: none; width: 110px; min-height: 40px; border-radius: 20px; border: 1.5px solid var(--ui-primary); padding: 0 10px; font-size: 16px; background: var(--ui-surface); color: var(--ui-text); }
+.sn-mnote { width: 100%; min-width: 0; min-height: 46px; box-sizing: border-box; margin: 0; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font-size: 16px; font-weight: 700; }
+.sn-mnote::placeholder { color: var(--ui-text-3); font-weight: 400; }
+.sn-mnote:focus { outline: none; border-color: var(--ui-primary); box-shadow: var(--sh-ring); }
 .sn-mdel { min-height: 40px; border: 0; background: none; color: var(--ui-text-3); font-size: 20px; }
 .sn-add { width: 100%; min-height: 46px; border-radius: 12px; border: 1.5px dashed var(--ui-border); background: none; color: var(--ui-primary-text); font-weight: 800; font-size: 16px; }
 .sn-bar { display: flex; align-items: center; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--ui-surface); border-top: 1px solid var(--ui-border); }
@@ -8235,7 +8234,7 @@ function emptyShiftCostWarning() {
   const list = costOwnersToday().map((o) => {
     const c = ownerSettlementCostsForDay[o];
     const f = AmountCalculator.costValue(c.fridgeCost), i = AmountCalculator.costValue(c.iceCost);
-    return `${safeHtml(o)}（${[f ? `冰箱費 ${f}` : "", i ? `冰錢 ${i}` : ""].filter(Boolean).join("、")}）`;
+    return `${safeHtml(o)}（${[f ? `冰箱費 ${f}` : "", i ? `冰錢 ${i}` : "", miscTotal(c.misc) ? `雜項 ${miscTotal(c.misc)}` : ""].filter(Boolean).join("、")}）`;
   });
   if (!list.length) return _ex;
   return `<br><br>⚠️ 這一班沒有交易，但 ${list.join("、")} 有填費用。沒有交易的班不會歸檔，收班後這些費用不會保留。` + _ex;
@@ -16985,7 +16984,8 @@ function applyFixedOnlySettlementLabels(ownerName, transactions) {
   if (totalRow && totalRow.firstChild && totalRow.firstChild.nodeType === 3) totalRow.firstChild.nodeValue = fixedOnly ? "固定貨成本合計：" : "今日總銷售額：";
 }
 function miscNotes(list) {
-  return cleanMisc(list).map((m) => m.note).filter(Boolean).join("、");
+  const names = cleanMisc(list).map((m) => m.note || "雜項");
+  return names.some((n) => n !== "雜項") ? names.join("、") : "";
 }
 function showOwnerSettlementSelection() {
   const countByOwner = /* @__PURE__ */ new Map();
@@ -17281,9 +17281,9 @@ const SettleNew = {
   owner: null,
   opened: false,
   mi: -1,
-  noteEdit: -1,
   tids: [],
-  NOTES: ["咖啡", "便當", "飲料", "檳榔", "香菸"],
+  pressing: false,
+  noteDue: false,
   ov() {
     return document.getElementById("ownerSettlementOverlay");
   },
@@ -17298,6 +17298,25 @@ const SettleNew = {
       this.down = { x: e.clientX, y: e.clientY };
     }, true);
     b.addEventListener("pointerup", (e) => this.tap(e), true);
+    b.addEventListener("pointerdown", () => {
+      this.pressing = true;
+    }, true);
+    ["pointerup", "pointercancel"].forEach((t) => document.addEventListener(t, () => {
+      this.pressing = false;
+      if (this.noteDue) setTimeout(() => this.noteDone(), 0);
+    }, true));
+    b.addEventListener("input", (e) => {
+      if (e.target.dataset.mnote != null) this.noteInput(e.target);
+    });
+    b.addEventListener("focusout", (e) => {
+      if (e.target.dataset.mnote != null) {
+        this.noteDue = true;
+        setTimeout(() => this.noteDone(), 0);
+      }
+    });
+    b.addEventListener("keydown", (e) => {
+      if (e.target.dataset.mnote != null && e.key === "Enter" && !e.isComposing) e.target.blur();
+    });
     ["iceCostInput", "manualFridgeCostInput"].forEach((id) => document.getElementById(id).addEventListener("input", () => {
       if (this.isOpen()) setTimeout(() => this.render(), 0);
     }));
@@ -17333,6 +17352,7 @@ const SettleNew = {
   mount(owner) {
     this.ov().classList.add("sn-on");
     const again = this.owner === owner && this.ov().classList.contains("visible");
+    if (!again && this.typing()) this.typing().blur();
     this.box();
     this.owner = owner;
     if (again && this.cntSave) {
@@ -17344,7 +17364,6 @@ const SettleNew = {
     if (!again) {
       this.opened = false;
       this.mi = -1;
-      this.noteEdit = -1;
       this.tids = this.txs().map((t) => t.id);
     }
     this.render();
@@ -17388,8 +17407,29 @@ const SettleNew = {
     const pr = fx ? `<b class="sn-v">${TxText.fixedUnitPrice(t, "owner")}</b><small>元/${E(t.fixed && t.fixed.unit || "包")}</small>` : lump ? '<b class="sn-v">—</b>' : `<b class="sn-v">${E(v.price)}</b><small>元/斤</small>`;
     return `<div class="sn-row${i % 2 ? " is-z2" : ""}" data-tid="${E(String(t.id))}"><span class="sn-no" data-cell="owner">No.<br>${E(String(t.serialNumber || ""))}</span><span class="sn-c" data-cell="item"><b class="sn-v">${E(v.item)}</b></span><span class="sn-c${lump ? " is-dim" : ""}" data-cell="weight"><b class="sn-v">${E(w)}</b>${wsub}</span><span class="sn-c${lump ? " is-dim" : ""}" data-cell="price">${pr}</span><span class="sn-c is-amt${this.own(t) ? " is-own" : ""}" data-cell="amount"><b class="sn-v">${(AmountCalculator.getOwnerAmount(t) || 0).toLocaleString("en-US")}</b></span></div>`;
   },
+  typing() {
+    const a = document.activeElement;
+    return a && a.dataset && a.dataset.mnote != null && a.closest("#settleNew") ? a : null;
+  },
+  miscLabel() {
+    const n = miscNotes(this.costs().misc);
+    return `雜項${n ? `（${n}）` : ""}`;
+  },
+  noteInput(el) {
+    const m = (this.costs().misc || [])[+el.dataset.mnote];
+    if (!m) return;
+    m.note = el.value.trim().slice(0, 8);
+    const l = document.getElementById("snMiscName");
+    if (l) l.textContent = this.miscLabel();
+  },
+  noteDone() {
+    if (!this.noteDue || this.pressing) return;
+    this.noteDue = false;
+    if (this.isOpen()) this.saveMisc();
+    else saveAllData({ scope: "today" });
+  },
   render() {
-    if (!this.owner) return;
+    if (!this.owner || this.typing()) return;
     const b = this.box(), f = this.fig(), c = this.costs(), E = escapeRevenueHtml, M = (n) => (Number(n) || 0).toLocaleString("en-US");
     if (!NKB.s || NKB.s.el.id !== "snMiscInput") {
       if (Array.isArray(c.misc)) {
@@ -17412,7 +17452,6 @@ const SettleNew = {
     const frSum = f.fr ? parts.length && psum === f.fr ? `${parts.join("＋")}＝${M(f.fr)} 元` : parts.length ? `${parts.join("＋")}，再手動調成 ${M(f.fr)} 元` : `手動 ${M(f.fr)} 元` : "按幾下加幾格（例如兩格 150 就按兩下）";
     const nk = NKB.s && NKB.s.el && NKB.s.el.id;
     const misc = Array.isArray(c.misc) ? c.misc : [];
-    const mnames = miscNotes(misc);
     const open = this.opened ? " open" : "";
     const sc0 = b.querySelector(".sn-scroll"), keep = sc0 ? sc0.scrollTop : 0;
     b.innerHTML = `<div class="sn-head"><h2><small>貨主結算${tag}</small><span class="sn-nm">${E(this.owner)}</span></h2><span class="sn-chip ${re ? "is-re" : done ? "is-done" : ""}" id="snChip">${re ? "⚠ 要重新結算" : done ? "✓ 已結算" : "還沒結算"}</span><button class="sn-ib" data-sn="img" title="產圖">📄</button><button class="sn-ib" data-sn="close" title="關閉">✕</button></div>
@@ -17422,7 +17461,7 @@ ${re ? `<div class="sn-re" id="snRe">${E(resettleText(this.owner))}</div>` : ""}
 <div class="sn-r"><span>${allFixed ? "分潤（固定貨不抽）" : `分潤 ${AmountCalculator.pctText(AmountCalculator.ratesOf(f.L))}%`}</span><b class="${f.com ? "is-minus" : ""}">${f.com ? "−" : ""}${M(f.com)} 元</b></div>
 <div class="sn-r"><span>冰箱費</span><b class="${f.fr ? "is-minus" : ""}">${f.fr ? "−" : ""}${M(f.fr)} 元</b></div>
 <div class="sn-r"><span>冰錢</span><b class="${f.ice ? "is-minus" : ""}">${f.ice ? "−" : ""}${M(f.ice)} 元</b></div>
-${f.mc ? `<div class="sn-r"><span>雜項${mnames ? `（${E(mnames)}）` : ""}</span><b class="is-minus">−${M(f.mc)} 元</b></div>` : ""}</div>
+${f.mc ? `<div class="sn-r"><span id="snMiscName">${E(this.miscLabel())}</span><b class="is-minus">−${M(f.mc)} 元</b></div>` : ""}</div>
 <details class="sn-card sn-det"${open}><summary><span>今日明細 <small>${f.L.length} 筆，點開看</small></span><span>▾</span></summary>
 ${f.L.length ? `<div class="sn-rh"><span>單號</span><span>品項</span><span>${allFixed ? "數量" : "重量"}</span><span>${allFixed ? "成本" : "單價"}</span><span>金額</span></div>${f.L.map((t, i) => this.row(t, i)).join("")}<p class="sn-sum sn-mt8">點兩下格子直接改（單號＝改貨主）；橘色＝貨主入帳過，點一下看改了什麼</p>` : '<p class="sn-sum">這位貨主今天沒有交易。</p>'}
 </details>
@@ -17432,8 +17471,8 @@ ${f.L.length ? `<div class="sn-rh"><span>單號</span><span>品項</span><span>$
 <div class="sn-sum" id="snFrSum">${frSum}</div>
 <div class="sn-lbl sn-mt10">冰錢</div>
 <button class="sn-fld${nk === "iceCostInput" ? " is-on" : ""}" id="snIce" data-sn="ice"><b>${M(f.ice)}</b><span>元　點了用數字鍵盤</span></button>
-<div class="sn-lbl sn-mt10">雜項 <small>（可不填，例如幫貨主買咖啡）</small></div>
-<div id="snMisc">${misc.map((m, i) => `<div class="sn-mrow"><button class="sn-mamt${nk === "snMiscInput" && this.mi === i ? " is-on" : ""}" data-mi="${i}">${M(m.amt)}</button><div class="sn-nt">${this.noteEdit === i ? `<input id="snNoteIn" maxlength="8" value="${E(m.note || "")}" placeholder="備註">` : ""}${[.../* @__PURE__ */ new Set([...this.NOTES, ...m.note && !this.NOTES.includes(m.note) ? [m.note] : []])].map((n) => `<button data-mn="${i}" data-n="${E(n)}" class="${m.note === n ? "is-on" : ""}">${E(n)}</button>`).join("")}<button data-mn="${i}" data-n="">✎ 自己打</button></div><button class="sn-mdel" data-md="${i}">✕</button></div>`).join("")}</div>
+<div class="sn-lbl sn-mt10">雜項 <small>（可不填；名稱沒打就寫「雜項」）</small></div>
+<div id="snMisc">${misc.map((m, i) => `<div class="sn-mrow"><button class="sn-mamt${nk === "snMiscInput" && this.mi === i ? " is-on" : ""}" data-mi="${i}">${M(m.amt)}</button><input class="sn-mnote" data-mnote="${i}" maxlength="8" value="${E(m.note || "")}" placeholder="雜項" aria-label="雜項名稱" autocomplete="off" enterkeyhint="done"><button class="sn-mdel" data-md="${i}">✕</button></div>`).join("")}</div>
 <button class="sn-add" data-sn="miscadd">＋ 雜項</button>
 </div>
 </div>
@@ -17446,25 +17485,6 @@ ${f.L.length ? `<div class="sn-rh"><span>單號</span><span>品項</span><span>$
       this.opened = e.target.open;
       if (this.opened) this.fit();
     });
-    const ni = document.getElementById("snNoteIn");
-    if (ni) {
-      setTimeout(() => {
-        try {
-          ni.focus();
-        } catch (x) {
-        }
-      }, 0);
-      const fin = () => {
-        const k = this.noteEdit;
-        this.noteEdit = -1;
-        if (misc[k]) misc[k].note = ni.value.trim().slice(0, 8);
-        this.saveMisc();
-      };
-      ni.addEventListener("blur", fin);
-      ni.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") ni.blur();
-      });
-    }
     if (this.opened) this.fit();
     const gone = this.tids.filter((id) => !f.L.some((t) => t.id === id));
     if (gone.length) {
@@ -17523,6 +17543,7 @@ ${f.L.length ? `<div class="sn-rh"><span>單號</span><span>品項</span><span>$
   click(e) {
     const b = e.target.closest("button");
     if (!b) return;
+    if (this.typing()) this.typing().blur();
     const k = b.dataset.sn, c = this.costs();
     if (k === "close") return hideOwnerSettlementOverlay();
     if (k === "img") return generateTodayOwnerReport();
@@ -17575,16 +17596,6 @@ ${f.L.length ? `<div class="sn-rh"><span>單號</span><span>品項</span><span>$
     if (b.dataset.md != null) {
       c.misc.splice(+b.dataset.md, 1);
       this.mi = -1;
-      return this.saveMisc();
-    }
-    if (b.dataset.mn != null) {
-      const m = c.misc[+b.dataset.mn];
-      if (!m) return;
-      if (!b.dataset.n) {
-        this.noteEdit = +b.dataset.mn;
-        return this.render();
-      }
-      m.note = m.note === b.dataset.n ? "" : b.dataset.n;
       return this.saveMisc();
     }
   },
