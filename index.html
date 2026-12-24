@@ -4670,7 +4670,8 @@ const AmountCalculator = {
   //      only so existing `.cache.clear()` calls keep working.
   cache: /* @__PURE__ */ new Map(),
   /** v271：客人取整規則版本。2＝小數捨去、整數個位 0～1 捨、2～9 進到十元（業務 2026/12/21 確認）；1＝舊規則（小數連鎖進位）；3＝客人同 2、貨主不開個位的 1 元（v289） */
-  RULE_DEFAULT: 2,
+  RULE_DEFAULT: 3,
+  // v310：委託人選定模式三（原本是 2）
   /** v289：這個值是不是認得的取整版本（1、2、3）/ is this a known rounding rule */
   isRule(r) {
     return r === 1 || r === 2 || r === 3;
@@ -4709,7 +4710,7 @@ const AmountCalculator = {
     const s = entry.settings;
     if (s && this.isRule(s.roundRule)) return s.roundRule;
     if (entry.roundRule) return Number(entry.roundRule) || 1;
-    return (entry.allTransactions || []).some((t) => this.ruleOf(t) >= 2) ? this.RULE_NOW : 1;
+    return (entry.allTransactions || []).reduce((m, t) => Math.max(m, this.ruleOf(t)), 1);
   },
   /** v273：沒記抽成比例的舊交易、舊班次一律當 5%（業務 2026/12/22：只補設定，不重算歷史）/ legacy default */
   LEGACY_RATE: 0.05,
@@ -5806,7 +5807,7 @@ function mirrorCoreDataToIndexedDB(savedAt, changedOnly, lsFailed) {
   }
   const keys = FishMarketApp.config.STORAGE_KEYS;
   if (changedOnly) {
-    const payload2 = { __savedAt: savedAt, [keys.SHIFT_ACTIVE]: shiftActive, [keys.SHIFT_START_TIME]: shiftStartTime, [keys.SHIFT_SETTINGS]: ShiftSettings.record(), [keys.RULE_SETTINGS]: ShiftSettings.latest() };
+    const payload2 = { __savedAt: savedAt, [keys.SHIFT_ACTIVE]: shiftActive, [keys.SHIFT_START_TIME]: shiftStartTime, [keys.SHIFT_SETTINGS]: ShiftSettings.saved(), [keys.RULE_SETTINGS]: ShiftSettings.latest() };
     Object.keys(changedOnly).forEach((k) => {
       payload2[k] = changedOnly[k].value;
     });
@@ -5857,7 +5858,7 @@ function mirrorCoreDataToIndexedDB(savedAt, changedOnly, lsFailed) {
     [keys.DAILY_COUNTER]: dailyTransactionCounter,
     [keys.SHIFT_ACTIVE]: shiftActive,
     [keys.SHIFT_START_TIME]: shiftStartTime,
-    [keys.SHIFT_SETTINGS]: ShiftSettings.record(),
+    [keys.SHIFT_SETTINGS]: ShiftSettings.saved(),
     // v278
     [keys.RULE_SETTINGS]: ShiftSettings.latest(),
     // v278
@@ -6300,8 +6301,8 @@ function initializeData() {
     const rawGuestOrders = loadFromStorage(keys.GUEST_ORDERS, [], "客人小單");
     currentDayGuestSmallOrders = processGuestOrdersCompatibility(rawGuestOrders);
     ShiftSettings.load();
-    adoptTodayRoundRule();
     dropArchivedTransactionsFromToday();
+    const _aligned = ShiftSettings.align();
     fishItems = initializeDefaultItems(fishItems, defaultFishItems, "魚種", !_hadSavedFish);
     allOwners = initializeDefaultItems(allOwners, defaultOwners, "貨主");
     guestItems = initializeDefaultItems(guestItems, defaultGuestItems, "客人", !_hadSavedGuests);
@@ -6319,6 +6320,13 @@ function initializeData() {
     shiftStartTime = normalizeShiftTime(keys.SHIFT_START_TIME in _hf ? _hf[keys.SHIFT_START_TIME] : FMStore.get(keys.SHIFT_START_TIME));
     window.__hydrateFallback = void 0;
     window.__coreDataReady = true;
+    if (_aligned) setTimeout(() => {
+      try {
+        ShiftSettings.tellAligned(_aligned);
+      } catch (e) {
+        fmErrLog("ShiftSettings.tellAligned", e);
+      }
+    }, 600);
     setTimeout(() => {
       try {
         slimArchiveSummaries();
@@ -7034,40 +7042,68 @@ function resetArchivedDataOnly() {
 const ShiftSettings = {
   KEY: FishMarketApp.config.STORAGE_KEYS.SHIFT_SETTINGS,
   LATEST: FishMarketApp.config.STORAGE_KEYS.RULE_SETTINGS,
-  _fromStore(key) {
+  _raw(key) {
     const h = window.__hydrateFallback || {};
-    const v = key in h ? h[key] : FMStore.getJSON(key, null);
-    return v && typeof v === "object" ? AmountCalculator.normSettings(v) : null;
+    return key in h ? h[key] : FMStore.getJSON(key, null);
+  },
+  /** v310：委託人 2026-12-25 選定模式三。v310 以前存的設定（沒有 v:310 記號，含舊備份、舊還原點）一律當模式三，抽成照舊；
+   *  之後在設定頁自己換的會帶記號，不再被改回來。不是設定紀錄回 null */
+  stamp(x) {
+    if (!x || typeof x !== "object") return null;
+    const v = AmountCalculator.normSettings(x);
+    return { ...v, roundRule: x.v >= 310 ? v.roundRule : AmountCalculator.RULE_DEFAULT, v: 310 };
   },
   /** 最新設定（之後開的班用）；沒存過＝null */
   latest() {
-    return this._fromStore(this.LATEST);
+    return this.stamp(this._raw(this.LATEST));
   },
   /** 營業中這一班存的設定；沒存過＝null */
   read() {
-    return this._fromStore(this.KEY);
+    return this.stamp(this._raw(this.KEY));
   },
-  /** 沒有設定紀錄的營業中班次（舊資料）：從它的交易上記的取整版本與比例推回來；交易沒記就用最新設定，再沒有就用預設 */
+  /** 沒有設定紀錄的營業中班次（舊資料）：抽成從它的交易推回來，沒記就用最新設定；模式用最新設定（沒有＝模式三） */
   derive() {
     const base = this.latest() || AmountCalculator.normSettings(null);
-    const L = allTransactions || [];
-    const r = L.find((t) => t && AmountCalculator.isRule(Number(t.roundRule)));
-    const c = L.find((t) => t && typeof t.commissionRate === "number" && this.ownerRate(t.owner) === null);
-    return AmountCalculator.normSettings({ roundRule: r ? Number(r.roundRule) : base.roundRule, commissionRate: c ? c.commissionRate : base.commissionRate }, base);
+    const c = (allTransactions || []).find((t) => t && typeof t.commissionRate === "number" && this.ownerRate(t.owner) === null);
+    return AmountCalculator.normSettings({ roundRule: base.roundRule, commissionRate: c ? c.commissionRate : base.commissionRate }, base);
   },
   /** 套用為營業中這一班的設定，並存起來 */
   apply(x) {
     const v = AmountCalculator.setCurrent(x);
-    FMStore.setQuiet(this.KEY, JSON.stringify(v));
+    FMStore.setQuiet(this.KEY, JSON.stringify({ ...v, v: 310 }));
     return v;
   },
   /** 開機：讀這一班存的；沒有就推回來並存起來 */
   load() {
     return this.apply(this.read() || this.derive());
   },
+  /** v310：營業中的單跟這一班的模式不一樣就照這一班的重算（Casper 2026-12-25：更新時開著的班也改成模式三）；入帳改過的那一邊保留。
+   *  每次開 App 都跑，已經一樣的不會動。回傳金額有變的筆數 */
+  align() {
+    const L = allTransactions || [], A = AmountCalculator, sum = (t) => A.getCustomerAmount(t) + "/" + A.getOwnerAmount(t), was = L.map((t) => t ? sum(t) : "");
+    L.forEach((t) => {
+      if (t && t.roundRule && A.ruleOf(t) !== A.RULE_NOW) delete t.roundRule;
+    });
+    adoptTodayRoundRule();
+    return L.filter((t, i) => t && sum(t) !== was[i]).length;
+  },
+  /** v310：align 有改到金額時：存起來，並提醒已經給貨主的圖要重產 */
+  tellAligned(n) {
+    if (!n) return;
+    saveAllData();
+    updateAllStatistics();
+    showGeneralConfirmation("這一班改用" + AcctSet.modeName(AmountCalculator.RULE_NOW), `金額尾數改用${AcctSet.modeName(AmountCalculator.RULE_NOW)}，這一班有 <b>${n} 筆</b>的金額已經重新計算。<br><br>已經給貨主的結算圖，請重新產一張。`, () => {
+    }, () => {
+    });
+    document.getElementById("generalConfirmCancel").hidden = true;
+  },
   /** 開新班：複製最新設定（沒存過最新設定＝沿用目前的） */
   startShift() {
     return this.apply(this.latest() || AmountCalculator.current());
+  },
+  /** v310：存檔、備份用的這一班設定（多一個 v 記號；歸檔用 record，不帶記號） */
+  saved() {
+    return { ...this.record(), v: 310 };
   },
   /** 這一班的設定紀錄（收班時存進歸檔）；v292：有常客設了自己的抽成就一起記 ownerRates（名字 → 比例），沒人設就不加欄位 */
   record() {
@@ -7152,7 +7188,7 @@ const ShiftSettings = {
   change(next) {
     const prev = AmountCalculator.current();
     const v = AmountCalculator.normSettings(next, prev);
-    FMStore.setQuiet(this.LATEST, JSON.stringify(v));
+    FMStore.setQuiet(this.LATEST, JSON.stringify({ ...v, v: 310 }));
     this.apply(v);
     let changed = 0;
     (allTransactions || []).forEach((t) => {
@@ -7350,7 +7386,7 @@ function buildFullBackupObject() {
       // v207：固定貨設定
       fishCats: getFishCats(),
       // v254：魚種分類
-      shiftSettings: ShiftSettings.record(),
+      shiftSettings: ShiftSettings.saved(),
       // v278：營業中這一班的設定
       ruleSettings: ShiftSettings.latest()
       // v278：最新設定（沒存過＝null）
@@ -7535,9 +7571,10 @@ function applyFullBackupData(d) {
   guestItems = d.guestItems || guestItems;
   archivedDailyData = d.archivedDailyData || [];
   currentDayGuestSmallOrders = d.currentDayGuestSmallOrders || [];
-  if (d.ruleSettings && typeof d.ruleSettings === "object") FMStore.setQuiet(ShiftSettings.LATEST, JSON.stringify(AmountCalculator.normSettings(d.ruleSettings)));
-  ShiftSettings.apply(d.shiftSettings && typeof d.shiftSettings === "object" ? d.shiftSettings : ShiftSettings.derive());
-  adoptTodayRoundRule();
+  if (d.ruleSettings && typeof d.ruleSettings === "object") FMStore.setQuiet(ShiftSettings.LATEST, JSON.stringify(ShiftSettings.stamp(d.ruleSettings)));
+  ShiftSettings.apply(d.shiftSettings && typeof d.shiftSettings === "object" ? ShiftSettings.stamp(d.shiftSettings) : ShiftSettings.derive());
+  const _aligned = ShiftSettings.align();
+  if (_aligned) setTimeout(() => showToast(`備份裡開著的那一班有 ${_aligned} 筆改用${AcctSet.modeName(AmountCalculator.RULE_NOW)}重新計算`, "info"), 3500);
   ownerSettlementCostsForDay = d.ownerSettlementCostsForDay || {};
   dailyTransactionCounter = d.dailyTransactionCounter || 0;
   shiftActive = !!d.shiftActive;
@@ -23862,6 +23899,7 @@ function showGeneralConfirmation(title, message, onConfirm, onCancel, feel) {
   const cancelBtn = document.getElementById("generalConfirmCancel");
   const newConfirmBtn = confirmBtn.cloneNode(true);
   const newCancelBtn = cancelBtn.cloneNode(true);
+  newCancelBtn.hidden = false;
   confirmBtn.parentNode.replaceChild(newConfirmBtn, confirmBtn);
   cancelBtn.parentNode.replaceChild(newCancelBtn, cancelBtn);
   const f = feel || (red ? "warn" : ""), big = f === "warn" || f === "big";
