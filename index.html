@@ -772,7 +772,9 @@ html:has(body.nav-hidden), html:has(#nkb.visible) { background-color: var(--p-gr
 html:has(body.dark-mode.nav-hidden), html:has(body.dark-mode #nkb.visible) { background-color: var(--p-gray-900); }
 html:has(.home-screen.visible), body:has(.home-screen.visible) { background-color: var(--p-blue-750); }
 html:has(body.dark-mode .home-screen.visible), body.dark-mode:has(.home-screen.visible) { background-color: var(--p-blue-950); }
-.ic { flex: none; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ic { pointer-events: none; flex: none; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+button > .ic:not(.ic-t), i > .ic { vertical-align: middle; }
+.ic-t { vertical-align: -.17em; margin-right: .3em; }
 html, body {  margin: 0; padding: 0; height: 100%; overflow-x: hidden; overscroll-behavior-x: none; }
 @media (max-width: 600px) {
     h1 {
@@ -956,7 +958,7 @@ body.dark-mode input[type=range] { accent-color: var(--p-blue-450-3); }
 .ui-sheet-close { flex: none; width: 44px; height: 44px; border: 1.5px solid var(--ui-border); border-radius: 12px; background: var(--ui-surface); color: var(--ui-text); font-size: 18px;  cursor: pointer; }
 .ui-sheet-hint, .mg-sheet .snap-hint { margin: 0 0 var(--sp-3); font-size: var(--fs-13); line-height: 1.5; color: var(--ui-text-2); }
 .ui-list-btn, .mg-sheet-btn, .mg-sheet .snap-item { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; width: 100%; min-height: 52px; box-sizing: border-box; margin: 0 0 var(--sp-2); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--ui-border); border-radius: var(--r-md); background: var(--ui-surface-2); color: var(--ui-text); font-size: var(--fs-16); font-weight: 700; text-align: left; cursor: pointer; box-shadow: none; }
-.ui-list-btn > span, .ui-list-btn > small, .mg-sheet .snap-item > span { font-size: var(--fs-13); font-weight: 500; color: var(--ui-text-3); }
+.ui-list-btn > span:not(.ic-l), .ui-list-btn > small, .mg-sheet .snap-item > span:not(.ic-l) { font-size: var(--fs-13); font-weight: 500; color: var(--ui-text-3); }
 .ui-list-btn:active, .mg-sheet-btn:active, .mg-sheet .snap-item:active { background: var(--ui-primary-tint); border-color: var(--ui-primary-line); }
 .ui-list-btn.is-danger, .mg-sheet-btn.danger { color: var(--ui-danger-text); }
 .ui-sheet-cancel, .mg-sheet-btn.mg-sheet-cancel, .mg-sheet .snap-close { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: var(--sp-3) 0 0; padding: var(--sp-2) var(--sp-4); border: 1px solid var(--ui-border); border-radius: var(--r-md); background: var(--ui-surface); color: var(--ui-text); font-size: var(--fs-16); font-weight: 800; text-align: center; cursor: pointer; }
@@ -2057,11 +2059,6 @@ body.dark-mode :where(#ownerSettlementOverlay) .settlement-box > p, body.dark-mo
         position: relative;
         overflow: hidden;
     }
-.settlement-box h2 .export-icon-btn::before {
-        content: '📊';
-        font-size: var(--fs-16);
-        margin-right: var(--sp-1);
-    }
 .settlement-box h2 .export-icon-btn:hover {
         transform: translateY(-3px) scale(1.05);
     }
@@ -2086,27 +2083,15 @@ body.dark-mode :where(#ownerSettlementOverlay) .settlement-box > p, body.dark-mo
             margin-left: var(--sp-2);
             gap: var(--sp-1);
         } }
-@media (max-width: 480px) { .settlement-box h2 .export-icon-btn::before {
-            font-size: var(--fs-14);
-            margin-right: 2px;
-        } }
 @media (min-width: 481px) and (max-width: 768px) { .settlement-box h2 .export-icon-btn {
             font-size: var(--fs-13);
             margin-left: var(--sp-3);
             gap: var(--sp-2);
         } }
-@media (min-width: 481px) and (max-width: 768px) { .settlement-box h2 .export-icon-btn::before {
-            font-size: var(--fs-15);
-            margin-right: var(--sp-1);
-        } }
 @media (min-width: 769px) { .settlement-box h2 .export-icon-btn {
             font-size: var(--fs-15);
             margin-left: var(--sp-5);
             gap: var(--sp-2);
-        } }
-@media (min-width: 769px) { .settlement-box h2 .export-icon-btn::before {
-            font-size: var(--fs-18);
-            margin-right: var(--sp-1);
         } }
 @media (min-width: 769px) { .settlement-box h2 .export-icon-btn:hover {
             transform: translateY(-4px) scale(1.08);
@@ -3020,8 +3005,8 @@ body:not(.nkb-side) #selectionOverlay.sel-big .selection-container { max-height:
 .conf-cards .cc.guest .gpick { flex: 1; min-width: 0; padding: 0 6px; white-space: nowrap; min-height: 44px; border: 0; background: transparent; text-align: right; font-size: var(--fs-18); font-weight: 800; color: var(--ui-cust-text); }
 .conf-cards .cc.guest .gpick small { font-size: var(--fs-13); font-weight: 600; }
 .conf-cards .cc.guest .gpick.is-none { color: var(--ui-text-2); font-weight: 700; }
-.conf-cards .cc.guest .gpin { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1.5px solid var(--ui-cust-line); background: var(--ui-surface); opacity: .5; font-size: 18px; }
-.conf-cards .cc.guest .gpin.on { opacity: 1; background: var(--ui-cust-text); }
+.conf-cards .cc.guest .gpin { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1.5px solid var(--ui-cust-line); background: var(--ui-surface); opacity: .6; font-size: 20px; color: var(--ui-cust-text); }
+.conf-cards .cc.guest .gpin.on { opacity: 1; background: var(--ui-cust-text); color: var(--ui-surface); }
 .conf-cards .gnote { padding: 6px 0 8px; font-size: var(--fs-14); color: var(--ui-cust-text); line-height: 1.5; }
 .conf-cards .gnote .gacts { display: flex; gap: 8px; margin-top: 6px; }
 .conf-cards .gnote button { min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--ui-cust-line); background: var(--ui-surface); color: var(--ui-cust-text); font-weight: 700; font-size: var(--fs-15); }
@@ -3144,7 +3129,9 @@ body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #1a2e48; --sn-cell: var(--ui-surf
 .ec-it { display: grid; grid-template-columns: 30px 1fr; gap: 4px 8px; margin-top: 8px; padding: 10px 12px; border-radius: 14px; background: var(--ui-surface); border-left: 5px solid var(--ui-success); }
 .ec-it.is-wa { border-left-color: var(--ui-warn); }
 .ec-it.is-info { border-left-color: var(--ui-primary); }
-.ec-it > i { font-style: normal; font-size: 20px; grid-row: span 2; }
+.ec-it > i { font-style: normal; font-size: 20px; grid-row: span 2; color: var(--ui-success-text); }
+.ec-it.is-wa > i { color: var(--ui-warn-text); }
+.ec-it.is-info > i { color: var(--ui-primary-text); }
 .ec-it b { font-size: 16px; }
 .ec-it p { margin: 0; font-size: 14px; color: var(--ui-text-2); }
 .ec-it .ec-acts { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
@@ -3156,7 +3143,8 @@ body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #1a2e48; --sn-cell: var(--ui-surf
 #systemSettingsPageContent .sg { margin: 0 0 10px; border-radius: 16px; background: var(--ui-surface); border: 1px solid var(--ui-border); overflow: hidden; }
 #systemSettingsPageContent .sg > summary { list-style: none; display: grid; grid-template-columns: 34px 1fr 18px; align-items: center; gap: 6px; min-height: 64px; padding: 8px 14px; cursor: pointer; text-align: left; }
 #systemSettingsPageContent .sg > summary::-webkit-details-marker { display: none; }
-#systemSettingsPageContent .sg > summary .sg-i { font-size: 22px; }
+#systemSettingsPageContent .sg > summary .sg-i { display: flex; font-size: 22px; color: var(--ui-primary-text); }
+#systemSettingsPageContent .sg.is-warn > summary .sg-i { color: var(--ui-warn-text); }
 #systemSettingsPageContent .sg > summary b { display: block; font-size: 17px; color: var(--ui-text); }
 #systemSettingsPageContent .sg > summary small { display: block; margin-top: 2px; font-size: 13px; color: var(--ui-text-2); line-height: 1.35; }
 #systemSettingsPageContent .sg > summary .sg-ar { color: var(--ui-text-3); font-weight: 900; transition: transform .2s; }
@@ -3755,8 +3743,9 @@ ul#guestList.gt-on { list-style: none; padding: 0; }
 #inputPageContent.inn .form-group .wt-wrap > input[type] { text-align: left; padding-right: 26px; }
 #inputPageContent.inn .form-group .wt-wrap.wt-price > input[type] { padding-right: 44px; }
 #inputPageContent.inn .wt-wrap::after { right: 0; font-size: 13px; }
-#inputPageContent.inn .pin-button { position: absolute; top: 0; right: 0; width: 44px; height: 44px; min-height: 0; min-width: 0; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; font-size: 16px; opacity: .3; filter: grayscale(1); }
-#inputPageContent.inn .pin-button.pinned { opacity: 1; filter: none; }
+#inputPageContent.inn .pin-button { position: absolute; top: 0; right: 0; width: 44px; height: 44px; min-height: 0; min-width: 0; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; font-size: 18px; opacity: .4; }
+#inputPageContent.inn .pin-button.pinned { opacity: 1; }
+.pin-button.pinned .ic, .gpin.on .ic { fill: currentColor; }
 #inputPageContent.inn .inn-lump { display: inline-block; margin: -8px 0 -10px; padding: 14px 12px 14px 0; border: 0; background: none; color: var(--ui-primary-text); font-size: 13px; font-weight: 700; }
 #inputPageContent.inn .inn-lump.is-back, #inputPageContent.inn[data-mode="lump"] .inn-lump.is-go, #inputPageContent.inn[data-mode="fixed"] .inn-lump { display: none; }
 #inputPageContent.inn[data-mode="lump"] .inn-lump.is-back { display: inline-block; }
@@ -4022,7 +4011,7 @@ html.is-practice #editTransactionOverlay.nkb-up .edit-box, html.is-practice #own
 </div>
 <div class="owner-settlement-overlay" id="ownerSettlementOverlay">
 <div class="settlement-box ui-panel">
-<h2>貨主結算：<span id="settlementOwnerName"></span> <button class="export-icon-btn" data-act="generateTodayOwnerReport">📄</button></h2>
+<h2>貨主結算：<span id="settlementOwnerName"></span> <button class="export-icon-btn" data-act="generateTodayOwnerReport"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg></button></h2>
 <div class="ui-info-block">
 <h3 class="ui-info-title">今日交易明細</h3>
 <ul id="settlementTransactionList"></ul>
@@ -4068,10 +4057,10 @@ html.is-practice #editTransactionOverlay.nkb-up .edit-box, html.is-practice #own
     <div class="ledger-box lg-box ui-panel">
         <div class="lg-header">
             <div class="lg-title-wrap">
-                <div class="lg-title" id="totalLedgerTitle">🧾 今日結算總帳</div>
+                <div class="lg-title" id="totalLedgerTitle">今日結算總帳</div>
                 <div class="lg-sub" id="totalLedgerSub"></div>
             </div>
-            <button type="button" class="lg-btn" data-act="generateReportImage" data-args="[&quot;today_ledger&quot;]">📄 產圖</button>
+            <button type="button" class="lg-btn" data-act="generateReportImage" data-args="[&quot;today_ledger&quot;]"><svg class="ic ic-t" aria-hidden="true"><use href="#i-image"/></svg>產圖</button>
             <button type="button" class="lg-close" data-act="hideTotalLedger" aria-label="關閉">✕</button>
         </div>
         <div class="lg-summary" id="totalLedgerSummary"></div>
@@ -4095,12 +4084,12 @@ html.is-practice #editTransactionOverlay.nkb-up .edit-box, html.is-practice #own
             </div>
             <div class="pagination-buttons">
                 <button id="imagePaginationPrevBtn" class="pagination-btn prev-btn" data-act="changeImagePage" data-args="[-1]">
-                    ◀ 上一頁
+                    ‹ 上一頁
                 </button>
                 <input id="imagePaginationJumpInput" type="number" class="page-jump-input" min="1" 
                        data-change="jumpToImagePage" data-args="[{&quot;$&quot;: &quot;value&quot;}]" data-enter="jumpToImagePage">
                 <button id="imagePaginationNextBtn" class="pagination-btn next-btn" data-act="changeImagePage" data-args="[1]">
-                    下一頁 ▶
+                    下一頁 ›
                 </button>
             </div>
         </div>
@@ -4124,7 +4113,7 @@ html.is-practice #editTransactionOverlay.nkb-up .edit-box, html.is-practice #own
 <!-- 查帳系統 Overlay -->
 <div class="confirmation-overlay" id="auditSystemOverlay">
     <div class="confirmation-box audit-system-box ui-panel">
-        <h2>🔍 查帳核對</h2>
+        <h2>查帳核對</h2>
         <div id="auditSystemContent"></div>
         <div class="confirmation-actions">
             <button class="cancel-btn" data-act="closeAuditSystem">關閉</button>
@@ -4150,6 +4139,40 @@ html.is-practice #editTransactionOverlay.nkb-up .edit-box, html.is-practice #own
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
 <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol>
 <symbol id="i-fish" viewBox="85 160 362 192"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M92 256a133 87 0 0 1 263.5-16L440 174v164l-84.5-66A133 87 0 0 1 92 256zm51-16a16 16 0 1 0 32 0 16 16 0 1 0-32 0z"/></symbol>
+<!-- v299：其他頁的圖示（線條取代 emoji）。圖示後面接文字用 fmIconText／fmIcon(名稱, 1) -->
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M8.5 3.5h7l-1 6 3.5 3.5v1.5H6V13l3.5-3.5z"/><path d="M12 14.5V21"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6h11v10.5h-11zM13.5 10h4l4 3.5v3h-8z"/><circle cx="7" cy="17.5" r="2.2"/><circle cx="17.5" cy="17.5" r="2.2"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 3.5 2.6 5.5 6 .8-4.4 4.2 1.1 6L12 17.1 6.7 20l1.1-6-4.4-4.2 6-.8z"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M9.8 5.8a9 9 0 0 1 2.2-.3c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.7 3.4M6.3 7.3A16.5 16.5 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4.2-1"/><path d="M10 10a2.8 2.8 0 0 0 4 4M4 4l16 16"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M16.3 4.2a2.2 2.2 0 0 1 3.4 3.3L8.5 18.7 4 20l1.3-4.5z"/><path d="m14.3 6.3 3.3 3.3"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.9 13h9.2l.9-13M10 11v5M14 11v5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M4 12h15.5M13 5.5l6.5 6.5-6.5 6.5"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 4.5 4 9l4.5 4.5"/><path d="M4 9h10a5.5 5.5 0 0 1 0 11H9"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 4.5v7.3l8.7 8.7 8.3-8.3-8.7-8.7H4.5a1 1 0 0 0-1 1z"/><circle cx="8" cy="8" r="1.3"/></symbol>
+<symbol id="i-rate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15 9-6 6M9.2 9.2v.1M14.8 14.7v.1"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><path d="M12.5 4h6a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5h-6"/><path d="M3.5 12H14M10 8l4 4-4 4"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M11.5 4h-6A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20h6"/><path d="M10 12h10.5M16.5 8l4 4-4 4"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9v6M14.2 9v6"/></symbol>
+<symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5V12"/><path d="M7.3 6.8a7.5 7.5 0 1 0 9.4 0"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.3 2.8 2.8L16 9.5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.9V8"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.5 2"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2.5"/></symbol>
+<symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="15.5" rx="2"/><path d="M9 3.5h6V7H9zM12 11v5.5M9.5 14l2.5 2.5 2.5-2.5"/></symbol>
+<symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.5"/></symbol>
+<symbol id="i-import" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 14.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.5"/></symbol>
+<symbol id="i-restore" viewBox="0 0 24 24"><path d="M4 5v4.5h4.5"/><path d="M4.5 9.3A8.3 8.3 0 1 1 3.8 13"/><path d="M12.2 8.2v4.5l3 1.8"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.7 12v.1M12 12v.1M15.3 12v.1M8.7 16.5v.1M12 16.5v.1M15.3 16.5v.1"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.7 0 2-1.2 1.5-2.3-.7-1.5.2-3 1.9-3h2.1c1.9 0 3-1.2 3-3.2 0-4.8-3.8-8.5-8.5-8.5z"/><path d="M7.7 12v.1M9.5 8v.1M14.2 7.5v.1"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H16l4 4v10.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 4v4.5h6.5V4M7.5 20v-6h9v6"/></symbol>
+<symbol id="i-roster" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.9"/><path d="M5.7 15.8c.3-1.7 1.3-2.5 2.8-2.5s2.5.8 2.8 2.5M14.5 10H18M14.5 14H18"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.5" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.3 6.3a4.7 4.7 0 0 1 5.3-1.6l-3 3 .6 2.1 2.1.6 1.8-1.8a4.7 4.7 0 0 1-6.3 5.2L8.5 20a2.2 2.2 0 0 1-3.3-3.2l6.5-6.3a4.7 4.7 0 0 1 2.6-4.2z"/></symbol>
 </svg>
 <footer class="bottom-nav">
 <div class="nav-item active" data-page-index="0" id="navInput" data-act="showPage" data-args="[&quot;input&quot;]">
@@ -5372,7 +5395,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         box.className = "tab-lock";
         box.id = "tabLock";
         const msg = why === "taken" ? "這個 App 剛剛在<b>另一個分頁</b>被打開使用了。為了不讓兩邊的帳互相蓋掉，這一頁已經暫停存檔。<br><br>請回到另一個分頁繼續；如果要用這一頁，按下面的按鈕（會重新讀最新的資料）。" : "這支手機已經在<b>另一個分頁</b>開著這個 App。兩邊同時輸入，帳會互相蓋掉，所以這一頁先暫停存檔。<br><br>請回到原本的分頁繼續；如果原本那頁已經關掉了，按下面的按鈕改用這一頁。";
-        box.innerHTML = `<div class="ui-dialog is-danger"><div class="ui-dialog-head"><h2 class="ui-dialog-title">⚠️ 另一個分頁正在使用</h2></div><p class="tab-lock-msg">${msg}</p><div class="ui-actions is-stack"><button type="button" class="ui-btn is-primary" id="tabLockTake"><span>改用這一頁</span></button></div></div>`;
+        box.innerHTML = `<div class="ui-dialog is-danger"><div class="ui-dialog-head"><h2 class="ui-dialog-title">另一個分頁正在使用</h2></div><p class="tab-lock-msg">${msg}</p><div class="ui-actions is-stack"><button type="button" class="ui-btn is-primary" id="tabLockTake"><span>改用這一頁</span></button></div></div>`;
         document.body.appendChild(box);
         document.getElementById("tabLockTake").addEventListener("click", () => this.takeOver());
         fmErrLog("TabGuard", { message: why === "taken" ? "被另一個分頁接手" : "另一個分頁正在使用" });
@@ -5972,8 +5995,8 @@ function snapshotBeforeRisk(reason, proceed) {
       return;
     }
     fmErrLog("還原點建立失敗", { message: reason });
-    openMgActionSheet(`⚠️ 自動還原點沒建立成功（${reason}）`, [
-      { label: "💾 先匯出備份（這次先不做，匯出後再操作一次）", run: () => exportFullBackup() },
+    openMgActionSheet(`自動還原點沒建立成功（${reason}）`, [
+      { icon: "export", label: "先匯出備份（這次先不做，匯出後再操作一次）", run: () => exportFullBackup() },
       { label: "仍要繼續（萬一出錯沒有還原點可以救）", danger: true, run: proceed }
     ]);
   });
@@ -5999,7 +6022,7 @@ function showErrorLog() {
     return `${d.getMonth() + 1}/${d.getDate()} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
   };
   const esc = safeHtml;
-  box.innerHTML = `<h3>錯誤紀錄（${L.length} 筆）</h3><p class="snap-hint">程式出錯時會記在這裡（最近 50 筆，新的在上）。客戶手機有怪狀況時，按「複製」貼給開發者，或直接截圖。</p>` + (L.length ? L.map((x) => `<div class="snap-item errlog-item"><b>${fmt(x.at)}｜${esc(x.where)}</b><span>${esc(x.msg)}</span></div>`).join("") : '<p class="snap-hint">目前沒有錯誤紀錄 👍</p>') + `<p class="snap-hint" data-slot-check>${esc(SaveSlots.summary())}</p><button type="button" class="snap-item errlog-copy">📋 複製全部</button><button type="button" class="snap-item errlog-clear">🗑️ 清除紀錄</button><button type="button" class="snap-close">關閉</button>`;
+  box.innerHTML = `<h3>錯誤紀錄（${L.length} 筆）</h3><p class="snap-hint">程式出錯時會記在這裡（最近 50 筆，新的在上）。客戶手機有怪狀況時，按「複製」貼給開發者，或直接截圖。</p>` + (L.length ? L.map((x) => `<div class="snap-item errlog-item"><b>${fmt(x.at)}｜${esc(x.where)}</b><span>${esc(x.msg)}</span></div>`).join("") : '<p class="snap-hint">目前沒有錯誤紀錄</p>') + `<p class="snap-hint" data-slot-check>${esc(SaveSlots.summary())}</p><button type="button" class="snap-item errlog-copy">` + fmIconText("copy", "複製全部") + '</button><button type="button" class="snap-item errlog-clear">' + fmIconText("trash", "清除紀錄") + '</button><button type="button" class="snap-close">關閉</button>';
   ov.appendChild(box);
   document.body.appendChild(ov);
   ov.addEventListener("click", (e) => {
@@ -6323,7 +6346,7 @@ function warnCoreLoadFailedOnce() {
   window.__loadFailWarned = true;
   setTimeout(() => {
     try {
-      showGeneralConfirmation("⚠️ 資料讀取失敗", "開啟時讀不到手機裡的帳務資料。為了保護原本的資料，系統暫停存檔。<br><br>請到「設定」→「自動還原點」選最近一份救回，或匯入備份檔。<br><br>救回之前請不要輸入新交易。", () => {
+      showGeneralConfirmation("資料讀取失敗", "開啟時讀不到手機裡的帳務資料。為了保護原本的資料，系統暫停存檔。<br><br>請到「設定」→「自動還原點」選最近一份救回，或匯入備份檔。<br><br>救回之前請不要輸入新交易。", () => {
         try {
           showAutoSnapshots();
         } catch (e) {
@@ -6344,10 +6367,10 @@ function warnSaveLost() {
   setTimeout(() => {
     try {
       if (!big || document.querySelector("#generalConfirmationOverlay.visible")) {
-        showToast("⚠️ 資料存不進去！關掉 App 會不見，請馬上匯出備份", "error");
+        showToast("資料存不進去！關掉 App 會不見，請馬上匯出備份", "error");
         return;
       }
-      showGeneralConfirmation("⚠️ 資料存不進去", "手機的儲存空間滿了，主存檔和備援區<b>都寫不進去</b>。<br><br>剛剛輸入的資料只在畫面上，<b>關掉 App 就會不見</b>。<br><br>請馬上到「設定」→「匯出備份」存一份，再清出手機空間。<br><br>要現在匯出嗎？", () => exportFullBackup(), () => {
+      showGeneralConfirmation("資料存不進去", "手機的儲存空間滿了，主存檔和備援區<b>都寫不進去</b>。<br><br>剛剛輸入的資料只在畫面上，<b>關掉 App 就會不見</b>。<br><br>請馬上到「設定」→「匯出備份」存一份，再清出手機空間。<br><br>要現在匯出嗎？", () => exportFullBackup(), () => {
       }, "alarm");
     } catch (e) {
       fmErrLog("warnSaveLost", e);
@@ -6360,10 +6383,10 @@ function warnStorageFullOnce() {
   setTimeout(() => {
     try {
       if (document.querySelector("#generalConfirmationOverlay.visible")) {
-        showToast("⚠️ 儲存空間快滿了，資料已改存到備援區，請盡快匯出備份！", "error");
+        showToast("儲存空間快滿了，資料已改存到備援區，請盡快匯出備份！", "error");
         return;
       }
-      showGeneralConfirmation("⚠️ 儲存空間快滿了", "手機瀏覽器的儲存空間快滿了，這筆資料已改存到備援區，不會不見。<br><br>請盡快到「設定」→「匯出備份」，把資料存一份到手機檔案或 LINE。<br><br>要現在匯出嗎？", () => exportFullBackup(), () => {
+      showGeneralConfirmation("儲存空間快滿了", "手機瀏覽器的儲存空間快滿了，這筆資料已改存到備援區，不會不見。<br><br>請盡快到「設定」→「匯出備份」，把資料存一份到手機檔案或 LINE。<br><br>要現在匯出嗎？", () => exportFullBackup(), () => {
       }, "no");
     } catch (e) {
       fmErrLog("persistCoreDataNow", e);
@@ -6793,7 +6816,7 @@ const LateArchive = {
           return;
         }
         this.adopt(idb, k);
-        showGeneralConfirmation("⚠️ 找到另一份比較新的今日資料", "這次開 App 時手機讀取太慢，先用了比較舊的今日資料。<br><br>比較新的那份已經存成<b>還原點</b>（「開檔時較新的資料」），現在畫面上的也都還在。請核對今日交易有沒有少，需要時到「設定」→「自動還原點」查看。", () => {
+        showGeneralConfirmation("找到另一份比較新的今日資料", "這次開 App 時手機讀取太慢，先用了比較舊的今日資料。<br><br>比較新的那份已經存成<b>還原點</b>（「開檔時較新的資料」），現在畫面上的也都還在。請核對今日交易有沒有少，需要時到「設定」→「自動還原點」查看。", () => {
           try {
             showAutoSnapshots();
           } catch (e) {
@@ -7507,7 +7530,7 @@ function applyShiftBackup(entry, existingIndex) {
 function restoreShiftWarning() {
   const n = allTransactions.length;
   if (!n) return "";
-  return `<br><br><strong class="restore-warn">⚠️ 目前這一班還有 ${n} 筆交易沒歸檔，整支還原會把它們清掉。</strong><br>只是想看舊帳的話，請按「取消」，改選「只加入歸檔」。`;
+  return `<br><br><strong class="restore-warn">${fmIcon("warn", 1)}目前這一班還有 ${n} 筆交易沒歸檔，整支還原會把它們清掉。</strong><br>只是想看舊帳的話，請按「取消」，改選「只加入歸檔」。`;
 }
 function fmDataVersion() {
   return 4;
@@ -8305,13 +8328,13 @@ function emptyShiftCostWarning() {
     return `${safeHtml(o)}（${[f ? `冰箱費 ${f}` : "", i ? `冰錢 ${i}` : "", miscTotal(c.misc) ? `雜項 ${miscTotal(c.misc)}` : ""].filter(Boolean).join("、")}）`;
   });
   if (!list.length) return _ex;
-  return `<br><br>⚠️ 這一班沒有交易，但 ${list.join("、")} 有填費用。沒有交易的班不會歸檔，收班後這些費用不會保留。` + _ex;
+  return `<br><br>${fmIcon("warn", 1)}這一班沒有交易，但 ${list.join("、")} 有填費用。沒有交易的班不會歸檔，收班後這些費用不會保留。` + _ex;
 }
 function finalizeDayAndArchive() {
   if (allTransactions.length) Promise.resolve(takeAutoSnapshot("收班歸檔前")).then((r) => {
     if (r !== true && r !== "empty") {
       fmErrLog("還原點建立失敗", { message: "收班歸檔前" });
-      showToast("⚠️ 收班前的自動還原點沒建立成功，建議到「設定」匯出備份", "error");
+      showToast("收班前的自動還原點沒建立成功，建議到「設定」匯出備份", "error");
     }
   });
   const today = /* @__PURE__ */ new Date();
@@ -8394,12 +8417,12 @@ function refreshShiftStatusIndicator() {
   if (shiftActive) {
     const startIso = normalizeShiftTime(shiftStartTime);
     const startText = startIso ? formatShiftTimestamp(new Date(startIso)) : "時間不明";
-    el.textContent = `🟢 班次進行中（開始於 ${startText}）`;
+    el.textContent = `● 班次進行中（開始於 ${startText}）`;
     el.className = "shift-status-indicator shift-active";
     document.querySelectorAll(".acc-card.shift-start-btn").forEach((b) => b.hidden = true);
   } else {
     document.querySelectorAll(".acc-card.shift-start-btn").forEach((b) => b.hidden = false);
-    el.textContent = "⚪ 尚未開始班次";
+    el.textContent = "○ 尚未開始班次";
     el.className = "shift-status-indicator shift-inactive";
   }
 }
@@ -8437,7 +8460,7 @@ const ShiftPrep = {
     if (this.step === 1) body = `<h2>今天誰在場？</h2>${steps}<div class="sp-bar"><button type="button" data-sp="def">照預設在場</button><button type="button" data-sp="off">全部離場</button><span>在場 ${n}／${all}</span></div>
 <p class="sp-tip">點一下切換在場（綠）／離場。● ＝每班預設在場。常客有來再點，會順便問號碼牌，可以跳過。</p>${OwnerGrid.html(OwnerGrid.list("prep"))}<div class="sp-foot"><button type="button" class="sp-main" data-sp="go2">下一步${named.length ? `：看常客的魚（${named.length} 位）` : "：開始記帳"}</button></div>`;
     else if (this.step === 2) body = `<h2>今天常客的魚</h2>${steps}<p class="sp-tip">記帳時選了這位常客，品項選單先列這些魚（其他魚還是選得到）。點 ✕ 拿掉、「＋ 加魚」從魚種拉過來，沒有的魚直接新增。沒問題就下一步。</p>
-${named.map((w) => `<div class="sp-oc"><div class="sp-oh">⭐${escapeRevenueHtml(w.name)}<small>${(w.fishList || []).filter((f) => f.enabled !== false).length} 種</small><button type="button" data-sp="add" data-o="${w.id}">＋ 加魚</button></div><div class="sp-grid">${this.fish(w)}</div></div>`).join("")}
+${named.map((w) => `<div class="sp-oc"><div class="sp-oh">${fmIcon("star", 1)}${escapeRevenueHtml(w.name)}<small>${(w.fishList || []).filter((f) => f.enabled !== false).length} 種</small><button type="button" data-sp="add" data-o="${w.id}">＋ 加魚</button></div><div class="sp-grid">${this.fish(w)}</div></div>`).join("")}
 <div class="sp-foot"><button type="button" data-sp="back">‹ 上一步</button><button type="button" class="sp-main" data-sp="go3">下一步</button></div>`;
     else body = `<h2>準備好了</h2>${steps}<p class="sp-tip">今天在場 <b>${n}</b> 位：${this.present().map((x) => escapeRevenueHtml(ownerShortLabel(x))).join("、") || "（沒有）"}</p><p class="sp-tip">之後要改，到「管理 → 貨主管理」一樣是這個方格。</p><div class="sp-foot"><button type="button" data-sp="back">‹ 上一步</button><button type="button" class="sp-main" data-sp="done">開始記帳</button></div>`;
     o.innerHTML = `<div class="sp-box"><button type="button" class="sp-x" data-sp="done" aria-label="關閉">✕</button>${body}</div>`;
@@ -8555,7 +8578,7 @@ const EndCheck = {
       k: bad ? "wa" : "ok",
       t: "貨主結算",
       d: bad ? `${owners.length} 位有交易：${owners.length - bad} 位已結算、${notYet.length} 位還沒結算${re.length ? `、${re.length} 位結算後又改過` : ""}。點名字直接開他的單。` : `${owners.length} 位有交易，都已結算。`,
-      acts: [...re.map((o) => [`⚠ ${o}（要重新結算）`, "owner:" + o, 1]), ...notYet.map((o) => [`${o}（還沒）`, "owner:" + o])]
+      acts: [...re.map((o) => [`${o}（要重新結算）`, "owner:" + o, 1]), ...notYet.map((o) => [`${o}（還沒）`, "owner:" + o])]
     });
     const empty = (currentDayGuestSmallOrders || []).filter((o) => !(o.transactionIds || []).some((id) => allTransactions.some((t) => t.id === id)));
     out.push({ k: empty.length ? "wa" : "ok", t: "客人小單", d: empty.length ? `有 ${empty.length} 張是空的（裡面沒有交易）：${empty.map((o) => E(o.guestName || "")).join("、")}` : "沒有空的小單。", acts: empty.length ? [["刪掉空的小單", "empty"]] : [] });
@@ -8638,14 +8661,22 @@ const EndCheck = {
       fmErrLog("EndCheck:net", e);
       showToast("淨利計算出錯，已記到錯誤紀錄", "error");
     }
-    this.warn = bad.length ? `<br><br>⚠️ 還沒處理：${bad.map((x) => x.t).join("、")}（收班後到歸檔還是可以補）` : "";
+    this.warn = bad.length ? `<br><br>${fmIcon("warn", 1)}還沒處理：${bad.map((x) => x.t).join("、")}（收班後到歸檔還是可以補）` : "";
     o.innerHTML = `<div class="ec-box"><h2>收班前檢查</h2><div class="ec-sum"><div><span>今日交易</span><b>${allTransactions.length} 筆</b></div><div><span>客人金額</span><b>${M(cust)} 元</b></div><div><span>淨收入（抽成＋價差＋固定貨利潤）</span><b class="ec-net">${M(net)} 元</b></div></div>
-<div class="ec-list">${its.map((x) => `<div class="ec-it is-${x.k}"><i>${x.k === "ok" ? "✅" : x.k === "wa" ? "⚠️" : "ℹ️"}</i><b>${x.t}</b><p>${x.d}</p>${x.acts && x.acts.length ? `<div class="ec-acts">${x.acts.map((a) => `<button data-ec="${E(a[1])}" class="${a[2] ? "is-wa" : ""}">${E(a[0])}</button>`).join("")}</div>` : ""}</div>`).join("")}</div>
+<div class="ec-list">${its.map((x) => `<div class="ec-it is-${x.k}"><i>${fmIcon(x.k === "ok" ? "ok" : x.k === "wa" ? "warn" : "info")}</i><b>${x.t}</b><p>${x.d}</p>${x.acts && x.acts.length ? `<div class="ec-acts">${x.acts.map((a) => `<button data-ec="${E(a[1])}" class="${a[2] ? "is-wa" : ""}">${E(a[0])}</button>`).join("")}</div>` : ""}</div>`).join("")}</div>
 <div class="ec-bar">${bad.length ? `<button data-ec="back">回去處理</button><button data-ec="force">照樣收班</button>` : `<button data-ec="back">取消</button><button class="is-p" data-ec="go">收班</button>`}</div></div>`;
   }
 };
-function fmIcon(name) {
-  return `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+function fmIcon(name, inline) {
+  return `<svg class="ic${inline ? " ic-t" : ""}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+}
+function fmIconText(name, text) {
+  const t = safeHtml(text);
+  return name ? `<span class="ic-l">${[].concat(name).map((n) => fmIcon(n, 1)).join("")}${t}</span>` : t;
+}
+function setIconText(el, name, text) {
+  if (name) el.innerHTML = fmIconText(name, text);
+  else el.textContent = text;
 }
 const StatusBar = {
   color() {
@@ -8771,7 +8802,7 @@ function loadInputPage() {
   document.getElementById("inputPageContent").innerHTML = `
                 <div class="title-container">
                     <button id="mainResetBtn">重置</button>
-                    <h1>🐟 魚市場銷售系統</h1>
+                    <h1>魚市場銷售系統</h1>
                     <button id="clearPinButton" type="button" data-act="clearPinnedFields">消釘</button>
                 </div>
 
@@ -8779,14 +8810,14 @@ function loadInputPage() {
                     <label for="ownerInput">貨主：</label>
                     <div class="input-with-pin">
                         <input type="text" id="ownerInput" value="" placeholder="點擊上方按鈕或此處選擇" readonly>
-                        <button type="button" class="pin-button pin-owner" data-act="togglePinFromInput" data-args="[&quot;owner&quot;, &quot;ownerInput&quot;]">📌</button>
+                        <button type="button" class="pin-button pin-owner" data-act="togglePinFromInput" data-args="[&quot;owner&quot;, &quot;ownerInput&quot;]">${fmIcon("pin")}</button>
                     </div>
                 </div>
                 <div class="form-group">
                     <label for="itemInput">品項：</label>
                     <div class="input-with-pin">
                         <input type="text" id="itemInput" value="" placeholder="點擊選擇或輸入" readonly>
-                        <button type="button" class="pin-button pin-fish" data-act="togglePinFromInput" data-args="[&quot;fish&quot;, &quot;itemInput&quot;]">📌</button>
+                        <button type="button" class="pin-button pin-fish" data-act="togglePinFromInput" data-args="[&quot;fish&quot;, &quot;itemInput&quot;]">${fmIcon("pin")}</button>
                     </div>
                 </div>
                 <div class="form-group fg-weight">
@@ -8802,7 +8833,7 @@ function loadInputPage() {
                     <label for="unitPriceInput">單價（每斤）：</label>
                     <div class="input-with-pin">
                         <div class="wt-wrap wt-price" data-unit="元/斤"><input type="text" id="unitPriceInput" value="0" placeholder="例如：450" inputmode="none" readonly></div>
-                        <button type="button" class="pin-button pin-price" data-act="togglePinFromInput" data-args="[&quot;price&quot;, &quot;unitPriceInput&quot;]">📌</button>
+                        <button type="button" class="pin-button pin-price" data-act="togglePinFromInput" data-args="[&quot;price&quot;, &quot;unitPriceInput&quot;]">${fmIcon("pin")}</button>
                     </div>
                     <div class="fx-price-note" id="fixedPriceNote"></div>
                 </div>
@@ -8814,7 +8845,7 @@ function loadInputPage() {
                     <label for="guestInput">客人：</label>
                     <div class="input-with-pin">
                         <input type="text" id="guestInput" value="" placeholder="可選可不選" readonly>
-                        <button type="button" class="pin-button pin-guest" data-act="togglePinFromInput" data-args="[&quot;guest&quot;, &quot;guestInput&quot;]">📌</button>
+                        <button type="button" class="pin-button pin-guest" data-act="togglePinFromInput" data-args="[&quot;guest&quot;, &quot;guestInput&quot;]">${fmIcon("pin")}</button>
                     </div>
                 </div>
                 <div class="realtime-total-display ui-amount-row">總金額：<span id="displayTotal">0</span> 元</div>
@@ -8887,14 +8918,14 @@ function loadDailySummaryPage() {
                 <div class="daily-summary-controls">
                     <input type="text" id="searchTransactionsInput" class="search-input" placeholder="搜尋">
                     <button data-act="recordGuestSmallOrder" id="recordGuestSmallOrderBtn" aria-label="記錄客人小單">＋小單</button>
-                    <button data-act="showGuestSmallOrderHistory" aria-label="查看客人小單歷史">🧾 歷史</button>
+                    <button data-act="showGuestSmallOrderHistory" aria-label="查看客人小單歷史">${fmIcon("clock", 1)}歷史</button>
                     <button id="recentDeletedBtn" class="rd-entry" data-act="showRecentlyDeleted" hidden>最近刪除</button>
                 </div>
                 <div id="dsQuickFilter" class="ds-quick"></div>
                 <ul id="transactionList" class="transaction-list"></ul>
                 <div class="guest-order-panel">
                     <div class="guest-order-header">
-                        <span class="guest-order-icon">📋</span>
+                        <span class="guest-order-icon">${fmIcon("list")}</span>
                         <span class="guest-order-label">客人小單選擇</span>
                     </div>
                     <div class="selected-total">
@@ -8955,7 +8986,7 @@ function loadAccountingPage() {
                 <div id="shiftStatusIndicator" class="shift-status-indicator"></div>
                 <div class="accounting-overview-panel revenue-dashboard-panel">
                     <button class="revenue-dashboard-toggle" id="revenueDashboardToggle" data-act="toggleRevenueDashboard" aria-expanded="false">
-                        <span>📈 本班次營運概覽</span>
+                        <span>本班次營運概覽</span>
                         <span class="revenue-dashboard-arrow" id="revenueDashboardArrow">▸</span>
                     </button>
                     <div class="revenue-dashboard-body" id="revenueDashboardBody" hidden>
@@ -9066,7 +9097,7 @@ function loadSystemSettingsPage() {
                     </div>
                 </div>
                 <div class="settings-section" id="installSection">
-                    <h3>📱 開啟方式與資料保護</h3>
+                    <h3>開啟方式與資料保護</h3>
                     <div class="settings-option so-row"><label>現在的開法：</label><span id="installMode">…</span></div>
                     <div class="settings-option so-row"><label>資料保護：</label><span id="persistState">…</span><button data-act="requestDataProtection" id="persistBtn" hidden>申請保護</button></div>
                     <div class="settings-option so-row"><label>已用空間：</label><span id="storageUse">…</span></div>
@@ -9077,23 +9108,23 @@ function loadSystemSettingsPage() {
                     <p class="settings-hint">資料只存在本機瀏覽器中，手機/平板萬一當機、重開機、或不小心被清除，備份檔案是唯一救援方式，建議定期匯出。</p>
                     <div class="settings-option">
                         <label>匯出完整備份（含所有歷史班次與設定）：</label>
-                        <button data-act="exportFullBackup" class="backup-export-btn">📤 匯出備份</button>
+                        <button data-act="exportFullBackup" class="backup-export-btn">${fmIcon("export", 1)}匯出備份</button>
                     </div>
                     <p class="settings-hint">若上面的分享/下載按鈕沒反應（常見於某些瀏覽器），可以改用下面的「複製文字」方式備份，貼到LINE傳給自己或備忘錄保存；復原時到「從備份復原」貼回來即可。</p>
                     <div class="settings-option">
                         <label>複製備份文字（貼到LINE/備忘錄）：</label>
-                        <button data-act="copyFullBackupAsText" class="backup-export-btn">📋 複製備份文字</button>
+                        <button data-act="copyFullBackupAsText" class="backup-export-btn">${fmIcon("copy", 1)}複製備份文字</button>
                     </div>
                     </div></details>
                     <details class="sub" data-sub="bakin"><summary><b>從備份復原</b><small id="sgSub-bakin"></small><span class="sg-ar">›</span></summary><div class="sub-body">
                     <div class="settings-option">
                         <label>從備份檔案復原：</label>
-                        <button data-act="fmClickById" data-args="[&quot;backupFileInput&quot;]" class="backup-import-btn">📥 選擇檔案復原</button>
+                        <button data-act="fmClickById" data-args="[&quot;backupFileInput&quot;]" class="backup-import-btn">${fmIcon("import", 1)}選擇檔案復原</button>
                         <input type="file" id="backupFileInput" accept="application/json" hidden data-change="importBackupFromFileInput" data-args="[{&quot;$&quot;:&quot;el&quot;}]">
                     </div>
                     <div class="settings-option">
                         <label>貼上備份文字復原：</label>
-                        <button data-act="fmToggleHiddenById" data-args="[&quot;backupPasteBox&quot;]" class="backup-import-btn">📋 顯示貼上欄位</button>
+                        <button data-act="fmToggleHiddenById" data-args="[&quot;backupPasteBox&quot;]" class="backup-import-btn">${fmIcon("paste", 1)}顯示貼上欄位</button>
                     </div>
                     <div id="backupPasteBox" class="backup-paste-box" hidden>
                         <textarea id="backupPasteTextarea" class="backup-paste-ta" rows="4" placeholder="把之前複製的備份文字貼在這裡"></textarea>
@@ -9103,29 +9134,29 @@ function loadSystemSettingsPage() {
                 </div>
                 <div class="settings-section">
                     <details class="sub" data-sub="snap"><summary><b>自動還原點</b><small id="sgSub-snap"></small><span class="sg-ar">›</span></summary><div class="sub-body">
-                    <p class="settings-hint">系統會自動在開檔、每 2 小時、收班前、重置前各存一份完整資料（保留最近 12 份）。資料不見或按錯時可以從這裡救回。<br>⚠️ 還原點跟資料存在同一支手機裡，手機壞掉或瀏覽器被清除時救不回來，所以仍要定期「匯出備份」。</p>
+                    <p class="settings-hint">系統會自動在開檔、每 2 小時、收班前、重置前各存一份完整資料（保留最近 12 份）。資料不見或按錯時可以從這裡救回。<br>${fmIcon("warn", 1)}還原點跟資料存在同一支手機裡，手機壞掉或瀏覽器被清除時救不回來，所以仍要定期「匯出備份」。</p>
                     <div class="settings-option">
                         <label>查看並還原：</label>
-                        <button data-act="showAutoSnapshots" class="backup-import-btn">🛟 查看自動還原點</button>
+                        <button data-act="showAutoSnapshots" class="backup-import-btn">${fmIcon("restore", 1)}查看自動還原點</button>
                     </div>
                     <div class="settings-option">
                         <label>程式出錯的紀錄：</label>
-                        <button data-act="showErrorLog" class="backup-import-btn">🧾 錯誤紀錄</button>
+                        <button data-act="showErrorLog" class="backup-import-btn">${fmIcon("list", 1)}錯誤紀錄</button>
                     </div>
-                    <p class="settings-hint">${window.__archiveInIdb === true ? "✅ 資料備援區可用：歸檔存在備援區，主存檔只放當晚資料，不會被塞滿。" : "⚠️ 這個瀏覽器無法使用資料備援區：所有資料只存在主存檔、而且當機時保護較弱。請每天匯出備份，並考慮改用其他瀏覽器開啟。"}</p>
+                    <p class="settings-hint">${window.__archiveInIdb === true ? fmIcon("ok", 1) + "資料備援區可用：歸檔存在備援區，主存檔只放當晚資料，不會被塞滿。" : fmIcon("warn", 1) + "這個瀏覽器無法使用資料備援區：所有資料只存在主存檔、而且當機時保護較弱。請每天匯出備份，並考慮改用其他瀏覽器開啟。"}</p>
                     </div></details>
                 </div>
                 <div class="settings-section">
-                    <h3>🔧 歷史營收統計校正</h3>
+                    <h3>歷史營收統計校正</h3>
                     <p class="settings-hint">檢查歷史歸檔每一天的總營收、抽成、價差收益、淨收入，是否都用同一套算法。有不一致會先告訴你有幾天、數字會怎麼變，確認後才校正。</p>
                     <div class="settings-option">
                         <label>檢查並校正：</label>
-                        <button data-act="repairArchivedTotals" class="backup-export-btn">🔧 檢查歷史統計</button>
+                        <button data-act="repairArchivedTotals" class="backup-export-btn">${fmIcon("wrench", 1)}檢查歷史統計</button>
                     </div>
                 </div>
                 <div class="settings-section">
                     <details class="sub" data-sub="rsroster"><summary><b>管理名單</b><small id="sgSub-rsroster"></small><span class="sg-ar">›</span></summary><div class="sub-body">
-                    <p class="settings-hint">只影響「管理」頁的名單，不會動到今日交易或歷史歸檔。⭐ 常客貨主和他們的常用魚種一律保留（號碼牌每次收班會自動清掉，貨主恢復預設時也會清）。</p>
+                    <p class="settings-hint">只影響「管理」頁的名單，不會動到今日交易或歷史歸檔。常客貨主和他們的常用魚種一律保留（號碼牌每次收班會自動清掉，貨主恢復預設時也會清）。</p>
                     <div class="settings-option">
                         <label>號碼貨主恢復預設（1～30 號；1～10 號在場、11～30 號離場）：</label>
                         <button data-act="confirmResetOwnersToDefault" class="reset-today-btn">號碼貨主恢復預設</button>
@@ -9161,16 +9192,16 @@ function loadSystemSettingsPage() {
                     <p class="settings-hint">把魚種、常客與送貨人、客人名單傳給員工或另一支手機，對方匯入後就不用重建。匯入只加沒有的，已經有的不會改；交易和帳都不會動。</p>
                     <div class="settings-option">
                         <label>匯出名單（可以勾要哪幾樣）：</label>
-                        <button data-act="rosterOpenExport" class="backup-export-btn">📤 匯出名單</button>
+                        <button data-act="rosterOpenExport" class="backup-export-btn">${fmIcon("export", 1)}匯出名單</button>
                     </div>
                     <div class="settings-option">
                         <label>匯入名單檔案：</label>
-                        <button data-act="fmClickById" data-args="[&quot;rosterFileInput&quot;]" class="backup-import-btn">📥 選擇名單檔案</button>
+                        <button data-act="fmClickById" data-args="[&quot;rosterFileInput&quot;]" class="backup-import-btn">${fmIcon("import", 1)}選擇名單檔案</button>
                         <input type="file" id="rosterFileInput" accept="application/json" hidden data-change="rosterImportFromInput" data-args="[{&quot;$&quot;:&quot;el&quot;}]">
                     </div>
                 </div>
                 <div class="settings-section" id="acctSection">
-                    <h3>🧮 帳務設定</h3>
+                    <h3>帳務設定</h3>
                     <p class="settings-hint">改了會用在<b>現在這一班</b>（整班重新計算）和<b>以後開的班</b>。已收班、匯入的過去班次一律照當時的設定，不會變。</p>
                     <div class="settings-option kb-col"><label>金額尾數怎麼算：</label><div class="kb-seg" id="acctRuleSeg">
                         <button type="button" data-act="AcctSet.pick" data-args="[&quot;roundRule&quot;,1]" data-v="1">模式一<small>客人：小數也會進位，再看個位</small><small>貨主：只捨小數</small></button>
@@ -9332,7 +9363,7 @@ const AcctSet = {
       return;
     }
     const cur = AmountCalculator.current(), d = { ...this.draft }, n = (allTransactions || []).length, own = allOwners.filter((o) => ShiftSettings.ownerRate(o.name) !== null).length;
-    const big = d.commissionRate !== cur.commissionRate && d.commissionRate * 100 > this.BIG ? `⚠️ <b>抽成 ${AmountCalculator.pctText([d.commissionRate])}% 比較高，請確認沒有打錯。</b><br><br>` : "";
+    const big = d.commissionRate !== cur.commissionRate && d.commissionRate * 100 > this.BIG ? `${fmIcon("warn", 1)}<b>抽成 ${AmountCalculator.pctText([d.commissionRate])}% 比較高，請確認沒有打錯。</b><br><br>` : "";
     const ownNote = own && d.commissionRate !== cur.commissionRate ? `<br>有 ${own} 位常客設了自己的抽成，<b>不會跟著變</b>。` : "";
     const scope = shiftActive || n ? `現在這一班的 <b>${n} 筆</b>會照新設定重新計算（客人入帳、貨主入帳改過的金額保留）。` : "現在沒有營業中的班次；下次開班就用新設定。";
     showGeneralConfirmation(
@@ -9358,15 +9389,15 @@ const AcctSet = {
 window.AcctSet = AcctSet;
 const SetGroups = {
   G: [
-    { k: "acct", i: "🧮", t: "帳務設定", sec: [9] },
+    { k: "acct", i: "calc", t: "帳務設定", sec: [9] },
     // v279
-    { k: "look", i: "🎨", t: "畫面與鍵盤", sec: [0, 1] },
-    { k: "bak", i: "💾", t: "備份與還原", sec: [3, 4] },
-    { k: "roster", i: "📇", t: "名單檔案", sec: [8] },
+    { k: "look", i: "palette", t: "畫面與鍵盤", sec: [0, 1] },
+    { k: "bak", i: "save", t: "備份與還原", sec: [3, 4] },
+    { k: "roster", i: "roster", t: "名單檔案", sec: [8] },
     // v261
-    { k: "inst", i: "📱", t: "安裝與空間", sec: [2] },
-    { k: "chk", i: "🔧", t: "檢查與紀錄", sec: [5] },
-    { k: "reset", i: "⚠️", t: "重置", sec: [7, 6], warn: true }
+    { k: "inst", i: "phone", t: "安裝與空間", sec: [2] },
+    { k: "chk", i: "wrench", t: "檢查與紀錄", sec: [5] },
+    { k: "reset", i: "undo", t: "重置", sec: [7, 6], warn: true }
   ],
   root() {
     return document.getElementById("systemSettingsPageContent");
@@ -9388,7 +9419,7 @@ const SetGroups = {
       const d = document.createElement("details");
       d.className = "sg" + (g.warn ? " is-warn" : "");
       d.dataset.sg = g.k;
-      d.innerHTML = `<summary><span class="sg-i">${g.i}</span><span><b>${g.t}</b><small id="sgSum-${g.k}"></small></span><span class="sg-ar">›</span></summary><div class="sg-body"></div>`;
+      d.innerHTML = `<summary><span class="sg-i">${fmIcon(g.i)}</span><span><b>${g.t}</b><small id="sgSum-${g.k}"></small></span><span class="sg-ar">›</span></summary><div class="sg-body"></div>`;
       const body = d.querySelector(".sg-body");
       g.sec.forEach((n) => body.appendChild(secs[n]));
       if (g.k === "chk" && errOpt) secs[5].appendChild(errOpt);
@@ -9726,9 +9757,9 @@ const Practice = {
     if (!el) return;
     const b = (act, cls, t, args) => `<button type="button" class="ui-btn ${cls}" data-act="Practice.${act}"${args ? ` data-args="${args}"` : ""}>${t}</button>`;
     const m = FMStore.practice.info();
-    if (this.on) el.innerHTML = `<h3>🎓 練習中</h3><p>怎麼按都不會動到正式的帳和名單。結束後，練習的資料會全部清掉。</p><div class="pr-btns">${b("askEnd", "is-primary is-wide", "結束練習")}${b("askEnd", "is-neutral", "重新練習", "[true]")}${b("leave", "is-neutral", "先回正式版")}</div>`;
-    else if (m) el.innerHTML = `<h3>🎓 練習模式</h3><p>有一次練習還沒結束：${this.when(m.at)}開始的${this.countText(m)}。</p><div class="pr-btns">${b("resume", "is-primary is-wide", "繼續練習")}${b("askStart", "is-neutral", "重新練習")}${b("askEnd", "is-neutral", "結束練習")}</div>`;
-    else el.innerHTML = `<h3>🎓 練習模式</h3><p>功能跟正式版一樣，名單照現在的，怎麼按都不會動到正式的帳。收班後才能進去。</p><div class="pr-btns">${b("askStart", "is-primary is-wide", "開始練習")}</div>`;
+    if (this.on) el.innerHTML = `<h3>${fmIcon("cap", 1)}練習中</h3><p>怎麼按都不會動到正式的帳和名單。結束後，練習的資料會全部清掉。</p><div class="pr-btns">${b("askEnd", "is-primary is-wide", "結束練習")}${b("askEnd", "is-neutral", "重新練習", "[true]")}${b("leave", "is-neutral", "先回正式版")}</div>`;
+    else if (m) el.innerHTML = `<h3>${fmIcon("cap", 1)}練習模式</h3><p>有一次練習還沒結束：${this.when(m.at)}開始的${this.countText(m)}。</p><div class="pr-btns">${b("resume", "is-primary is-wide", "繼續練習")}${b("askStart", "is-neutral", "重新練習")}${b("askEnd", "is-neutral", "結束練習")}</div>`;
+    else el.innerHTML = `<h3>${fmIcon("cap", 1)}練習模式</h3><p>功能跟正式版一樣，名單照現在的，怎麼按都不會動到正式的帳。收班後才能進去。</p><div class="pr-btns">${b("askStart", "is-primary is-wide", "開始練習")}</div>`;
   },
   /** 首頁左下角：練習中＝結束練習；正式版只有可以開新班時才放（v297） */
   homeBtn(state) {
@@ -9919,7 +9950,7 @@ function ensureDailyColHead() {
   hd.hidden = !list.querySelector(".is-compact");
 }
 var InputNew = {
-  TXT: { mainResetBtn: "⟲ 重置", clearPinButton: "📌 全部消釘" },
+  TXT: { mainResetBtn: ["undo", "重置"], clearPinButton: ["pin", "全部消釘"] },
   PH: { ownerInput: "選貨主", itemInput: "選品項", guestInput: "不記客人" },
   box() {
     return document.getElementById("inputPageContent");
@@ -9935,7 +9966,7 @@ var InputNew = {
       const e = document.getElementById(id);
       if (e && !e.dataset.innOrig) {
         e.dataset.innOrig = e.textContent;
-        e.textContent = this.TXT[id];
+        setIconText(e, ...this.TXT[id]);
       }
     });
     Object.keys(this.PH).forEach((id) => {
@@ -10051,7 +10082,7 @@ const AccNew = {
     });
     p.classList.add("accn-on");
     const b = computeRevenueBreakdown(allTransactions, currentDayGuestSmallOrders), S = this.st;
-    p.innerHTML = `<div class="accn"><div class="accn-head" data-accn="tg"><span class="accn-l" data-accn="tg"><small>📈 本班次・${(allTransactions || []).length} 筆</small>淨收入</span><b class="accn-n" data-accn="tg">${S.show ? Number(b.net || 0).toLocaleString("en-US") : '<span class="accn-mask">＊＊＊</span>'}</b><button type="button" class="accn-eye" data-accn="eye" aria-label="看數字">${S.show ? "🙈" : "👁"}</button><span class="accn-ar" data-accn="tg">${S.open ? "▾" : "▸"}</span></div>${S.open ? `<div class="accn-g">${revTilesHtml(b, "today", S.show)}</div>` : ""}</div>`;
+    p.innerHTML = `<div class="accn"><div class="accn-head" data-accn="tg"><span class="accn-l" data-accn="tg"><small>本班次・${(allTransactions || []).length} 筆</small>淨收入</span><b class="accn-n" data-accn="tg">${S.show ? Number(b.net || 0).toLocaleString("en-US") : '<span class="accn-mask">＊＊＊</span>'}</b><button type="button" class="accn-eye" data-accn="eye" aria-label="看數字">${S.show ? fmIcon("eyeoff") : fmIcon("eye")}</button><span class="accn-ar" data-accn="tg">${S.open ? "▾" : "▸"}</span></div>${S.open ? `<div class="accn-g">${revTilesHtml(b, "today", S.show)}</div>` : ""}</div>`;
     return true;
   }
 };
@@ -10063,7 +10094,7 @@ const LedgerNew = {
     if (title) title.textContent = "今日總帳";
     if (sum && txs.length) {
       const b = computeRevenueBreakdown(txs, currentDayGuestSmallOrders);
-      sum.innerHTML = `<div class="lgn-h"><span>點格子看各貨主・點兩下一行改那一份帳</span><button type="button" class="accn-eye" data-lgn="eye">${this.show ? "🙈 收起" : "👁 看數字"}</button></div><div class="accn-g">${revTilesHtml(b, "today", this.show)}</div>`;
+      sum.innerHTML = `<div class="lgn-h"><span>點格子看各貨主・點兩下一行改那一份帳</span><button type="button" class="accn-eye" data-lgn="eye">${this.show ? fmIcon("eyeoff", 1) + "收起" : fmIcon("eye", 1) + "看數字"}</button></div><div class="accn-g">${revTilesHtml(b, "today", this.show)}</div>`;
     }
   },
   refresh() {
@@ -10726,7 +10757,7 @@ function nkbSummary(s) {
   const on = s.el.id;
   if (f.where === "input") {
     const mode = getInputMode(), chips = [];
-    if (typeof isFieldPinned === "function" && isFieldPinned("guest") && V("guestInput")) chips.push({ id: "guestInput", t: "📌👤" + V("guestInput"), cls: "is-guest" });
+    if (typeof isFieldPinned === "function" && isFieldPinned("guest") && V("guestInput")) chips.push({ id: "guestInput", icon: ["pin", "person"], t: V("guestInput"), cls: "is-guest" });
     chips.push({ id: "ownerInput", t: V("ownerInput") ? nkbShortOwner(V("ownerInput")) : "貨主", cls: "is-owner", empty: !V("ownerInput") });
     chips.push({ id: "itemInput", t: V("itemInput") || "品項", empty: !V("itemInput") });
     if (mode === "lump") chips.push({ id: "lumpAmountInput", t: `免秤 ${V("lumpAmountInput") || 0} 元` });
@@ -11300,7 +11331,7 @@ const NKB = {
     const s = this.s, d = nkbSummary(s);
     const on = d.on, sumEl = this.$("nkbSum");
     sumEl.classList.toggle("is-tabs", !!d.tabs);
-    sumEl.innerHTML = (d.mode ? `<span class="nkb-chip is-mode">${d.mode}</span>` : "") + d.chips.map((c) => `<button type="button" class="nkb-chip${c.cls ? " " + c.cls : ""}${c.empty ? " is-empty" : ""}${c.id === on ? " is-on" : ""}${c.lock ? " is-lock" : ""}"${c.lock ? "" : ` data-nj="${c.id}"`}>${c.lab ? `<small>${escapeRevenueHtml(c.lab)}</small>` : ""}${escapeRevenueHtml(c.t)}</button>`).join("");
+    sumEl.innerHTML = (d.mode ? `<span class="nkb-chip is-mode">${d.mode}</span>` : "") + d.chips.map((c) => `<button type="button" class="nkb-chip${c.cls ? " " + c.cls : ""}${c.empty ? " is-empty" : ""}${c.id === on ? " is-on" : ""}${c.lock ? " is-lock" : ""}"${c.lock ? "" : ` data-nj="${c.id}"`}>${c.lab ? `<small>${escapeRevenueHtml(c.lab)}</small>` : ""}${fmIconText(c.icon, c.t)}</button>`).join("");
     this.$("nkbAmt").textContent = d.amt || "";
     requestAnimationFrame(() => {
       const o = sumEl.querySelector(".is-on");
@@ -11875,7 +11906,7 @@ ${generateGuestNumber("客人")}`, enabled: true, special: true };
 const ConfCards = {
   data: null,
   guestText(g) {
-    return !g ? "不記客人" : g === "客人" ? `下一個編號（${generateGuestNumber("客人")}）` : "👤 " + g;
+    return !g ? "不記客人" : g === "客人" ? `下一個編號（${generateGuestNumber("客人")}）` : g;
   },
   render(data) {
     const ov = document.getElementById("transactionConfirmationOverlay"), box = document.getElementById("confCards");
@@ -11889,8 +11920,8 @@ const ConfCards = {
     const w = (Number(data.jin) || 0) + (Number(data.liang) || 0) / 16;
     const calc = fixed ? `<div class="r"><span>數量</span><b>${data.qty} ${E(data.fixedUnit)}</b></div><div class="r"><span>每份</span><b>${data.fixedPrice} <small>元/${E(data.fixedUnit)}</small></b></div>` : lump ? `<div class="r"><span>計價</span><b>免秤</b></div>` : `<div class="r"><span>斤兩</span><b>${nkbWt(data.jin, data.liang) || "0斤"} <small>（${+w.toFixed(4)}斤）</small></b></div><div class="r"><span>單價</span><b>${data.unitPrice} <small>元/斤</small></b></div>`;
     const differ = pinned != null && pinned !== g;
-    const note = differ ? `<div class="gnote">這筆改成${g ? "「" + E(this.guestText(g).replace("👤 ", "")) + "」" : "不記客人"}，下一筆還是回到 📌${E(pinned ? this.guestText(pinned).replace("👤 ", "") : "不記客人")}<div class="gacts">${g ? `<button type="button" data-cgre="1">改釘${E(g === "客人" ? "下一個編號" : g)}</button>` : ""}<button type="button" data-cgun="1">解開釘選</button></div></div>` : "";
-    box.innerHTML = `<div class="cc who"><div class="r"><span>貨主</span><b class="own">${E(data.owner || "")}</b></div><div class="r"><span>品項</span><b>${E(data.item || "")}</b></div></div><div class="cc calc">${calc}</div><div class="cc guest"><div class="r"><span>客人小單</span><button type="button" class="gpick${g ? "" : " is-none"}" data-cg="1">${g === "客人" ? "<small>下一個編號</small> " + E(generateGuestNumber("客人")) : E(this.guestText(g))} ▸</button><button type="button" class="gpin${pinned != null && pinned === g ? " on" : ""}" data-cgpin="1" aria-label="釘選客人">📌</button></div>${note}</div><div class="cc total"><span>總金額</span><b>${Number(data.roundedTotal || 0).toLocaleString("en-US")} 元</b></div>`;
+    const note = differ ? `<div class="gnote">這筆改成${g ? "「" + E(this.guestText(g)) + "」" : "不記客人"}，下一筆還是回到 ${fmIcon("pin", 1)}${E(pinned ? this.guestText(pinned) : "不記客人")}<div class="gacts">${g ? `<button type="button" data-cgre="1">改釘${E(g === "客人" ? "下一個編號" : g)}</button>` : ""}<button type="button" data-cgun="1">解開釘選</button></div></div>` : "";
+    box.innerHTML = `<div class="cc who"><div class="r"><span>貨主</span><b class="own">${E(data.owner || "")}</b></div><div class="r"><span>品項</span><b>${E(data.item || "")}</b></div></div><div class="cc calc">${calc}</div><div class="cc guest"><div class="r"><span>客人小單</span><button type="button" class="gpick${g ? "" : " is-none"}" data-cg="1">${g === "客人" ? "<small>下一個編號</small> " + E(generateGuestNumber("客人")) : (g ? fmIcon("person", 1) : "") + E(this.guestText(g))} ▸</button><button type="button" class="gpin${pinned != null && pinned === g ? " on" : ""}" data-cgpin="1" aria-label="釘選客人">${fmIcon("pin")}</button></div>${note}</div><div class="cc total"><span>總金額</span><b>${Number(data.roundedTotal || 0).toLocaleString("en-US")} 元</b></div>`;
     Feel.deck([ov.querySelector('[data-act="addTransaction"]'), cancel, box.querySelector(".gpin")], (b) => b !== cancel);
   },
   refresh() {
@@ -11960,7 +11991,7 @@ const SentCard = {
     const E = escapeRevenueHtml, fixed = AmountCalculator.isFixed(tx), lump = AmountCalculator.isLump(tx);
     const order = (currentDayGuestSmallOrders || []).find((o) => (o.transactionIds || []).includes(tx.id));
     const how = fixed ? `${data.qty} ${data.fixedUnit} × ${data.fixedPrice}` : lump ? "免秤" : `${nkbWt(data.jin, data.liang)} × ${data.unitPrice}`;
-    document.getElementById("sentText").innerHTML = `<small>✓ 已送出 No.${tx.serialNumber}${order ? "　👤 " + E(order.guestName || "") : ""}</small><b>${E(nkbShortOwner(tx.owner))}　${E(tx.item)}</b><span>${E(how)}</span>`;
+    document.getElementById("sentText").innerHTML = `<small>✓ 已送出 No.${tx.serialNumber}${order ? "　" + fmIcon("person", 1) + E(order.guestName || "") : ""}</small><b>${E(nkbShortOwner(tx.owner))}　${E(tx.item)}</b><span>${E(how)}</span>`;
     document.getElementById("sentAmt").innerHTML = `${Number(AmountCalculator.getCustomerAmount(tx) || 0).toLocaleString("en-US")}<small>元</small>`;
     clearTimeout(toastTimeout);
     toastMessage.classList.remove("show");
@@ -12080,7 +12111,7 @@ function selSectionsDecorate() {
     const hd = document.createElement("li");
     hd.className = "sel-sec";
     hd.dataset.sec = c.k;
-    hd.textContent = c.label;
+    setIconText(hd, c.icon, c.label);
     selectionList.insertBefore(hd, first);
   });
 }
@@ -12401,7 +12432,7 @@ function displaySelectionList(data, searchTerm, onSelectCallback) {
   filteredData.forEach((item) => {
     const li = document.createElement("li");
     li.className = `selection-list-item ${item.pinned ? "pinned" : ""} ${item.enabled === false || item.isActiveForDay === false ? "disabled-for-day" : ""}${item.fixedId ? " sel-fixed" : ""}${item.special ? " sel-special" : ""}`;
-    li.textContent = (item.label || item.name) + ((currentSelectionType === "fish" || currentSelectionType === "guest") && item.enabled === false ? "（已停用）" : "");
+    setIconText(li, item.icon, (item.label || item.name) + ((currentSelectionType === "fish" || currentSelectionType === "guest") && item.enabled === false ? "（已停用）" : ""));
     if (item.sub) li.innerHTML = `<span class="os-nm"><b>${escapeRevenueHtml(selCats ? selOwnerTop(item) : item.name)}</b></span><span class="os-st">${escapeRevenueHtml(item.sub)}</span>`;
     if (item.html) li.innerHTML = item.html;
     if (item.special) li.dataset.sp = String(data.indexOf(item));
@@ -12694,22 +12725,22 @@ function selCatsInit() {
     const g = { num: [], named: [], fixed: [] };
     base.forEach((it) => {
       const o = getOwnerByName(it.name);
-      (isFixedOwner(o) ? g.fixed : isNamedOwner(o) ? g.named : g.num).push(isFixedOwner(o) && !it.label ? { ...it, label: `📦 ${it.name}` } : selShortOwner(it));
+      (isFixedOwner(o) ? g.fixed : isNamedOwner(o) ? g.named : g.num).push(isFixedOwner(o) && !it.label ? { ...it, icon: "box" } : selShortOwner(it));
     });
     g.num.sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0));
-    cats = [["num", "號碼貨主", g.num], ["named", "常用貨主", g.named], ["fixed", "📦 固定貨", g.fixed]].filter((c) => c[2].length).map(([k, label, list]) => ({ k, label, list }));
+    cats = [["num", "號碼貨主", g.num], ["named", "常用貨主", g.named], ["fixed", "固定貨", g.fixed, "box"]].filter((c) => c[2].length).map(([k, label, list, icon]) => ({ k, label, list, icon }));
     cats.sections = true;
     def = cats[0] && cats[0].k;
   } else if (currentSelectionType === "fish" && (tgt === "itemInput" || tgt === "editItem")) {
     const on = document.getElementById(tgt === "itemInput" ? "ownerInput" : "editOwner"), o = getOwnerByName(on && on.value);
     const adding = !!window.isArchiveAddMode && !window.editingTransactionId;
     const fixedOk = fixedGoodsOn() && (tgt === "itemInput" && !currentSelectionCallback || tgt === "editItem" && adding);
-    if (fixedOk && isFixedOwner(o)) cats = [{ k: "fixed", label: `📦 ${o.name}`, list: fixedPickerItems(o.id) }];
+    if (fixedOk && isFixedOwner(o)) cats = [{ k: "fixed", icon: "box", label: o.name, list: fixedPickerItems(o.id) }];
     else {
       const secs2 = isNamedOwner(o) ? OwnerFish.sections(o, tgt === "itemInput") : [];
       if (secs2.length) cats.push({ k: "own", label: `${o.name}的魚`, list: secs2.flatMap((s) => s.list), secs: secs2 });
       cats.push({ k: "pool", label: "總魚種池", list: visibleSelectionItems(fishItems) });
-      if (fixedOk) cats.push({ k: "fixed", label: "📦 固定貨", list: fixedPickerItems(null) });
+      if (fixedOk) cats.push({ k: "fixed", icon: "box", label: "固定貨", list: fixedPickerItems(null) });
     }
     const fixedNow = tgt === "itemInput" ? getInputMode() === "fixed" : adding && isEditingFixed();
     if (fixedNow && cats.some((c) => c.k === "fixed")) def = "fixed";
@@ -12782,7 +12813,7 @@ function renderSelCats(box) {
     b.type = "button";
     b.className = "sel-cat" + (c.k === selCatKey ? " active" : "");
     b.dataset.cat = c.k;
-    b.textContent = c.label;
+    setIconText(b, c.icon, c.label);
     b.addEventListener("click", () => {
       if (selCats.sections) {
         selCatKey = c.k;
@@ -12856,13 +12887,13 @@ function renderSelectionTabs() {
   box.innerHTML = "";
   if (!show) return;
   const sup = selectionFixedOwnerId ? allOwners.find((o) => o.id === selectionFixedOwnerId) : null;
-  const tabs = sup ? [["fixed", `📦 固定貨（${sup.name}）`]] : [["fish", "🐟 魚種"], ["fixed", "📦 固定貨"]];
-  tabs.forEach(([k, label]) => {
+  const tabs = sup ? [["fixed", `固定貨（${sup.name}）`, "box"]] : [["fish", "魚種", "fish"], ["fixed", "固定貨", "box"]];
+  tabs.forEach(([k, label, icon]) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "sel-tab" + (k === "fixed" === selectionFixedTab ? " active" : "");
     b.dataset.tab = k;
-    b.textContent = label;
+    setIconText(b, icon, label);
     b.addEventListener("click", () => {
       selectionFixedTab = k === "fixed";
       selectionSearchInput.value = "";
@@ -13156,7 +13187,8 @@ const FishLearn = {
     Notice.queue({
       kind: "learn",
       type: "info",
-      tag: "🐟 順手",
+      icon: "fish",
+      tag: "順手",
       text: `${o.name} 的魚還沒有「${tx.item}」`,
       sub: "不加的話，這一班還是排在他的魚最後面",
       act: "加進去",
@@ -13454,7 +13486,7 @@ function demNew(overlay, modal, transactionId, archiveDate) {
   const n = mods.length + (t.corrections || []).length;
   if (n && !archiveDate && typeof TxHistory !== "undefined") {
     const del = modal.querySelector(".dem-delete-btn");
-    del.insertAdjacentHTML("beforebegin", `<button class="ui-btn dem-hist"><span>🕘 看修改紀錄</span><span class="ui-btn-desc">改過 ${n} 次</span></button>`);
+    del.insertAdjacentHTML("beforebegin", `<button class="ui-btn dem-hist"><span>${fmIcon("clock", 1)}看修改紀錄</span><span class="ui-btn-desc">改過 ${n} 次</span></button>`);
     modal.querySelector(".dem-hist").onclick = () => {
       overlay.remove();
       TxHistory.open(transactionId);
@@ -13483,7 +13515,7 @@ function showDualEditModeSelection(transactionId, archiveDate = null, context = 
       context !== "customer" && { cls: "is-soft-owner owner-edit-btn", label: "貨主入帳", desc: "只改貨主那一邊", args: ["profit_adjustment", "owner"] }
     ].filter(Boolean);
     modal.innerHTML = `
-                    <div class="ui-dialog-head"><span class="ui-dialog-icon">✏️</span><h2 class="ui-dialog-title">要怎麼改這筆${contextText}？</h2></div>
+                    <div class="ui-dialog-head"><span class="ui-dialog-icon">${fmIcon("edit")}</span><h2 class="ui-dialog-title">要怎麼改這筆${contextText}？</h2></div>
                     <div class="ui-actions is-stack">
                         ${choices.map((c) => `<button class="ui-btn ${c.cls}"><span>${c.label}</span><span class="ui-btn-desc">${c.desc}</span></button>`).join("")}
                         <button class="ui-btn is-soft-danger dem-delete-btn"><span>刪除這筆</span><span class="ui-btn-desc">${archiveDate ? "已收班的帳，會再問一次" : "刪了 8 秒內可以復原"}</span></button>
@@ -13598,14 +13630,14 @@ function updateEditModalTitle(editMode, context) {
     }
     let description;
     if (editMode === "correction") {
-      description = "ℹ️ 修正模式：此修正會同步更新客人和貨主版本的資料";
+      description = "修正模式：此修正會同步更新客人和貨主版本的資料";
     } else if (editMode === "profit_adjustment") {
       if (context === "customer") {
-        description = "💰 客人端修改：提高客人收費，增加利潤空間";
+        description = "客人端修改：提高客人收費，增加利潤空間";
       } else if (context === "owner") {
-        description = "💰 貨主端修改：降低貨主結算，增加偷水錢收益";
+        description = "貨主端修改：降低貨主結算，增加偷水錢收益";
       } else {
-        description = "💰 修改模式：調整價格或重量以增加利潤";
+        description = "修改模式：調整價格或重量以增加利潤";
       }
     } else {
       description = "";
@@ -14056,7 +14088,7 @@ function showClearDataReminderPopup() {
   const modal = document.createElement("div");
   modal.className = "ui-dialog is-primary";
   modal.innerHTML = `
-                <div class="ui-dialog-head"><span class="ui-dialog-icon">✅</span><h2 class="ui-dialog-title">已清空入帳數據</h2></div>
+                <div class="ui-dialog-head"><span class="ui-dialog-icon">${fmIcon("ok")}</span><h2 class="ui-dialog-title">已清空入帳數據</h2></div>
                 <p class="ui-dialog-sub">請再檢查一次客人和貨主兩邊的數字是否正確。</p>
                 <div class="ui-actions is-stack"><button class="ui-btn is-primary cdr-ok">知道了</button></div>
             `;
@@ -14496,7 +14528,7 @@ function showCorrectionConfirmDialog(modificationText) {
     const modal = document.createElement("div");
     modal.className = "ui-dialog is-warn";
     modal.innerHTML = `
-                    <div class="ui-dialog-head"><span class="ui-dialog-icon">⚠️</span><h2 class="ui-dialog-title">這筆已經入帳調整過</h2></div>
+                    <div class="ui-dialog-head"><span class="ui-dialog-icon">${fmIcon("warn")}</span><h2 class="ui-dialog-title">這筆已經入帳調整過</h2></div>
                     <p class="ui-dialog-sub">這次修正原始帳，入帳過的數字要怎麼處理？</p>
                     <div class="ui-callout is-warn">
                         <p><b>不動</b>：入帳過的那一邊維持入帳的數字，沒入帳過的那一邊跟著這次修正。</p>
@@ -14700,7 +14732,7 @@ const Notice = {
   flash(text, type) {
     const warn = type === "error" || type === "warning";
     const mt = !warn && type && this.TYPE[type];
-    this.fl = { kind: "flash", type: warn ? "warn" : mt || "info", tag: warn ? "⚠ 注意" : mt ? this.TAG[type] : "", text: mt ? String(text || "").replace(/^已改 (No\.\S*) (?:客人入帳|貨主入帳) /, "已改 $1 ") : String(text || ""), until: Date.now() + (warn ? 4e3 : 3e3), sec: warn ? 4 : 3 };
+    this.fl = { kind: "flash", type: warn ? "warn" : mt || "info", icon: warn ? "warn" : "", tag: warn ? "注意" : mt ? this.TAG[type] : "", text: mt ? String(text || "").replace(/^已改 (No\.\S*) (?:客人入帳|貨主入帳) /, "已改 $1 ") : String(text || ""), until: Date.now() + (warn ? 4e3 : 3e3), sec: warn ? 4 : 3 };
     this.render();
   },
   tick() {
@@ -14734,7 +14766,7 @@ const Notice = {
     const k = c.kind + "|" + c.text + "|" + c.until;
     ["t-sent", "t-del", "t-info", "t-warn", "t-fix", "t-cust", "t-own", "is-6", "is-top"].forEach((x) => bar.classList.remove(x));
     bar.classList.add("nt-on", "t-" + c.type);
-    bar.querySelector(".nt-tag").textContent = c.tag || "";
+    setIconText(bar.querySelector(".nt-tag"), c.icon, c.tag || "");
     bar.querySelector(".nt-tag").hidden = !c.tag;
     bar.querySelector(".undo-text").textContent = c.text;
     bar.querySelector(".nt-sub").textContent = c.sub || "";
@@ -14933,7 +14965,7 @@ const QuickEdit = {
         return {};
       }
     })();
-    this.ask(t, field, modes, done, go, settled ? `⚠ ${t.owner} 今天已經結算過，改了要重新結算` : "");
+    this.ask(t, field, modes, done, go, settled ? `${t.owner} 今天已經結算過，改了要重新結算` : "");
   },
   archOk(key) {
     const o = this._archOk;
@@ -14953,7 +14985,7 @@ const QuickEdit = {
           w.className = "qe-warn";
           sub.after(w);
         }
-        w.textContent = warn;
+        setIconText(w, "warn", warn);
         w.hidden = false;
       } else if (w) w.hidden = true;
     }
@@ -15200,7 +15232,7 @@ const UndoDelete = {
     this.hide();
     if (typeof UndoEdit !== "undefined") UndoEdit.clear();
     this.shown = rec;
-    Notice.setBase({ kind: "del", type: "del", tag: "🗑 刪除", text: `已刪除 ${rec.label}`, undo: () => this.restore(rec.id), onExpire: () => this.hide(), seconds: this.SECONDS });
+    Notice.setBase({ kind: "del", type: "del", icon: "trash", tag: "刪除", text: `已刪除 ${rec.label}`, undo: () => this.restore(rec.id), onExpire: () => this.hide(), seconds: this.SECONDS });
   },
   /** 收起小組件（刪除照算）/ hides the bar; the deletion stands */
   hide() {
@@ -15403,7 +15435,7 @@ function createUnifiedTransactionItem(transaction, options = {}) {
     li.innerHTML = txCardHeaderHtml(transaction, options, checkboxHtml) + txCardGridHtml(transaction, txCardView(transaction, options));
     if (options.editContext === "daily" && options.showCheckbox) {
       const amt = li.querySelector(".total-amount-display"), tag = guestLabel(transaction.id);
-      if (amt) amt.insertAdjacentHTML("afterbegin", `<span class="tx-guest${tag ? "" : " is-none"}">${tag ? "👤 " + escapeRevenueHtml(tag) : "＋客人"}</span>`);
+      if (amt) amt.insertAdjacentHTML("afterbegin", `<span class="tx-guest${tag ? "" : " is-none"}">${tag ? fmIconText("person", tag) : "＋客人"}</span>`);
       if ((transaction.corrections || []).length) {
         const ol = li.querySelector(".original-light .ui-light");
         if (ol) ol.classList.add("is-fix");
@@ -15617,7 +15649,7 @@ function createThreeVersionTransactionItem(transaction) {
                         <span class="lg-serial">No.${transaction.serialNumber || ""}</span>
                         <span class="lg-who"><b class="lg-nm">${mgEsc(ownerNameWithTag(transaction.owner))}</b>${guestDisplay ? `<small class="lg-gu">${mgEsc(guestDisplay)}</small>` : ""}</span>
                         <span class="lg-item">${mgEsc(itemName)}</span>
-                        <button type="button" class="lg-edit" data-act="showTransactionEditOptions" data-args="${fmArgs(String(transaction.id))}" title="編輯交易">✏️</button>
+                        <button type="button" class="lg-edit" data-act="showTransactionEditOptions" data-args="${fmArgs(String(transaction.id))}" title="編輯交易">${fmIcon("edit")}</button>
                     </div>
                     <div class="lg-rows">
                         <div class="lg-row lg-original">
@@ -16306,7 +16338,7 @@ function showMergeConfirmationModal(guestName, selectedTransactionIds, totalAmou
   const displayGuestName = guestDisplayName(guestName);
   mergeConfirmOverlay.innerHTML = `
                 <div class="ui-dialog is-primary merge-confirmation-modal">
-                    <div class="ui-dialog-head"><span class="ui-dialog-icon">🧾</span><h2 class="ui-dialog-title">併進現有小單？</h2></div>
+                    <div class="ui-dialog-head"><span class="ui-dialog-icon">${fmIcon("link")}</span><h2 class="ui-dialog-title">併進現有小單？</h2></div>
                     <p class="ui-dialog-sub">${escapeRevenueHtml(displayGuestName)} 已經有小單了</p>
                     <div class="ui-summary">
                         <div class="ui-summary-row"><span>已有小單</span><span>${existingOrders.length} 張｜${existingTotal} 元</span></div>
@@ -16520,13 +16552,13 @@ const GuestNew = {
     const O = X.orders.filter((o) => (o.transactionIds || []).some((id) => X.txs.some((t) => t.id === id)));
     const names = [...new Set(O.map((o) => this.group(o.guestName)))];
     const V = O.filter((o) => !st.f || this.group(o.guestName) === st.f);
-    const ac = X.key ? "" : `<div class="gn-acts"><button class="${st.sel ? "" : "is-p"}" data-gn="sel">${st.sel ? "取消合併" : "🔗 合併小單"}</button></div>`;
-    const archSel = X.key ? `<div class="gn-acts"><button class="${st.sel ? "" : "is-p"}" data-gn="sel">${st.sel ? "取消合併" : "🔗 合併小單"}</button></div>` : "";
+    const ac = X.key ? "" : `<div class="gn-acts"><button class="${st.sel ? "" : "is-p"}" data-gn="sel">${st.sel ? "取消合併" : fmIcon("link", 1) + "合併小單"}</button></div>`;
+    const archSel = X.key ? `<div class="gn-acts"><button class="${st.sel ? "" : "is-p"}" data-gn="sel">${st.sel ? "取消合併" : fmIcon("link", 1) + "合併小單"}</button></div>` : "";
     if (!O.length) return ac + archSel + '<div class="gn-empty">這一班沒有客人小單</div>';
     const pills = `<div class="gn-fl"><button class="${!st.f ? "is-on" : ""}" data-gn="f" data-v="">全部 <i>${O.length}張</i></button>${names.map((n) => `<button class="${st.f === n ? "is-on" : ""}" data-gn="f" data-v="${E(n)}">${E(n)}<i>${O.filter((o) => this.group(o.guestName) === n).length}</i></button>`).join("")}</div>`;
     const cards = V.map((o) => {
       const pk = st.picked.includes(o.id), n = (o.transactionIds || []).filter((id) => X.txs.some((t) => t.id === id)).length;
-      return `<div class="gn-oc${pk ? " is-pk" : ""}" data-oid="${E(o.id)}"><div class="gn-oh">${st.sel ? '<span class="gn-chk"></span>' : ""}<div class="gn-nm"><b>👤 ${E(o.guestName || "客人")}</b>${guestMergedNumbersNote(o) ? `<small class="gn-mf">（${E(guestMergedNumbersNote(o))}）</small>` : ""}<small>${n} 筆${this.tm(o) ? `・${this.tm(o)} 開的` : ""}</small></div><span class="gn-tot">${this.M(this.tot(o, X.txs))}</span>${st.sel ? "" : `<button class="gn-ib" data-gn="img">📄</button><button class="gn-ib" data-gn="om">⋯</button>`}</div>
+      return `<div class="gn-oc${pk ? " is-pk" : ""}" data-oid="${E(o.id)}"><div class="gn-oh">${st.sel ? '<span class="gn-chk"></span>' : ""}<div class="gn-nm"><b>${fmIcon("person", 1)}${E(o.guestName || "客人")}</b>${guestMergedNumbersNote(o) ? `<small class="gn-mf">（${E(guestMergedNumbersNote(o))}）</small>` : ""}<small>${n} 筆${this.tm(o) ? `・${this.tm(o)} 開的` : ""}</small></div><span class="gn-tot">${this.M(this.tot(o, X.txs))}</span>${st.sel ? "" : `<button class="gn-ib" data-gn="img" aria-label="產圖">${fmIcon("image")}</button><button class="gn-ib" data-gn="om">⋯</button>`}</div>
 ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" data-v="0" class="${st.mg[o.id] ? "" : "is-on"}">一筆一行</button><button data-gn="mg" data-v="1" class="${st.mg[o.id] ? "is-on" : ""}">同品項同價合併</button></div><small>點兩下格子改</small></div>
 <div class="gn-gr gn-rh"><span></span><span>品項</span><span>重量</span><span>單價</span><span>小計</span><span></span></div>${this.rows(o, X)}`}</div>`;
     }).join("");
@@ -16562,7 +16594,7 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
     FitText.run();
   },
   // v259：交給 FitText（照實際寬度、數字最小 9px）
-  sheet(title, sub, opts) {
+  sheet(title, sub, opts, icon) {
     let s = document.getElementById("gnSheet");
     if (!s) {
       s = document.createElement("div");
@@ -16585,7 +16617,7 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
     }
     const E = escapeRevenueHtml;
     this.fns = opts.map((o) => o[3]);
-    s.innerHTML = `<div><h3>${E(title)}</h3>${sub ? `<p>${E(sub)}</p>` : ""}${opts.map((o, i) => `<button class="gn-opt${o[2] ? " " + o[2] : ""}" data-gs="${i}"><span>${E(o[0])}</span><small>${E(o[1] || "")}</small></button>`).join("")}<button class="gn-cancel" data-gs="x">取消</button></div>`;
+    s.innerHTML = `<div><h3>${fmIconText(icon, title)}</h3>${sub ? `<p>${E(sub)}</p>` : ""}${opts.map((o, i) => `<button class="gn-opt${o[2] ? " " + o[2] : ""}" data-gs="${i}"><span>${fmIconText(o[4], o[0])}</span><small>${E(o[1] || "")}</small></button>`).join("")}<button class="gn-cancel" data-gs="x">取消</button></div>`;
     s.hidden = false;
   },
   save(X, snap, label, firstTx, snd = "stamp") {
@@ -16724,27 +16756,27 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
         if (nm) return this.merge(X, P.map((x) => x.id), nm);
         const names = [...new Set(P.map((x) => x.guestName))];
         if (names.length === 1) return this.merge(X, P.map((x) => x.id), names[0]);
-        return this.sheet("要用哪個名字？", `合併 ${P.length} 張，共 ${this.M(P.reduce((s, x) => s + this.tot(x, X.txs), 0))} 元`, names.map((n) => [`👤 ${n}`, "用這個", "", () => this.merge(X, P.map((x) => x.id), n)]));
+        return this.sheet("要用哪個名字？", `合併 ${P.length} 張，共 ${this.M(P.reduce((s, x) => s + this.tot(x, X.txs), 0))} 元`, names.map((n) => [n, "用這個", "", () => this.merge(X, P.map((x) => x.id), n), "person"]));
       });
     }
-    if (a === "om") return this.sheet(`👤 ${o.guestName}`, `${(o.transactionIds || []).length} 筆・${this.M(this.tot(o, X.txs))} 元`, [
-      ["🔗 合併到別張小單", "這張的交易全部移過去", "", () => this.sheet(`把 ${o.guestName} 併到…`, X.key ? "" : "合併後 6 秒內可以復原", X.orders.filter((x) => x !== o).map((x) => [`👤 ${x.guestName}`, `${(x.transactionIds || []).length} 筆・${this.M(this.tot(x, X.txs))} 元`, "", () => this.mergeAsk(X, [x, o], (nm) => this.merge(X, [x.id, o.id], nm || x.guestName))]))],
+    if (a === "om") return this.sheet(`${o.guestName}`, `${(o.transactionIds || []).length} 筆・${this.M(this.tot(o, X.txs))} 元`, [
+      ["合併到別張小單", "這張的交易全部移過去", "", () => this.sheet(`把 ${o.guestName} 併到…`, X.key ? "" : "合併後 6 秒內可以復原", X.orders.filter((x) => x !== o).map((x) => [`${x.guestName}`, `${(x.transactionIds || []).length} 筆・${this.M(this.tot(x, X.txs))} 元`, "", () => this.mergeAsk(X, [x, o], (nm) => this.merge(X, [x.id, o.id], nm || x.guestName)), "person"])), "link"],
       // v272：不同客人不能合
-      ["✏️ 改客人", "換成別的客人", "", () => this.rename(X, o)],
-      ["🗑 刪除小單", "交易留著，回到沒開小單", "is-dz", () => this.guard(X, `刪除小單 ${o.guestName}（交易留著）`, () => {
+      ["改客人", "換成別的客人", "", () => this.rename(X, o), "edit"],
+      ["刪除小單", "交易留著，回到沒開小單", "is-dz", () => this.guard(X, `刪除小單 ${o.guestName}（交易留著）`, () => {
         const snap = X.key ? null : this.snap(), f = X.txs.find((t) => (o.transactionIds || []).includes(t.id));
         this.setOrders(X, X.orders.filter((x) => x !== o));
         if (!X.key && activePinnedGuestOrderId === o.id) activePinnedGuestOrderId = null;
         this.save(X, snap, `已刪除小單 ${o.guestName}，交易還在`, f ? { before: JSON.parse(JSON.stringify(f)) } : null, "down");
-      })]
-    ]);
+      }), "trash"]
+    ], "person");
     if (a === "rm") {
       const r = b.closest(".gn-row"), t = X.txs.find((x) => String(x.id) === r.dataset.tid);
       if (!t) return;
       return this.sheet(`No.${t.serialNumber} ${t.item} ${this.M(AmountCalculator.getCustomerAmount(t))} 元`, `在 ${o.guestName}`, [
-        ["➡️ 移到別張小單", "只移這一筆", "", () => this.sheet(`No.${t.serialNumber} 移到…`, "", [...X.orders.filter((x) => x !== o).map((x) => [`👤 ${x.guestName}`, `${(x.transactionIds || []).length} 筆`, "", () => this.move(X, t, o, x)]), ...X.key ? [] : [["＋ 新開一張", "選客人", "", () => GuestQuick.pick(t, o)]]])],
-        ["↩︎ 從小單拿掉", "交易還在，只是不在這張小單", "", () => this.move(X, t, o, null)],
-        ["🗑 刪除這筆交易", "走原本的刪除（今日明細也會刪）", "is-dz", () => showDualEditModeSelection(t.id, X.key || null, "general")]
+        ["移到別張小單", "只移這一筆", "", () => this.sheet(`No.${t.serialNumber} 移到…`, "", [...X.orders.filter((x) => x !== o).map((x) => [`${x.guestName}`, `${(x.transactionIds || []).length} 筆`, "", () => this.move(X, t, o, x), "person"]), ...X.key ? [] : [["＋ 新開一張", "選客人", "", () => GuestQuick.pick(t, o)]]]), "move"],
+        ["從小單拿掉", "交易還在，只是不在這張小單", "", () => this.move(X, t, o, null), "undo"],
+        ["刪除這筆交易", "走原本的刪除（今日明細也會刪）", "is-dz", () => showDualEditModeSelection(t.id, X.key || null, "general"), "trash"]
       ]);
     }
   },
@@ -16785,11 +16817,11 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
     window.__gnSupKey = null;
     const X = { key: archiveKeyOf(entry), e: entry, orders: entry.guestSmallOrders || (entry.guestSmallOrders = []), txs: entry.allTransactions };
     setTimeout(() => this.sheet(`No.${t.serialNumber} 要放進哪張客人小單？`, "補登的這筆（不放也可以）", [
-      ...X.orders.filter((o) => (o.transactionIds || []).length).map((o) => [`👤 ${o.guestName}`, `${o.transactionIds.length} 筆`, "", () => {
+      ...X.orders.filter((o) => (o.transactionIds || []).length).map((o) => [`${o.guestName}`, `${o.transactionIds.length} 筆`, "", () => {
         o.transactionIds.push(t.id);
         t.guest = o.guestName;
         this.save(X, null, `No.${t.serialNumber} 放進 ${o.guestName}`);
-      }]),
+      }, "person"]),
       ["不記客人", "不放進小單", "", () => {
       }]
     ]), 300);
@@ -16872,7 +16904,7 @@ function showDeleteSmallOrderModal(order, transactionsInOrder, totalAmount, orde
   deleteModalOverlay.className = "overlay delete-small-order-overlay";
   deleteModalOverlay.innerHTML = `
                 <div class="ui-dialog is-danger delete-small-order-modal">
-                    <div class="ui-dialog-head"><span class="ui-dialog-icon">🗑️</span><h2 class="ui-dialog-title">刪除這張客人小單？</h2></div>
+                    <div class="ui-dialog-head"><span class="ui-dialog-icon">${fmIcon("trash")}</span><h2 class="ui-dialog-title">刪除這張客人小單？</h2></div>
                     <div class="ui-summary">
                         <div class="ui-summary-row"><span>客人</span><span>${escapeRevenueHtml(displayGuestName.replace(/^客人: /, ""))}</span></div>
                         <div class="ui-summary-row"><span>魚貨</span><span>${transactionsInOrder.length} 筆</span></div>
@@ -16959,7 +16991,7 @@ function showEditDataConfirmationModal(order, orderIndex, transactionsInOrder) {
   editConfirmOverlay.className = "overlay edit-data-confirmation-overlay";
   editConfirmOverlay.innerHTML = `
                 <div class="ui-dialog is-warn edit-data-confirmation-modal" data-stop>
-                    <div class="ui-dialog-head"><span class="ui-dialog-icon">⚠️</span><h2 class="ui-dialog-title">這張小單有客人入帳過</h2></div>
+                    <div class="ui-dialog-head"><span class="ui-dialog-icon">${fmIcon("warn")}</span><h2 class="ui-dialog-title">這張小單有客人入帳過</h2></div>
                     <p class="ui-dialog-sub">${esc(displayGuestName)}｜刪掉小單後，客人入帳的價格要怎麼處理？</p>
                     ${infos.map((x) => {
     const wChanged = calculateTotalWeight(x.before.jin, x.before.liang) !== calculateTotalWeight(x.after.jin, x.after.liang);
@@ -17295,7 +17327,7 @@ function showOwnerSettlementSelection() {
   const owners = [...countByOwner.entries()].map(([name, count]) => {
     const info = allOwners.find((o) => String(o.name) === name);
     const numeric = isPersonOwner(info) ? -1e5 + info.id : info && typeof info.id === "number" ? info.id : parseInt(name, 10) || 99999;
-    const [cls, st] = needsResettle(name) ? ["is-re", "⚠ 要重新結算"] : isOwnerSettled(name) ? ["is-done", "✓ 已結算"] : ["", "還沒結算"];
+    const [cls, st] = needsResettle(name) ? ["is-re", fmIcon("warn", 1) + "要重新結算"] : isOwnerSettled(name) ? ["is-done", "✓ 已結算"] : ["", "還沒結算"];
     const tag = isNamedOwner(info) && info.todayTag ? `${info.todayTag}號牌・` : "", E = escapeRevenueHtml;
     return { id: numeric, name, html: `<span class="os-nm"><b>${E(name)}</b><i>(${count}筆)</i></span><small class="os-st ${cls}">${E(tag)}${st}</small>`, enabled: true, isActiveForDay: true };
   }).sort((a, b) => a.id - b.id || a.name.localeCompare(b.name, "zh-TW", { numeric: true }));
@@ -17570,7 +17602,7 @@ function ownerRateText(owner) {
 }
 function resettleText(owner) {
   const c = ownerSettlementCostsForDay[owner] || {}, M = (n) => Number(n || 0).toLocaleString("en-US"), now = ownerSettledTotal(owner);
-  return c.settledTotal !== now ? `⚠ 結算後帳有改過：當時貨主 ${M(c.settledTotal)} 元，現在 ${M(now)} 元，請重新確認結算` : `⚠ 結算後抽成有改過：當時 ${c.settledRate}，現在 ${ownerRateText(owner)}，請重新確認結算`;
+  return c.settledTotal !== now ? `結算後帳有改過：當時貨主 ${M(c.settledTotal)} 元，現在 ${M(now)} 元，請重新確認結算` : `結算後抽成有改過：當時 ${c.settledRate}，現在 ${ownerRateText(owner)}，請重新確認結算`;
 }
 const SettleNew = {
   owner: null,
@@ -17698,7 +17730,7 @@ const SettleNew = {
   row(t, i) {
     const v = txCardView(t, { editContext: "owner_settlement" }), fx = AmountCalculator.isFixed(t), lump = AmountCalculator.isLump(t), E = escapeRevenueHtml;
     const w = fx ? TxText.weight(t) : lump ? "免秤" : nkbWt(v.jin, v.liang) || "0斤";
-    const wsub = fx ? this._mixed ? "<small>📦 固定貨</small>" : "" : lump ? "" : `<small>${+(Number(v.jin || 0) + Number(v.liang || 0) / 16).toFixed(4)}斤</small>`;
+    const wsub = fx ? this._mixed ? "<small>" + fmIcon("box", 1) + "固定貨</small>" : "" : lump ? "" : `<small>${+(Number(v.jin || 0) + Number(v.liang || 0) / 16).toFixed(4)}斤</small>`;
     const pr = fx ? `<b class="sn-v">${TxText.fixedUnitPrice(t, "owner")}</b><small>元/${E(t.fixed && t.fixed.unit || "包")}</small>` : lump ? '<b class="sn-v">—</b>' : `<b class="sn-v">${E(v.price)}</b><small>元/斤</small>`;
     return `<div class="sn-row${i % 2 ? " is-z2" : ""}" data-tid="${E(String(t.id))}"><span class="sn-no" data-cell="owner">No.<br>${E(String(t.serialNumber || ""))}</span><span class="sn-c" data-cell="item"><b class="sn-v">${E(v.item)}</b></span><span class="sn-c${lump ? " is-dim" : ""}" data-cell="weight"><b class="sn-v">${E(w)}</b>${wsub}</span><span class="sn-c${lump ? " is-dim" : ""}" data-cell="price">${pr}</span><span class="sn-c is-amt${this.own(t) ? " is-own" : ""}" data-cell="amount"><b class="sn-v">${(AmountCalculator.getOwnerAmount(t) || 0).toLocaleString("en-US")}</b></span></div>`;
   },
@@ -17749,9 +17781,9 @@ const SettleNew = {
     const misc = Array.isArray(c.misc) ? c.misc : [];
     const open = this.opened ? " open" : "";
     const sc0 = b.querySelector(".sn-scroll"), keep = sc0 ? sc0.scrollTop : 0;
-    b.innerHTML = `<div class="sn-head"><h2><small>貨主結算${tag}</small><span class="sn-nm">${E(this.owner)}</span></h2><span class="sn-chip ${re ? "is-re" : done ? "is-done" : ""}" id="snChip">${re ? "⚠ 要重新結算" : done ? "✓ 已結算" : "還沒結算"}</span><button class="sn-ib" data-sn="img" title="產圖">📄</button><button class="sn-ib" data-sn="close" title="關閉">✕</button></div>
+    b.innerHTML = `<div class="sn-head"><h2><small>貨主結算${tag}</small><span class="sn-nm">${E(this.owner)}</span></h2><span class="sn-chip ${re ? "is-re" : done ? "is-done" : ""}" id="snChip">${re ? fmIcon("warn", 1) + "要重新結算" : done ? "✓ 已結算" : "還沒結算"}</span><button class="sn-ib" data-sn="img" title="產圖">${fmIcon("image")}</button><button class="sn-ib" data-sn="close" title="關閉">✕</button></div>
 <div class="sn-scroll">
-${re ? `<div class="sn-re" id="snRe">${E(resettleText(this.owner))}</div>` : ""}
+${re ? `<div class="sn-re" id="snRe">${fmIconText("warn", resettleText(this.owner))}</div>` : ""}
 <div class="sn-card" id="snSum"><div class="sn-r"><span>今日 ${f.L.length} 筆　${allFixed ? "成本合計" : "銷售"}</span><b>${M(f.sales)} 元</b></div>
 <div class="sn-r"><span>${allFixed ? "分潤（固定貨不抽）" : `分潤 ${AmountCalculator.pctText(AmountCalculator.ratesOf(f.L))}%`}</span><b class="${f.com ? "is-minus" : ""}">${f.com ? "−" : ""}${M(f.com)} 元</b></div>
 <div class="sn-r"><span>冰箱費</span><b class="${f.fr ? "is-minus" : ""}">${f.fr ? "−" : ""}${M(f.fr)} 元</b></div>
@@ -17959,10 +17991,10 @@ function showTodayTotalLedger(keep) {
     const dayB = computeRevenueBreakdown(txs, currentDayGuestSmallOrders);
     const rate = AmountCalculator.pctText(dayB.rates);
     if (summaryEl) summaryEl.innerHTML = `
-                    <div class="lg-tile"><div class="k">💰 客人版總營收</div><div class="v">${dayB.customerTotal.toLocaleString()} 元</div></div>
-                    <div class="lg-tile"><div class="k">🏦 貨主版總營收</div><div class="v">${dayB.ownerTotal.toLocaleString()} 元</div></div>
-                    <div class="lg-tile"><div class="k">💸 我的抽成 (${rate}%)</div><div class="v">${dayB.commission.toLocaleString()} 元</div><div class="s">各貨主各抽${rate}%</div></div>
-                    <div class="lg-tile net"><div class="k">💵 今日淨收入</div><div class="v">${dayB.net.toLocaleString()} 元</div><div class="s">抽成 ${dayB.commission} ＋ 價差 ${dayB.spread}${dayB.hasFixed ? ` ＋ 固定貨 ${dayB.fixedProfit}` : ""}</div></div>`;
+                    <div class="lg-tile"><div class="k">客人版總營收</div><div class="v">${dayB.customerTotal.toLocaleString()} 元</div></div>
+                    <div class="lg-tile"><div class="k">貨主版總營收</div><div class="v">${dayB.ownerTotal.toLocaleString()} 元</div></div>
+                    <div class="lg-tile"><div class="k">我的抽成 (${rate}%)</div><div class="v">${dayB.commission.toLocaleString()} 元</div><div class="s">各貨主各抽${rate}%</div></div>
+                    <div class="lg-tile net"><div class="k">今日淨收入</div><div class="v">${dayB.net.toLocaleString()} 元</div><div class="s">抽成 ${dayB.commission} ＋ 價差 ${dayB.spread}${dayB.hasFixed ? ` ＋ 固定貨 ${dayB.fixedProfit}` : ""}</div></div>`;
   }
   LedgerNew.apply(txs);
   const scrollEl = document.getElementById("totalLedgerScroll");
@@ -17976,7 +18008,7 @@ function commissionLabel(rates, today) {
 function revTilesHtml(b, ctx, show) {
   const V = (n) => show ? Number(n || 0).toLocaleString("en-US") : '<span class="accn-mask">＊＊＊</span>';
   const t = (k, n, cls, lab) => `<button type="button" class="accn-t${cls ? " " + cls : ""}" data-rdk="${k}" data-rdc="${escapeRevenueHtml(ctx)}"><span>${lab || REV_NAMES[k]}<i>›</i></span><b>${V(n)}</b></button>`;
-  return t("net", b.net, "is-net", `淨收入（抽成＋價差${b.hasFixed ? "＋固定貨" : ""}）`) + t("customer", b.customerTotal) + t("owner", b.ownerTotal) + t("commission", b.commission, "", commissionLabel(b.rates, ctx === "today")) + t("spread", b.spread) + (b.hasFixed ? t("fixed", b.fixedProfit, "is-wide", "📦 固定貨利潤（不抽成）") : "");
+  return t("net", b.net, "is-net", `淨收入（抽成＋價差${b.hasFixed ? "＋固定貨" : ""}）`) + t("customer", b.customerTotal) + t("owner", b.ownerTotal) + t("commission", b.commission, "", commissionLabel(b.rates, ctx === "today")) + t("spread", b.spread) + (b.hasFixed ? t("fixed", b.fixedProfit, "is-wide", fmIcon("box", 1) + "固定貨利潤（不抽成）") : "");
 }
 function hideTotalLedger() {
   totalLedgerOverlay.classList.remove("visible");
@@ -18347,7 +18379,7 @@ function findArchiveEntry(targetDate) {
 }
 function generateArchiveOwnerSettlementsHTML(ownerSettlementSummaries, date) {
   if (ownerSettlementSummaries.length === 0) {
-    return '<div class="no-data-message">🧑‍🤝‍🧑 該日期沒有貨主結算記錄</div>';
+    return '<div class="no-data-message">該日期沒有貨主結算記錄</div>';
   }
   const ownerSettlementsHTML = ownerSettlementSummaries.map((ownerSummary) => {
     fmLog("📊 處理貨主結算數據:", ownerSummary);
@@ -18400,9 +18432,9 @@ function generateArchiveOwnerSettlementsHTML(ownerSettlementSummaries, date) {
   return `
                 <div class="archive-owner-settlements-section">
                     <div class="section-header">
-                        <h4>🧑‍🤝‍🧑 貨主結算明細</h4>
+                        <h4>貨主結算明細</h4>
                         <div class="section-actions">
-                            <button class="export-btn" data-act="exportArchiveOwnerSettlements" data-args="${fmArgs(String(date))}">📄 選貨主產圖</button>
+                            <button class="export-btn" data-act="exportArchiveOwnerSettlements" data-args="${fmArgs(String(date))}">${fmIcon("image", 1)}選貨主產圖</button>
                         </div>
                     </div>
                     <div class="owner-settlements-content rpt-inline">
@@ -18601,14 +18633,14 @@ const AuditNew = {
     const e = this.entry();
     return { L: e && e.allTransactions || [], orders: e && e.guestSmallOrders || [], gm: getArchiveGuestNameMap(e), key: this.st.day, e };
   },
-  FIL: [["all", "全部", () => 1], ["chg", "有改過", (x) => x.f.customer || x.f.owner || x.fix], ["cust", "客人入帳", (x) => x.f.customer, "k-c"], ["own", "貨主入帳", (x) => x.f.owner, "k-o"], ["fix", "修正錯誤", (x) => x.fix, "k-x"], ["fx", "📦固定貨", (x) => AmountCalculator.isFixed(x.t)], ["lump", "免秤", (x) => AmountCalculator.isLump(x.t) && !AmountCalculator.isFixed(x.t)], ["g", "有客人", (x) => !!x.g]],
+  FIL: [["all", "全部", () => 1], ["chg", "有改過", (x) => x.f.customer || x.f.owner || x.fix], ["cust", "客人入帳", (x) => x.f.customer, "k-c"], ["own", "貨主入帳", (x) => x.f.owner, "k-o"], ["fix", "修正錯誤", (x) => x.fix, "k-x"], ["fx", fmIcon("box", 1) + "固定貨", (x) => AmountCalculator.isFixed(x.t)], ["lump", "免秤", (x) => AmountCalculator.isLump(x.t) && !AmountCalculator.isFixed(x.t)], ["g", "有客人", (x) => !!x.g]],
   rows(L, gm) {
     return [...L].sort((a, b) => (a.serialNumber || 0) - (b.serialNumber || 0)).map((t) => ({ t, f: auditEditFlags(t), fix: (t.corrections || []).length > 0, g: gm[t.id] || "" }));
   },
   summary(R, orders, k) {
     const L = R.map((x) => x.t), b = computeRevenueBreakdown(L, orders), sh = !!this.st.show[k], V = (n) => sh ? `${this.M(n)} 元` : '<span class="an-mask">＊＊＊</span>';
     const C = R.reduce((s, x) => s + x.f.cust, 0), O = R.reduce((s, x) => s + x.f.own, 0), owners = new Set(L.map((t) => t.owner)).size;
-    return `<div class="an-card" id="${k === "arch" ? "archiveStatsSummary" : "anTodayStats"}"><div class="an-sumh"><b>${L.length} 筆・${owners} 位貨主</b><button data-an="show" data-k="${k}">${sh ? "🙈 收起數字" : "👁 看數字"}</button></div>
+    return `<div class="an-card" id="${k === "arch" ? "archiveStatsSummary" : "anTodayStats"}"><div class="an-sumh"><b>${L.length} 筆・${owners} 位貨主</b><button data-an="show" data-k="${k}">${sh ? fmIcon("eyeoff", 1) + "收起數字" : fmIcon("eye", 1) + "看數字"}</button></div>
 <div class="an-sg"><div><span>客人總付</span><b>${V(C)}</b></div><div><span>貨主總收</span><b>${V(O)}</b></div><div><span>${commissionLabel(b.rates, k !== "arch")}</span><b>${V(b.commission)}</b></div><div><span>價差</span><b>${V(b.spread)}</b></div>${b.fixedProfit ? `<div><span>固定貨利潤</span><b>${V(b.fixedProfit)}</b></div><div></div>` : ""}
 <div class="an-net"><span>淨收入（抽成＋價差${b.fixedProfit ? "＋固定貨利潤" : ""}）</span><b>${V(b.net)}</b></div></div></div>`;
   },
@@ -18717,24 +18749,24 @@ ${op2 ? `<div class="an-det">時間 <b>${hm(t.timestamp)}</b>　客人 <b>${x.g 
       const net = L.reduce((s, e) => s + (Number(e.totalNetRevenue) || 0), 0), fx = L.some((e) => this.afterN(e) > 0);
       cells += `<button class="${fx ? "is-fx" : ""}" data-an="day" data-v="${y}/${p2(m)}/${p2(d)}">${d}<small>${sh ? this.M(net) : L.length > 1 ? "●●" : "●"}</small></button>`;
     }
-    return `<div class="an-hd"><h3><small>歸檔查帳</small>選一天來看</h3><button class="an-ib" data-an="show" data-k="cal">${sh ? "🙈" : "👁"}</button></div>
+    return `<div class="an-hd"><h3><small>歸檔查帳</small>選一天來看</h3><button class="an-ib" data-an="show" data-k="cal" aria-label="看數字">${fmIcon(sh ? "eyeoff" : "eye")}</button></div>
 <div class="an-card"><div class="an-mh"><button class="an-ib" data-an="mv" data-v="-1">‹</button><b>${y} 年 ${m} 月</b><button class="an-ib" data-an="mv" data-v="1">›</button></div>
 <div class="an-cal">${"日一二三四五六".split("").map((w) => `<span class="an-w">${w}</span>`).join("")}${cells}</div>
-<div class="an-leg">有點的日子有歸檔（●● 是兩班），點進去看；橘框＝歸檔後又改過；👁 打開每天寫淨收入</div></div>`;
+<div class="an-leg">有點的日子有歸檔（●● 是兩班），點進去看；橘框＝歸檔後又改過；按右上角的眼睛，每天會寫淨收入</div></div>`;
   },
   dayView() {
     const d = this.data(), e = d.e, R = this.rows(d.L, d.gm), E = escapeRevenueHtml, key = this.st.day;
     const dt = new Date(String(e.date || "").replace(/\//g, "-")), wd = isNaN(dt) ? "" : `（${"日一二三四五六"[dt.getDay()]}）`;
     const nlog = this.afterN(e), range = archiveShiftRangeText(e);
-    return `<div class="an-hd"><button class="an-ib" data-an="back">‹ 月曆</button><h3><small>歸檔查帳${range ? "・" + E(range) : ""}</small>${E(String(e.date || ""))}${wd}</h3><span class="an-chip">已歸檔</span><button class="an-ib" data-an="img" title="產圖">📄</button></div>
-${nlog ? `<div class="an-warn">⚠ 這一班歸檔後改過 ${nlog} 次，月結已經跟著重算</div>` : ""}
+    return `<div class="an-hd"><button class="an-ib" data-an="back">‹ 月曆</button><h3><small>歸檔查帳${range ? "・" + E(range) : ""}</small>${E(String(e.date || ""))}${wd}</h3><span class="an-chip">已歸檔</span><button class="an-ib" data-an="img" title="產圖">${fmIcon("image")}</button></div>
+${nlog ? `<div class="an-warn">${fmIcon("warn", 1)}這一班歸檔後改過 ${nlog} 次，月結已經跟著重算</div>` : ""}
 <div class="gn-root"><div class="gn-acts"><button data-gn="sup">＋ 補登一筆</button></div></div>
 ${this.summary(R, d.orders, "arch")}
-<div class="an-seg2 archive-content-tabs"><button class="tab-btn" id="transactionsTab" data-an="atab" data-v="transactions">交易 ${R.length}</button><button class="tab-btn" id="guestsTab" data-an="atab" data-v="guests">👥 客人小單 ${d.orders.length}</button><button class="tab-btn" id="ownersTab" data-an="atab" data-v="owners">🧑‍🤝‍🧑 貨主結算 ${(e.ownerSettlementSummaries || []).length}</button></div>
+<div class="an-seg2 archive-content-tabs"><button class="tab-btn" id="transactionsTab" data-an="atab" data-v="transactions">交易 ${R.length}</button><button class="tab-btn" id="guestsTab" data-an="atab" data-v="guests">${fmIcon("person", 1)}客人小單 ${d.orders.length}</button><button class="tab-btn" id="ownersTab" data-an="atab" data-v="owners">${fmIcon("people", 1)}貨主結算 ${(e.ownerSettlementSummaries || []).length}</button></div>
 <div class="archive-tab-content" id="transactionsContent">${R.length ? this.list(R, "arch") : '<div class="an-empty">這一班沒有交易記錄</div>'}</div>
 <div class="archive-tab-content" id="guestsContent" hidden><div class="gn-root" id="gnArch">${GuestNew.html({ arch: key })}</div></div>
 <div class="archive-tab-content" id="ownersContent" hidden>${generateArchiveOwnerSettlementsHTML(e.ownerSettlementSummaries || [], key)}</div>
-<button type="button" class="an-del" data-an="delday">🗑 刪除這一班歸檔（會先存還原點）</button>`;
+<button type="button" class="an-del" data-an="delday">${fmIcon("trash", 1)}刪除這一班歸檔（會先存還原點）</button>`;
   },
   click(e) {
     const b = e.target.closest("[data-an]");
@@ -18936,10 +18968,10 @@ const MonthNew = {
       const n = dayNet(k), dt = new Date(k.replace(/\//g, "-")), fx = D[k].some((e) => AuditNew.afterN(e) > 0);
       return `<button class="mn-r" data-mn="day" data-v="${k}"><b>${m}/${+k.slice(8)}<br><small>${"日一二三四五六"[dt.getDay()]}・${D[k].reduce((s, e) => s + archiveEntryTotals(e).count, 0)}筆${D[k].length > 1 ? "・兩班" : ""}</small></b><div class="mn-bar mn-w${this.step(n, mx)}"></div><b>${this.V(n)}${fx ? " <small>改過</small>" : ""}</b></button>`;
     }).join("");
-    const st = mt.fromSummary ? "明細已清除" : done ? "✓ 已結清" : ex ? "⚠ 匯出後又改過" : cur ? "這個月還在進行" : "還沒結清";
+    const st = mt.fromSummary ? "明細已清除" : done ? "✓ 已結清" : ex ? fmIcon("warn", 1) + "匯出後又改過" : cur ? "這個月還在進行" : "還沒結清";
     return `<div class="mn-mh"><button class="mn-ib" data-mn="mv" data-v="-1">‹</button><b>${y} 年 ${m} 月</b><button class="mn-ib" data-mn="mv" data-v="1" ${cur ? "disabled" : ""}>›</button></div>
 ${mt.fromSummary ? `<div class="mn-note">這個月的明細已清除，只保留總數（${mt.shifts} 班、${mt.txCount} 筆）。要看明細請匯入「魚市場月結_${ymKey(y, m)}.json」。</div>` : ""}
-<div class="mn-card"><div class="mn-sumh"><span class="mn-st${done ? " is-ok" : ""}">${st}</span><button data-mn="show">${this.st.show ? "🙈 收起數字" : "👁 看數字"}</button></div>
+<div class="mn-card"><div class="mn-sumh"><span class="mn-st${done ? " is-ok" : ""}">${st}</span><button data-mn="show">${this.st.show ? fmIcon("eyeoff", 1) + "收起數字" : fmIcon("eye", 1) + "看數字"}</button></div>
 <div class="mn-big"><span>本月淨收入<small>抽成＋價差${mt.fixedProfit ? "＋固定貨利潤" : ""}</small></span><b>${this.V(mt.net)}${this.st.show ? " 元" : ""}${this.st.show ? this.pct(mt.net, pnet, cur ? "上月同期" : "上月") : ""}</b></div>
 <div class="mn-mini"><div><span>${this.com([mt])}</span><b>${this.V(mt.commission)}</b></div><div><span>價差</span><b>${this.V(mt.spread)}</b></div><div><span>固定貨利潤</span><b>${this.V(mt.fixedProfit)}</b></div>
 <div><span>開了幾天</span><b>${nd} 天</b></div><div><span>平均一天</span><b>${this.V(nd ? Math.round(mt.net / nd) : 0)}</b></div><div><span>最好的一天</span><b>${best ? `${m}/${+best.slice(8)}` : "—"}</b></div></div></div>
@@ -18951,8 +18983,8 @@ ${this.st.view === "cal" ? `<div class="mn-card"><div class="mn-cal">${"日一�
     const [y, m] = this.ym(), mt = getMonthTotals(y, m), ex = getMonthLedger().exports[ymKey(y, m)], now = /* @__PURE__ */ new Date(), cur = y === now.getFullYear() && m === now.getMonth() + 1;
     if (mt.fromSummary || !mt.entries || !mt.entries.length) return "";
     const ok = ex && monthExportIsCurrent(y, m);
-    const t = ok ? "✓ 這個月已經匯出月結檔<br>有改帳要再按一次重新匯出" : ex ? "⚠ 匯出後又改過帳<br>請重新匯出" : cur ? "月底收完最後一班再按<br>會匯出這個月全部的帳" : "這個月還沒匯出月結檔";
-    return `<div class="mn-foot"><small>${t}</small>${isMonthPastRetention(y, m) ? '<button class="is-sub" data-mn="clear">🧹 清除明細</button>' : ""}<button data-mn="export">${ok ? "重新匯出" : "📦 結清本月"}</button></div>`;
+    const t = ok ? "✓ 這個月已經匯出月結檔<br>有改帳要再按一次重新匯出" : ex ? fmIcon("warn", 1) + "匯出後又改過帳<br>請重新匯出" : cur ? "月底收完最後一班再按<br>會匯出這個月全部的帳" : "這個月還沒匯出月結檔";
+    return `<div class="mn-foot"><small>${t}</small>${isMonthPastRetention(y, m) ? `<button class="is-sub" data-mn="clear">${fmIcon("trash", 1)}清除明細</button>` : ""}<button data-mn="export">${ok ? "重新匯出" : fmIcon("ok", 1) + "結清本月"}</button></div>`;
   },
   year() {
     const yy = this.st.yy || (/* @__PURE__ */ new Date()).getFullYear(), now = /* @__PURE__ */ new Date();
@@ -18969,7 +19001,7 @@ ${this.st.view === "cal" ? `<div class="mn-card"><div class="mn-cal">${"日一�
     const years = (archivedDailyData || []).map((e) => archiveBusinessYM(e).y).concat(Object.keys(getMonthLedger().summaries || {}).map((k) => +k.slice(0, 4)));
     const minY = Math.min(now.getFullYear(), ...years.filter(Boolean));
     return `<div class="mn-mh"><button class="mn-ib" data-mn="yv" data-v="-1" ${yy <= minY ? "disabled" : ""}>‹</button><b>${yy} 年</b><button class="mn-ib" data-mn="yv" data-v="1" ${yy >= now.getFullYear() ? "disabled" : ""}>›</button></div>
-<div class="mn-card"><div class="mn-sumh"><b>${T.d} 天有開・${have.length} 個月有資料</b><button data-mn="show">${this.st.show ? "🙈 收起數字" : "👁 看數字"}</button></div>
+<div class="mn-card"><div class="mn-sumh"><b>${T.d} 天有開・${have.length} 個月有資料</b><button data-mn="show">${this.st.show ? fmIcon("eyeoff", 1) + "收起數字" : fmIcon("eye", 1) + "看數字"}</button></div>
 <div class="mn-big"><span>今年淨收入</span><b>${this.V(T.net)}${this.st.show ? " 元" : ""}${this.st.show && P ? this.pct(T.net, P, "去年同期") : ""}</b></div>
 <div class="mn-mini"><div><span>${this.com(ms)}</span><b>${this.V(T.com)}</b></div><div><span>價差</span><b>${this.V(T.spr)}</b></div><div><span>固定貨利潤</span><b>${this.V(T.fp)}</b></div>
 <div><span>平均一個月</span><b>${this.V(have.length ? Math.round(T.net / have.length) : 0)}</b></div><div><span>平均一天</span><b>${this.V(T.d ? Math.round(T.net / T.d) : 0)}</b></div><div><span>最好的月</span><b>${best && best[0] ? best[1] + 1 + " 月" : "—"}</b></div></div></div>
@@ -18983,9 +19015,9 @@ ${this.st.view === "cal" ? `<div class="mn-card"><div class="mn-cal">${"日一�
     const E = escapeRevenueHtml, M = (n) => `${this.M(n)} 元`;
     document.getElementById("mnDayIn").innerHTML = `<h3>${m}/${+k.slice(8)}（${"日一二三四五六"[dt.getDay()]}）${L.length > 1 ? `${L.length} 班` : "這一班"}</h3>` + L.map((e) => {
       const t = archiveEntryTotals(e), key = archiveKeyOf(e), n = AuditNew.afterN(e);
-      return `<p>${E(archiveShiftRangeText(e) || "")}・${t.count} 筆交易${n ? "・⚠ 歸檔後改過" : ""}</p>
+      return `<p>${E(archiveShiftRangeText(e) || "")}・${t.count} 筆交易${n ? "・" + fmIcon("warn", 1) + "歸檔後改過" : ""}</p>
 <div class="mn-row2"><span>${commissionLabel(AmountCalculator.ratesOf(e.allTransactions))}</span><b>${M(t.commission)}</b></div><div class="mn-row2"><span>價差</span><b>${M(t.spread)}</b></div>${t.fixedProfit ? `<div class="mn-row2"><span>固定貨利潤</span><b>${M(t.fixedProfit)}</b></div>` : ""}<div class="mn-row2"><span>淨收入</span><b class="is-net">${M(t.net)}</b></div>
-<div class="mn-acts"><button data-mn="guest" data-v="${E(key)}">👥 客人小單</button><button class="is-p" data-mn="audit" data-v="${E(key)}">🔍 看這班的帳</button></div>`;
+<div class="mn-acts"><button data-mn="guest" data-v="${E(key)}">${fmIcon("person", 1)}客人小單</button><button class="is-p" data-mn="audit" data-v="${E(key)}">${fmIcon("search", 1)}看這班的帳</button></div>`;
     }).join("") + '<button class="mn-cancel" data-mn="dayx">關閉</button>';
     document.getElementById("mnDay").hidden = false;
   },
@@ -19311,7 +19343,7 @@ function confirmResetOwnersToDefault() {
   const fixedN = allOwners.filter((o) => isFixedOwner(o)).length;
   showGeneralConfirmation(
     "號碼貨主恢復預設",
-    `號碼貨主會恢復成 1～30 號：1～10 號每班預設在場，11～30 號每班預設離場（要用時在管理頁打開）。<br><br>⭐ 常客貨主 ${namedN} 位會保留（含他們的常用魚種），只清掉今日號碼牌。${fixedN ? `<br>📦 固定貨貨主 ${fixedN} 位也會保留。` : ""}<br>今日交易與歷史歸檔不受影響。`,
+    `號碼貨主會恢復成 1～30 號：1～10 號每班預設在場，11～30 號每班預設離場（要用時在管理頁打開）。<br><br>常客貨主 ${namedN} 位會保留（含他們的常用魚種），只清掉今日號碼牌。${fixedN ? `<br>固定貨貨主 ${fixedN} 位也會保留。` : ""}<br>今日交易與歷史歸檔不受影響。`,
     () => {
       const named = allOwners.filter((o) => isNamedOwner(o));
       named.forEach((o) => {
@@ -19327,7 +19359,7 @@ function confirmResetOwnersToDefault() {
 function confirmResetFishToDefault() {
   showGeneralConfirmation(
     "魚種恢復預設",
-    "魚種清單會恢復成預設的 8 種，自己加的魚種與釘選會清掉。<br><br>⭐ 常客貨主的常用魚種會保留。<br>今日交易與歷史歸檔不受影響。",
+    "魚種清單會恢復成預設的 8 種，自己加的魚種與釘選會清掉。<br><br>常客貨主的常用魚種會保留。<br>今日交易與歷史歸檔不受影響。",
     () => {
       fishItems = [["長尾鳥", true], ["大目鰱", false], ["金雞母", false], ["青雞魚", false], ["白肉梭", false], ["赤鯮", false], ["馬頭魚", false], ["石狗公", false]].map(([name, pinned]) => ({ name, pinned }));
       _afterManageReset("魚種清單已恢復預設");
@@ -19524,7 +19556,7 @@ function displayFishItems() {
     const menu = (it) => {
       const off = it.enabled === false;
       const cs = fishCatsOf(it.name);
-      openMgActionSheet(it.name, [{ label: "✏️ 改名", run: () => RenameSheet.fish(it.name) }, ...off ? [] : [{ label: it.pinned ? "☆ 取消釘選" : "★ 釘選（品項選單排最前面）", run: () => togglePinFishItem(it.name) }], { label: `🏷 分類（${cs.length ? cs.join("・") : "未分類"}）`, run: () => FishCatPick.open(it.name) }, { label: off ? "🔵 重新啟用" : "⏸ 停用（輸入頁不再顯示，可隨時恢復）", run: () => toggleFishEnabled(it.name) }, { label: "❌ 刪除", danger: true, run: () => confirmDeleteFishItem(it.name) }]);
+      openMgActionSheet(it.name, [{ icon: "edit", label: "改名", run: () => RenameSheet.fish(it.name) }, ...off ? [] : [{ icon: "pin", label: it.pinned ? "取消釘選" : "釘選（品項選單排最前面）", run: () => togglePinFishItem(it.name) }], { icon: "tag", label: `分類（${cs.length ? cs.join("・") : "未分類"}）`, run: () => FishCatPick.open(it.name) }, { icon: off ? "power" : "pause", label: off ? "重新啟用" : "停用（輸入頁不再顯示，可隨時恢復）", run: () => toggleFishEnabled(it.name) }, { icon: "trash", label: "刪除", danger: true, run: () => confirmDeleteFishItem(it.name) }]);
     };
     MgPress.bind(list, "[data-fg]", (b) => {
       const it = fishItems.find((f) => f.name === b.dataset.fg);
@@ -19693,16 +19725,16 @@ const MgOwnerGrid = {
   menu(o) {
     const num = isNumberOwner(o), named = isNamedOwner(o);
     openMgActionSheet(num ? `${o.id} 號貨主` : o.name, [
-      ...o.enabled ? [{ label: Presence.states()(o) !== "off" ? "🔴 設為離場" : "🟢 設為在場", run: () => {
+      ...o.enabled ? [{ icon: Presence.states()(o) !== "off" ? "out" : "in", label: Presence.states()(o) !== "off" ? "設為離場" : "設為在場", run: () => {
         OwnerGrid.setPresent(o, Presence.states()(o) === "off", true);
         displayOwners();
       } }] : [],
-      ...!num ? [{ label: "✏️ 改名", run: () => RenameSheet.owner(o) }] : [],
+      ...!num ? [{ icon: "edit", label: "改名", run: () => RenameSheet.owner(o) }] : [],
       // v260
-      ...named ? [{ label: `🏷 今日號碼牌${o.todayTag ? `（${o.todayTag}號）` : ""}`, run: () => openOwnerTagPicker(o.id) }, { label: OwnerRateSheet.label(o), run: () => OwnerRateSheet.open(o) }, { label: `🐟 ${o.name}的魚單（${(o.fishList || []).filter((f) => f.enabled !== false).length} 種）`, run: () => FishSort.open(o) }] : [],
-      ...num && o.enabled ? [{ label: ownerDefaultPresent(o) ? "📅 改成每班預設離場" : "📅 改成每班預設在場", run: () => toggleOwnerDefaultPresent(o.id) }] : [],
-      { label: o.enabled ? "⚫ 禁用（之後都不出現在選單）" : "🔵 重新啟用", run: () => toggleOwnerEnabled(o.id) },
-      { label: "❌ 刪除", danger: true, run: () => confirmDeleteOwner(o.id) }
+      ...named ? [{ icon: "tag", label: `今日號碼牌${o.todayTag ? `（${o.todayTag}號）` : ""}`, run: () => openOwnerTagPicker(o.id) }, { icon: "rate", label: OwnerRateSheet.label(o), run: () => OwnerRateSheet.open(o) }, { icon: "fish", label: `${o.name}的魚單（${(o.fishList || []).filter((f) => f.enabled !== false).length} 種）`, run: () => FishSort.open(o) }] : [],
+      ...num && o.enabled ? [{ icon: "calendar", label: ownerDefaultPresent(o) ? "改成每班預設離場" : "改成每班預設在場", run: () => toggleOwnerDefaultPresent(o.id) }] : [],
+      { icon: o.enabled ? "ban" : "power", label: o.enabled ? "禁用（之後都不出現在選單）" : "重新啟用", run: () => toggleOwnerEnabled(o.id) },
+      { icon: "trash", label: "刪除", danger: true, run: () => confirmDeleteOwner(o.id) }
     ]);
   }
 };
@@ -19747,7 +19779,7 @@ function displayGuests() {
       const it = guestItems.find((g) => g.name === b.dataset.gt);
       if (!it) return;
       const off = it.enabled === false;
-      openMgActionSheet(it.name, [{ label: off ? "🔵 重新啟用" : "⏸ 停用（輸入頁不再顯示，可隨時恢復）", run: () => toggleGuestEnabled(it.name) }, { label: "❌ 刪除", danger: true, run: () => confirmDeleteGuest(it.name) }]);
+      openMgActionSheet(it.name, [{ icon: off ? "power" : "pause", label: off ? "重新啟用" : "停用（輸入頁不再顯示，可隨時恢復）", run: () => toggleGuestEnabled(it.name) }, { icon: "trash", label: "刪除", danger: true, run: () => confirmDeleteGuest(it.name) }]);
     };
     MgPress.bind(list, "[data-gt]", menu);
     list.addEventListener("click", (e) => {
@@ -19862,7 +19894,7 @@ function buildOwnerPickerItems() {
     if (!(o.enabled && o.isActiveForDay)) return;
     if (!ownerVisibleInPickers(o)) return;
     if (isFixedOwner(o)) {
-      items.push({ id: -1e5 + o.id, name: o.name, label: `📦 ${o.name}`, enabled: true, isActiveForDay: true });
+      items.push({ id: -1e5 + o.id, name: o.name, icon: "box", enabled: true, isActiveForDay: true });
       return;
     }
     if (isNamedOwner(o)) {
@@ -19877,7 +19909,7 @@ function buildOwnerPickerItems() {
 }
 function buildOwnerFishPickerItems(owner) {
   const list = (owner.fishList || []).filter((f) => f.enabled !== false).map((f) => ({ ...f }));
-  list.push({ name: "其他魚種（魚種池）", label: "➕ 其他魚種（魚種池）", isOtherPool: true, pinned: false });
+  list.push({ name: "其他魚種（魚種池）", label: "＋ 其他魚種（魚種池）", isOtherPool: true, pinned: false });
   return list;
 }
 function unionFishForOwner(ownerName) {
@@ -20039,7 +20071,7 @@ function openMgActionSheet(title, actions) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "mg-sheet-btn" + (a.danger ? " danger" : "");
-    b.textContent = a.label;
+    setIconText(b, a.icon, a.label);
     b.addEventListener("click", () => {
       mgCloseSheet();
       a.run();
@@ -20150,7 +20182,7 @@ function mgHint(id, html) {
   if (el) el.innerHTML = html;
 }
 function mgSearchHtml(inputId, clearId, placeholder) {
-  return `<div class="mg-search"><span class="mg-search-icon">🔍</span><input type="text" id="${inputId}" placeholder="${placeholder}" autocomplete="off"><button type="button" class="mg-search-clear" hidden id="${clearId}" aria-label="清除">✕</button></div>`;
+  return `<div class="mg-search"><span class="mg-search-icon">${fmIcon("search")}</span><input type="text" id="${inputId}" placeholder="${placeholder}" autocomplete="off"><button type="button" class="mg-search-clear" hidden id="${clearId}" aria-label="清除">✕</button></div>`;
 }
 const MgAdd = {
   UI: {
@@ -20334,10 +20366,10 @@ function renderManageHub() {
   const fishOn = fishItems.filter((f) => f.enabled !== false).length, fishPin = fishItems.filter((f) => f.pinned && f.enabled !== false).length, fishOff = fishItems.length - fishOn;
   const gOn = guestItems.filter((g) => g.enabled !== false).length, gOff = guestItems.length - gOn;
   const cards = [
-    { icon: "🧑‍🤝‍🧑", title: "貨主管理", sub: `今日在場 ${on} / 共 ${allOwners.length}　⭐ 常客 ${named}`, fn: showOwnerManagementView },
-    { icon: "🐟", title: "魚種管理", sub: `啟用 ${fishOn} 種　📌 釘選 ${fishPin}　⏸ 停用 ${fishOff}`, fn: showFishManagementView },
-    { icon: "🧍", title: "客人管理", sub: `啟用 ${gOn} 位　⏸ 停用 ${gOff}`, fn: showGuestManagementView },
-    { icon: "📦", title: "固定貨（節日代賣）", sub: `${fg.enabled ? "🟢 開啟中" : "⚪ 關閉"}　啟用 ${fgOn} 項　送貨人 ${allOwners.filter(isFixedOwner).length} 位`, fn: showFixedManagementView }
+    { icon: "people", title: "貨主管理", sub: `今日在場 ${on} / 共 ${allOwners.length}　常客 ${named}`, fn: showOwnerManagementView },
+    { icon: "fish", title: "魚種管理", sub: `啟用 ${fishOn} 種　釘選 ${fishPin}　停用 ${fishOff}`, fn: showFishManagementView },
+    { icon: "person", title: "客人管理", sub: `啟用 ${gOn} 位　停用 ${gOff}`, fn: showGuestManagementView },
+    { icon: "box", title: "固定貨（節日代賣）", sub: `${fg.enabled ? "開啟中" : "關閉"}　啟用 ${fgOn} 項　送貨人 ${allOwners.filter(isFixedOwner).length} 位`, fn: showFixedManagementView }
     // v207
   ];
   hub.innerHTML = "";
@@ -20444,7 +20476,7 @@ function displayFixedGoods() {
   const F = getFixedGoods();
   const master = document.getElementById("fxMaster");
   if (master) {
-    master.innerHTML = `<div class="fx-master-main"><div class="fx-master-title">📦 固定貨（節日代賣）</div><div class="fx-master-sub">${F.enabled ? "開啟中：開單有「固定貨」分頁，固定貨貨主每班都在場" : "關閉中：開單看不到固定貨，固定貨貨主離場；以前的帳不受影響"}</div></div>`;
+    master.innerHTML = `<div class="fx-master-main"><div class="fx-master-title">${fmIcon("box", 1)}固定貨（節日代賣）</div><div class="fx-master-sub">${F.enabled ? "開啟中：開單有「固定貨」分頁，固定貨貨主每班都在場" : "關閉中：開單看不到固定貨，固定貨貨主離場；以前的帳不受影響"}</div></div>`;
     master.appendChild(mgSwitch(F.enabled, toggleFixedGoodsSwitch));
   }
   const term = (document.getElementById("searchFixedInput")?.value || "").toLowerCase().trim();
@@ -20482,8 +20514,8 @@ function fixedItemRow(item) {
   li.dataset.fxId = item.id;
   const owner = fixedItemOwner(item);
   const unit = item.unit || "包";
-  const subs = mgBadge(`售價 ${fixedItemPrice(item)} 元/${mgEsc(unit)}`, "ok") + mgBadge(`成本 ${item.cost}｜利潤 ${item.profit}`, "") + (owner ? mgBadge(`🚚 ${mgEsc(owner.name)}`, "") : mgBadge("⚠️ 送貨人不見了，請重新綁定", "warn")) + (on ? "" : mgBadge("⏸ 停用", "off"));
-  li.innerHTML = `<label class="fx-check"><input type="checkbox" ${mgFixedSelected.has(item.id) ? "checked" : ""} aria-label="勾選 ${mgEsc(item.name)}"></label><div class="mg-avatar fixed">📦</div><div class="mg-main"><div class="mg-name">${mgEsc(item.name)}</div><div class="mg-sub">${subs}</div></div><div class="mg-actions"></div>`;
+  const subs = mgBadge(`售價 ${fixedItemPrice(item)} 元/${mgEsc(unit)}`, "ok") + mgBadge(`成本 ${item.cost}｜利潤 ${item.profit}`, "") + (owner ? mgBadge(`${fmIcon("truck", 1)}${mgEsc(owner.name)}`, "") : mgBadge(fmIcon("warn", 1) + "送貨人不見了，請重新綁定", "warn")) + (on ? "" : mgBadge(fmIcon("pause", 1) + "停用", "off"));
+  li.innerHTML = `<label class="fx-check"><input type="checkbox" ${mgFixedSelected.has(item.id) ? "checked" : ""} aria-label="勾選 ${mgEsc(item.name)}"></label><div class="mg-avatar fixed">${fmIcon("box")}</div><div class="mg-main"><div class="mg-name">${mgEsc(item.name)}</div><div class="mg-sub">${subs}</div></div><div class="mg-actions"></div>`;
   li.querySelector(".fx-check input").addEventListener("change", (e) => {
     if (e.target.checked) mgFixedSelected.add(item.id);
     else mgFixedSelected.delete(item.id);
@@ -20499,9 +20531,9 @@ function fixedItemRow(item) {
     showToast(`${item.name} 已${on ? "停用" : "啟用"}`, "success");
   }));
   actions.appendChild(mgIconBtn("⋯", () => openMgActionSheet(item.name, [
-    { label: "✏️ 編輯（品名、單位、送貨人、成本、利潤）", run: () => openFixedItemForm(item.id) },
-    { label: "📄 複製一項（例：同一種貨換另一位送貨人、或另一種規格）", run: () => openFixedItemForm(item.id, "copy") },
-    { label: "❌ 刪除", danger: true, run: () => confirmDeleteFixedItem(item.id) }
+    { icon: "edit", label: "編輯（品名、單位、送貨人、成本、利潤）", run: () => openFixedItemForm(item.id) },
+    { icon: "copy", label: "複製一項（例：同一種貨換另一位送貨人、或另一種規格）", run: () => openFixedItemForm(item.id, "copy") },
+    { icon: "trash", label: "刪除", danger: true, run: () => confirmDeleteFixedItem(item.id) }
   ])));
   return li;
 }
@@ -20897,7 +20929,7 @@ const OwnerRateSheet = {
   },
   label(o) {
     const r = ShiftSettings.ownerRate(o.name);
-    return `💰 抽成（${r === null ? `照設定頁 ${this.pct(AmountCalculator.rateNow())}` : "自己設 " + this.pct(r)}）`;
+    return `抽成（${r === null ? `照設定頁 ${this.pct(AmountCalculator.rateNow())}` : "自己設 " + this.pct(r)}）`;
   },
   open(o) {
     if (!isNamedOwner(o)) return;
@@ -21722,7 +21754,7 @@ const FishCatPick = {
     }
     const cats = getFishCats().list, E = escapeRevenueHtml;
     o.hidden = false;
-    o.innerHTML = `<div class="sp-sheet-in"><h3>${E(name)}・分類</h3><p class="sp-tip">可以勾好幾個。</p>${cats.length ? cats.map((c) => `<label class="fc-row"><input type="checkbox" data-c="${E(c.id)}"${c.items.includes(name) ? " checked" : ""}><span>${E(c.name)}</span></label>`).join("") : '<p class="mg-empty">還沒有分類。</p>'}<div class="fc-acts"><button type="button" class="sp-close fc-mg" data-fc="mg">⚙ 管理分類</button><button type="button" class="sp-close" data-fc="ok">完成</button></div></div>`;
+    o.innerHTML = `<div class="sp-sheet-in"><h3>${E(name)}・分類</h3><p class="sp-tip">可以勾好幾個。</p>${cats.length ? cats.map((c) => `<label class="fc-row"><input type="checkbox" data-c="${E(c.id)}"${c.items.includes(name) ? " checked" : ""}><span>${E(c.name)}</span></label>`).join("") : '<p class="mg-empty">還沒有分類。</p>'}<div class="fc-acts"><button type="button" class="sp-close fc-mg" data-fc="mg">${fmIcon("settings", 1)}管理分類</button><button type="button" class="sp-close" data-fc="ok">完成</button></div></div>`;
   },
   click(e) {
     const o = document.getElementById("fishCatPick");
@@ -21846,7 +21878,7 @@ const OwnerGrid = {
       const num = isNumberOwner(o), st = state(o), on = st === "on" || st === "held", hold = num ? tagMap[o.id] : null;
       const sub = !o.enabled ? "禁用" : hold ? hold.name : isFixedOwner(o) && !fixedGoodsOn() ? "固定貨關閉中" : on ? isNamedOwner(o) && o.todayTag ? `在場・${o.todayTag}號牌` : "在場" : "—";
       const own = showRate && o.enabled && !hold ? ShiftSettings.ownerRate(o.name) : null, pct = own === null ? "" : AmountCalculator.pctText([own]) + "%";
-      return `<button type="button" class="og-t${on ? " is-on" : ""}${num ? "" : " is-wide"}${!o.enabled ? " is-dis" : ""}${MgAdd.lit.has(String(o.id)) ? " is-lit" : ""}" data-og="${o.id}">${num ? o.id : `<b class="og-nm">${escapeRevenueHtml(o.name)}</b><i class="og-mk">${isFixedOwner(o) ? "📦" : "⭐"}</i>`}${num && o.enabled && ownerDefaultPresent(o) ? '<i class="og-def">●</i>' : ""}<small>${escapeRevenueHtml(!pct ? sub : sub === "—" ? pct : `${sub.replace(/^在場・/, "")},${pct}`)}</small></button>`;
+      return `<button type="button" class="og-t${on ? " is-on" : ""}${num ? "" : " is-wide"}${!o.enabled ? " is-dis" : ""}${MgAdd.lit.has(String(o.id)) ? " is-lit" : ""}" data-og="${o.id}">${num ? o.id : `<b class="og-nm">${escapeRevenueHtml(o.name)}</b><i class="og-mk">${fmIcon(isFixedOwner(o) ? "box" : "star")}</i>`}${num && o.enabled && ownerDefaultPresent(o) ? '<i class="og-def">●</i>' : ""}<small>${escapeRevenueHtml(!pct ? sub : sub === "—" ? pct : `${sub.replace(/^在場・/, "")},${pct}`)}</small></button>`;
     };
     const nums = rows.filter(isNumberOwner), ppl = rows.filter((o) => !isNumberOwner(o));
     if (!ppl.length) return `<div class="og-grid">${nums.map(tile).join("")}</div>`;
@@ -22113,9 +22145,9 @@ function openArchiveImagePicker(date, mode) {
   } else {
     title = "要產哪一種圖？";
     items = [
-      { label: "📒 當日總帳", run: () => generateReportImage("archived_ledger", { date }) },
-      { label: "👥 客人小單（選客人）", keepOpen: true, run: () => openArchiveImagePicker(date, "guest") },
-      { label: "🧑‍🤝‍🧑 貨主結算（選貨主）", keepOpen: true, run: () => openArchiveImagePicker(date, "owner") }
+      { icon: "list", label: "當日總帳", run: () => generateReportImage("archived_ledger", { date }) },
+      { icon: "person", label: "客人小單（選客人）", keepOpen: true, run: () => openArchiveImagePicker(date, "guest") },
+      { icon: "people", label: "貨主結算（選貨主）", keepOpen: true, run: () => openArchiveImagePicker(date, "owner") }
     ];
   }
   const overlay = document.createElement("div");
@@ -22137,7 +22169,7 @@ function openArchiveImagePicker(date, mode) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "ui-list-btn";
-    b.textContent = it.label;
+    setIconText(b, it.icon, it.label);
     b.addEventListener("click", () => {
       if (!it.keepOpen) closeArchiveImagePicker();
       it.run();
@@ -22702,7 +22734,7 @@ function renderPaginatedArchivedLedgerHTML(currentPageData, currentPage, totalPa
 }
 async function captureElementAsImage(element, title) {
   try {
-    showToast("🖼️ 正在生成圖片，請稍候...", "info");
+    showToast("正在生成圖片，請稍候...", "info");
     if (typeof html2canvas === "undefined" && !await window.__ensureHtml2Canvas()) {
       throw new Error("產圖元件尚未載入：這台手機需要先在有網路時開過一次 App");
     }
@@ -22725,6 +22757,8 @@ async function captureElementAsImage(element, title) {
       // 提高圖片解析度
       useCORS: true,
       logging: false,
+      ignoreElements: (e) => e.nodeName.toLowerCase() === "svg" && !element.contains(e),
+      // v299：這個元件會複製整頁，圖外面的圖示不用複製（不然每張慢 0.4 秒）
       allowTaint: true,
       backgroundColor: "#ffffff",
       width: element.scrollWidth,
@@ -22742,7 +22776,7 @@ async function captureElementAsImage(element, title) {
     });
     const imageUrl = canvas.toDataURL("image/jpeg", 0.9);
     showImagePreview(imageUrl, title);
-    showToast("✅ 圖片生成成功！", "success");
+    showToast("圖片生成成功！", "success");
     Feel.play("ready");
   } catch (error) {
     console.error("圖片生成失敗:", error);
