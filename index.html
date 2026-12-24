@@ -234,6 +234,10 @@ window.FMStore = (function() {
     isDead: function() {
       return dead;
     },
+    /** 正在換邊（practice／real）：重新開檔前後都蓋同一張畫面，中間不會白屏；不給參數＝讀 */
+    going: function(v) {
+      return ses("__fmPracticeSwitch", v);
+    },
     takeGo: function() {
       var g = ses(GO) === "1";
       if (g) ses(GO, "");
@@ -319,6 +323,15 @@ window.fmLog = (function() {
   }
   return on ? console.log.bind(console) : function() {
   };
+})();
+(function() {
+  var g = window.FMStore.practice.going();
+  if (!g) return;
+  document.documentElement.classList.add("is-switch-" + g);
+  setTimeout(function() {
+    window.FMStore.practice.going("");
+    document.documentElement.classList.remove("is-switch-practice", "is-switch-real");
+  }, 8e3);
 })();
 if (window.FMStore.practice.on) {
   document.documentElement.classList.add("is-practice");
@@ -3899,9 +3912,17 @@ html.is-practice #editTransactionOverlay.nkb-up .edit-box, html.is-practice #own
 .pr-pick small { display: block; font-size: 14px; line-height: 1.5; }
 .pr-pick.is-go { background: #7622d5; }
 .pr-pick.is-real { background: #0062cc; }
+html.is-switch-practice, html.is-switch-practice body { background: #6d20c5; }
+html.is-switch-real, html.is-switch-real body { background: #0062cc; }
+.pr-switch { position: fixed; inset: 0; z-index: 2147483000; display: none; align-items: center; justify-content: center; background: #0062cc; color: #fff; font-size: 22px; }
+html.is-switch-practice .pr-switch { display: flex; background: #6d20c5; }
+html.is-switch-real .pr-switch { display: flex; }
+.pr-switch b { display: none; }
+html.is-switch-practice .is-to-practice, html.is-switch-real .is-to-real { display: block; }
 </style>
 </head>
 <body>
+<div class="pr-switch" id="practiceSwitch" role="status"><b class="is-to-practice">切換到練習模式…</b><b class="is-to-real">回到正式版…</b></div>
 <!-- ====================================================================================
      畫面結構 Page structure
        ・首頁（開始班次）Home / start-shift screen
@@ -9687,12 +9708,15 @@ const Practice = {
   },
   /** 開檔最後 */
   ready() {
-    if (this.on) return;
+    if (this.on) {
+      this.cover("");
+      return;
+    }
     P_sweep();
     if (this._go) {
       this._go = false;
       this.start();
-    }
+    } else this.cover("");
     function P_sweep() {
       if (!window.indexedDB) return;
       FMStore.practice.sweep().forEach((id) => {
@@ -9759,6 +9783,39 @@ const Practice = {
     });
     document.body.appendChild(o);
   },
+  /** v301 換邊畫面：蓋上（to＝practice／real），等它真的畫出來再往下做；to 空的＝拿掉 */
+  cover(to) {
+    const c = document.documentElement.classList;
+    c.remove("is-switch-practice", "is-switch-real");
+    FMStore.practice.going(to || "");
+    if (!to) return Promise.resolve();
+    c.add("is-switch-" + to);
+    return new Promise((r) => {
+      const t = setTimeout(r, 120);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        clearTimeout(t);
+        r();
+      }));
+    });
+  },
+  /** v301 重新開檔：先跟 sw.js 說這次直接用手機裡存好的那份，不用等網路；沒有 sw 或 0.3 秒沒回應就照舊 */
+  async reload() {
+    const w = navigator.serviceWorker && navigator.serviceWorker.controller;
+    if (w) await new Promise((r) => {
+      const ch = new MessageChannel(), t = setTimeout(r, 300);
+      ch.port1.onmessage = () => {
+        clearTimeout(t);
+        r();
+      };
+      try {
+        w.postMessage("fm-switch", [ch.port2]);
+      } catch (e) {
+        clearTimeout(t);
+        r();
+      }
+    });
+    location.reload();
+  },
   /** 等備援區把前面排隊的寫入做完（同一個資料庫照順序做，讀得到就是寫完了） */
   async settle() {
     try {
@@ -9805,19 +9862,22 @@ const Practice = {
       return;
     }
     this.busy = true;
+    await this.cover("practice");
     await this.settle();
     if (shiftActive || allTransactions.length) {
       this.busy = false;
+      this.cover("");
       showToast(this.why(), "error");
       return;
     }
     if (!FMStore.practice.begin(this.seed())) {
       this.busy = false;
+      this.cover("");
       showToast("手機空間不夠，沒辦法開始練習。正式的資料沒有動到。", "error");
       this.card();
       return;
     }
-    location.reload();
+    this.reload();
   },
   askStart() {
     const no = this.why();
@@ -9840,22 +9900,26 @@ const Practice = {
         return;
       }
       this.busy = true;
+      await this.cover("practice");
       await this.settle();
     } else if (FMStore.get(FishMarketApp.config.STORAGE_KEYS.SHIFT_ACTIVE) === "true") return;
+    else await this.cover("practice");
     if (!FMStore.practice.resume()) {
       this.busy = false;
+      this.cover("");
       showToast("這個開法不能練習，請用主畫面的 App 打開。", "error");
       return;
     }
-    location.reload();
+    this.reload();
   },
   async leave() {
     if (!this.on || this.busy) return;
     this.busy = true;
     this.touch();
+    await this.cover("real");
     await this.settle();
     FMStore.practice.leave();
-    location.reload();
+    this.reload();
   },
   askEnd(again) {
     const c = this.on ? this.counts() : FMStore.practice.info();
@@ -9870,6 +9934,7 @@ const Practice = {
     if (this.busy) return;
     this.busy = true;
     const id = this.on ? FMStore.practice.id : (FMStore.practice.info() || {}).id, wasOn = this.on;
+    if (wasOn) await this.cover(again ? "practice" : "real");
     FMStore.practice.end(again && wasOn);
     if (wasOn) try {
       idbInstance && idbInstance.close();
@@ -9878,7 +9943,7 @@ const Practice = {
     }
     if (window.indexedDB) await this.dropDb(id);
     if (wasOn) {
-      location.reload();
+      this.reload();
       return;
     }
     this.busy = false;
