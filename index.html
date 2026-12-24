@@ -327,8 +327,17 @@ window.fmLog = (function() {
 (function() {
   var g = window.FMStore.practice.going();
   if (!g) return;
-  document.documentElement.classList.add("is-switch-" + g);
+  document.documentElement.classList.add("is-switch-" + g.replace("!", ""));
   setTimeout(function() {
+    if (document.readyState === "loading") {
+      if (g.indexOf("!") < 0) {
+        window.FMStore.practice.going(g + "!");
+        location.reload();
+      } else {
+        document.documentElement.classList.add("is-switch-stuck");
+      }
+      return;
+    }
     window.FMStore.practice.going("");
     document.documentElement.classList.remove("is-switch-practice", "is-switch-real");
   }, 8e3);
@@ -3917,12 +3926,13 @@ html.is-switch-real, html.is-switch-real body { background: #0062cc; }
 .pr-switch { position: fixed; inset: 0; z-index: 2147483000; display: none; align-items: center; justify-content: center; background: #0062cc; color: #fff; font-size: 22px; }
 html.is-switch-practice .pr-switch { display: flex; background: #6d20c5; }
 html.is-switch-real .pr-switch { display: flex; }
-.pr-switch b { display: none; }
-html.is-switch-practice .is-to-practice, html.is-switch-real .is-to-real { display: block; }
+.pr-switch :is(b, button) { display: none; }
+html.is-switch-stuck .pr-switch button { display: block; min-height: 56px; padding: 0 var(--sp-5); border: 0; border-radius: var(--r-lg); background: #fff; color: #1c1c1e; font: inherit; font-size: 18px; }
+html.is-switch-practice:not(.is-switch-stuck) .is-to-practice, html.is-switch-real:not(.is-switch-stuck) .is-to-real { display: block; }
 </style>
 </head>
 <body>
-<div class="pr-switch" id="practiceSwitch" role="status"><b class="is-to-practice">切換到練習模式…</b><b class="is-to-real">回到正式版…</b></div>
+<div class="pr-switch" id="practiceSwitch" role="status"><b class="is-to-practice">切換到練習模式…</b><b class="is-to-real">回到正式版…</b><button type="button" data-act="location.reload">載入太久了，按這裡重新載入</button></div>
 <!-- ====================================================================================
      畫面結構 Page structure
        ・首頁（開始班次）Home / start-shift screen
@@ -9786,7 +9796,7 @@ const Practice = {
   /** v301 換邊畫面：蓋上（to＝practice／real），等它真的畫出來再往下做；to 空的＝拿掉 */
   cover(to) {
     const c = document.documentElement.classList;
-    c.remove("is-switch-practice", "is-switch-real");
+    c.remove("is-switch-practice", "is-switch-real", "is-switch-stuck");
     FMStore.practice.going(to || "");
     if (!to) return Promise.resolve();
     c.add("is-switch-" + to);
