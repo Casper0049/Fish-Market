@@ -1212,13 +1212,28 @@ html[data-ui-size="small"] :where(#ownerSettlementOverlay) .settlement-box, html
 .home-date { font-size: var(--fs-17); font-weight: 600; }
 .home-date span { white-space: nowrap; }
 .home-clock { font-size: var(--fs-28); font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; margin-bottom: var(--sp-6); }
-.home-sea { width: min(100%, 420px); min-height: 158px;  margin-top: var(--sp-5); font-size: var(--fs-15); line-height: 1.8; }
-@media (max-height: 700px) { .home-clock { margin-bottom: var(--sp-3); } .home-sea, .home-content .home-hint { margin-top: var(--sp-3); } .home-content .home-hint-small { margin-top: var(--sp-1); } }
-@media (max-height: 620px) { .home-sea, .home-clock { display: none; } .home-date { margin-bottom: var(--sp-4); } }
+.home-wx { min-height: 24px; margin-top: calc(-1 * var(--sp-5)); display: flex; justify-content: center; gap: 0 14px; font-size: var(--fs-16); font-weight: 600; line-height: 24px; white-space: nowrap; }
+.home-warn { min-height: 28px; margin: var(--sp-2) 0 var(--sp-4); display: flex; justify-content: center; gap: var(--sp-2); }
+.home-warn span { padding: 0 14px; border-radius: var(--r-pill); background: var(--p-orange-350); color: var(--p-black-a80); font-size: var(--fs-15); font-weight: 700; line-height: 28px; white-space: nowrap; }
+.home-sea { width: min(100%, 420px); min-height: 176px; margin-top: var(--sp-4); font-size: var(--fs-15); line-height: 1.7; }
 .home-sea p { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 12px; }
 .home-sea span { white-space: nowrap; }
+.home-sea-card { padding: 10px var(--sp-3) var(--sp-2); border-radius: var(--r-lg); background: var(--p-white-a08); }
 .home-sea-tag { padding: 0 10px; border-radius: var(--r-pill); background: var(--p-white-a16); line-height: 1.6; }
+.home-sea-grid { display: grid; grid-template-columns: 44px repeat(3, 1fr); margin-top: var(--sp-1); font-variant-numeric: tabular-nums; }
+.home-sea-grid.is-2 { grid-template-columns: 44px 1fr 1fr; } .home-sea-grid.is-1 { grid-template-columns: 44px 1fr; }
+.home-sea-grid .home-sea-bad { color: var(--p-orange-200); }
+.home-sea .home-sea-note { font-size: var(--fs-13); }
 .home-sea .home-sea-src { font-size: var(--fs-12); opacity: 0.75; }
+@media (max-height: 820px) {
+    .home-screen { padding: var(--sp-2) var(--sp-4) 64px; }
+    .home-logo { margin-bottom: 0; } .home-logo .ic { width: 82px; height: 44px; }
+    .home-screen .home-title { font-size: var(--fs-24); margin: 0; }
+    .home-clock { font-size: var(--fs-24); margin-bottom: var(--sp-3); } .home-wx { margin-top: calc(-1 * var(--sp-3)); } .home-warn { margin: var(--sp-1) 0 var(--sp-2); }
+    .home-content .home-start-btn { min-height: 80px; }
+    .home-content .home-hint, .home-sea { margin-top: var(--sp-2); } .home-content .home-hint-small { margin-top: 0; } .home-sea { line-height: 1.6; }
+}
+@media (max-height: 620px) { .home-sea, .home-clock, .home-wx, .home-warn { display: none; } .home-date { margin-bottom: var(--sp-4); } }
 .home-start-btn {
         width: min(88%, 420px); min-height: 96px; border: none; border-radius: var(--r-lg);
         background: var(--ui-surface); color: var(--ui-primary-text); font-size: clamp(22px, 6.6vw, 30px); font-weight: 800; padding: 0 var(--sp-3); line-height: 1.3;
@@ -1247,6 +1262,7 @@ body.dark-mode .home-screen { background: linear-gradient(180deg, var(--p-blue-8
 body.dark-mode .home-screen .home-title { color: var(--ui-text); text-shadow: none; }
 body.dark-mode .home-start-btn { background: var(--ui-primary); color: var(--ui-on-fill); box-shadow:var(--sh-lg); }
 body.dark-mode .home-secondary-btn { border-color: var(--p-white-a35); background: var(--p-white-a06); color: var(--ui-text); }
+body.dark-mode .home-sea-grid .home-sea-bad { color: var(--p-orange-350); }
 body.dark-mode .home-warning { background: var(--p-orange-500-a16); border-color: var(--p-orange-500-a50); color: var(--p-orange-200); }
 body.dark-mode .home-skip-btn { background: var(--p-white-a08); border-color: var(--p-white-a30); color: var(--ui-text); }
 .selection-actions .manage-btn { background: var(--ui-primary-tint); color: var(--ui-primary-text); border: 1px solid var(--ui-primary-line); border-radius: var(--r-md); box-shadow: none; }
@@ -8172,14 +8188,36 @@ const HomeInfo = {
     const d = /* @__PURE__ */ new Date(), l = this.lunarText(d);
     return `<span>${homeStateLabelDate()}</span>${l ? ` <span>${l}</span>` : ""}`;
   },
+  live() {
+    return Date.now() - this.seaAt < 36e5 && this.sea || {};
+  },
+  // 抓到超過一小時就不再顯示
+  tag(t, bad) {
+    return `<span${bad ? ' class="home-sea-bad"' : ""}><strong>${t}</strong></span>`;
+  },
+  // 時間下面那行：氣溫、有沒有下雨、降雨機率（v306 從按鈕下面搬上來，兩行併一行）
+  wxHtml() {
+    const { now: w, pop } = this.live(), r = [], h = (/* @__PURE__ */ new Date()).getHours();
+    if (w) r.push(`<span>${w.t}°C${w.rain || w.w ? " " + (w.rain || w.w) : ""}</span>`);
+    const seg = (pop || []).filter((x) => x.end > Date.now()).map((x, i) => (new Date(x.end).getHours() === 6 ? h < 6 ? "6點前" : "今晚" : i ? h < 6 ? "白天" : "明天" : h < 6 ? "白天" : h < 18 ? "今天" : "明天") + ` ${x.p}%`);
+    if (seg.length) r.push(`<span>降雨 ${seg.join("・")}</span>`);
+    return r.join("");
+  },
+  // 氣象署對基隆市發的特報，有才出現
+  warnHtml() {
+    return (this.live().warn || []).filter((x) => x.end > Date.now()).slice(0, 2).map((x) => `<span>${x.t}</span>`).join("");
+  },
+  dayName(t) {
+    const n = Math.round((new Date(t).setHours(0, 0, 0, 0) - (/* @__PURE__ */ new Date()).setHours(0, 0, 0, 0)) / 864e5);
+    return n <= 0 ? Math.max((/* @__PURE__ */ new Date()).getHours(), n ? 0 : new Date(t).getHours()) < 18 ? "今天" : "今晚" : n === 1 ? "明天" : "週" + "日一二三四五六"[new Date(t).getDay()];
+  },
   seaHtml() {
-    const d = /* @__PURE__ */ new Date(), t = this.nextTides(d), s = Date.now() - this.seaAt < 36e5 ? this.sea : null, r = [];
+    const d = /* @__PURE__ */ new Date(), t = this.nextTides(d), { buoy, fc } = this.live(), r = [], days = (fc || []).filter((x) => x.e > Date.now()).slice(0, 3);
     if (t.length === 2) r.push(`<p><b class="home-sea-tag">${this.range(d)}</b>${t.map((x) => `<span>${x.name} <strong>${x.day}${x.at}</strong></span>`).join("")}</p>`);
-    if (s && s.buoy) r.push(`<p><span>彭佳嶼浮標</span><span>浪高 <strong>${s.buoy.h} 公尺</strong></span><span>${s.buoy.at} 測</span></p>`);
-    if (s && s.fc) r.push(`<p><span>${s.fc.day} 彭佳嶼基隆海面</span><span>浪高 <strong>${s.fc.h}</strong></span></p>`);
-    if (s && s.now) r.push(`<p><span>仁愛區 <strong>${s.now.t}°C</strong></span>${s.now.w ? `<span>${s.now.w}</span>` : ""}${s.now.rain ? `<span>${s.now.rain}</span>` : ""}</p>`);
-    if (s && s.pop) r.push(`<p><span>降雨機率</span>${s.pop.map((x) => `<span>${x.t} <strong>${x.p}%</strong></span>`).join("")}</p>`);
-    return r.length ? r.join("") + '<p class="home-sea-src">潮汐為基隆・資料來源：中央氣象署</p>' : "";
+    if (days.length) r.push(`<div class="home-sea-grid is-${days.length}"><span></span>${days.map((x) => `<span>${this.dayName(x.s)}</span>`).join("")}<span>浪高</span>${days.map((x) => this.tag(x.w, x.hi >= 4)).join("")}<span>陣風</span>${days.map((x) => this.tag(x.g ? x.g + " 級" : "—", x.g >= 9)).join("")}</div>`);
+    const note = [days.length ? "彭佳嶼海面" : "", buoy ? `${days.length ? "" : "彭佳嶼"}浮標 ${buoy.at} 測 ${buoy.h} 公尺` : ""].filter(Boolean).join("・");
+    if (note) r.push(`<p class="home-sea-note">${note}</p>`);
+    return r.length ? `<div class="home-sea-card">${r.join("")}</div><p class="home-sea-src">${this.wxHtml() ? "天氣、" : ""}潮汐為基隆・資料來源：中央氣象署</p>` : "";
   },
   draw() {
     const q = (s) => document.querySelector("#homeScreen.visible " + s), set = (e, h) => {
@@ -8187,6 +8225,8 @@ const HomeInfo = {
     };
     set(q(".home-date"), this.dateHtml());
     set(q(".home-clock"), this.clock(/* @__PURE__ */ new Date()));
+    set(q(".home-wx"), this.wxHtml());
+    set(q(".home-warn"), this.warnHtml());
     set(q(".home-sea"), this.seaHtml());
   },
   start() {
@@ -8221,12 +8261,25 @@ const HomeInfo = {
     }
     return null;
   },
+  // 海面預報：接下來幾天的浪高和陣風。一天裡會變的（3轉4再轉5）寫成範圍 3–5；看不懂的那天就不放
   async forecast() {
     const j = JSON.parse(new TextDecoder().decode(await this.get("Forecast/F-A0012-001.json")));
-    const e = j.cwaopendata.Dataset.Locations.Location.find((a) => a.LocationName === "彭佳嶼基隆海面").WeatherElement.find((a) => a.ElementName === "浪高描述");
-    const now = Date.now(), t = e.Time.find((a) => Date.parse(a.EndTime) > now), h = t && t.ElementValue.WaveHeightDescription;
-    if (!h || !/^[\d.\u4e00-\u9fff]{1,20}$/.test(h)) return null;
-    return { h, day: Date.parse(t.StartTime) > now ? "明天" : "今天" };
+    const el = j.cwaopendata.Dataset.Locations.Location.find((a) => a.LocationName === "彭佳嶼基隆海面").WeatherElement, by = (n, k) => (el.find((a) => a.ElementName === n) || { Time: [] }).Time.map((a) => ({ s: Date.parse(a.StartTime), e: Date.parse(a.EndTime), v: String(a.ElementValue[k]) }));
+    const wind = by("蒲福風級描述", "BeaufortScaleDescription"), out = [];
+    for (const { s, e, v } of by("浪高描述", "WaveHeightDescription")) {
+      const n = (v.match(/\d+(\.\d+)?/g) || []).map(Number), lo = Math.min(...n), hi = Math.max(...n);
+      if (!(e > Date.now()) || !/^[\d.\u4e00-\u9fff]{1,30}公尺[\u4e00-\u9fff]{0,4}$/.test(v) || !n.length || hi > 20) continue;
+      const g = [...((wind.find((a) => a.s === s) || {}).v || "").matchAll(/陣風(\d+)(?:至(\d+))?/g)].map((m) => +(m[2] || m[1])).filter((x) => x <= 17);
+      out.push({ s, e, hi, w: lo < hi ? `${lo}–${hi} 公尺` : `${hi} 公尺${v.includes("以下") ? "內" : ""}`, g: g.length ? Math.max(...g) : 0 });
+    }
+    return out.length ? out : null;
+  },
+  // 天氣特報：各縣市目前有哪些特報，只看基隆市
+  async warn() {
+    const j = JSON.parse(new TextDecoder().decode(await this.get("Warning/W-C0033-001.json")));
+    const h = j.cwaopendata.dataset.location.find((a) => a.locationName === "基隆市").hazardConditions;
+    const out = [].concat(h && h.hazards || []).map((a) => ({ t: String(a.info.phenomena) + String(a.info.significance), end: Date.parse(a.validTime.endTime) }));
+    return out.filter((a) => /^[\u4e00-\u9fff]{2,10}$/.test(a.t) && a.end > Date.now());
   },
   // 現在天氣：氣象署「基隆」站（466940，就在仁愛區）。兩個檔都很大，但基隆站排在最前面，只拿開頭；換了位置就不顯示
   async now() {
@@ -8251,18 +8304,18 @@ const HomeInfo = {
   async pop() {
     const j = JSON.parse(new TextDecoder().decode(await this.get("Forecast/F-C0032-001.json")));
     const e = j.cwaopendata.dataset.location.find((a) => a.locationName === "基隆市").weatherElement.find((a) => a.elementName === "PoP");
-    const x = e.time.filter((a) => Date.parse(a.endTime) > Date.now()).slice(0, 2).map((a) => ({ p: +a.parameter.parameterName, end: +a.endTime.slice(11, 13) }));
+    const x = e.time.filter((a) => Date.parse(a.endTime) > Date.now()).slice(0, 2).map((a) => ({ p: +a.parameter.parameterName, end: Date.parse(a.endTime) }));
     if (x.length < 2 || x.some((a) => !(a.p >= 0 && a.p <= 100))) return null;
-    return [{ t: x[0].end + "點前", p: x[0].p }, { t: x[0].end + "點後", p: x[1].p }];
+    return x;
   },
   async load() {
     if (this.busy || Date.now() - this.seaAt < 30 * 6e4 || Date.now() - this.tryAt < 5 * 6e4 || navigator.onLine === false) return;
     this.busy = true;
     this.tryAt = Date.now();
-    const [a, b, c, d] = (await Promise.allSettled([this.buoy(), this.forecast(), this.now(), this.pop()])).map((x) => x.value || null);
+    const [a, b, c, d, w] = (await Promise.allSettled([this.buoy(), this.forecast(), this.now(), this.pop(), this.warn()])).map((x) => x.value || null);
     this.busy = false;
-    if (a || b || c || d) {
-      this.sea = { buoy: a, fc: b, now: c, pop: d };
+    if (a || b || c || d || w) {
+      this.sea = { buoy: a, fc: b, now: c, pop: d, warn: w };
       this.seaAt = Date.now();
     }
     this.draw();
@@ -8398,6 +8451,7 @@ function renderHomeContent(state) {
                     <h1 class="home-title">魚市場銷售系統</h1>
                     <div class="home-date">${HomeInfo.dateHtml()}</div>
                     <div class="home-clock">${HomeInfo.clock(/* @__PURE__ */ new Date())}</div>
+                    ${state === "ready" ? '<div class="home-wx"></div><div class="home-warn"></div>' : ""}
                     ${main}
                     ${state === "ready" ? '<div class="home-sea"></div>' : ""}
                 </div>
