@@ -3403,6 +3403,8 @@ body #transactionList .is-compact .total-amount-display { justify-content: flex-
 body .tx-colhead { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: 34px .75fr 1.1fr 1fr .95fr 1.1fr; gap: 4px; padding: 6px 4px 4px; margin: 0 0 4px; background: var(--ui-surface-2); font-size: 12px; color: var(--ui-text-2); text-align: center; }
 body .tx-colhead span:last-child { text-align: right; padding-right: 8px; }
 body:not(.fsel) .guest-small-order-summary, body:not(.fsel) #dailySummaryPageContent .guest-order-panel { display: none !important; }
+#transactionList .is-compact .is-hit { outline: 2px solid var(--ui-primary-text); outline-offset: -2px; }
+#transactionList .is-compact .transaction-item-header.is-hit { border-radius: 8px; outline-offset: 1px; }
 body .toast-message { display: none !important; }
 :root { --nt-bg: #2c2c2e; --nt-fg: #fff; --nt-fix: #0a63c9; --nt-cust: #1a7f37; --nt-own: #a64b06; }
 body.dark-mode { --nt-bg: #e5e5ea; --nt-fg: #111; --nt-fix: #72b8ff; --nt-cust: #46cd68; --nt-own: #ffb340; }
@@ -15962,18 +15964,65 @@ function renderDailyQuickFilter(all, inOrder, owners, current) {
     box.scrollLeft = Math.max(0, want);
   }
 }
-function searchDailyTransactions(list, term) {
-  const parts = term.split(" ").filter((p) => p.length > 0);
-  if (!parts.length) return list;
-  const first = parts[0];
-  const ownerMatch = allOwners.find((owner) => owner.name.toLowerCase().includes(first) || first.endsWith("號") && owner.name.toLowerCase().includes(first) || parseInt(first, 10) === owner.id);
-  if (ownerMatch) {
-    const name = ownerMatch.name.toLowerCase();
-    let out = list.filter((t) => String(t.owner || "").toLowerCase() === name);
-    if (parts.length > 1) out = out.filter((t) => String(t.item || "").toLowerCase().includes(parts[1]));
-    return out;
+function dailySearchParts(term) {
+  return String(term || "").normalize("NFKC").toLowerCase().replace(/(\d),(?=\d)/g, "$1").replace(/(?:no\.?|#)\s*(?=\d)/g, " #").split(/\s+/).filter(Boolean);
+}
+function dailySearchFields(t, guest) {
+  const v = txCardView(t, {}), weighed = !AmountCalculator.isLump(t) && !AmountCalculator.isFixed(t);
+  const weight = weighed ? [nkbWt(v.jin, v.liang) || "0斤", `${v.totalW}斤`] : [TxText.weight(t, v.jin, v.liang)];
+  if (weighed && Number(v.liang) === 8 && Number(v.jin)) weight.push(`${v.jin}斤8兩`);
+  return { serial: [t.serialNumber], owner: [t.owner], item: [v.item], weight, price: [TxText.price(t, v.price, "元/斤", v.side)], amount: [`${v.amount}元`], guest: [guest] };
+}
+function dailySearchHits(fields, parts) {
+  const hits = /* @__PURE__ */ new Set();
+  for (const p of parts) {
+    let found = false;
+    for (const k in fields) {
+      const same = fields[k].some((x) => {
+        const text = String(x ?? "").normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+        if (p[0] === "#") return k === "serial" && text === p.slice(1);
+        if (!/^\d/.test(p)) return text.includes(p);
+        for (let i = text.indexOf(p); i !== -1; i = text.indexOf(p, i + 1)) if (!i || !/[\d.]/.test(text[i - 1])) return true;
+        return false;
+      });
+      if (same) {
+        hits.add(k);
+        found = true;
+      }
+    }
+    if (!found) return null;
   }
-  return list.filter((t) => Object.values(t).some((val) => String(val).toLowerCase().includes(term)) || TxText.weight(t, t.jin, t.liang).includes(term) || t.serialNumber && String(t.serialNumber).includes(term));
+  return hits;
+}
+function dailyGuestTags() {
+  const tags = /* @__PURE__ */ new Map();
+  (currentDayGuestSmallOrders || []).forEach((o) => (o.transactionIds || []).forEach((id, i) => {
+    if (!tags.has(id)) tags.set(id, `${o.guestName || ""}-${i + 1}`);
+  }));
+  return tags;
+}
+function searchDailyTransactions(list, term) {
+  const parts = dailySearchParts(term), tags = dailyGuestTags();
+  return parts.length ? list.filter((t) => {
+    try {
+      return dailySearchHits(dailySearchFields(t, tags.get(t.id)), parts);
+    } catch (e) {
+      fmErrLog("searchDaily", e);
+      return false;
+    }
+  }) : list;
+}
+function markDailySearchHits(listEl, list, term) {
+  const parts = dailySearchParts(term), tags = dailyGuestTags(), byId = new Map(list.map((t) => [String(t.id), t]));
+  const at = { serial: ".transaction-item-header", owner: ".grid-item.top-left", item: ".grid-item.top-right", weight: ".grid-item.bottom-left", price: ".grid-item.bottom-right", amount: ".total-amount-display", guest: ".tx-guest" };
+  if (parts.length) listEl.querySelectorAll(".ledger-transaction-item").forEach((li) => {
+    const box = li.querySelector(".select-checkbox"), t = box && byId.get(box.dataset.transactionId);
+    const hits = t && dailySearchHits(dailySearchFields(t, tags.get(t.id)), parts);
+    if (hits) hits.forEach((k) => {
+      const e = li.querySelector(at[k]);
+      if (e) e.classList.add("is-hit");
+    });
+  });
 }
 function applyDailyQuickFilter(list, all) {
   const inOrder = /* @__PURE__ */ new Set();
@@ -16038,6 +16087,7 @@ function displayDailyTransactions() {
       bindTransactionCheckboxEvents();
       maybeQuickEditHint();
       fitCompactDaily();
+      if (rawSearchTerm) markDailySearchHits(transactionList, list, rawSearchTerm);
     }
     const todayOwnerTotalRevenue = list.reduce((sum, t) => sum + AmountCalculator.getOwnerAmount(convertLegacyTransaction(t)), 0);
     updateDailySummaryStats(todayTotalRevenue, todayOwnerTotalRevenue);
