@@ -1,5 +1,5 @@
-// 離線用：App 打開過一次就存一份；有網路時先拿新版（3 秒拿不到就用存的），沒網路就用存的。版本：v307
-const CACHE = 'fm-v307-202612241247';
+// 離線用：App 打開過一次就存一份；有網路時先拿新版（3 秒拿不到就用存的），沒網路就用存的。版本：v308
+const CACHE = 'fm-v308-202612241558';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-night-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

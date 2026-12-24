@@ -804,8 +804,8 @@ h1 {
     --safe-b: max(0px, calc(env(safe-area-inset-bottom, 0px) - 12px));  }
 html { background-color: var(--p-white); }
 html:has(body.dark-mode) { background-color: var(--p-gray-800-2); }
-html.nav-rest, html:has(#nkb.visible) { background-color: var(--p-gray-50); }
-html.nav-rest:has(body.dark-mode), html:has(body.dark-mode #nkb.visible) { background-color: var(--p-gray-900); }
+html.nav-rest { background-color: var(--p-gray-50); }
+html.nav-rest:has(body.dark-mode) { background-color: var(--p-gray-900); }
 html:has(.home-screen.visible), body:has(.home-screen.visible) { background-color: var(--p-blue-750); }
 html:has(body.dark-mode .home-screen.visible), body.dark-mode:has(.home-screen.visible) { background-color: var(--p-blue-950); }
 .ic { pointer-events: none; flex: none; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -8972,15 +8972,11 @@ function showPage(pageId) {
   if (activeNavItem) activeNavItem.classList.add("active");
   currentPageIndex = pageIndices[pageId];
   snapToCurrentPage(true);
+  const ready = PagePrep.take(currentPageIndex);
   setTimeout(() => {
-    if (pageId === "daily_summary") showDailyList();
-    if (pageId === "input") InputNew.paintSoon();
-    if (pageId === "accounting") {
-      setRevenueDashboardExpanded(false);
-      updateAccountingPageSummary();
-    }
-    if (pageId === "owner_fish_manage") hideManagementSubView();
+    if (!ready || pageId === "daily_summary") PagePrep.refresh(pageId);
   }, 50);
+  PagePrep.soon();
 }
 function setContentPagesContainerDimensions() {
   const wrapperWidth = mainContentWrapper.offsetWidth;
@@ -9002,6 +8998,50 @@ function safeScrollIntoView(el) {
     fmErrLog("safeScrollIntoView", e);
   }
 }
+const PagePrep = {
+  done: /* @__PURE__ */ new Set(),
+  timer: 0,
+  refresh(pageId) {
+    if (pageId === "daily_summary") showDailyList();
+    if (pageId === "input") InputNew.paintSoon();
+    if (pageId === "accounting") {
+      setRevenueDashboardExpanded(false);
+      updateAccountingPageSummary();
+    }
+    if (pageId === "owner_fish_manage") hideManagementSubView();
+  },
+  ahead(i) {
+    if (i === currentPageIndex || i < 0 || i >= totalPages || this.done.has(i)) return;
+    this.done.add(i);
+    try {
+      this.refresh(Object.keys(pageIndices)[i]);
+    } catch (e) {
+      fmErrLog("PagePrep", e);
+    }
+  },
+  take(i) {
+    const had = this.done.has(i);
+    this.done.clear();
+    return had;
+  },
+  soon(ms = 600) {
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => {
+      this.timer = 0;
+      if (currentPageIndex === pageIndices.daily_summary) return;
+      if (FitText.held) return this.soon();
+      try {
+        if (warmDailyCards(12)) this.soon(60);
+        else showDailyList();
+      } catch (e) {
+        fmErrLog("PagePrep", e);
+      }
+    }, ms);
+  }
+};
+["touchstart", "touchend", "keydown"].forEach((k) => document.addEventListener(k, () => {
+  if (PagePrep.timer) PagePrep.soon();
+}, { passive: true, capture: true }));
 const PageSwipe = {
   touch: false,
   byHand: false,
@@ -9041,7 +9081,11 @@ const PageSwipe = {
     });
   },
   onScroll() {
-    if (this.byHand && this.goal === null) this.mark(this.at());
+    if (this.byHand && this.goal === null) {
+      this.mark(this.at());
+      const dx = mainContentWrapper.scrollLeft - currentPageIndex * _pageW();
+      if (Math.abs(dx) > 8) PagePrep.ahead(dx > 0 ? Math.ceil((mainContentWrapper.scrollLeft - 8) / _pageW()) : Math.floor((mainContentWrapper.scrollLeft + 8) / _pageW()));
+    }
     this.wait();
   },
   wait() {
@@ -9070,6 +9114,7 @@ const PageSwipe = {
     }
     this.byHand = false;
     if (i !== currentPageIndex) showPage(Object.keys(pageIndices)[i]);
+    else PagePrep.done.clear();
     this.mark(currentPageIndex);
     if (i !== currentPageIndex) this.go(false);
   },
@@ -10203,6 +10248,10 @@ const FitText = {
   BOX: "#editOwner, #editItem",
   // v294：改單的貨主、品項是輸入框，量的是框裡的字
   q: 0,
+  gen: 0,
+  // gen：第幾次全部重量（換字級、轉向）
+  STILL: ["nkb-pad", "nkb-active", "is-setting-top"],
+  // v308：這幾個 class 不影響字的寬度
   // v307：畫面有變動時只量變動的那一塊（原本每次都把整個 App 量一遍；通知條開著時每 0.15 秒一次，滑動會頓）。
   //       run() 不給參數＝全部量（換字級、轉向）；清單一次放進很多張卡片時，先量前 12 張，其餘分批在空檔量，手指按著時先等
   FIRST: 12,
@@ -10256,6 +10305,12 @@ const FitText = {
     });
     return [...out];
   },
+  zone(e) {
+    const card = ".ledger-transaction-item", c = e.closest(card), up = e.parentElement;
+    if (c) return c;
+    if (!up || up === document.body || up.id === "contentPagesContainer" || e.classList.contains("content")) return e;
+    return up.querySelector(card) && !e.querySelector(card) ? e : up;
+  },
   seen(list) {
     for (const m of list) {
       const t = m.target;
@@ -10264,19 +10319,18 @@ const FitText = {
         if (now === m.oldValue) continue;
         if (m.attributeName === "class") {
           const a = String(m.oldValue || "").split(/\s+/).filter(Boolean), b = String(now || "").split(/\s+/).filter(Boolean), gone = a.filter((x) => !b.includes(x)), add = b.filter((x) => !a.includes(x));
-          if (!add.length && gone.length === 1 && gone[0] === "visible") continue;
+          if (add.every((x) => this.STILL.includes(x)) && gone.every((x) => x === "visible" || this.STILL.includes(x))) continue;
           if (t === document.body && [...gone, ...add].every((x) => x === "dark-mode")) continue;
         }
         if (t === document.body) {
           this.run();
           continue;
         }
-        const card = t.closest(".ledger-transaction-item"), up2 = t.parentElement;
-        this.run(card || (!up2 || up2 === document.body || up2.id === "contentPagesContainer" ? t : up2));
+        this.run(this.zone(t));
         continue;
       }
       if (m.type === "childList" && (t === document.body || t.id === "transactionList")) {
-        const add = [...m.addedNodes].filter((n) => n.nodeType === 1);
+        const add = [...m.addedNodes].filter((n) => n.nodeType === 1 && !(n.__fit && n.__fit[0] === this.gen && n.__fit[1] === n.offsetWidth));
         if (t !== document.body && add.length > this.FIRST) {
           this.later = this.later.filter((r) => r.isConnected).concat(add.splice(this.FIRST));
           this.idle(60);
@@ -10286,19 +10340,21 @@ const FitText = {
       }
       const e = t.nodeType === 1 ? t : t.parentElement;
       if (!e) continue;
-      const up = e.closest(".ledger-transaction-item") || (e.classList.contains("content") || !e.parentElement || e.parentElement === document.body ? e : e.parentElement);
-      this.run(up);
+      this.run(this.zone(e));
     }
   },
+  // v308：全 App 共用一個 Range，量完移開。每格新建一個的話，回收前瀏覽器每拿掉一張卡片都要逐一更新它們，清單越長越慢
   zoom(e) {
     const w = e.offsetWidth, z = w ? e.getBoundingClientRect().width / w : 1, k = [1, 1.12, 0.9].find((x) => Math.abs(z - x) < 0.02);
     return k || z || 1;
   },
   // v263：除掉 zoom（大字 1.12、小字 0.9）；v294：offsetWidth 是整數，窄格子會差 1%，直接用設定的那個倍數
   need(e) {
-    const r = document.createRange();
+    const r = this.range = this.range || document.createRange();
     r.selectNodeContents(e);
     const rs = [...r.getClientRects()];
+    r.setStart(document, 0);
+    r.collapse(true);
     if (!rs.length) return 0;
     return (Math.max(...rs.map((x) => x.right)) - Math.min(...rs.map((x) => x.left))) / this.zoom(e);
   },
@@ -10322,6 +10378,14 @@ const FitText = {
     return e.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
   },
   all(roots) {
+    if (!roots) this.gen++;
+    this.fit(roots);
+    (roots ? roots.flatMap((r) => r.matches(".ledger-transaction-item") ? [r] : [...r.querySelectorAll(".ledger-transaction-item")]) : [...document.querySelectorAll(".ledger-transaction-item")]).forEach((c) => {
+      const w = c.offsetWidth;
+      if (w) c.__fit = [this.gen, w];
+    });
+  },
+  fit(roots) {
     const smalls = this.pick(this.SMALL, roots), isSmall = new Set(smalls), boxes = this.pick(this.BOX, roots), isBox = new Set(boxes);
     const nums = this.pick(this.NUM, roots).concat(smalls, boxes), names = this.pick(this.NAME, roots), isName = new Set(names);
     const els = nums.concat(names);
@@ -11480,12 +11544,14 @@ const NKB = {
     this.place();
     this.render();
     this.$("nkb").classList.add("visible");
+    window.restBackdrop();
     this.liftEdit(el);
     return true;
   },
   saved: null,
   unlift() {
     document.querySelectorAll(".nkb-up").forEach((e) => e.classList.remove("nkb-up"));
+    window.restBackdrop();
     const cpc = this.$("contentPagesContainer");
     if (cpc) cpc.classList.remove("nkb-pad");
     const sv = this.saved;
@@ -16008,28 +16074,44 @@ function renderUnifiedTransactionList(transactions, listElement, options = {}) {
       console.error("列表容器元素不存在");
       return 0;
     }
-    listElement.innerHTML = "";
+    if (!options.cards) listElement.innerHTML = "";
     let totalAmount = 0;
+    const nodes = [];
     if (!transactions || transactions.length === 0) {
       const noDataMessage = options.emptyMessage || "沒有交易記錄";
       listElement.innerHTML = `<li class="no-data-message">${noDataMessage}</li>`;
       return 0;
     }
     const fragment = document.createDocumentFragment();
-    transactions.forEach((transaction) => {
-      const transactionItem = createUnifiedTransactionItem(transaction, options);
+    transactions.forEach((transaction, i) => {
+      const kept = options.cards && options.cards.get(i);
+      const transactionItem = kept || createUnifiedTransactionItem(transaction, options);
       if (transactionItem) {
-        fragment.appendChild(transactionItem);
+        if (options.cards) nodes.push(transactionItem);
+        else fragment.appendChild(transactionItem);
+        if (options.cards && !kept) options.cards.put(i, transactionItem);
         totalAmount += AmountCalculator.getCustomerAmount(transaction);
       }
     });
-    listElement.appendChild(fragment);
+    if (options.cards) placeCards(listElement, nodes);
+    else listElement.appendChild(fragment);
     fmLog(`已渲染 ${transactions.length} 筆交易，總金額: ${totalAmount}`);
     return totalAmount;
   } catch (error) {
     console.error("渲染統一交易列表時發生錯誤:", error);
     return 0;
   }
+}
+function placeCards(box, nodes) {
+  const want = new Set(nodes);
+  [...box.childNodes].forEach((n) => {
+    if (!want.has(n)) n.remove();
+  });
+  let at = box.firstChild;
+  nodes.forEach((n) => {
+    if (n === at) at = at.nextSibling;
+    else box.insertBefore(n, at);
+  });
 }
 function renderThreeVersionTransactionList(transactions, listElement) {
   try {
@@ -16239,6 +16321,53 @@ function dailyListSig() {
 function showDailyList() {
   const s = dailyListSig();
   if (!s || s !== _dailyDrawn) displayDailyTransactions();
+  if (currentPageIndex === pageIndices.daily_summary) maybeQuickEditHint();
+}
+let _dailyKept = /* @__PURE__ */ new Map();
+function dailyCards(list, inOrder) {
+  const old = isFloatingSelectionMode ? /* @__PURE__ */ new Map() : _dailyKept, tags = dailyGuestTags(), seen = /* @__PURE__ */ new Map(), keyOf = /* @__PURE__ */ new Map(), kept = /* @__PURE__ */ new Map();
+  allTransactions.forEach((t) => {
+    const n = (seen.get(t.id) || 0) + 1;
+    seen.set(t.id, n);
+    keyOf.set(t, `${t.id}#${n}`);
+    if (old.has(keyOf.get(t))) kept.set(keyOf.get(t), old.get(keyOf.get(t)));
+  });
+  _dailyKept = kept;
+  const keys = list.map((t) => keyOf.get(t)), sigs = list.map((t) => `${JSON.stringify(t)}|${tags.get(t.id) || ""}|${inOrder.has(t.id)}`);
+  keys.forEach((k, i) => {
+    const c = kept.get(k);
+    if (c && c.sig !== sigs[i]) kept.delete(k);
+  });
+  kept.forEach((c) => c.li.querySelectorAll(".is-hit").forEach((e) => e.classList.remove("is-hit")));
+  return { get: (i) => kept.get(keys[i])?.li, put(i, li) {
+    kept.set(keys[i], { li, sig: sigs[i] });
+    this.made.push(li);
+  }, made: [] };
+}
+function dailyOrder(all) {
+  return all.map((t, i) => ({ t, i, ms: parseTxTimestamp(t && t.timestamp) || 0 })).sort((a, b) => b.ms - a.ms || b.i - a.i).map((x) => x.t);
+}
+function dailyRow(t, inOrder) {
+  const opts = { showCheckbox: true, isDisabled: inOrder.has(t.id), editContext: "daily" };
+  return { ...t, _renderOptions: opts, _options: opts };
+}
+function warmDailyCards(n) {
+  if (isFloatingSelectionMode || (window.__dsQuick || "all") !== "all" || document.getElementById("searchTransactionsInput")?.value) return false;
+  const list = dailyOrder(allTransactions), inOrder = new Set((currentDayGuestSmallOrders || []).flatMap((o) => o.transactionIds || [])), cards = dailyCards(list, inOrder);
+  const lack = list.map((t, i) => i).filter((i) => !cards.get(i));
+  if (lack.length <= n) return false;
+  lack.slice(0, n).forEach((i) => {
+    const li = createUnifiedTransactionItem(dailyRow(list[i], inOrder), { showCheckbox: true, editContext: "daily" });
+    if (li) cards.put(i, li);
+  });
+  if (!cards.made.length) return false;
+  _dailyDrawn = "";
+  placeCards(document.getElementById("transactionList"), list.map((t, i) => cards.get(i)).filter(Boolean));
+  bindTransactionCheckboxEvents(cards.made);
+  return true;
+}
+function dropDailyCards() {
+  _dailyKept = /* @__PURE__ */ new Map();
 }
 function displayDailyTransactions() {
   _dailyDrawn = "";
@@ -16266,7 +16395,7 @@ function displayDailyTransactions() {
     const rawSearchTerm = document.getElementById("searchTransactionsInput")?.value?.toLowerCase()?.trim() || "";
     let todayTotalRevenue = 0;
     const safeAllTransactions = Array.isArray(allTransactions) ? allTransactions : [];
-    let list = safeAllTransactions.map((t, i) => ({ t, i, ms: parseTxTimestamp(t && t.timestamp) || 0 })).sort((a, b) => b.ms - a.ms || b.i - a.i).map((x) => x.t);
+    let list = dailyOrder(safeAllTransactions);
     if (rawSearchTerm) list = searchDailyTransactions(list, rawSearchTerm);
     const quick = applyDailyQuickFilter(list, safeAllTransactions);
     list = quick.list;
@@ -16277,17 +16406,16 @@ function displayDailyTransactions() {
       if (guestSmallOrderSummaryDiv) guestSmallOrderSummaryDiv.hidden = true;
     } else {
       if (guestSmallOrderSummaryDiv) guestSmallOrderSummaryDiv.hidden = false;
-      const rows = list.map((t) => {
-        const opts = { showCheckbox: true, isDisabled: quick.inOrder.has(t.id), editContext: "daily" };
-        return { ...t, _renderOptions: opts, _options: opts };
-      });
+      const rows = list.map((t) => dailyRow(t, quick.inOrder));
+      const cards = dailyCards(list, quick.inOrder);
       todayTotalRevenue = renderUnifiedTransactionList(rows, transactionList, {
+        cards,
         showCheckbox: true,
         editContext: "daily",
         emptyMessage: rawSearchTerm ? "沒有符合搜尋條件的交易。" : "今天還沒有交易記錄。"
       });
-      bindTransactionCheckboxEvents();
-      maybeQuickEditHint();
+      bindTransactionCheckboxEvents(cards.made);
+      if (currentPageIndex === pageIndices.daily_summary) maybeQuickEditHint();
       if (rawSearchTerm) markDailySearchHits(transactionList, list, rawSearchTerm);
     }
     const todayOwnerTotalRevenue = list.reduce((sum, t) => sum + AmountCalculator.getOwnerAmount(convertLegacyTransaction(t)), 0);
@@ -16377,6 +16505,7 @@ function updateSelectedTransactionsTotal() {
 }
 function enterFloatingSelectionMode() {
   isFloatingSelectionMode = true;
+  dropDailyCards();
   document.body.classList.add("fsel");
   const transactionItems = document.querySelectorAll(".ledger-transaction-item");
   transactionItems.forEach((item) => {
@@ -23523,6 +23652,7 @@ const Views = {
       this.last = { at: Date.now(), done, type: ctx && ctx.type || "" };
       this.count = (this.count || 0) + 1;
     }
+    PagePrep.soon();
     try {
       if (window.eventSystem) window.eventSystem.emit("dataChanged", { type: ctx && ctx.type || "all", context: ctx || {}, timestamp: (/* @__PURE__ */ new Date()).toISOString() });
     } catch (e) {
@@ -23732,11 +23862,13 @@ const DblTap = {
       restT = 0;
       if (down) return rest();
       const c = document.documentElement.classList;
-      if (c.contains("nav-rest") !== c.contains("nav-hidden")) c.toggle("nav-rest");
+      const want = c.contains("nav-hidden") || !!document.querySelector("#nkb.visible");
+      if (c.contains("nav-rest") !== want) c.toggle("nav-rest", want);
     }, 300);
   }
   ["touchstart", "touchend", "touchcancel"].forEach((k) => document.addEventListener(k, (e) => {
     down = e.touches.length > 0;
+    if (restT) rest();
   }, { capture: true, passive: true }));
   function setHidden(h) {
     const root = document.documentElement;
@@ -23745,6 +23877,7 @@ const DblTap = {
     rest();
     lockUntil = Date.now() + 400;
   }
+  window.restBackdrop = rest;
   window.showBottomNav = () => setHidden(false);
   document.addEventListener("scroll", (e) => {
     const t = e.target;
