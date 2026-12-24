@@ -2909,10 +2909,10 @@ body.dark-mode #systemSettingsPageContent .reset-archived-btn { background: tran
 #editTransactionOverlay.nkb-up { align-items: flex-start; }
 #editTransactionOverlay.nkb-up .edit-box { margin-top: 8px; max-height: calc(100vh - var(--nkb-h, 0px) - 16px) !important; }
 .nkb-active { outline: 3px solid var(--ui-primary) !important; outline-offset: 1px; }
-#kbSection .kb-seg { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
-#kbSection .kb-seg button { flex: 1 1 0 !important; width: auto !important; max-width: none !important; margin: 0 !important; min-height: 44px; padding: 0 8px; border-radius: 10px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font-size: var(--fs-15); }
-#kbSection .kb-seg button.is-on { border-color: var(--ui-primary); background: var(--ui-primary-tint); color: var(--ui-primary-text); font-weight: 700; }
-#kbSection .settings-option.kb-col { display: grid !important; grid-template-columns: 1fr !important; gap: 6px; align-items: stretch; }
+:is(#kbSection, #keepAwakeRow) .kb-seg { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+:is(#kbSection, #keepAwakeRow) .kb-seg button { flex: 1 1 0 !important; width: auto !important; max-width: none !important; margin: 0 !important; min-height: 44px; padding: 0 8px; border-radius: 10px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font-size: var(--fs-15); }
+:is(#kbSection, #keepAwakeRow) .kb-seg button.is-on { border-color: var(--ui-primary); background: var(--ui-primary-tint); color: var(--ui-primary-text); font-weight: 700; }
+:is(#kbSection, #keepAwakeRow) .settings-option.kb-col { display: grid !important; grid-template-columns: 1fr !important; gap: 6px; align-items: stretch; }
 #acctSection .settings-option.kb-col { display: grid !important; grid-template-columns: 1fr !important; gap: 6px; align-items: stretch; }
 #acctSection .kb-seg { display: flex; flex-direction: column; gap: 6px; width: 100%; }
 #acctSection .kb-seg button { flex: 0 0 auto !important; width: 100% !important; max-width: none !important; height: auto !important; margin: 0 !important; min-height: 52px; padding: var(--sp-2); border-radius: 10px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
@@ -7005,6 +7005,7 @@ function resetTodayDataOnly() {
     Presence.endShift();
     shiftActive = false;
     shiftStartTime = null;
+    KeepAwake.sync();
     saveAllData();
     showPage("input");
   } catch (error) {
@@ -8692,6 +8693,7 @@ function finalizeDayAndArchive() {
   showToast(`班次（${shiftRangeKey}）總帳已產出並歸檔！系統已為下一班做好準備。`, "success");
 }
 function refreshShiftStatusIndicator() {
+  KeepAwake.sync();
   const el = document.getElementById("shiftStatusIndicator");
   if (!el) return;
   if (shiftActive) {
@@ -8947,6 +8949,68 @@ const EndCheck = {
 <div class="ec-bar">${bad.length ? `<button data-ec="back">回去處理</button><button data-ec="force">照樣收班</button>` : `<button data-ec="back">取消</button><button class="is-p" data-ec="go">收班</button>`}</div></div>`;
   }
 };
+const KeepAwake = {
+  lock: null,
+  asking: false,
+  triedAt: -1e9,
+  can() {
+    return !!(navigator.wakeLock && navigator.wakeLock.request);
+  },
+  on() {
+    return kbPrefs().awake !== "0";
+  },
+  want() {
+    return shiftActive === true && !document.hidden && this.on();
+  },
+  sync(tapped) {
+    if (!this.want()) return this.drop();
+    if (this.lock || this.asking || !this.can()) return;
+    const n = performance.now();
+    if (tapped && n - this.triedAt < 3e3) return;
+    this.triedAt = n;
+    this.asking = true;
+    const end = (l) => {
+      this.asking = false;
+      this.lock = l;
+      if (l) l.addEventListener("release", () => {
+        if (this.lock === l) this.lock = null;
+        this.paint();
+      });
+      if (l && !this.want()) this.drop();
+      this.paint();
+    };
+    try {
+      navigator.wakeLock.request("screen").then(end, () => end(null));
+    } catch (e) {
+      end(null);
+    }
+  },
+  drop() {
+    const l = this.lock;
+    this.lock = null;
+    if (l) {
+      try {
+        l.release().catch(() => {
+        });
+      } catch (e) {
+      }
+    }
+    this.paint();
+  },
+  paint() {
+    const e = document.getElementById("keepAwakeNow");
+    if (!e) return;
+    e.textContent = !this.can() ? "這支手機不支援，螢幕會照手機的設定變暗（iPhone 要 iOS 18.4 以上）。" : !this.on() ? "現在：照手機的設定變暗。" : shiftActive !== true ? "現在：還沒開班，照手機的設定變暗。開班後會一直亮著，比較耗電。" : this.lock ? "現在：會一直亮著，收班後恢復。比較耗電。" : "現在：手機還沒答應，點一下畫面會再試；低電量模式時可能不行。";
+  },
+  init() {
+    document.addEventListener("click", () => this.sync(true), { capture: true, passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) this.drop();
+      else this.sync();
+    });
+  }
+};
+KeepAwake.init();
 function fmIcon(name, inline) {
   return `<svg class="ic${inline ? " ic-t" : ""}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 }
@@ -9568,6 +9632,10 @@ function loadSystemSettingsPage() {
                         <label for="darkModeToggle">夜間模式：</label>
                         <button id="darkModeToggle">切換模式</button>
                     </div>
+                    <div id="keepAwakeRow">
+                        <div class="settings-option kb-col"><label>營業中螢幕保持亮著：</label><div class="kb-seg"><button type="button" data-act="setKbPref" data-args="[&quot;awake&quot;,&quot;1&quot;]" data-kbk="awake" data-kbv="1">開</button><button type="button" data-act="setKbPref" data-args="[&quot;awake&quot;,&quot;0&quot;]" data-kbk="awake" data-kbv="0">關</button></div></div>
+                        <p class="settings-hint" id="keepAwakeNow"></p>
+                    </div>
                     </div></details>
                 </div>
                 <div class="settings-section" id="kbSection">
@@ -9963,7 +10031,7 @@ const SetGroups = {
       const e = document.getElementById("sgSub-" + k);
       if (e) e.textContent = t;
     };
-    sub("disp", `${fz}字・${document.body.classList.contains("dark-mode") ? "夜間" : "白天"}`);
+    sub("disp", `${fz}字・${document.body.classList.contains("dark-mode") ? "夜間" : "白天"}${p.awake === "0" ? "・螢幕會變暗" : ""}`);
     sub("kb", `${p.layout === "phone" ? "手機" : "計算機"}・按鍵${{ 56: "小", 64: "中", 72: "大" }[p.kh] || "中"}・位置${{ auto: "自動", bottom: "下方", right: "右側" }[p.place] || "自動"}`);
     sub("feel", `按鍵音${{ 0: "關", 1: "小", 3: "大" }[Feel.pref("vol")] || "中"}${Feel.canBuzz() ? `・震動${{ 1: "每個鍵", 2: "重要的鍵", 0: "關" }[Feel.pref("hap")] || ""}` : ""}`);
     sub("bakin", "選檔案或貼上文字");
@@ -11257,7 +11325,7 @@ document.addEventListener("click", (e) => {
     if (h.isConnected && !h.disabled) h.click();
   }, 70);
 }, true);
-const NKB_DEFAULTS = { style: "new", layout: "calc", kh: "64", place: "auto", lgo: "done", vol: "2", snd: "brown", sdone: "stamp", sreset: "swoosh", hap: "1" };
+const NKB_DEFAULTS = { style: "new", layout: "calc", kh: "64", place: "auto", lgo: "done", vol: "2", snd: "brown", sdone: "stamp", sreset: "swoosh", hap: "1", awake: "1" };
 /* @__PURE__ */ (function kbMoveToNew() {
 })();
 function kbPrefs() {
@@ -11272,6 +11340,7 @@ function setKbPref(k, v) {
   currentActiveInput = null;
   refreshKbSettings();
   applyKbBodyClass();
+  KeepAwake.sync();
   Feel.preview(k);
 }
 function isCostInputForNkb(t) {
@@ -11309,9 +11378,10 @@ function applyKbBodyClass() {
 }
 function refreshKbSettings() {
   const p = kbPrefs();
-  document.querySelectorAll("#kbSection [data-kbk]").forEach((b) => b.classList.toggle("is-on", p[b.dataset.kbk] === b.dataset.kbv));
+  document.querySelectorAll("#systemSettingsPageContent [data-kbk]").forEach((b) => b.classList.toggle("is-on", p[b.dataset.kbk] === b.dataset.kbv));
   const o = document.getElementById("kbNewOpts");
   if (o) o.hidden = false;
+  KeepAwake.paint();
   try {
     SetGroups.sync();
   } catch (e) {
@@ -18241,7 +18311,7 @@ function openOwnerSettlementModal(ownerName) {
 }
 function calculateSettlementFinalAmount() {
   try {
-    if (typeof SettleNew !== "undefined" && SettleNew.isOpen() && !SettleNew.inRefresh) setTimeout(() => SettleNew.render(), 0);
+    if (typeof SettleNew !== "undefined" && SettleNew.isOpen() && !SettleNew.inRefresh) SettleNew.later();
   } catch (e) {
     fmErrLog("calcSettle", e);
   }
@@ -18398,7 +18468,7 @@ const SettleNew = {
       if (e.target.dataset.mnote != null && e.key === "Enter" && !e.isComposing) e.target.blur();
     });
     ["iceCostInput", "manualFridgeCostInput"].forEach((id) => document.getElementById(id).addEventListener("input", () => {
-      if (this.isOpen()) setTimeout(() => this.render(), 0);
+      if (this.isOpen()) this.later();
     }));
     const mi = document.getElementById("snMiscInput");
     const nk = document.getElementById("nkb");
@@ -18508,8 +18578,43 @@ const SettleNew = {
     if (this.isOpen()) this.saveMisc();
     else saveAllData({ scope: "today" });
   },
+  /** v311：同一下只畫一次（原本按一次冰箱費會整個畫兩次） */
+  later() {
+    clearTimeout(this.rt);
+    this.rt = setTimeout(() => this.render(), 0);
+  },
+  /** v311：明細沒變就留著原本那一塊，只換其他地方。筆數多時，按冰箱費慢在每次都重做整份明細 */
+  put(b, html, rows) {
+    const old = b.querySelector(".sn-det"), t = document.createElement("template");
+    t.innerHTML = html;
+    const det = t.content.querySelector(".sn-det");
+    if (!old || this.rowsHtml !== rows) {
+      det.insertAdjacentHTML("beforeend", rows);
+      this.rowsHtml = rows;
+      det.addEventListener("toggle", (e) => {
+        this.opened = e.target.open;
+        if (this.opened) this.fit();
+      });
+      b.replaceChildren(t.content);
+      return true;
+    }
+    const sc = old.parentNode, swap = (box, stay, from, at) => {
+      [...box.childNodes].forEach((n) => {
+        if (n !== stay) n.remove();
+      });
+      const L = [...from.childNodes], i = L.indexOf(at);
+      stay.before(...L.slice(0, i));
+      stay.after(...L.slice(i + 1));
+    };
+    const nsc = det.parentNode;
+    swap(sc, old, nsc, det);
+    swap(b, sc, t.content, nsc);
+    if (old.open !== !!this.opened) old.open = !!this.opened;
+    return false;
+  },
   render() {
     if (!this.owner || this.typing()) return;
+    clearTimeout(this.rt);
     const b = this.box(), f = this.fig(), c = this.costs(), E = escapeRevenueHtml, M = (n) => (Number(n) || 0).toLocaleString("en-US");
     if (!NKB.s || NKB.s.el.id !== "snMiscInput") {
       if (Array.isArray(c.misc)) {
@@ -18534,7 +18639,8 @@ const SettleNew = {
     const misc = Array.isArray(c.misc) ? c.misc : [];
     const open = this.opened ? " open" : "";
     const sc0 = b.querySelector(".sn-scroll"), keep = sc0 ? sc0.scrollTop : 0;
-    b.innerHTML = `<div class="sn-head"><h2><small>貨主結算${tag}</small><span class="sn-nm">${E(this.owner)}</span></h2><span class="sn-chip ${re ? "is-re" : done ? "is-done" : ""}" id="snChip">${re ? fmIcon("warn", 1) + "要重新結算" : done ? "✓ 已結算" : "還沒結算"}</span><button class="sn-ib" data-sn="img" title="產圖">${fmIcon("image")}</button><button class="sn-ib" data-sn="close" title="關閉">✕</button></div>
+    const rows = `${f.L.length ? `<div class="sn-rh"><span>單號</span><span>品項</span><span>${allFixed ? "數量" : "重量"}</span><span>${allFixed ? "成本" : "單價"}</span><span>金額</span></div>${f.L.map((t, i) => this.row(t, i)).join("")}<p class="sn-sum sn-mt8">點兩下格子直接改（單號＝改貨主）；橘色＝貨主入帳過，點一下看改了什麼</p>` : '<p class="sn-sum">這位貨主今天沒有交易。</p>'}`;
+    const made = this.put(b, `<div class="sn-head"><h2><small>貨主結算${tag}</small><span class="sn-nm">${E(this.owner)}</span></h2><span class="sn-chip ${re ? "is-re" : done ? "is-done" : ""}" id="snChip">${re ? fmIcon("warn", 1) + "要重新結算" : done ? "✓ 已結算" : "還沒結算"}</span><button class="sn-ib" data-sn="img" title="產圖">${fmIcon("image")}</button><button class="sn-ib" data-sn="close" title="關閉">✕</button></div>
 <div class="sn-scroll">
 ${re ? `<div class="sn-re" id="snRe">${fmIconText("warn", resettleText(this.owner))}</div>` : ""}
 <div class="sn-card" id="snSum"><div class="sn-r"><span>今日 ${f.L.length} 筆　${allFixed ? "成本合計" : "銷售"}</span><b>${M(f.sales)} 元</b></div>
@@ -18543,7 +18649,6 @@ ${re ? `<div class="sn-re" id="snRe">${fmIconText("warn", resettleText(this.owne
 <div class="sn-r"><span>冰錢</span><b class="${f.ice ? "is-minus" : ""}">${f.ice ? "−" : ""}${M(f.ice)} 元</b></div>
 ${f.mc ? `<div class="sn-r"><span id="snMiscName">${E(this.miscLabel())}</span><b class="is-minus">−${M(f.mc)} 元</b></div>` : ""}</div>
 <details class="sn-card sn-det"${open}><summary><span>今日明細 <small>${f.L.length} 筆，點開看</small></span><span>▾</span></summary>
-${f.L.length ? `<div class="sn-rh"><span>單號</span><span>品項</span><span>${allFixed ? "數量" : "重量"}</span><span>${allFixed ? "成本" : "單價"}</span><span>金額</span></div>${f.L.map((t, i) => this.row(t, i)).join("")}<p class="sn-sum sn-mt8">點兩下格子直接改（單號＝改貨主）；橘色＝貨主入帳過，點一下看改了什麼</p>` : '<p class="sn-sum">這位貨主今天沒有交易。</p>'}
 </details>
 <div class="sn-card is-cost">
 <div class="sn-lbl">冰箱費</div>
@@ -18558,15 +18663,11 @@ ${f.L.length ? `<div class="sn-rh"><span>單號</span><span>品項</span><span>$
 </div>
 <div class="sn-bar"><div class="sn-net"><small>貨主實拿</small><b id="snNet">${M(f.net)} 元</b></div><button class="sn-x" data-sn="close">關閉</button><button class="sn-go${re ? " is-re" : ""}" data-sn="settle" id="snGo">${re ? "重新結算" : done ? "更新結算" : "確認結算"}</button></div>
 <div class="sn-sheet" id="snZero" hidden><div><h3>冰箱費、冰錢都是 0</h3><p>${E(this.owner)} 這次都不扣嗎？（例如跟別人共用冰箱）</p><button class="sn-opt is-p" data-sn="zy"><span>對，這次不扣</span><small>照常結算</small></button><button class="sn-opt" data-sn="zn"><span>回去填</span><small>跳到冰箱費</small></button></div></div>
-<div class="sn-sheet" id="snOwnAsk" hidden><div><h3 id="snOwnT"></h3><p>改了貨主，這筆就會移到別的貨主的單，從這張單拿掉。</p><button class="sn-opt is-p" data-sn="oy"><span>選別的貨主</span><small>修正錯誤</small></button><button class="sn-cancel" data-sn="on">取消</button></div></div>`;
+<div class="sn-sheet" id="snOwnAsk" hidden><div><h3 id="snOwnT"></h3><p>改了貨主，這筆就會移到別的貨主的單，從這張單拿掉。</p><button class="sn-opt is-p" data-sn="oy"><span>選別的貨主</span><small>修正錯誤</small></button><button class="sn-cancel" data-sn="on">取消</button></div></div>`, rows);
     const sc1 = b.querySelector(".sn-scroll");
     if (sc1) sc1.scrollTop = keep;
     Feel.deck([document.getElementById("snGo")]);
-    b.querySelector("details").addEventListener("toggle", (e) => {
-      this.opened = e.target.open;
-      if (this.opened) this.fit();
-    });
-    if (this.opened) this.fit();
+    if (made && this.opened) this.fit();
     const gone = this.tids.filter((id) => !f.L.some((t) => t.id === id));
     if (gone.length) {
       const t = allTransactions.find((x) => x.id === gone[0]);
@@ -23562,8 +23663,8 @@ async function captureElementAsImage(element, title) {
       // 提高圖片解析度
       useCORS: true,
       logging: false,
-      ignoreElements: (e) => e.nodeName.toLowerCase() === "svg" && !element.contains(e),
-      // v299：這個元件會複製整頁，圖外面的圖示不用複製（不然每張慢 0.4 秒）
+      // v299：這個元件會複製整頁。v311：只留要產的那一塊、包著它的外層和樣式；當天筆數多時，原本大半時間都在複製今日明細的卡片
+      ignoreElements: (e) => !element.contains(e) && !e.contains(element) && !document.head.contains(e) && e.nodeName !== "STYLE",
       allowTaint: true,
       backgroundColor: "#ffffff",
       width: element.scrollWidth,
@@ -23679,7 +23780,6 @@ async function waitForDOMRender(element) {
   await new Promise((resolve) => requestAnimationFrame(resolve));
   const originalOpacity = element.style.opacity;
   element.style.opacity = "1";
-  await new Promise((resolve) => setTimeout(resolve, 150));
   const hasContent = element.innerHTML && element.innerHTML.trim().length > 0;
   const hasSize = element.scrollHeight > 0 && element.scrollWidth > 0;
   if (!hasContent || !hasSize) {
