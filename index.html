@@ -873,7 +873,18 @@ html.nav-hidden .main-content-wrapper { padding-bottom: 0; }
 .main-content-wrapper::-webkit-scrollbar { display: none; }
 .content .ds-quick, .content .mg-tabs, .content .mg-chips, .content .mg-filter { overscroll-behavior-x: contain; }
 .content input[type="range"] { touch-action: pan-y; }
-.content.is-setting-top { overflow-y: hidden; }
+.is-setting-top { overflow-y: hidden !important; }
+.to-top.to-top { position: fixed; right: 16px; bottom: calc(var(--nav-h) + var(--safe-b) + 14px); z-index: var(--z-nav); display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin: 0; padding: 0; border: 1px solid var(--ui-border); border-radius: 50%; background: var(--ui-surface-2); color: var(--ui-primary-text); box-shadow: 0 4px 14px var(--p-black-a30); opacity: 0; visibility: hidden; transition: opacity .18s, visibility .18s, transform .25s ease; touch-action: manipulation; }
+.to-top.to-top.tt-on { opacity: 1; visibility: visible; }
+.to-top.to-top:active { background: var(--ui-primary); color: var(--ui-on-fill); }
+.to-top .ic { width: 24px; height: 24px; }
+html.nav-hidden body > .to-top.to-top { transform: translateY(var(--nav-h)); }
+body.fsel > .to-top.to-top { bottom: calc(var(--nav-h) + var(--safe-b) + 124px); }
+.to-top-at { position: relative; z-index: 1; flex: none; height: 0; }
+.to-top-at > .to-top.to-top { position: absolute; bottom: 14px; }
+#transactionList:not(:empty) { margin-bottom: 52px; }
+:is(.an-scroll, .gn-scroll, .sn-scroll, .mn-scroll, .lg-scroll):not(:has(.gn-selbar))::after { content: ''; display: block; height: 48px; }
+.gn-scroll:has(.gn-selbar) + .to-top-at > .to-top.to-top { bottom: 78px; }
 .keyboard-overlay:not(.visible), .selection-overlay:not(.visible), .confirmation-overlay:not(.visible), .edit-transaction-overlay:not(.visible), .owner-settlement-overlay:not(.visible), .archived-details-overlay:not(.visible), #guestSmallOrderHistoryOverlay:not(.visible), #monthlyCalendarOverlay:not(.visible), #totalLedgerOverlay:not(.visible), #imageDisplayOverlay:not(.visible) { pointer-events: none; }
 .selection-container h2 { text-align: center; margin-bottom: var(--sp-5); font-size: var(--fs-24); }
 body.dark-mode {
@@ -3425,7 +3436,7 @@ body #transactionList .is-compact .total-amount-display { justify-content: flex-
 #transactionList .is-compact .tx-foot .timestamp-top-right { flex: none; font-size: 12px; color: var(--ui-text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
 #transactionList .is-compact .tx-foot .edit-btn { flex: none; display: flex; align-items: center; justify-content: flex-end; min-width: var(--tap-b); min-height: var(--tap-b); margin: -3px 0; padding: 0 8px 0 0; line-height: 1; border: 0; border-radius: 8px; background: none; color: var(--ui-text-2); font-size: 18px; font-weight: 900; box-shadow: none; }
 .tx-colhead { display: none; }
-body .tx-colhead { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: 34px .75fr 1.1fr 1fr .95fr 1.1fr; gap: 4px; padding: 6px 4px 4px; margin: 0 0 4px; background: var(--ui-surface-2); font-size: 12px; color: var(--ui-text-2); text-align: center; }
+body .tx-colhead { display: grid; grid-template-columns: 34px .75fr 1.1fr 1fr .95fr 1.1fr; gap: 4px; padding: 6px 4px 4px; margin: 0 0 4px; background: var(--ui-surface-2); font-size: 12px; color: var(--ui-text-2); text-align: center; }
 body .tx-colhead span:last-child { text-align: right; padding-right: 8px; }
 body:not(.fsel) .guest-small-order-summary, body:not(.fsel) #dailySummaryPageContent .guest-order-panel { display: none !important; }
 #transactionList .is-compact .is-hit { outline: 2px solid var(--ui-primary-text); outline-offset: -2px; }
@@ -4211,6 +4222,7 @@ html.is-switch-practice:not(.is-switch-stuck) .is-to-practice, html.is-switch-re
 <symbol id="i-acct" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-4M12 16V6M17 16V9" stroke-width="3"/></symbol>
 <symbol id="i-manage" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-4 3-6 6.5-6s6.1 2 6.5 6"/><path d="M17 7h4.5M17 11h4.5M18.5 15h3"/></symbol>
 <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h7M17 7h3M4 17h3M13 17h7"/><circle cx="14" cy="7" r="2.7"/><circle cx="10" cy="17" r="2.7"/></symbol>
+<symbol id="i-top" viewBox="0 0 24 24"><path d="m5.5 15 6.5-6.5 6.5 6.5" stroke-width="2.6"/></symbol>
 <symbol id="i-people" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.3"/><path d="M2 19.5c.4-3.8 2.7-5.7 6-5.7s5.6 1.9 6 5.7"/><path d="M15.5 5a3.3 3.3 0 0 1 0 6.2M17.5 14.2c2.5.5 4.1 2.3 4.5 5.3"/></symbol>
 <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c.5-4.2 3.4-6.2 7.5-6.2s7 2 7.5 6.2"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
@@ -8972,6 +8984,7 @@ function showPage(pageId) {
   if (activeNavItem) activeNavItem.classList.add("active");
   currentPageIndex = pageIndices[pageId];
   snapToCurrentPage(true);
+  ToTop.sync();
   const ready = PagePrep.take(currentPageIndex);
   setTimeout(() => {
     if (!ready || pageId === "daily_summary") PagePrep.refresh(pageId);
@@ -9167,6 +9180,74 @@ function setPageTop(el, top) {
   }));
 }
 PageSwipe.init();
+const ToTop = {
+  BOX: ".an-scroll, .gn-scroll, .sn-scroll, .mn-scroll, .lg-scroll",
+  page: null,
+  far(el) {
+    return el.scrollTop > Math.max(240, el.clientHeight * 0.5);
+  },
+  make(go) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "to-top";
+    b.setAttribute("aria-label", "回到最上面");
+    b.setAttribute("data-html2canvas-ignore", "");
+    b.innerHTML = fmIcon("top");
+    b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      go();
+    });
+    return b;
+  },
+  jump(el) {
+    if (el.classList.contains("content")) {
+      setPageTop(el, 0);
+      window.showBottomNav();
+      return;
+    }
+    el.classList.add("is-setting-top");
+    el.scrollTop = 0;
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("is-setting-top")));
+  },
+  show(b, on) {
+    if (b.classList.contains("tt-on") !== on) b.classList.toggle("tt-on", on);
+  },
+  now() {
+    return contentPagesContainer.children[currentPageIndex];
+  },
+  sync() {
+    const el = this.now(), on = !!el && el.id !== "inputPageContent" && this.far(el);
+    if (!this.page) {
+      if (!on) return;
+      this.page = document.body.appendChild(this.make(() => this.jump(this.now())));
+      void this.page.offsetWidth;
+    }
+    this.show(this.page, on);
+  },
+  box(el) {
+    const at = el.nextElementSibling;
+    let b = at && at.className === "to-top-at" ? at.firstChild : null;
+    if (!b) {
+      if (!this.far(el)) return;
+      const d = document.createElement("div");
+      d.className = "to-top-at";
+      b = d.appendChild(this.make(() => this.jump(d.previousElementSibling)));
+      el.after(d);
+      void b.offsetWidth;
+    }
+    this.show(b, this.far(el));
+  },
+  init() {
+    document.addEventListener("scroll", (e) => {
+      const t = e.target;
+      if (!(t instanceof Element)) return;
+      if (t.classList.contains("content")) {
+        if (t === this.now()) this.sync();
+      } else if (t.matches(this.BOX)) this.box(t);
+    }, { capture: true, passive: true });
+  }
+};
+ToTop.init();
 function loadInputPage() {
   document.getElementById("inputPageContent").innerHTML = `
                 <div class="title-container">
@@ -10250,7 +10331,7 @@ const FitText = {
   q: 0,
   gen: 0,
   // gen：第幾次全部重量（換字級、轉向）
-  STILL: ["nkb-pad", "nkb-active", "is-setting-top"],
+  STILL: ["nkb-pad", "nkb-active", "is-setting-top", "tt-on"],
   // v308：這幾個 class 不影響字的寬度
   // v307：畫面有變動時只量變動的那一塊（原本每次都把整個 App 量一遍；通知條開著時每 0.15 秒一次，滑動會頓）。
   //       run() 不給參數＝全部量（換字級、轉向）；清單一次放進很多張卡片時，先量前 12 張，其餘分批在空檔量，手指按著時先等
@@ -10314,6 +10395,7 @@ const FitText = {
   seen(list) {
     for (const m of list) {
       const t = m.target;
+      if (m.type === "childList" && m.addedNodes.length === 1 && m.addedNodes[0].className === "to-top-at") continue;
       if (m.type === "attributes") {
         const now = t.getAttribute(m.attributeName);
         if (now === m.oldValue) continue;
