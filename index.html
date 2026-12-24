@@ -3654,6 +3654,12 @@ ul#guestList.gt-on { list-style: none; padding: 0; }
 .fs-box { overflow-anchor: none; }
 .fs-box.has-bar { padding-bottom: calc(170px + env(safe-area-inset-bottom)); }
 .fs-add { margin: 0 0 8px; }
+.fs-add .mg-search { flex: 1 1 0; min-width: 0; margin: 0; }
+.fs-add .mg-search input { height: 100%; min-height: 44px; padding-left: 38px; padding-right: 46px; }
+.fs-add .mg-add-btn:disabled { background: var(--ui-surface); color: var(--ui-text-2); box-shadow: inset 0 0 0 1.5px var(--ui-border); }
+.fs-find .sp-new { border: 1.5px dashed var(--ui-primary-line); background: var(--ui-surface); color: var(--ui-primary-text); overflow-wrap: anywhere; }
+.fs-find .sp-t small { display: block; font-size: 12px; font-weight: 700; color: var(--ui-text-2); }
+.fs-find .sp-t.is-have { border-style: dashed; background: transparent; color: var(--ui-text-2); }
 .fs-renx, .fs-two button, .fs-seg button, .fs-gh button, .fs-hint button, .fs-bar button { min-height: 44px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font: inherit; font-size: 15px; font-weight: 800; padding: 0 6px; }
 .fs-renx { flex: none; padding: 0 12px; }
 .fs-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -21398,6 +21404,8 @@ const FishSort = {
   hist: [],
   lit: [],
   litTimer: null,
+  finds: true,
+  // finds＝打字時列出總魚種池相關的魚（總魚種池自己那一頁不用）
   q(id) {
     return this.el().querySelector("#" + id);
   },
@@ -21414,11 +21422,17 @@ const FishSort = {
         if (ev.key !== "Enter" || ev.isComposing) return;
         if (ev.target.id === "fsNew") {
           ev.preventDefault();
-          this.add();
+          this.enter();
         } else if (ev.target.id === "fsName") {
           ev.preventDefault();
           this.renOk();
         }
+      });
+      e.addEventListener("input", (ev) => {
+        if (ev.target.id === "fsNew") this.find();
+      });
+      e.addEventListener("compositionend", (ev) => {
+        if (ev.target.id === "fsNew") this.find();
       });
     }
     return e;
@@ -21510,13 +21524,15 @@ const FishSort = {
     const E = escapeRevenueHtml, e = this.el(), y = e.scrollTop, j = e.querySelector(".fs-join"), jx = j ? j.scrollLeft : 0, inp = this.q("fsNew"), typed = inp ? inp.value : "", bar = this.bar(), t = this.texts();
     const m = (k, l) => `<button type="button" data-fs="mode" data-m="${k}" aria-pressed="${this.mode === k}">${l}</button>`;
     e.innerHTML = `<div class="sp-box fs-box${bar ? " has-bar" : ""}"><button type="button" class="sp-x le-done" data-fs="x">完成</button><div class="le-cap">${E(t.cap)}</div><h2>${E(t.title)}</h2>
-                    <div class="mg-add fs-add"><input id="fsNew" placeholder="打魚名加進來" autocomplete="off" enterkeyhint="done"><button type="button" class="mg-add-btn" data-fs="add">加入</button></div>
+                    <div class="mg-add fs-add">${this.finds ? mgSearchHtml("fsNew", "fsClear", "搜尋或新增魚種") : '<input id="fsNew" placeholder="打魚名加進來" autocomplete="off" enterkeyhint="done">'}<button type="button" class="mg-add-btn" id="fsAdd" data-fs="add">加入</button></div>
+                    ${this.finds ? '<div class="fs-find" id="fsFind" hidden></div>' : ""}<div id="fsMain">
                     <div class="fs-two">${t.tools}</div>
                     <div class="fs-nav"><div class="fs-seg">${m("group", t.group)}${m("sort", "排順序")}${m("view", "開單預覽")}</div>
                     ${t.ren ? `<div class="mg-add fs-add"><input id="fsName" value="${E(t.ren.value)}" placeholder="${E(t.ren.ph)}" autocomplete="off"><button type="button" class="mg-add-btn" data-fs="renok">存</button><button type="button" class="fs-renx" data-fs="renx">取消</button></div>` : ""}
                     <div class="fs-hint"><p class="${this.hold || this.sel.length ? "is-go" : ""}" aria-live="polite">${E(this.hint())}</p>${this.hist.length ? '<button type="button" data-fs="undo">復原</button>' : ""}</div></div>
-                    <div class="fs-grid">${this.grid()}</div></div>${bar ? `<div class="fs-bar">${bar}</div>` : ""}`;
+                    <div class="fs-grid">${this.grid()}</div></div></div>${bar ? `<div class="fs-bar">${bar}</div>` : ""}`;
     this.q("fsNew").value = typed;
+    this.find();
     e.scrollTop = y;
     const j2 = e.querySelector(".fs-join");
     if (j2) j2.scrollLeft = jx;
@@ -21525,6 +21541,41 @@ const FishSort = {
       i.focus();
       i.select();
     }
+  },
+  // 打的字找到什麼：q＝拿來找的字（還沒選字的注音先不算）、hits＝相關的魚、exact＝一模一樣的那條、fresh＝可以新增的名字、bad＝不能新增的原因
+  look() {
+    const v = this.q("fsNew").value.trim(), zhu = /[\u3105-\u312F\u02CA\u02C7\u02CB\u02D9]/g, q = v.replace(zhu, "").trim(), k = q.toLowerCase();
+    if (!q) return { q, hits: [] };
+    const mine = new Map(OwnerFish.list(this.o).map((f) => [f.name, f])), pool = new Set(fishItems.map((f) => f.name));
+    const all = [...smartSortItems(fishItems.map((f) => ({ ...f }))), ...[...mine.values()].filter((f) => !pool.has(f.name))];
+    const rank = (f) => f.have ? 3 : f.name === v ? 0 : f.off ? 2 : 1;
+    const hits = all.filter((f) => f.name.toLowerCase().includes(k)).map((f) => {
+      const m = mine.get(f.name), have = !!m && m.enabled !== false;
+      return { name: f.name, have, off: !have && (f.enabled === false || !!m) };
+    }).sort((a, b) => rank(a) - rank(b));
+    const exact = hits.find((f) => f.name === v), bad = !exact && [...v].length > 10 ? "名稱太長了（最多 10 個字）" : "";
+    return { q, hits, exact, bad, fresh: exact || bad || v !== q ? "" : v };
+  },
+  find() {
+    if (!this.finds || !this.o) return;
+    const E = escapeRevenueHtml, r = this.look(), on = !!r.q, box = this.q("fsFind"), btn = this.q("fsAdd"), bar = this.el().querySelector(".fs-bar"), n = r.hits.length;
+    this.q("fsClear").hidden = !this.q("fsNew").value;
+    this.q("fsMain").hidden = on;
+    box.hidden = !on;
+    if (bar) bar.hidden = on;
+    btn.textContent = r.fresh && !n ? "＋ 新增" : "加入";
+    btn.disabled = !(r.exact ? !r.exact.have : r.fresh && !n);
+    const msg = r.bad || (r.exact ? r.exact.have ? `「${r.exact.name}」已經在 ${this.o.name} 的魚裡了` : `總魚種池有「${r.exact.name}」，點它就加進來` : n ? `有 ${n} 種相關的，點了就加進來` : r.fresh ? `總魚種池沒有「${r.fresh}」，按「＋ 新增」` : "沒有相關的魚");
+    box.innerHTML = on ? `<p class="mg-msg${r.bad ? " is-bad" : " is-go"}" aria-live="polite">${E(msg)}</p><div class="sp-grid">${r.hits.map((f) => `<button type="button" class="sp-t${f.have ? " is-have" : ""}" data-fs="hit" data-n="${E(f.name)}">${E(f.name)}${f.have ? "<small>已經有了</small>" : f.off ? "<small>停用中</small>" : ""}</button>`).join("")}${n && r.fresh ? `<button type="button" class="sp-new" data-fs="new">都不是，＋ 新增「${E(r.fresh)}」</button>` : ""}</div>` : "";
+  },
+  clear() {
+    this.q("fsNew").value = "";
+    this.find();
+  },
+  enter() {
+    const r = this.finds && this.look();
+    if (!r || r.exact) return this.add();
+    this.q("fsNew").blur();
   },
   snap() {
     return JSON.stringify([OwnerFish.list(this.o), OwnerFish.groups(this.o)]);
@@ -21602,18 +21653,19 @@ const FishSort = {
       f.g = id;
     });
   },
-  add() {
-    const inp = this.q("fsNew"), n = addFishSpecies(inp ? inp.value : "");
-    if (!n) return;
-    const f = OwnerFish.find(this.o, n);
-    inp.value = "";
+  add(raw = this.q("fsNew").value) {
+    const f = OwnerFish.find(this.o, String(raw).trim());
     if (f && f.enabled !== false) {
+      this.clear();
       this.reset();
-      this.light([n]);
+      this.light([f.name]);
       this.render();
-      this.show(n);
-      return showToast(`${n} 已經在 ${this.o.name} 的魚裡了`, "info");
+      this.show(f.name);
+      return showToast(`${f.name} 已經在 ${this.o.name} 的魚裡了`, "info");
     }
+    const n = addFishSpecies(raw);
+    if (!n) return;
+    this.clear();
     this.change([n], (o) => addFishToOwner(o, n));
     this.show(n);
   },
@@ -21645,6 +21697,10 @@ const FishSort = {
       const h = this.hold;
       return this.change([h], (o2) => this.place(o2, h, n2));
     }
+    if (e.target.closest("#fsClear")) {
+      this.clear();
+      return this.q("fsNew").focus();
+    }
     const b = e.target.closest("[data-fs]");
     if (!b || b.disabled) return;
     const k = b.dataset.fs, id = b.dataset.g, o = this.o, G = OwnerFish.groups(o), g = G.find((x) => x.id === id), n = this.hold, sel = [...this.sel], F = (x) => OwnerFish.find(x, n);
@@ -21658,7 +21714,8 @@ const FishSort = {
       this.reset();
       return this.render();
     }
-    if (k === "add") return this.add();
+    if (k === "add" || k === "new") return this.add();
+    if (k === "hit") return this.add(b.dataset.n);
     if (k === "renok") return this.renOk();
     if (k === "pool") {
       this.reset();
@@ -21753,6 +21810,7 @@ const PoolSort = {
   ...FishSort,
   id: "poolSort",
   only: "",
+  finds: false,
   open(id) {
     this.only = id || "";
     this.start({}, id ? "sort" : "group");
