@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.313" name="fm-version"/>
+<meta content="v.314" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -3003,6 +3003,35 @@ body:not(.nkb-side) #selectionOverlay.sel-big .selection-container { max-height:
 .sent-card .bar { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: rgba(255,255,255,.7); transform-origin: left; }
 .sent-card.run .bar { animation: sentShrink 6s linear forwards; }
 @keyframes sentShrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.kg-hint { font-style: normal; display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--ui-success-text); border-radius: 9px; background: var(--ui-surface); color: var(--ui-success-text); font-size: 12px; font-weight: 700; line-height: 1.4; white-space: nowrap; vertical-align: 1px; }
+.kg-hint::before { content: "按住看公斤"; }
+.kg-hint[hidden] { display: none; }
+#inputPageContent.inn .realtime-total-display, #nkb .nkb-amt, .conf-cards .cc.total, .dem-sum em { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+#nkb .nkb-amt[data-kg]:empty { display: block; font-size: 14px; }
+#nkb .nkb-amt[data-kg]:empty::before { content: "看公斤"; }
+.kg-box { position: absolute; inset: -1px; z-index: 3; box-sizing: border-box; border: 2px solid var(--ui-primary); border-radius: 14px; background: linear-gradient(var(--ui-primary-tint), var(--ui-primary-tint)), var(--ui-surface); color: var(--ui-primary-text); pointer-events: none; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+.kg-box span { font-size: 12px; font-weight: 700; }
+.kg-box b { font-size: 24px; font-weight: 900; }
+.kg-box small { font-size: 13px; font-weight: 700; }
+.kg-box.is-cell { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 6px 11px; }
+.kg-box.is-pad { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center; gap: 0 18px; inset: 2px 0; }
+.kg-box.is-pad span, .kg-box.is-conf span { margin-right: 8px; font-size: 14px; }
+.kg-box.is-conf { display: flex; flex-direction: column; padding: 4px 14px; }
+.kg-box.is-conf div { flex: 1; display: flex; align-items: center; justify-content: space-between; }
+.conf-cards .cc.calc { position: relative; }
+.dem-new .dem-sum em[data-kg] { margin: -8px 0 -10px; padding: 8px 0 10px 12px; text-align: right; }
+.dem-new .dem-sum em .kg-hint { display: table; margin: 0 0 2px auto; }
+.dem-new .dem-sum:has(.kg-box) > div { position: relative; }
+.dem-new .dem-sum .kg-box.is-sheet { inset: -4px 0 -6px; padding: 2px 12px; border-radius: 12px; }
+.dem-new .dem-sum .kg-box.is-sheet b { display: inline; font-size: 18px; line-height: 1.3; }
+.dem-new .dem-sum .kg-box.is-sheet small { display: inline; color: inherit; font-size: 12px; }
+.dem-new .dem-sum .kg-box.is-sheet div { min-height: 0; }
+.conf-cards .cc.total .kg-hint { font-size: 12px; }
+@media (max-width: 767px) {
+  #nkb.is-right .kg-box.is-pad { gap: 0 10px; }
+  #nkb.is-right .kg-box.is-pad b { font-size: 18px; }
+  #nkb.is-right .kg-box.is-pad span { margin-right: 4px; font-size: 12px; }
+}
 .tx-guest { display: none; }
 body #transactionList .total-amount-display { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 body #transactionList .tx-guest { display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; border-radius: 999px; background: var(--ui-cust-tint); color: var(--ui-cust-text); border: 1.5px solid var(--ui-cust-line); font-size: var(--fs-14); font-weight: 800; white-space: nowrap; touch-action: manipulation; }
@@ -3019,6 +3048,19 @@ body #transactionList .status-lights-container { cursor: pointer; min-height: 32
 .qe-hist .empty { padding: 12px; text-align: center; color: var(--ui-text-2); }
 .resettle-note { margin: 6px 0 8px; padding: 8px 12px; border-radius: 10px; background: var(--ui-warn-tint); color: var(--ui-warn-text); font-weight: 700; font-size: var(--fs-15); }
 .resettle-note[hidden] { display: none; }
+.tx-money { display: grid; gap: 6px; font-variant-numeric: tabular-nums; }
+.tx-money .mr { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 14px; border-radius: 12px; background: var(--ui-surface-2); white-space: nowrap; }
+.tx-money .mr b { font-size: 16px; font-weight: 800; }
+.tx-money .mr span { flex: 1; min-width: 0; font-size: 14px; color: var(--ui-text-2); }
+.tx-money .mr em { font-style: normal; font-size: 24px; font-weight: 900; }
+.tx-money .k-cust { background: var(--ui-cust-tint); } .tx-money .k-cust :is(b, em) { color: var(--ui-cust-text); }
+.tx-money .k-own { background: var(--ui-owner-tint); } .tx-money .k-own :is(b, em) { color: var(--ui-owner-text); }
+.tx-money p { margin: 2px 14px 0; font-size: 14px; color: var(--ui-text-2); }
+.tx-money .mk { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; margin-top: 4px; padding: 10px 14px 0; border-top: 1px solid var(--ui-border); }
+.tx-money .mk span { font-size: 14px; color: var(--ui-text-2); }
+.tx-money .mk b { font-size: 18px; font-weight: 800; color: var(--ui-primary-text); }
+.tx-money .mk small { font-size: 13px; font-weight: 600; }
+.qe-ask .qe-modes .tx-money-edit { min-height: 48px; justify-content: center; text-align: center; }
 #selectionList .selection-list-item.sel-special { white-space: pre-line; line-height: 1.3; font-size: var(--fs-16); color: var(--ui-cust-text); background: var(--ui-cust-tint); border-color: var(--ui-cust-line); }
 :root { --sn-row: var(--ui-surface-2); --sn-row2: #d9e8fa; --sn-cell: var(--ui-surface); --sn-bg: var(--ui-surface-2); }
 body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #1a2e48; --sn-cell: var(--ui-surface-2); --sn-bg: #232325; }
@@ -10711,7 +10753,8 @@ var InputNew = {
       if (!w.querySelector(".inn-lump")) w.insertAdjacentHTML("beforeend", '<button type="button" class="inn-lump is-go" data-act="enterLumpMode">⇄ 改成免秤</button><button type="button" class="inn-lump is-back" data-act="exitLumpMode">⇄ 改回秤重</button>');
     }
     const r = c.querySelector(".realtime-total-display");
-    if (r && !r.querySelector(".inn-f")) r.insertAdjacentHTML("afterbegin", '<span class="inn-f">總金額<small></small></span>');
+    if (r && !r.querySelector(".inn-f")) r.insertAdjacentHTML("afterbegin", '<span class="inn-f">總金額<i class="kg-hint" hidden></i><small></small></span>');
+    KgPeek.watch(r);
     if (b && !c.querySelector(".inn-recent")) b.insertAdjacentHTML("afterend", '<div class="inn-recent" hidden><h4>剛剛記的</h4><div></div></div>');
     Feel.deck([b, ...c.querySelectorAll(".pin-button")]);
   },
@@ -10760,6 +10803,8 @@ var InputNew = {
       if ((j || l) && p) fx = `${j ? j + "斤" : ""}${l ? l + "兩" : ""} × ${p}`;
     } else if (mode === "lump") fx = "免秤（直接打金額）";
     else if (mode === "fixed") fx = (document.getElementById("fixedPriceNote") || {}).textContent || "";
+    const kh = c.querySelector(".inn-f .kg-hint");
+    if (kh) kh.hidden = !KgPeek.now();
     if (f) f.textContent = fx || "貨主、品項、重量、單價填好就會算";
     const tot = parseInt(String((document.getElementById("displayTotal") || {}).textContent || "0").replace(/,/g, ""), 10) || 0, b = c.querySelector(".main-action-btn");
     if (b) b.classList.toggle("inn-off", !(tot > 0 && v("ownerInput") && v("itemInput")));
@@ -12056,6 +12101,8 @@ const NKB = {
     sumEl.classList.toggle("is-tabs", !!d.tabs);
     sumEl.innerHTML = (d.mode ? `<span class="nkb-chip is-mode">${d.mode}</span>` : "") + d.chips.map((c) => `<button type="button" class="nkb-chip${c.cls ? " " + c.cls : ""}${c.empty ? " is-empty" : ""}${c.id === on ? " is-on" : ""}${c.lock ? " is-lock" : ""}"${c.lock ? "" : ` data-nj="${c.id}"`}>${c.lab ? `<small>${escapeRevenueHtml(c.lab)}</small>` : ""}${fmIconText(c.icon, c.t)}</button>`).join("");
     this.$("nkbAmt").textContent = d.amt || "";
+    if (s.f.where === "input" && KgPeek.now()) this.$("nkbAmt").dataset.kg = "1";
+    else delete this.$("nkbAmt").dataset.kg;
     requestAnimationFrame(() => {
       const o = sumEl.querySelector(".is-on");
       if (o) {
@@ -12658,7 +12705,7 @@ const ConfCards = {
     const calc = fixed ? `<div class="r"><span>數量</span><b>${data.qty} ${E(data.fixedUnit)}</b></div><div class="r"><span>每份</span><b>${data.fixedPrice} <small>元/${E(data.fixedUnit)}</small></b></div>` : lump ? `<div class="r"><span>計價</span><b>免秤</b></div>` : `<div class="r"><span>斤兩</span><b>${nkbWt(data.jin, data.liang) || "0斤"} <small>（${+w.toFixed(4)}斤）</small></b></div><div class="r"><span>單價</span><b>${data.unitPrice} <small>元/斤</small></b></div>`;
     const differ = pinned != null && pinned !== g;
     const note = differ ? `<div class="gnote">這筆改成${g ? "「" + E(this.guestText(g)) + "」" : "不記客人"}，下一筆還是回到 ${fmIcon("pin", 1)}${E(pinned ? this.guestText(pinned) : "不記客人")}<div class="gacts">${g ? `<button type="button" data-cgre="1">改釘${E(g === "客人" ? "下一個編號" : g)}</button>` : ""}<button type="button" data-cgun="1">解開釘選</button></div></div>` : "";
-    box.innerHTML = `<div class="cc who"><div class="r"><span>貨主</span><b class="own">${E(data.owner || "")}</b></div><div class="r"><span>品項</span><b>${E(data.item || "")}</b></div></div><div class="cc calc">${calc}</div><div class="cc guest"><div class="r"><span>客人小單</span><button type="button" class="gpick${g ? "" : " is-none"}" data-cg="1">${g === "客人" ? "<small>下一個編號</small> " + E(generateGuestNumber("客人")) : (g ? fmIcon("person", 1) : "") + E(this.guestText(g))} ▸</button><button type="button" class="gpin${pinned != null && pinned === g ? " on" : ""}" data-cgpin="1" aria-label="釘選客人">${fmIcon("pin")}</button></div>${g ? `<div class="r" data-cgpay="1"><span class="gp-ask">${this.unpaidNow() ? "已記成還沒付錢" : "還沒付錢點這裡 →"}</span><button type="button" class="gp-cf${this.unpaidNow() ? " is-on" : ""}" data-cgpay="1" aria-pressed="${this.unpaidNow()}">${this.unpaidNow() ? "✓ 未收" : "標未收"}</button></div>` : ""}${note}</div><div class="cc total"><span>總金額</span><b>${Number(data.roundedTotal || 0).toLocaleString("en-US")} 元</b></div>`;
+    box.innerHTML = `<div class="cc who"><div class="r"><span>貨主</span><b class="own">${E(data.owner || "")}</b></div><div class="r"><span>品項</span><b>${E(data.item || "")}</b></div></div><div class="cc calc">${calc}</div><div class="cc guest"><div class="r"><span>客人小單</span><button type="button" class="gpick${g ? "" : " is-none"}" data-cg="1">${g === "客人" ? "<small>下一個編號</small> " + E(generateGuestNumber("客人")) : (g ? fmIcon("person", 1) : "") + E(this.guestText(g))} ▸</button><button type="button" class="gpin${pinned != null && pinned === g ? " on" : ""}" data-cgpin="1" aria-label="釘選客人">${fmIcon("pin")}</button></div>${g ? `<div class="r" data-cgpay="1"><span class="gp-ask">${this.unpaidNow() ? "已記成還沒付錢" : "還沒付錢點這裡 →"}</span><button type="button" class="gp-cf${this.unpaidNow() ? " is-on" : ""}" data-cgpay="1" aria-pressed="${this.unpaidNow()}">${this.unpaidNow() ? "✓ 未收" : "標未收"}</button></div>` : ""}${note}</div><div class="cc total"><span>總金額${lump || fixed ? "" : '<i class="kg-hint"></i>'}</span><b>${Number(data.roundedTotal || 0).toLocaleString("en-US")} 元</b></div>`;
     Feel.deck([ov.querySelector('[data-act="addTransaction"]'), cancel, box.querySelector(".gpin")], (b) => b !== cancel);
   },
   refresh() {
@@ -12721,6 +12768,99 @@ document.addEventListener("click", (e) => {
     last = now;
   }, true);
 })();
+const KgPeek = {
+  WAIT: 120,
+  id: null,
+  timer: 0,
+  boxes: [],
+  kg(j, l) {
+    const half = Math.round(((parseInt(j, 10) || 0) * 16 + (parseInt(l, 10) || 0)) * 75);
+    return String(Math.round(half / 2) / 1e3);
+  },
+  // 先用半克的整數算，不會有小數誤差
+  per(p) {
+    p = parseInt(p, 10) || 0;
+    return (p % 3 ? "約 " : "") + Math.round(p * 5 / 3).toLocaleString("en-US");
+  },
+  now() {
+    if (getInputMode() !== "weight") return null;
+    const v = (x) => (document.getElementById(x) || {}).value;
+    return this.of(v("jinInput"), v("liangInput"), v("unitPriceInput"));
+  },
+  of(j, l, p) {
+    [j, l, p] = [j, l, p].map((x) => parseInt(x, 10) || 0);
+    return j || l || p ? { w: j || l ? this.kg(j, l) : "", p: p ? this.per(p) : "" } : null;
+  },
+  sheet(sum, t) {
+    if (AmountCalculator.isLump(t) || AmountCalculator.isFixed(t)) return;
+    const c = editSourceData(t, "profit_adjustment", "customer"), em = sum.querySelector("em");
+    if (!this.of(c.jin, c.liang, c.unitPrice)) return;
+    em.dataset.kg = [c.jin, c.liang, c.unitPrice].join();
+    em.insertAdjacentHTML("afterbegin", '<i class="kg-hint"></i>');
+    this.watch(em);
+  },
+  watch(el) {
+    if (!el || el.dataset.kgw) return;
+    el.dataset.kgw = "1";
+    el.addEventListener("touchmove", (e) => {
+      if (this.boxes.length && e.cancelable) e.preventDefault();
+    }, { passive: false });
+  },
+  cover(at, cls, html) {
+    if (!at) return;
+    const d = document.createElement("div");
+    d.className = "kg-box " + cls;
+    d.innerHTML = html;
+    at.appendChild(d);
+    this.boxes.push(d);
+  },
+  show(where, el) {
+    const d = el ? this.of(...el.dataset.kg.split(",")) : this.now();
+    this.hide();
+    if (!d) return;
+    const w = d.w && `${d.w}<small> 公斤</small>`, p = d.p && `${d.p}<small> 元</small>`;
+    if (where === "page") {
+      const c = document.getElementById("inputPageContent");
+      if (w) this.cover(c.querySelector(".fg-weight"), "is-cell", `<span>重量（公斤）</span><b>${w}</b>`);
+      if (p) this.cover(c.querySelector(".fg-price"), "is-cell", `<span>單價（每公斤）</span><b>${p}</b>`);
+    } else {
+      const row = (t, v) => v ? `<div><span>${t}</span><b>${v}</b></div>` : "";
+      this.cover(el ? el.parentElement.querySelector("div") : where === "pad" ? document.querySelector("#nkb .nkb-dwrap") : document.querySelector("#confCards .calc"), el ? "is-conf is-sheet" : where === "pad" ? "is-pad" : "is-conf", row("重量", w) + row("每公斤", p));
+    }
+  },
+  hide() {
+    this.boxes.forEach((b) => b.remove());
+    this.boxes = [];
+  },
+  end() {
+    clearTimeout(this.timer);
+    this.id = null;
+    this.hide();
+  },
+  where(t) {
+    if (!t || !t.closest) return "";
+    return t.closest("#inputPageContent.inn .realtime-total-display") ? "page" : t.closest("#nkbAmt") ? document.getElementById("nkbAmt").dataset.kg ? "pad" : "" : t.closest("#confCards .cc.total") ? "conf" : "";
+  },
+  init() {
+    document.addEventListener("pointerdown", (e) => {
+      if (this.id !== null || e.pointerType === "mouse" && e.button) return;
+      const el = e.target.closest && e.target.closest(".dem-sum em[data-kg]"), at = el ? "sheet" : this.where(e.target);
+      if (!at || !el && !this.now()) return;
+      this.id = e.pointerId;
+      this.timer = setTimeout(() => this.show(at, el), this.WAIT);
+    });
+    ["pointerup", "pointercancel"].forEach((k) => document.addEventListener(k, (e) => {
+      if (e.pointerId === this.id) this.end();
+    }, true));
+    window.addEventListener("blur", () => this.end());
+    document.addEventListener("visibilitychange", () => this.end());
+    document.addEventListener("contextmenu", (e) => {
+      if (this.id !== null) e.preventDefault();
+    });
+    ["nkbAmt", "confCards"].forEach((x) => this.watch(document.getElementById(x)));
+  }
+};
+KgPeek.init();
 const SentCard = {
   rec: null,
   timer: null,
@@ -14219,6 +14359,7 @@ function demNew(overlay, modal, transactionId, archiveDate) {
   const B = txBrief(t, archiveDate), E = safeHtml, mods = t.modifications || [];
   const head = modal.querySelector(".ui-dialog-head");
   if (head) head.outerHTML = `<div class="dem-sum"><div><small>${E(B.top)}</small><b>${E(B.name)}・${E(B.q)}</b></div><em>${Number(B.amt || 0).toLocaleString()}</em></div>`;
+  if (head) KgPeek.sheet(modal.querySelector(".dem-sum"), t);
   const fix = modal.querySelector(".correction-btn span");
   if (fix) fix.textContent = "修正錯誤";
   [[".customer-edit-btn", "customer"], [".owner-edit-btn", "owner"]].forEach(([sel, tg]) => {
@@ -15738,7 +15879,9 @@ const QuickEdit = {
       box.hidden = true;
       box.onclick = null;
     };
+    const t0 = performance.now();
     box.onclick = (e) => {
+      if (e.isTrusted && performance.now() - t0 < 300) return;
       const b = e.target.closest("[data-qm]");
       if (b) {
         close();
@@ -15864,6 +16007,7 @@ const QeSelTabs = {
         if (o) GuestPay.goto(o);
         return;
       }
+      if (cell === "amount") return TxMoney.open(tid);
       if (btn && btn.disabled) {
         showToast("這筆現在不能改", "info");
         Feel.no();
@@ -16922,11 +17066,20 @@ const TxHistory = {
       const d = new Date(s);
       return isNaN(d) ? "" : d.toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit", hour12: false });
     };
+    this.sheet(
+      `No.${t.serialNumber} 修改紀錄`,
+      rows.length ? `共 ${rows.length} 次（${Practice.on ? "紫" : "藍"}＝修正錯誤、綠＝客人入帳、橘＝貨主入帳）` : "",
+      `<div class="qe-hist">${rows.length ? rows.map((x) => `<div class="hr k-${x.k}"><b>${x.name}</b><span>${E(x.text)}${x.note ? `（${E(x.note)}）` : ""}</span><small>${tm(x.ts)}</small></div>`).join("") : '<div class="empty">這筆沒有改過</div>'}</div>`
+    );
+  },
+  sheet(title, sub, html) {
     const box = document.getElementById("qeAsk");
-    document.getElementById("qeAskTitle").textContent = `No.${t.serialNumber} 修改紀錄`;
-    document.getElementById("qeAskSub").textContent = rows.length ? `共 ${rows.length} 次（${Practice.on ? "紫" : "藍"}＝修正錯誤、綠＝客人入帳、橘＝貨主入帳）` : "";
-    document.getElementById("qeAskModes").innerHTML = `<div class="qe-hist">${rows.length ? rows.map((x) => `<div class="hr k-${x.k}"><b>${x.name}</b><span>${E(x.text)}${x.note ? `（${E(x.note)}）` : ""}</span><small>${tm(x.ts)}</small></div>`).join("") : '<div class="empty">這筆沒有改過</div>'}</div>`;
+    document.getElementById("qeAskTitle").textContent = title;
+    document.getElementById("qeAskSub").textContent = sub;
+    document.getElementById("qeAskModes").innerHTML = html;
+    const t0 = performance.now();
     box.onclick = (e) => {
+      if (e.isTrusted && performance.now() - t0 < 300) return;
       if (e.target === box || e.target.id === "qeAskCancel") {
         box.hidden = true;
         box.onclick = null;
@@ -16944,6 +17097,31 @@ const TxHistory = {
       }
     });
     obs.observe(box, { attributes: true, attributeFilter: ["hidden"] });
+  }
+};
+const TxMoney = {
+  how(t, d, side) {
+    if (AmountCalculator.isLump(t)) return "免秤";
+    if (AmountCalculator.isFixed(t)) return `${TxText.weight(t)} × ${TxText.fixedUnitPrice(t, side)}`;
+    return `${nkbWt(d.jin, d.liang) || "0斤"} × ${d.unitPrice}`;
+  },
+  open(tid) {
+    const t = allTransactions.find((x) => String(x.id) === String(tid));
+    if (!t) return;
+    const E = escapeRevenueHtml, A = AmountCalculator, n = (x) => Number(x || 0).toLocaleString("en-US"), fixed = A.isFixed(t), b = t.base || t;
+    const c = editSourceData(t, "profit_adjustment", "customer"), o = editSourceData(t, "profit_adjustment", "owner"), C = A.getCustomerAmount(t), O = A.getOwnerAmount(t);
+    const row = (k, name, how, amt) => `<div class="mr k-${k}"><b>${name}</b><span>${E(how)}</span><em>${amt}</em></div>`;
+    const base = fixed ? `${TxText.weight(t)} × ${(t.fixed || {}).price}` : this.how(t, b, "customer");
+    const was = (t.modifications || []).length ? `<p>原本：${E(base)}${A.isLump(t) ? "" : " ＝"} ${n(A.getOriginalAmount(t))} 元</p>` : "";
+    const g = A.mode(t) === "weight" && KgPeek.of(c.jin, c.liang, c.unitPrice);
+    const kg = g ? `<div class="mk"><span>客人問公斤</span><b>${g.w}<small> 公斤</small></b><b><small>每公斤 </small>${g.p}<small> 元</small></b></div>` : "";
+    TxHistory.sheet(`No.${t.serialNumber} 這筆的錢`, `${t.owner}・${t.item}`, `<div class="tx-money">${row("cust", "客人付", this.how(t, c, "customer"), n(C))}${row("own", "貨主收", this.how(t, o, "owner"), n(O))}${row("diff", fixed ? "利潤" : "價差", fixed ? "" : "還沒算抽成", n(C - O))}${was}${kg}</div>${A.isLump(t) ? '<button type="button" class="tx-money-edit">改金額</button>' : ""}`);
+    const t1 = performance.now(), eb = document.querySelector("#qeAskModes .tx-money-edit");
+    if (eb) eb.onclick = (e) => {
+      if (e.isTrusted && performance.now() - t1 < 300) return;
+      document.getElementById("qeAskCancel").click();
+      setTimeout(() => QuickEdit.start(tid, "price"), 0);
+    };
   }
 };
 document.addEventListener("click", (e) => {
