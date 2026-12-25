@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.314" name="fm-version"/>
+<meta content="v.315" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -101,6 +101,7 @@ window.FMStore = (function() {
       "fishMarketSlotCheck",
       "fishMarketArchivePending",
       "fishMarketCommissionRound",
+      "fishMarketArchiveDue",
       "fmPractice",
       "fmPracticeTrash"
     ],
@@ -3687,6 +3688,10 @@ ul#guestList.gt-on { list-style: none; padding: 0; }
 #selectionList .sel-sec.is-line { min-height: 14px; padding: 0; line-height: 14px; }
 #selectionList .sel-sec.is-line::after { content: ''; display: block; margin-top: 6px; border-top: 2px solid var(--ui-text-3); }
 .fs-two .is-wide { grid-column: 1 / -1; }
+#inputPageContent.inn button.inn-r { width: 100%; min-height: 48px; padding: 6px 12px; line-height: 1.35; align-items: center; font-family: inherit; color: inherit; text-align: left; cursor: pointer; }
+#inputPageContent.inn button.inn-r:active { background: var(--ui-surface-2, var(--ui-bg)); transform: scale(.985); }
+#inputPageContent.inn .inn-r i { font-style: normal; font-weight: 700; color: var(--ui-text-3); }
+#inputPageContent.inn .inn-recent h4 small { font-weight: 400; }
 #guestSmallOrderHistoryOverlay.gn-on .guest-history-box { transform: none; width: 100%; max-width: 560px; height: 100%; max-height: none; margin: 0 auto; border-radius: 0; padding: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--sn-bg); }
 #guestSmallOrderHistoryOverlay.gn-on .guest-history-box > :not(#guestNew) { display: none !important; }
 #guestNew { flex: 1; min-height: 0; display: flex; flex-direction: column; text-align: left; color: var(--ui-text); }
@@ -7350,8 +7355,14 @@ async function shareFiles(make) {
   return "";
 }
 async function shareOrDownloadFile(filename, textContent, mimeType = "application/json") {
-  const r = await shareFiles(() => [new File([textContent], filename, { type: mimeType })]);
+  return shareOrDownloadFiles([{ filename, text: textContent }], mimeType);
+}
+async function shareOrDownloadFiles(list, mimeType = "application/json") {
+  const r = await shareFiles(() => list.map((f) => new File([f.text], f.filename, { type: mimeType })));
   if (r) return r;
+  return list.map((f) => downloadTextFile(f.filename, f.text, mimeType)).every(Boolean) ? "downloaded" : "failed";
+}
+function downloadTextFile(filename, textContent, mimeType) {
   try {
     const blob = new Blob([textContent], { type: mimeType });
     const url = URL.createObjectURL(blob);
@@ -7362,10 +7373,10 @@ async function shareOrDownloadFile(filename, textContent, mimeType = "applicatio
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    return "downloaded";
+    return true;
   } catch (downloadError) {
     console.error("瀏覽器下載也失敗:", downloadError);
-    return "failed";
+    return false;
   }
 }
 async function copyTextToClipboard(text) {
@@ -7394,9 +7405,15 @@ async function downloadJsonFile(filename, dataObject) {
   }
   return result;
 }
+const shiftFileName = (e) => `魚市場班次_${e.shiftRangeKey || e.date}.json`;
+const shiftFileData = (e) => ({ type: "fishMarketShiftBackup", version: 1, dataVersion: fmDataVersion(), exportedAt: (/* @__PURE__ */ new Date()).toISOString(), shift: e });
+function shiftBackupFile(e) {
+  return { filename: Practice.fileName(shiftFileName(e)), text: JSON.stringify(Practice.wrap(shiftFileData(e))) };
+}
 async function exportShiftToFile(archivedEntry) {
-  const filename = `魚市場班次_${archivedEntry.shiftRangeKey || archivedEntry.date}.json`;
-  const result = await downloadJsonFile(filename, { type: "fishMarketShiftBackup", version: 1, dataVersion: fmDataVersion(), exportedAt: (/* @__PURE__ */ new Date()).toISOString(), shift: archivedEntry });
+  const filename = shiftFileName(archivedEntry), shot = ArchiveDue.shot([archivedEntry]);
+  const result = await downloadJsonFile(filename, shiftFileData(archivedEntry));
+  if (result === "shared" || result === "downloaded" || result === "copied") ArchiveDue.done(shot);
   if (result === "shared") showToast(`已開啟分享選單，請選擇儲存位置：${filename}`, "success");
   else if (result === "downloaded") showToast(`已匯出班次備份檔案：${filename}`, "success");
   else if (result === "cancelled") showToast("已取消匯出班次備份。", "info");
@@ -7435,12 +7452,13 @@ function buildFullBackupObject() {
 }
 async function exportFullBackup() {
   if (LateArchive.block()) return;
-  const backup = buildFullBackupObject();
+  const backup = buildFullBackupObject(), shot = ArchiveDue.shot(ArchiveDue.list());
   const today = /* @__PURE__ */ new Date();
   const pad = (n) => n.toString().padStart(2, "0");
   const filename = `魚市場完整備份_${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}_${pad(today.getHours())}${pad(today.getMinutes())}.json`;
   const result = await downloadJsonFile(filename, backup);
   if (result === "shared" || result === "downloaded" || result === "copied") {
+    ArchiveDue.done(shot);
     try {
       FMStore.set("fishMarketLastExportAt", String(Date.now()));
     } catch (e) {
@@ -7453,8 +7471,9 @@ async function exportFullBackup() {
 }
 async function copyFullBackupAsText() {
   if (LateArchive.block()) return;
-  const copied = await copyTextToClipboard(JSON.stringify(Practice.wrap(buildFullBackupObject())));
+  const shot = ArchiveDue.shot(ArchiveDue.list()), copied = await copyTextToClipboard(JSON.stringify(Practice.wrap(buildFullBackupObject())));
   if (copied) {
+    ArchiveDue.done(shot);
     try {
       FMStore.set("fishMarketLastExportAt", String(Date.now()));
     } catch (e) {
@@ -7464,6 +7483,76 @@ async function copyFullBackupAsText() {
   if (copied) showToast("完整備份文字已複製，可貼到LINE傳給自己或備忘錄保存！", "success");
   else showToast("複製失敗，請改用「匯出備份」按鈕試試看。", "error");
 }
+const ArchiveDue = {
+  KEY: "fishMarketArchiveDue",
+  busy: false,
+  id(e) {
+    return e.shiftRangeKey || e.date;
+  },
+  // 不用 archiveKeyOf：同一天再收一班，它給的鑰匙會變
+  sig(e) {
+    return JSON.stringify((e.guestSmallOrders || []).filter((o) => o.unpaid || o.paid).map((o) => [o.id, !!o.unpaid, o.paid || null, o.payNote || ""]));
+  },
+  read() {
+    const m = FMStore.getJSON(this.KEY, {});
+    return m && typeof m === "object" && !Array.isArray(m) ? m : {};
+  },
+  write(m) {
+    if (Object.keys(m).length) FMStore.setQuiet(this.KEY, JSON.stringify(m));
+    else FMStore.remove(this.KEY);
+  },
+  watch(entries) {
+    const m = this.read();
+    let n = 0;
+    entries.forEach((e) => {
+      if (e && m[this.id(e)] === void 0) {
+        m[this.id(e)] = this.sig(e);
+        n++;
+      }
+    });
+    if (n) this.write(m);
+  },
+  list() {
+    const m = this.read();
+    return (archivedDailyData || []).filter((e) => m[this.id(e)] !== void 0 && m[this.id(e)] !== this.sig(e));
+  },
+  days(L) {
+    const d = [...new Set(L.map((e) => GuestPay.short(GuestPay.dayOf({}, e))))];
+    return d.length > 4 ? `${d.length} 天` : d.join("、");
+  },
+  shot(entries) {
+    return entries.map((e) => [this.id(e), this.sig(e)]);
+  },
+  // 匯出當下的樣子（分享選單開著時又改到，也不會漏掉）
+  done(shot) {
+    const m = this.read(), now = new Map((archivedDailyData || []).map((e) => [this.id(e), e]));
+    shot.forEach(([k, s]) => {
+      if (m[k] === void 0) return;
+      const e = now.get(k);
+      if (!e || this.sig(e) === s) delete m[k];
+      else m[k] = s;
+    });
+    this.write(m);
+  },
+  // 一定要直接從按鈕呼叫：手機只有手指按下去的當下才准打開分享選單
+  async exportAll() {
+    if (this.busy) return "";
+    const L = this.list();
+    if (!L.length) return "";
+    this.busy = true;
+    try {
+      const shot = this.shot(L), days = this.days(L), r = await shareOrDownloadFiles(L.map((e) => shiftBackupFile(e)));
+      if (r === "shared" || r === "downloaded") {
+        this.done(shot);
+        showToast(`已匯出 ${days} 的歸檔檔案`, "success");
+      } else if (r === "cancelled") showToast("已取消，下次收班會再提醒。", "info");
+      else showToast("歸檔檔案匯出失敗，請到設定匯出完整備份", "error");
+      return r;
+    } finally {
+      this.busy = false;
+    }
+  }
+};
 function checkBooksHealth() {
   const report = { problems: [], fixEntries: /* @__PURE__ */ new Set(), fixOrders: [] };
   const C = (t) => AmountCalculator.getCustomerAmount(convertLegacyTransaction(t)), O = (t) => AmountCalculator.getOwnerAmount(convertLegacyTransaction(t));
@@ -8920,6 +9009,11 @@ const EndCheck = {
     const empty = (currentDayGuestSmallOrders || []).filter((o) => !(o.transactionIds || []).some((id) => allTransactions.some((t) => t.id === id)));
     out.push({ k: empty.length ? "wa" : "ok", t: "客人小單", d: empty.length ? `有 ${empty.length} 張是空的（裡面沒有交易）：${empty.map((o) => E(o.guestName || "")).join("、")}` : "沒有空的小單。", acts: empty.length ? [["刪掉空的小單", "empty"]] : [] });
     {
+      const L = ArchiveDue.list();
+      if (L.length) out.push({ k: "wa", t: "歸檔檔案要更新", d: `${E(ArchiveDue.days(L))} 收班後又改過收錢狀態，之前匯出的檔案還是舊的。這次沒匯出，下次收班會再提醒。`, acts: [[L.length > 1 ? `一起匯出 ${L.length} 個檔案` : "匯出新的檔案", "due"]] });
+      else if (this.dueDone) out.push({ k: "ok", t: "歸檔檔案要更新", d: "剛剛匯出了新的檔案。" });
+    }
+    {
       const U = GuestPay.unpaid(), T = U.filter((x) => !x.X.key);
       if (T.length) out.push({ k: "info", t: "未收的小單", d: `這一班有 ${T.length} 張還沒收，共 ${M(T.reduce((s, x) => s + x.sum, 0))} 元：${T.map((x) => E(x.o.guestName || "")).join("、")}。收班後會留在「還沒收錢」，之後再收。`, acts: [["去看還沒收錢", "unpaid"]] });
     }
@@ -8976,6 +9070,13 @@ const EndCheck = {
           GuestNew.st.tab = "un";
           return GuestNew.renderToday();
         }
+        if (a === "due") {
+          ArchiveDue.exportAll().then((r) => {
+            if (r === "shared" || r === "downloaded") this.dueDone = true;
+            if (r && !o.hidden) this.render();
+          });
+          return;
+        }
         if (a === "daily") {
           this.close();
           return showPage("daily_summary");
@@ -8994,6 +9095,7 @@ const EndCheck = {
         }
       });
     }
+    this.dueDone = false;
     this.render();
     o.hidden = false;
   },
@@ -10755,7 +10857,7 @@ var InputNew = {
     const r = c.querySelector(".realtime-total-display");
     if (r && !r.querySelector(".inn-f")) r.insertAdjacentHTML("afterbegin", '<span class="inn-f">總金額<i class="kg-hint" hidden></i><small></small></span>');
     KgPeek.watch(r);
-    if (b && !c.querySelector(".inn-recent")) b.insertAdjacentHTML("afterend", '<div class="inn-recent" hidden><h4>剛剛記的</h4><div></div></div>');
+    if (b && !c.querySelector(".inn-recent")) b.insertAdjacentHTML("afterend", '<div class="inn-recent" hidden><h4>剛剛記的 <small>點一下可以改</small></h4><div></div></div>');
     Feel.deck([b, ...c.querySelectorAll(".pin-button")]);
   },
   paintSoon() {
@@ -10815,7 +10917,7 @@ var InputNew = {
       box.lastElementChild.innerHTML = last.map((t) => {
         const k = t.customer || t, q = t.pricingMode === "lump" ? "免秤" : t.pricingMode === "fixed" ? `${t.qty || 1}${t.fixed && t.fixed.unit || ""}` : `${formatWeight(k.totalWeight != null ? k.totalWeight : t.totalWeight)} × ${k.unitPrice != null ? k.unitPrice : t.unitPrice}`;
         const esc = safeHtml;
-        return `<div class="inn-r"><b>No.${esc(t.serialNumber)}</b><span>${esc(t.owner)}・${esc(t.item)} <small>${esc(q)}</small></span><em>${Number(k.amount != null ? k.amount : t.roundedTotal || 0).toLocaleString()}</em></div>`;
+        return `<button type="button" class="inn-r" data-act="showDualEditModeSelection" data-args="${fmArgs(String(t.id))}" aria-label="修改 No.${esc(t.serialNumber)}"><b>No.${esc(t.serialNumber)}</b><span>${esc(t.owner)}・${esc(t.item)} <small>${esc(q)}</small></span><em>${Number(k.amount != null ? k.amount : t.roundedTotal || 0).toLocaleString()}</em><i aria-hidden="true">›</i></button>`;
       }).join("");
     }
   }
@@ -12951,7 +13053,7 @@ document.addEventListener("click", (e) => {
 });
 function selSectionsDecorate() {
   selectionList.classList.remove("has-secs");
-  if (selCatKey === "pool" && selPoolCats() && selSubKey === "all" && window.__poolSecs && !selectionSearchInput.value.trim()) {
+  if (selCatKey === "pool" && (selPoolCats() || selRecentFish().length) && selSubKey === "all" && window.__poolSecs && !selectionSearchInput.value.trim()) {
     const lis2 = [...selectionList.querySelectorAll(".selection-list-item")];
     let k2 = 0;
     selectionList.classList.add("has-secs");
@@ -13330,7 +13432,7 @@ function displaySelectionList(data, searchTerm, onSelectCallback) {
 }
 function sortSelectionData(list) {
   if (currentSelectionType === "owner" && selCats && selCats.sections) return list;
-  if (currentSelectionType === "fish" && selCats && !selectionSearchInput.value.trim() && (selCatKey === "own" || selCatKey === "pool" && selPoolCats())) return list;
+  if (currentSelectionType === "fish" && selCats && !selectionSearchInput.value.trim() && (selCatKey === "own" || selCatKey === "pool" && (selPoolCats() || selRecentFish().length))) return list;
   if (currentSelectionType === "owner") {
     list.sort((a, b) => a.id - b.id);
   } else if (list.some((x) => x.fixedId)) {
@@ -13644,11 +13746,20 @@ function selCatsInit() {
 function selCatData() {
   if (selCats && selCats.sections) return selCatAll();
   const c = selCats && (selCats.find((x) => x.k === selCatKey) || selCats[0]);
-  if (c && c.k === "pool" && selPoolCats()) return poolCatList(selSubKey);
+  if (c && c.k === "pool" && (selPoolCats() || selRecentFish().length)) return poolCatList(selSubKey);
   return c ? c.list : [];
 }
 function selPoolCats() {
   return currentSelectionType === "fish" && fishCatsOn() && !!selCats && selCats.some((c) => c.k === "pool");
+}
+const SEL_RECENT_MAX = 6;
+function selRecentFish() {
+  if (currentSelectionType !== "fish" || !currentSelectionTargetInput || currentSelectionTargetInput.id !== "itemInput" || !selCats || selCats.some((c) => c.k === "own")) return [];
+  const name = (document.getElementById("ownerInput").value || "").trim();
+  if (!name) return [];
+  const by = new Map(visibleSelectionItems(fishItems).map((x) => [x.name, x])), sold = allTransactions.filter((t) => t.owner === name && !AmountCalculator.isFixed(t) && by.has(t.item)).map((t) => t.item);
+  const last = new Set([...new Set(sold.slice().reverse())].slice(0, SEL_RECENT_MAX));
+  return [...new Set(sold)].filter((n) => last.has(n)).map((n) => ({ ...by.get(n), pinned: false }));
 }
 function poolCatList(sub) {
   const vis = visibleSelectionItems(fishItems), by = new Map(vis.map((x) => [x.name, x]));
@@ -13661,7 +13772,13 @@ function poolCatList(sub) {
     const c = cats.find((x) => x.id === sub);
     return c ? cp(c.items.map((n) => by.get(n)).filter(Boolean)) : [];
   }
-  const secs = [];
+  const secs = [], recent = selRecentFish();
+  if (recent.length) secs.push({ label: "最近使用", list: recent });
+  if (!cats.length) {
+    secs.push({ label: "全部", list: smartSortItems(cp(vis)) });
+    window.__poolSecs = secs;
+    return secs.flatMap((x) => x.list);
+  }
   const pins = smartSortItems(cp(vis.filter((x) => x.pinned)));
   if (pins.length) secs.push({ label: "★ 釘選", list: pins });
   cats.forEach((c) => {
@@ -17790,6 +17907,7 @@ const GuestPay = {
   // 記下改之前的樣子，8 秒內可以復原（只還原未收／已收／備註，不動帳）
   change(refs, fn, text, tag) {
     const was = refs.map((r) => ({ key: r.X.key, id: r.o.id, s: JSON.stringify([r.o.unpaid, r.o.paid, r.o.payNote]) }));
+    ArchiveDue.watch(refs.filter((r) => r.X.key).map((r) => r.X.e));
     refs.forEach((r) => fn(r.o, r));
     this.store(refs);
     Feel.play("stamp");
@@ -20769,13 +20887,14 @@ async function exportMonthFile(y, m) {
     showToast("這個月的明細已清除、目前只匯回一部分，無法重新匯出月結檔", "error");
     return;
   }
-  const summary = computeMonthSummary(entries);
+  const summary = computeMonthSummary(entries), shot = ArchiveDue.shot(entries);
   const filename = `魚市場月結_${key}.json`;
   const result = await downloadJsonFile(filename, { type: "fishMarketMonthBackup", version: 1, dataVersion: fmDataVersion(), month: key, exportedAt: (/* @__PURE__ */ new Date()).toISOString(), summary, shifts: entries });
   if (result === "shared" || result === "downloaded" || result === "copied") {
     const L = getMonthLedger();
     L.exports[key] = { at: Date.now(), sig: monthSignature(entries) };
     L.summaries[key] = { ...summary, cleared: !!(kept && kept.cleared) };
+    ArchiveDue.done(shot);
     saveAllData({ type: "month_export" });
     showToast(`已匯出 ${y} 年 ${m} 月的月結檔（${filename}），請存到雲端或傳 LINE 保存`, "success");
     try {
@@ -20811,7 +20930,8 @@ function confirmClearArchivedMonth(y, m, after) {
     return;
   }
   if (!monthExportIsCurrent(y, m)) {
-    showGeneralConfirmation("請先匯出月結檔", `${y} 年 ${m} 月的明細清除前，要先匯出這個月的月結檔保存（存雲端或傳 LINE）。<br><br>要現在匯出嗎？`, () => exportMonthFile(y, m), () => {
+    const again = getMonthLedger().exports[ymKey(y, m)];
+    showGeneralConfirmation(again ? "要重新匯出月結檔" : "請先匯出月結檔", again ? `${y} 年 ${m} 月的月結檔匯出之後，帳又改過（例如後來才收到錢），檔案是舊的。<br><br>要重新匯出，才能清除明細。要現在匯出嗎？` : `${y} 年 ${m} 月的明細清除前，要先匯出這個月的月結檔保存（存雲端或傳 LINE）。<br><br>要現在匯出嗎？`, () => exportMonthFile(y, m), () => {
     });
     return;
   }
@@ -20869,9 +20989,10 @@ function checkOldMonthsReminder() {
         snooze
       );
     } else {
+      const again = L.exports[x.key];
       showGeneralConfirmation(
-        "請先匯出月結檔",
-        `${x.y} 年 ${x.m} 月的明細已超過三個月。<br><br>請先匯出這個月的月結檔保存（存雲端或傳 LINE），之後才能清除。要現在匯出嗎？<br><br>（按取消，7 天內不再提醒這個月）`,
+        again ? "要重新匯出月結檔" : "請先匯出月結檔",
+        `${x.y} 年 ${x.m} 月的明細已超過三個月。<br><br>${again ? "月結檔匯出之後帳又改過（例如後來才收到錢），請重新匯出" : "請先匯出"}這個月的月結檔保存（存雲端或傳 LINE），之後才能清除。要現在匯出嗎？<br><br>（按取消，7 天內不再提醒這個月）`,
         () => exportMonthFile(x.y, x.m),
         snooze
       );
