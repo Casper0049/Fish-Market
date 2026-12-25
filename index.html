@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.318" name="fm-version"/>
+<meta content="v.319" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -1010,6 +1010,12 @@ body.dark-mode input[type=range] { accent-color: var(--p-blue-450-3); }
 .ui-sheet, .mg-sheet, .sp-sheet-in, .ec-box, .qe-ask .qe-sheet, .gn-sheet > div, .sn-sheet > div, #monthNew .mn-sheet > div, #auditSystemContent .an-sheet > div, .dem-new > .ui-dialog { animation: sheetUp .2s cubic-bezier(.2,.8,.2,1); overscroll-behavior-y: contain; }
 .sp-sheet-in.rn-in, .mg-sheet.fx-form { animation-name: sheetUpShort; }
 .is-still > :is(.ec-box, .sp-sheet-in, .ui-sheet) { animation: none; }
+:is(.ui-sheet, .mg-sheet, .sp-sheet-in, .ec-box, .qe-sheet, .gn-sheet > div, .sn-sheet > div, .mn-sheet > div, .an-sheet > div, .dem-new > .ui-dialog, .gs-sheet):not(.rn-in, .fx-form, .ro-in) { position: relative; }
+:is(.ui-sheet, .mg-sheet, .sp-sheet-in, .ec-box, .qe-sheet, .gn-sheet > div, .sn-sheet > div, .mn-sheet > div, .an-sheet > div, .dem-new > .ui-dialog, .gs-sheet, body:not(.nkb-side) .selection-container):not(.rn-in, .fx-form, .ro-in)::before { content: ''; position: absolute; top: 5px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--ui-text-3); opacity: .45; pointer-events: none; }
+.is-drag { transform: translateY(var(--drag-y, 0)) !important; transition: none !important; }
+.is-drag.is-drag-back { transform: translateY(0) !important; transition: transform .18s ease-out !important; }
+.is-drag.is-drag-out { transform: translateY(105%) !important; transition: transform .14s ease-in !important; }
+.is-drag-closing { pointer-events: none !important; }
 @keyframes sheetUp { from { transform: translateY(105%); } to { transform: none; } }
 @keyframes sheetUpShort { from { transform: translateY(24px); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ui-sheet, .mg-sheet, .sp-sheet-in, .ec-box, .qe-ask .qe-sheet, .gn-sheet > div, .sn-sheet > div, #monthNew .mn-sheet > div, #auditSystemContent .an-sheet > div, .dem-new > .ui-dialog { animation: none; } .guest-selection-modal.gs-sheet { transition: none; } }
@@ -1982,7 +1988,7 @@ body.dark-mode .guest-selection-modal {
     color: var(--ui-text);
 }
 body.dark-mode .guest-selection-modal h2, body.dark-mode .guest-selection-modal .guest-selection-input { color: var(--ui-text); }
-body.dark-mode .guest-selection-modal .guest-selection-input { background: transparent; color: var(--ui-text); }
+body.dark-mode .guest-selection-modal .guest-selection-input { background-color: transparent; color: var(--ui-text); }
 @media (max-width: 768px) {
     .guest-selection-modal {
             max-height: 85vh;
@@ -9527,6 +9533,101 @@ const ToTop = {
   }
 };
 ToTop.init();
+function setSheetDragY(el, y) {
+  el.style.setProperty("--drag-y", y + "px");
+}
+const SheetDrag = {
+  BOX: ".ui-sheet, .mg-sheet, .sp-sheet-in, .ec-box, .qe-sheet, .gn-sheet > div, .sn-sheet > div, .mn-sheet > div, .an-sheet > div, .dem-new > .ui-dialog, .gs-sheet, .selection-container",
+  SKIP: ".rn-in, .fx-form, .ro-in",
+  NOT: "input, select, textarea, [data-kg]",
+  START: 8,
+  d: null,
+  bound: /* @__PURE__ */ new WeakSet(),
+  /** 觸控要能擋住捲動，聽的人必須在手指碰到之前就掛好（iPhone 規定），又不能掛在整頁上（所有捲動都會變慢），所以只掛在開著的選單外框 */
+  bind(ov) {
+    if (!ov || this.bound.has(ov)) return;
+    this.bound.add(ov);
+    ov.addEventListener("touchmove", (e) => this.move(e), { passive: false });
+    ["touchend", "touchcancel"].forEach((k) => ov.addEventListener(k, (e) => this.end(e), { passive: true }));
+  },
+  down(e) {
+    if (this.d) {
+      if (this.d.on) this.back();
+      this.d = null;
+    }
+    const t = e.target, box = t.closest && t.closest(this.BOX);
+    if (!box || e.touches.length !== 1) return;
+    this.bind(box.parentElement);
+    if (box.matches(this.SKIP) || t.closest(this.NOT) || box.matches(".selection-container") && document.body.classList.contains("nkb-side")) return;
+    for (let n = t; n && n !== box.parentElement; n = n.parentElement) if (n.scrollTop > 0) return;
+    const p = e.touches[0];
+    this.d = { box, ov: box.parentElement, x: p.clientX, y: p.clientY, on: false, dy: 0, h: box.getBoundingClientRect().height, z: box.getBoundingClientRect().width / box.offsetWidth || 1, last: [[e.timeStamp, p.clientY]] };
+  },
+  move(e) {
+    const d = this.d;
+    if (!d) return;
+    if (e.touches.length !== 1 || !d.box.isConnected) {
+      if (d.on) this.back();
+      this.d = null;
+      return;
+    }
+    const p = e.touches[0], dx = p.clientX - d.x, dy = p.clientY - d.y;
+    if (!d.on) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < this.START) return;
+      if (dy <= Math.abs(dx) || !e.cancelable) {
+        this.d = null;
+        return;
+      }
+      d.on = true;
+      d.box.getAnimations().forEach((a) => a.finish());
+      d.box.classList.remove("is-drag-back");
+      d.box.classList.add("is-drag");
+    }
+    e.preventDefault();
+    d.dy = Math.max(0, dy - this.START);
+    d.last.push([e.timeStamp, p.clientY]);
+    while (d.last.length > 2 && e.timeStamp - d.last[0][0] > 100) d.last.shift();
+    setSheetDragY(d.box, d.dy / d.z);
+  },
+  end(e) {
+    const d = this.d;
+    this.d = null;
+    if (!d || !d.on) return;
+    this.d = d;
+    const a = d.last[0], b = d.last[d.last.length - 1], v = e.timeStamp - b[0] > 80 ? 0 : (b[1] - a[1]) / Math.max(1, b[0] - a[0]);
+    if (e.type === "touchend" && (d.dy > Math.max(80, d.h / 4) || d.dy > 40 && v > 0.6)) this.shut();
+    else this.back();
+    this.d = null;
+  },
+  clear(box) {
+    box.classList.remove("is-drag", "is-drag-back", "is-drag-out");
+  },
+  back() {
+    const b = this.d.box;
+    b.classList.add("is-drag-back");
+    setTimeout(() => {
+      if (!this.d || this.d.box !== b) this.clear(b);
+    }, 200);
+  },
+  shut() {
+    const { box, ov } = this.d;
+    ov.classList.add("is-drag-closing");
+    box.classList.add("is-drag-out");
+    setTimeout(() => {
+      ov.classList.remove("is-drag-closing");
+      ov.click();
+      this.clear(box);
+    }, 140);
+  },
+  init() {
+    document.addEventListener("touchstart", (e) => this.down(e), { capture: true, passive: true });
+    document.addEventListener("animationstart", (e) => {
+      if (e.animationName.startsWith("sheetUp")) this.bind(e.target.parentElement);
+    }, true);
+    this.bind(document.getElementById("selectionOverlay"));
+  }
+};
+SheetDrag.init();
 function loadInputPage() {
   document.getElementById("inputPageContent").innerHTML = `
                 <div class="title-container">
@@ -17476,6 +17577,7 @@ function showGuestSelectionModal(selectedTransactionIds, selectedTransactions, t
     if (e.target === guestSelectionOverlay) cancelGuestSelection();
   });
   document.body.appendChild(guestSelectionOverlay);
+  SheetDrag.bind(guestSelectionOverlay);
   Feel.deck([guestSelectionOverlay.querySelector(".confirm-guest-btn")]);
   window.currentPreviewTransactions = selectedTransactions;
   window.isMergeMode = false;
