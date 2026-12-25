@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.315" name="fm-version"/>
+<meta content="v.316" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -895,7 +895,7 @@ body.dark-mode {
     background-color: var(--p-gray-900);
     color: var(--ui-text); }
 body.dark-mode h1, body.dark-mode h2, body.dark-mode h3 {
-        color: var(--ui-primary-text);     }
+        color: var(--ui-text);     }
 body.dark-mode input[type="range"] {
         background-color: var(--ui-surface-2);
     }
@@ -950,7 +950,6 @@ body.dark-mode input[type=range] { accent-color: var(--p-blue-450-3); }
 .tab-lock { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; padding: var(--sp-5); background: rgba(0, 0, 0, 0.72); }
 .tab-lock .tab-lock-msg { margin: var(--sp-3) 0 0; font-size: var(--fs-17, 17px); line-height: 1.6; color: var(--ui-text); }
 .ui-dialog.is-warn .ui-dialog-title { color: var(--ui-warn-text); }
-.ui-dialog.is-primary .ui-dialog-title { color: var(--ui-primary-text); }
 .ui-dialog .ui-dialog-sub { margin: 0 0 var(--sp-3); font-size: var(--fs-15); line-height: 1.55; color: var(--ui-text-2); }
 .ui-summary { margin: var(--sp-3) 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--ui-surface-2); display: grid; gap: var(--sp-2); }
 .ui-summary-row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); font-size: var(--fs-15); line-height: 1.4; }
@@ -986,7 +985,7 @@ body.dark-mode input[type=range] { accent-color: var(--p-blue-450-3); }
 .ui-total { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); margin: var(--sp-3) 0 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); border-left: 4px solid var(--ui-success-text); background: var(--ui-success-tint); }
 .ui-total > :first-child { font-size: var(--fs-16); font-weight: 800; color: var(--ui-text); }
 .ui-total > :last-child { font-size: var(--fs-32); font-weight: 900; color: var(--ui-success-text); font-variant-numeric: tabular-nums; }
-.ui-actions.is-wide-first { grid-template-columns: 1.5fr 1fr; }
+.ui-actions.is-wide-last { grid-template-columns: 1fr 1.5fr; }
 .ui-actions > .ui-btn.is-span { grid-column: 1 / -1; }
 .ui-dialog.image-display-container { width: min(94vw, 560px); }
 .ui-dialog.image-display-container .ui-dialog-head { justify-content: center; }
@@ -2469,7 +2468,7 @@ body.dark-mode input:disabled:where(:not(.form-group input)), body.dark-mode inp
 #auditSystemOverlay .export-btn { background: var(--ui-primary-tint); background-image: none; color: var(--ui-primary-text); border: 1px solid var(--ui-primary-line); box-shadow: none; border-radius: var(--r-md); }
 #auditSystemOverlay .calendar-container, #auditSystemOverlay .archive-tab-content { background: var(--ui-surface); background-image: none; border: 1px solid var(--ui-border); border-radius: var(--r-lg); box-shadow: none; }
 #auditSystemOverlay .tab-btn { border-radius: var(--r-pill); background: var(--ui-surface-2); background-image: none; border: 1px solid var(--ui-border); color: var(--ui-text); box-shadow: none; font-weight: 800; min-height: 40px; }
-#auditSystemOverlay .tab-btn.active { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
+#auditSystemOverlay .tab-btn.active { transform: none; background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
 body.dark-mode #auditSystemOverlay .confirmation-actions button { background: transparent; color: var(--ui-text); }
 body.dark-mode #auditSystemOverlay .calendar-container, body.dark-mode #auditSystemOverlay .archive-tab-content { background: var(--ui-surface); border-color: var(--ui-border); color: var(--ui-text); }
 body.dark-mode #auditSystemOverlay .tab-btn:not(.active) { background: var(--p-gray-900); border-color: var(--ui-border); color: var(--ui-text); }
@@ -3321,7 +3320,7 @@ body.dark-mode #monthNew .mn-cal button.h1 { background: #22344a; } body.dark-mo
 #monthNew .mn-scale i { display: inline-block; width: 18px; height: 12px; border-radius: 3px; }
 #monthNew .mn-scale i.h1 { background: #e3eefb; } #monthNew .mn-scale i.h2 { background: #c3dbf7; } #monthNew .mn-scale i.h3 { background: #8fbcf0; } #monthNew .mn-scale i.h4 { background: #4f95e3; }
 body.dark-mode #monthNew .mn-scale i.h1 { background: #22344a; } body.dark-mode #monthNew .mn-scale i.h2 { background: #24476e; } body.dark-mode #monthNew .mn-scale i.h3 { background: #2d5f96; } body.dark-mode #monthNew .mn-scale i.h4 { background: #3f7fc6; }
-#monthNew .mn-lst .mn-r { display: grid; grid-template-columns: 96px 1fr auto; gap: 8px; align-items: center; width: 100%; padding: 8px 6px; border: 0; border-radius: 10px; background: none; color: var(--ui-text); text-align: left; }
+#monthNew .mn-lst .mn-r { box-sizing: border-box; display: grid; grid-template-columns: 96px 1fr auto; gap: 8px; align-items: center; width: 100%; padding: 8px 6px; border: 0; border-radius: 10px; background: none; color: var(--ui-text); text-align: left; }
 #monthNew .mn-lst .mn-r:nth-child(even) { background: var(--sn-row2); }
 #monthNew .mn-lst .mn-r b { font-variant-numeric: tabular-nums; }
 #monthNew .mn-lst .mn-r small { color: var(--ui-text-2); font-size: 12px; font-weight: 400; }
@@ -3352,18 +3351,19 @@ body.dark-mode #monthNew .mn-scale i.h1 { background: #22344a; } body.dark-mode 
 #monthNew .mn-sheet .mn-acts button { min-height: 50px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface-2); font-weight: 800; color: var(--ui-text); }
 #monthNew .mn-sheet .mn-acts button.is-p { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
 #monthNew .mn-sheet .mn-cancel { width: 100%; min-height: 48px; margin-top: 6px; border: 1.5px solid var(--ui-border); border-radius: 12px; background: var(--ui-surface); color: var(--ui-text); font-weight: 800; }
-#transactionList .ledger-transaction-item.is-compact { display: grid; grid-template-columns: 34px .75fr 1.1fr 1fr .95fr 1.1fr; gap: 4px; margin: 0 0 6px; padding: 4px 4px 6px; border: 0; border-radius: 12px; background: var(--sn-row); box-shadow: none; }
+#transactionList .ledger-transaction-item.is-compact { display: grid; grid-template-columns: 30px .72fr 1.05fr 1.25fr .88fr 1.1fr; gap: 3px; margin: 0 0 6px; padding: 4px 4px 6px; border: 0; border-radius: 12px; background: var(--sn-row); box-shadow: none; }
 #transactionList .ledger-transaction-item.is-compact:nth-child(even) { background: var(--sn-row2); }
 #transactionList .is-compact .transaction-item-header { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; margin: 0; padding: 0; border: 0; min-width: 0; }
 #transactionList .is-compact .transaction-item-header > div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; margin: 0; }
 #transactionList .is-compact .transaction-item-header > div:last-child:empty { display: none; }
+#transactionList .is-compact .order-id-top-left .sn-big { word-spacing: 9em; }
 #transactionList .is-compact .order-id-top-left { display: block; text-align: center; line-height: 1.1; }
 #transactionList .is-compact .order-id-top-left .sn-big { font-size: 12px; font-weight: 800; color: var(--ui-primary-text); white-space: normal; }
 #transactionList .is-compact .order-id-top-left .sn-id { display: none; }
 #transactionList .is-compact .select-checkbox { display: none; margin: 0; }
 #transactionList .is-compact.floating-selectable .select-checkbox, #transactionList .is-compact.used-in-small-order .select-checkbox { display: block; }
 #transactionList .is-compact .transaction-content-grid { display: contents; }
-#transactionList .is-compact .grid-item { grid-row: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 44px; min-width: 0; overflow: hidden; margin: 0; padding: 0 3px; border: 0; border-radius: 9px; background: var(--sn-cell); text-align: center; line-height: 1.2; }
+#transactionList .is-compact .grid-item { grid-row: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 44px; min-width: 0; overflow: hidden; margin: 0; padding: 0 1px; border: 0; border-radius: 9px; background: var(--sn-cell); text-align: center; line-height: 1.2; }
 #transactionList .is-compact .grid-item.top-left { grid-column: 2; } #transactionList .is-compact .grid-item.top-right { grid-column: 3; }
 #transactionList .is-compact .grid-item.bottom-left { grid-column: 4; } #transactionList .is-compact .grid-item.bottom-right { grid-column: 5; }
 #transactionList .is-compact .grid-item .field-label { display: none; }
@@ -3371,18 +3371,20 @@ body.dark-mode #monthNew .mn-scale i.h1 { background: #22344a; } body.dark-mode 
 #transactionList .is-compact .grid-item.top-left .field-value { color: var(--ui-text); }
 #transactionList .is-compact .tx-unit { display: block; font-size: 11px; font-weight: 400; color: var(--ui-text-2); }
 #transactionList .is-compact .grid-item .field-sub-value { font-size: 11px; color: var(--ui-text-2); white-space: nowrap; }
-#transactionList .is-compact .total-amount-display { grid-column: 6; grid-row: 1; display: flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 0; overflow: hidden; margin: 0; padding: 0 8px 0 3px; border: 0; border-radius: 9px; background: var(--ui-success-tint); color: var(--ui-success-text); font-size: 16px; font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: none; }
+#transactionList .is-compact .total-amount-display { grid-column: 6; grid-row: 1; display: flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 0; overflow: hidden; margin: 0; padding: 0 4px 0 1px; border: 0; border-radius: 9px; background: var(--ui-success-tint); color: var(--ui-success-text); font-size: 16px; font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: none; }
 #transactionList .is-compact .total-amount-display::before { display: none; }
 body #transactionList .is-compact .total-amount-display { justify-content: flex-end; }
-#transactionList .is-compact .tx-foot { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 0 0 0 38px; margin-top: 2px; }
+#transactionList .is-compact .tx-foot { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 0 0 0 33px; margin-top: 2px; }
 #transactionList .is-compact .tx-foot .tx-guest { position: static; margin: 0; min-width: 0; overflow: hidden; }
 #transactionList .is-compact .tx-foot .tx-sp { flex: 1; }
 #transactionList .is-compact .tx-foot .status-lights-container { position: static; flex: none; margin: 0; padding: 0; border: 0; }
 #transactionList .is-compact .tx-foot .timestamp-top-right { flex: none; font-size: 12px; color: var(--ui-text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
 #transactionList .is-compact .tx-foot .edit-btn { flex: none; display: flex; align-items: center; justify-content: flex-end; min-width: var(--tap-b); min-height: var(--tap-b); margin: -3px 0; padding: 0 8px 0 0; line-height: 1; border: 0; border-radius: 8px; background: none; color: var(--ui-text-2); font-size: 18px; font-weight: 900; box-shadow: none; }
 .tx-colhead { display: none; }
-body .tx-colhead { display: grid; grid-template-columns: 34px .75fr 1.1fr 1fr .95fr 1.1fr; gap: 4px; padding: 6px 4px 4px; margin: 0 0 4px; background: var(--ui-surface-2); font-size: 12px; color: var(--ui-text-2); text-align: center; }
-body .tx-colhead span:last-child { text-align: right; padding-right: 8px; }
+body .tx-colhead { display: grid; grid-template-columns: 30px .72fr 1.05fr 1.25fr .88fr 1.1fr; gap: 3px; padding: 6px 4px 4px; margin: 0 0 4px; background: var(--ui-surface-2); font-size: 12px; color: var(--ui-text-2); text-align: center; }
+body .tx-colhead span:last-child { text-align: right; padding-right: 4px; }
+html[data-ui-size="large"] :is(#transactionList, .tx-colhead) { margin-left: -4px; margin-right: -4px; }
+@media (min-width: 376px) { html[data-ui-size="large"] :is(#transactionList, .tx-colhead) { margin-left: -8px; margin-right: -8px; } }
 body:not(.fsel) .guest-small-order-summary, body:not(.fsel) #dailySummaryPageContent .guest-order-panel { display: none !important; }
 #transactionList .is-compact .is-hit { outline: 2px solid var(--ui-primary-text); outline-offset: -2px; }
 #transactionList .is-compact .transaction-item-header.is-hit { border-radius: 8px; outline-offset: 1px; }
@@ -3579,7 +3581,7 @@ ul#ownerList.og-on, ul#fishList.fg-on { list-style: none; padding: 0; }
 .guest-selection-modal.gs-sheet .confirm-guest-btn { width: 100%; min-height: 50px; margin: 0; border: 0; border-radius: var(--r-md); background: var(--ui-primary); color: var(--ui-on-fill); font-size: 17px; font-weight: 800; }
 #guestNew .gn-oc.is-flash { animation: gnFlash 1.4s ease; }
 @keyframes gnFlash { 0%, 40% { box-shadow: 0 0 0 3px var(--ui-primary); } 100% { box-shadow: 0 0 0 0 transparent; } }
-.undo-bar.nt-on.is-docked { z-index: calc(var(--z-image-controls) + 1); }
+.undo-bar.nt-on.is-docked, body:has(#imageDisplayOverlay.visible) .undo-bar.nt-on { z-index: calc(var(--z-image-controls) + 1); }
 .fp-cats { margin: 0 0 8px; }
 .fp-cats button { min-height: 40px; font-size: 14px; font-weight: 700; }
 .fp-cats button.is-on { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
@@ -3836,7 +3838,8 @@ body .gn-root .gn-seg button::after, body #transactionList .is-compact .tx-foot 
 #editTransactionOverlay.etn[class] .form-group .wt-wrap > input[type] { text-align: left; padding-right: 26px; }
 #editTransactionOverlay.etn[class] .form-group .wt-wrap.wt-price > input[type] { padding-right: 44px; }
 #editTransactionOverlay.etn .wt-wrap::after { right: 0; font-size: 13px; }
-#editTransactionOverlay.etn .et-switch-link { display: block; margin: 2px 0 0; font-size: 12px; }
+#editTransactionOverlay.etn .et-switch-link:not([hidden]) { min-height: 30px; height: 30px; display: block; position: absolute; left: 4px; bottom: 2px; margin: 0; padding: 6px 8px; font-size: 12px; }
+#editTransactionOverlay.etn .edit-box > .form-group.et-weight:has(.et-switch-link:not([hidden])) { padding-bottom: 32px; }
 #editTransactionOverlay.etn .edit-box > .form-group.etn-amt { min-height: 0; padding: 0; border: 0; background: none; cursor: default; }
 #editTransactionOverlay.etn:not(.etn-nocmp) .edit-box > .form-group.etn-amt { display: none; }
 #editTransactionOverlay.etn .etn-cmp { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
@@ -4039,9 +4042,9 @@ html.is-switch-practice:not(.is-switch-stuck) .is-to-practice, html.is-switch-re
 <div class="ui-summary-row"><span>單價</span><strong id="confirmUnitPriceDetail"></strong></div>
 </div>
 <div class="ui-total"><span>總金額</span><span id="confirmTotalAmount"></span></div>
-<div class="ui-actions is-wide-first">
-<button class="ui-btn is-primary" data-act="addTransaction">確認送出</button>
+<div class="ui-actions is-wide-last">
 <button class="ui-btn is-neutral" data-act="hideTransactionConfirmation">取消</button>
+<button class="ui-btn is-primary" data-act="addTransaction">確認送出</button>
 </div>
 </div>
 </div>
@@ -4057,8 +4060,8 @@ html.is-switch-practice:not(.is-switch-stuck) .is-to-practice, html.is-switch-re
 <div class="ui-dialog-head"><h2 class="ui-dialog-title" id="generalConfirmTitle"></h2></div>
 <p class="ui-dialog-sub" id="generalConfirmMessage"></p>
 <div class="ui-actions">
-<button class="ui-btn is-primary" id="generalConfirmOK">確認</button>
 <button class="ui-btn is-neutral" id="generalConfirmCancel">取消</button>
+<button class="ui-btn is-primary" id="generalConfirmOK">確認</button>
 </div>
 </div>
 </div>
@@ -4142,7 +4145,7 @@ html.is-switch-practice:not(.is-switch-stuck) .is-to-practice, html.is-switch-re
 <input id="iceCostInput" inputmode="numeric" min="0" step="1" placeholder="輸入冰錢" type="number" value="0"/>
 </div>
 <input id="snMiscInput" type="number" value="0" hidden/>
-<p>分潤扣除 (<span id="settlementCommissionRate"></span>%)：<strong id="settlementCommissionAmount">0</strong> 元</p>
+<p>抽成 (<span id="settlementCommissionRate"></span>%)：<strong id="settlementCommissionAmount">0</strong> 元</p>
 <p class="ui-amount-row is-split is-total">貨主實拿金額：<span id="settlementNetReceiveAmount">0</span> 元</p>
 <div class="settlement-actions">
 <button class="confirm-settle-btn" data-act="finalizeOwnerSettlement">確認結算</button>
@@ -4192,8 +4195,8 @@ html.is-switch-practice:not(.is-switch-stuck) .is-to-practice, html.is-switch-re
         </div>
         <p class="ui-dialog-note" id="imageHint">長按圖片可以儲存或分享</p>
         <div class="ui-actions">
-            <button class="ui-btn is-primary" data-act="downloadReportImage">下載圖片</button>
             <button class="ui-btn is-neutral" data-act="hideImageDisplayOverlay">關閉</button>
+            <button class="ui-btn is-primary" data-act="downloadReportImage">下載圖片</button>
         </div>
         <div id="imageJump" class="img-sheet" hidden>
             <div class="img-sheet-box">
@@ -4214,8 +4217,8 @@ html.is-switch-practice:not(.is-switch-stuck) .is-to-practice, html.is-switch-re
                 <div id="imageSaveGrid" class="img-grid"></div>
                 <button type="button" id="imageSaveSend" class="ui-btn is-primary" data-act="ImageSave.send"></button>
                 <div class="ui-actions">
-                    <button type="button" id="imageSaveZip" class="ui-btn is-neutral" data-act="ImageSave.sendZip"></button>
                     <button type="button" class="ui-btn is-neutral" data-act="ImageSave.close">關閉</button>
+                    <button type="button" id="imageSaveZip" class="ui-btn is-neutral" data-act="ImageSave.sendZip"></button>
                 </div>
             </div>
         </div>
@@ -10902,7 +10905,7 @@ var InputNew = {
     let fx = "";
     if (mode === "weight") {
       const j = parseInt(v("jinInput"), 10) || 0, l = parseInt(v("liangInput"), 10) || 0, p = parseInt(v("unitPriceInput"), 10) || 0;
-      if ((j || l) && p) fx = `${j ? j + "斤" : ""}${l ? l + "兩" : ""} × ${p}`;
+      if ((j || l) && p) fx = `${nkbWt(j, l)} × ${p}`;
     } else if (mode === "lump") fx = "免秤（直接打金額）";
     else if (mode === "fixed") fx = (document.getElementById("fixedPriceNote") || {}).textContent || "";
     const kh = c.querySelector(".inn-f .kg-hint");
@@ -10915,7 +10918,7 @@ var InputNew = {
       const last = (allTransactions || []).slice(-3).reverse();
       box.hidden = !last.length;
       box.lastElementChild.innerHTML = last.map((t) => {
-        const k = t.customer || t, q = t.pricingMode === "lump" ? "免秤" : t.pricingMode === "fixed" ? `${t.qty || 1}${t.fixed && t.fixed.unit || ""}` : `${formatWeight(k.totalWeight != null ? k.totalWeight : t.totalWeight)} × ${k.unitPrice != null ? k.unitPrice : t.unitPrice}`;
+        const k = t.customer || t, q = t.pricingMode === "lump" ? "免秤" : t.pricingMode === "fixed" ? `${t.qty || 1}${t.fixed && t.fixed.unit || ""}` : `${wtShort(formatWeight(k.totalWeight != null ? k.totalWeight : t.totalWeight))} × ${k.unitPrice != null ? k.unitPrice : t.unitPrice}`;
         const esc = safeHtml;
         return `<button type="button" class="inn-r" data-act="showDualEditModeSelection" data-args="${fmArgs(String(t.id))}" aria-label="修改 No.${esc(t.serialNumber)}"><b>No.${esc(t.serialNumber)}</b><span>${esc(t.owner)}・${esc(t.item)} <small>${esc(q)}</small></span><em>${Number(k.amount != null ? k.amount : t.roundedTotal || 0).toLocaleString()}</em><i aria-hidden="true">›</i></button>`;
       }).join("");
@@ -11619,6 +11622,9 @@ function nkbWt(j, l) {
   j = parseInt(j, 10) || 0;
   l = parseInt(l, 10) || 0;
   return j ? `${j}斤${l ? l === 8 ? "半" : l + "兩" : ""}` : l ? `${l}兩` : "";
+}
+function wtShort(s) {
+  return String(s || "").replace(/^0斤(?=[1-9])/, "").replace(/斤0兩$/, "斤").replace(/斤8兩$/, "斤半");
 }
 function nkbSummary(s) {
   const f = s.f, V = (id) => ((document.getElementById(id) || {}).value || "").trim();
@@ -14086,7 +14092,7 @@ function enterLumpMode() {
   };
   if (jin || liang) {
     hideAllKeyboards();
-    showGeneralConfirmation("改成免秤", `已輸入 ${jin}斤${liang}兩，改成免秤會清掉重量，確定嗎？`, go, () => setInputFocus(jinEl));
+    showGeneralConfirmation("改成免秤", `已輸入 ${nkbWt(jin, liang)}，改成免秤會清掉重量，確定嗎？`, go, () => setInputFocus(jinEl));
   } else go();
 }
 function exitLumpMode() {
@@ -14188,8 +14194,8 @@ const FishLearn = {
       type: "info",
       icon: "fish",
       tag: "順手",
-      text: `${o.name} 的魚還沒有「${tx.item}」`,
-      sub: "不加的話，這一班還是排在他的魚最後面",
+      text: `${tx.item} 要加嗎？`,
+      sub: `還不在 ${o.name} 的魚單`,
       act: "加進去",
       seconds: 10,
       valid: () => allTransactions.some((t) => t.id === tx.id),
@@ -15802,6 +15808,11 @@ const Notice = {
       "#renameSheet:not([hidden]) > .sp-sheet-in",
       "#rosterSheet:not([hidden]) > .sp-sheet-in"
     ];
+    const im = document.querySelector("#imageDisplayOverlay.visible .image-display-container");
+    if (im) {
+      const r = im.getBoundingClientRect();
+      return r.bottom > innerHeight - this.bar().offsetHeight - 4 || !document.getElementById("imageSaveSheet").hidden ? r : null;
+    }
     const onTop = (e, r) => {
       const t = document.elementFromPoint(innerWidth / 2, Math.min(r.bottom - 2, r.top + 24));
       return !!t && e.contains(t);
@@ -16666,8 +16677,9 @@ function createThreeVersionTransactionItem(transaction) {
     const guestInfo = getTransactionGuestInfo(transaction.id);
     const guestDisplay = guestInfo ? guestInfo.guestName : "";
     const itemName = pickDisplayField(pickDisplayField(convertedTransaction.customerData?.item, convertedTransaction.ownerData?.item), transaction.item);
-    const custWeight = `${TxText.weight(transaction, pickDisplayField(convertedTransaction.customerData?.jin, transaction.jin), pickDisplayField(convertedTransaction.customerData?.liang, transaction.liang))}`;
-    const ownerWeight = `${TxText.weight(transaction, pickDisplayField(convertedTransaction.ownerData?.jin, transaction.jin), pickDisplayField(convertedTransaction.ownerData?.liang, transaction.liang))}`;
+    const custWeight = wtShort(TxText.weight(transaction, pickDisplayField(convertedTransaction.customerData?.jin, transaction.jin), pickDisplayField(convertedTransaction.customerData?.liang, transaction.liang)));
+    const ownerWeight = wtShort(TxText.weight(transaction, pickDisplayField(convertedTransaction.ownerData?.jin, transaction.jin), pickDisplayField(convertedTransaction.ownerData?.liang, transaction.liang)));
+    const N = (n) => Number(n || 0).toLocaleString("en-US");
     const li = document.createElement("li");
     li.className = "lg-card";
     li.innerHTML = `
@@ -16680,25 +16692,25 @@ function createThreeVersionTransactionItem(transaction) {
                     <div class="lg-rows">
                         <div class="lg-row lg-original">
                             <span class="lg-label">原版</span>
-                            <span class="lg-w">${TxText.weight(transaction, transaction.jin, transaction.liang)}</span>
+                            <span class="lg-w">${wtShort(TxText.weight(transaction, transaction.jin, transaction.liang))}</span>
                             <span class="lg-p">${TxText.price(transaction, transaction.unitPrice)}</span>
-                            <span class="lg-a">${originalAmount}</span>
-                            <span class="lg-note">${commissionAmount} (抽成)</span>
+                            <span class="lg-a">${N(originalAmount)}</span>
+                            <span class="lg-note">${N(commissionAmount)} (抽成)</span>
                         </div>
                         ${hasCustomerModification || guestDisplay ? `
                         <div class="lg-row lg-customer">
                             <span class="lg-label">客人${hasCustomerModification ? '<small class="ui-mode-tag is-cust">改單</small>' : ""}</span>
                             <span class="lg-w">${custWeight}</span>
                             <span class="lg-p">${TxText.price(transaction, pickDisplayField(convertedTransaction.customerData?.unitPrice, transaction.unitPrice))}</span>
-                            <span class="lg-a">${customerAmount}</span>
-                            <span class="lg-note">${priceDifferenceProfit} (價差)</span>
+                            <span class="lg-a">${N(customerAmount)}</span>
+                            <span class="lg-note">${N(priceDifferenceProfit)} (價差)</span>
                         </div>` : ""}
                         <div class="lg-row lg-owner">
                             <span class="lg-label">貨主${hasOwnerModification ? '<small class="ui-mode-tag is-owner">改單</small>' : ""}</span>
                             <span class="lg-w">${ownerWeight}</span>
                             <span class="lg-p">${TxText.price(transaction, pickDisplayField(convertedTransaction.ownerData?.unitPrice, transaction.unitPrice), "", "owner")}</span>
-                            <span class="lg-a">${ownerAmount}</span>
-                            <span class="lg-note">${totalTransactionProfit} (總收益)</span>
+                            <span class="lg-a">${N(ownerAmount)}</span>
+                            <span class="lg-note">${N(totalTransactionProfit)} (總收益)</span>
                         </div>
                     </div>`;
     return li;
@@ -17053,8 +17065,8 @@ function showFloatingConfirmButtons() {
   floatingSelectionButton = document.createElement("div");
   floatingSelectionButton.className = "floating-selection-buttons";
   floatingSelectionButton.innerHTML = `
-                <button class="floating-confirm-btn" data-act="proceedWithSelectedTransactions" disabled>確認選取</button>
                 <button class="floating-cancel-btn" data-act="exitFloatingSelectionMode">取消</button>
+                <button class="floating-confirm-btn" data-act="proceedWithSelectedTransactions" disabled>確認選取</button>
                 <div class="floating-selection-count">已選: <span id="floatingSelectionCount">0</span> 筆</div>
             `;
   document.body.appendChild(floatingSelectionButton);
@@ -17513,9 +17525,9 @@ function showMergeConfirmationModal(guestName, selectedTransactionIds, totalAmou
                     <div class="ui-dialog-head"><span class="ui-dialog-icon">${fmIcon("link")}</span><h2 class="ui-dialog-title">併進現有小單？</h2></div>
                     <p class="ui-dialog-sub">${escapeRevenueHtml(displayGuestName)} 已經有小單了</p>
                     <div class="ui-summary">
-                        <div class="ui-summary-row"><span>已有小單</span><span>${existingOrders.length} 張｜${existingTotal} 元</span></div>
-                        <div class="ui-summary-row"><span>這次新增</span><span>${totalAmount} 元</span></div>
-                        <div class="ui-summary-row is-total"><span>合併後總金額</span><span>${existingTotal + totalAmount} 元</span></div>
+                        <div class="ui-summary-row"><span>已有小單</span><span>${existingOrders.length} 張｜${existingTotal.toLocaleString("en-US")} 元</span></div>
+                        <div class="ui-summary-row"><span>這次新增</span><span>${Number(totalAmount).toLocaleString("en-US")} 元</span></div>
+                        <div class="ui-summary-row is-total"><span>合併後總金額</span><span>${(existingTotal + Number(totalAmount)).toLocaleString("en-US")} 元</span></div>
                     </div>
                     <div class="ui-actions is-stack">
                         <button class="ui-btn is-primary merge-btn" data-act="mergeToExistingOrder" data-args="${fmArgs(String(guestName), selectedTransactionIds.join(","), totalAmount)}">合併到現有小單</button>
@@ -18629,7 +18641,7 @@ function showEditDataConfirmationModal(order, orderIndex, transactionsInOrder) {
     return `<div class="ui-summary">
                             <div class="ui-summary-title">${esc(x.item)}</div>
                             ${pChanged ? `<div class="ui-summary-row"><span>單價</span><span>${x.before.unitPrice} → ${x.after.unitPrice} 元</span></div>` : ""}
-                            ${wChanged ? `<div class="ui-summary-row"><span>重量</span><span>${x.before.jin}斤${x.before.liang}兩 → ${x.after.jin}斤${x.after.liang}兩</span></div>` : ""}
+                            ${wChanged ? `<div class="ui-summary-row"><span>重量</span><span>${nkbWt(x.before.jin, x.before.liang) || "0斤"} → ${nkbWt(x.after.jin, x.after.liang) || "0斤"}</span></div>` : ""}
                             <div class="ui-summary-row"><span>客人付</span><span>${x.before.amount} → ${x.after.amount} 元 <span class="${d >= 0 ? "ui-up" : "ui-down"}">(${sign(d)})</span></span></div>
                         </div>`;
   }).join("")}
@@ -19450,7 +19462,7 @@ const SettleNew = {
 <div class="sn-scroll">
 ${re ? `<div class="sn-re" id="snRe">${fmIconText("warn", resettleText(this.owner))}</div>` : ""}
 <div class="sn-card" id="snSum"><div class="sn-r"><span>今日 ${f.L.length} 筆　${allFixed ? "成本合計" : "銷售"}</span><b>${M(f.sales)} 元</b></div>
-<div class="sn-r"><span>${allFixed ? "分潤（固定貨不抽）" : `分潤 ${AmountCalculator.pctText(AmountCalculator.ratesOf(f.L))}%`}</span><b class="${f.com ? "is-minus" : ""}">${f.com ? "−" : ""}${M(f.com)} 元</b></div>
+<div class="sn-r"><span>${allFixed ? "抽成（固定貨不抽）" : `抽成 ${AmountCalculator.pctText(AmountCalculator.ratesOf(f.L))}%`}</span><b class="${f.com ? "is-minus" : ""}">${f.com ? "−" : ""}${M(f.com)} 元</b></div>
 <div class="sn-r"><span>冰箱費</span><b class="${f.fr ? "is-minus" : ""}">${f.fr ? "−" : ""}${M(f.fr)} 元</b></div>
 <div class="sn-r"><span>冰錢</span><b class="${f.ice ? "is-minus" : ""}">${f.ice ? "−" : ""}${M(f.ice)} 元</b></div>
 ${f.mc ? `<div class="sn-r"><span id="snMiscName">${E(this.miscLabel())}</span><b class="is-minus">−${M(f.mc)} 元</b></div>` : ""}</div>
@@ -19759,7 +19771,7 @@ function openRevenueDetail(kind, ctx) {
                             <table class="ra-t"><thead><tr><th></th><th>重量</th><th>單價</th><th>金額</th><th>改單</th></tr></thead><tbody>${[
       ["客人", "is-c", r.cw, r.cp, r.customerAmount, r.custAdj],
       ["貨主", "is-o", r.ow, r.op, r.ownerAmount, r.ownAdj]
-    ].map(([k, c, w, p, a, d]) => `<tr><td><i class="ra-k ${c}">${k}</i></td><td${w !== r.bw ? ' class="is-chg"' : ""}>${esc(w || "")}</td><td${p !== r.bp && !r.lump ? ' class="is-chg"' : ""}>${esc(p || "")}</td><td${r.lump && d ? ' class="is-chg"' : ""}>${fmt(a)}</td><td>${d ? sign(d) : "—"}</td></tr>`).join("")}</tbody></table>
+    ].map(([k, c, w, p, a, d]) => `<tr><td><i class="ra-k ${c}">${k}</i></td><td${w !== r.bw ? ' class="is-chg"' : ""}>${esc(wtShort(w))}</td><td${p !== r.bp && !r.lump ? ' class="is-chg"' : ""}>${esc(p || "")}</td><td${r.lump && d ? ' class="is-chg"' : ""}>${fmt(a)}</td><td>${d ? sign(d) : "—"}</td></tr>`).join("")}</tbody></table>
                         </div>`).join("");
     body = summary + "<h4>各貨主</h4>" + byOwner + "<h4>改過單的交易</h4>" + adjusted;
   } else if (kind === "fixed") {
@@ -20388,7 +20400,7 @@ ${op2 ? `<div class="an-det">時間 <b>${hm(t.timestamp)}</b>　客人 <b>${x.g 
   },
   tabs() {
     const T = this.st.tab;
-    return `<div class="an-top"><button class="an-tab${T === "today" ? " is-on" : ""}" data-an="tab" data-v="today">① 今日查帳</button><button class="an-tab${T === "arch" ? " is-on" : ""}" data-an="tab" data-v="arch">② 歸檔查帳</button><button class="an-x" data-an="close" title="關閉">✕</button></div>`;
+    return `<div class="an-top"><button class="an-tab${T === "today" ? " is-on" : ""}" data-an="tab" data-v="today">今日查帳</button><button class="an-tab${T === "arch" ? " is-on" : ""}" data-an="tab" data-v="arch">歸檔查帳</button><button class="an-x" data-an="close" title="關閉">✕</button></div>`;
   },
   render() {
     const b = this.box(), sc0 = b.querySelector(".an-scroll"), keep = sc0 && sc0.dataset.view === this.view() ? sc0.scrollTop : 0;
@@ -20645,7 +20657,7 @@ const MonthNew = {
   render() {
     const b = this.box(), sc0 = b.querySelector(".mn-scroll"), keep = sc0 && sc0.dataset.v === this.st.tab ? sc0.scrollTop : 0;
     const T = this.st.tab;
-    b.innerHTML = `<div class="mn-top"><button class="mn-tab${T === "m" ? " is-on" : ""}" data-mn="tab" data-v="m">① 月結</button><button class="mn-tab${T === "y" ? " is-on" : ""}" data-mn="tab" data-v="y">② 年結</button><button class="mn-x" data-mn="close" title="關閉">✕</button></div>
+    b.innerHTML = `<div class="mn-top"><button class="mn-tab${T === "m" ? " is-on" : ""}" data-mn="tab" data-v="m">月結</button><button class="mn-tab${T === "y" ? " is-on" : ""}" data-mn="tab" data-v="y">年結</button><button class="mn-x" data-mn="close" title="關閉">✕</button></div>
 <div class="mn-scroll" data-v="${T}">${T === "m" ? this.month() : this.year()}</div>${T === "m" ? this.foot() : ""}<div class="mn-sheet" id="mnDay" hidden><div id="mnDayIn"></div></div>`;
     const sc = b.querySelector(".mn-scroll");
     if (sc) sc.scrollTop = keep;
