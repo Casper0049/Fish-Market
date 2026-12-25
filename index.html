@@ -4,6 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
+<meta content="v.313" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -99,6 +100,7 @@ window.FMStore = (function() {
       "fishMarketSlotB",
       "fishMarketSlotCheck",
       "fishMarketArchivePending",
+      "fishMarketCommissionRound",
       "fmPractice",
       "fmPracticeTrash"
     ],
@@ -1229,6 +1231,7 @@ html[data-ui-size="small"] :where(#ownerSettlementOverlay) .settlement-box, html
 .home-start-btn, .home-secondary-btn, .home-skip-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; }
 .home-warning .ic { vertical-align: -0.15em; }
 .home-screen .home-title { font-size: var(--fs-28); margin: var(--sp-2) 0 var(--sp-1); font-weight: 800; letter-spacing: 1px; color: var(--ui-on-fill); text-shadow: 0 2px 8px var(--p-black-a25); }
+.home-ver { margin-left: 6px; font-size: var(--fs-13); font-weight: 600; letter-spacing: 0; opacity: 0.75; white-space: nowrap; }
 .home-date { font-size: var(--fs-17); font-weight: 600; }
 .home-date span { white-space: nowrap; }
 .home-clock { font-size: var(--fs-28); font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; margin-bottom: var(--sp-6); }
@@ -3881,6 +3884,70 @@ html.is-switch-real .pr-switch { display: flex; }
 .pr-switch :is(b, button) { display: none; }
 html.is-switch-stuck .pr-switch button { display: block; min-height: 56px; padding: 0 var(--sp-5); border: 0; border-radius: var(--r-lg); background: #fff; color: #1c1c1e; font: inherit; font-size: 18px; }
 html.is-switch-practice:not(.is-switch-stuck) .is-to-practice, html.is-switch-real:not(.is-switch-stuck) .is-to-real { display: block; }
+.gn-root .gp-r { display: flex; align-items: center; gap: 8px; margin: 6px 0 2px; }
+.gn-root .gp-r small { flex: 1; min-width: 0; font-size: 12.5px; color: var(--ui-text-2); }
+.gn-root .gp-p { flex: none; min-height: 40px; padding: 0 14px; border-radius: var(--r-pill); border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text-2); font-weight: 800; font-size: 14px; }
+.gn-root .gp-p.is-un { background: var(--ui-warn-tint); border-color: var(--ui-warn-line); color: var(--ui-warn-text); }
+.gn-root .gp-p.is-ok { background: var(--ui-success-tint); border-color: var(--ui-success-line); color: var(--ui-success-text); }
+.gn-root .gp-w { margin: 4px 0; font-size: 13px; font-weight: 700; color: var(--ui-warn-text); }
+.gn-root .gp-tabs { display: flex; gap: 4px; padding: 4px; margin-bottom: 10px; border-radius: 14px; background: var(--ui-border); }
+.gn-root .gp-tabs button { flex: 1; min-height: 44px; border: 0; border-radius: 11px; background: none; font-weight: 800; font-size: 16px; color: var(--ui-text-2); }
+.gn-root .gp-tabs button.is-on { background: var(--ui-surface); color: var(--ui-text); box-shadow: var(--sh-sm); }
+.gn-root .gp-tabs i { font-style: normal; color: var(--ui-warn-text); }
+.gn-root .gp-sum { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding: 12px 14px; border-radius: 16px; background: var(--ui-surface); }
+.gn-root .gp-sum small { font-size: 14px; color: var(--ui-text-2); }
+.gn-root .gp-sum b { font-size: 24px; font-weight: 900; color: var(--ui-warn-text); font-variant-numeric: tabular-nums; }
+.gn-root .gp-tg0 { padding: 0; border: 0; background: none; text-align: left; min-height: 44px; }
+.gn-root .gp-tg0 b { overflow-wrap: anywhere; }
+.gn-root .gn-oh .gn-nm small.gp-nt { white-space: normal; color: var(--ui-warn-text); font-weight: 700; }
+.gn-root .gp-g .gn-tot { color: var(--ui-warn-text); }
+.gn-root .gp-go { flex: none; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--ui-primary); color: var(--ui-on-fill); font-weight: 800; font-size: 15px; }
+.gn-root .gp-segs { flex-wrap: wrap; }
+.gn-root .gp-segs .gn-seg button { min-height: 40px; }
+.gn-root .gp-dh { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.gn-root .gp-dh b { font-size: 16px; }
+.gn-root .gp-dh small { font-size: 12px; color: var(--ui-text-2); }
+.gn-root .gp-ds { flex: 1; text-align: right; font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.gn-root .gp-dh .gn-ib { min-width: 40px; min-height: 40px; border-radius: 10px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); }
+.gn-root .gp-tg { flex: none; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; color: var(--ui-text-2); background: var(--ui-surface-2); border: 1px solid var(--ui-border); }
+.gn-root .gp-tg.is-now { color: var(--ui-primary-text); background: var(--ui-primary-tint); border-color: transparent; }
+.gn-root .gp-rh { margin: 16px 4px 6px; font-size: 13px; font-weight: 700; color: var(--ui-text-2); }
+.gn-root .gp-rc { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; padding: 8px 12px; border-radius: 12px; background: var(--ui-surface); }
+.gn-root .gp-rc div { flex: 1; min-width: 0; }
+.gn-root .gp-rc small { display: block; font-size: 12px; color: var(--ui-text-2); }
+.gn-root .gp-rc span { font-weight: 800; color: var(--ui-success-text); font-variant-numeric: tabular-nums; }
+.gn-sheet .gp-kv { display: flex; align-items: center; gap: 10px; min-height: 48px; border-bottom: 1px solid var(--ui-border); font-size: 16px; }
+.gn-sheet .gp-kv span { flex: 1; min-width: 0; }
+.gn-sheet .gp-kv b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.gn-sheet .gp-kv input[type="checkbox"] { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--ui-primary); }
+.gn-sheet .gp-kv.is-sum { border: 0; font-weight: 800; }
+.gn-sheet .gp-kv.is-sum b { font-size: 24px; color: var(--ui-success-text); }
+.gn-sheet .gp-in { min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-field); color: var(--ui-field-text); font: inherit; font-size: 16px; }
+.gn-sheet .gp-in[type="text"] { width: 100%; margin-bottom: 10px; }
+.gn-sheet .gn-opt.gp-ok { justify-content: center; background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); font-size: 17px; }
+.conf-cards .gp-cf { min-height: 40px; padding: 0 16px; border-radius: var(--r-pill); border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text-2); font: inherit; font-weight: 800; font-size: 15px; }
+.conf-cards .gp-cf.is-on { background: var(--ui-warn-tint); border-color: var(--ui-warn-line); color: var(--ui-warn-text); }
+.acc-hub .gp-bd { display: inline-block; margin-left: 8px; padding: 1px 9px; border-radius: var(--r-pill); border: 1px solid var(--ui-warn-line); background: var(--ui-warn-tint); color: var(--ui-warn-text); font-size: 13px; font-style: normal; font-weight: 800; }
+.rpt-table .rpt-day td { padding: 8px 6px; font-weight: 700; text-align: left; background: #f1f3f5; }
+.conf-cards .cc.guest .r:has(.gp-cf) { min-height: 50px; }
+#transactionList .is-compact .tx-foot .tx-un { flex: none; display: flex; align-items: center; justify-content: center; width: 34px; min-height: 40px; margin: -3px -6px -3px -38px; touch-action: manipulation; }
+#transactionList .is-compact .tx-un i { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 2px solid var(--ui-danger-text); border-radius: 8px; color: var(--ui-danger-text); font-size: 15px; font-style: normal; font-weight: 900; line-height: 1; }
+.gn-selbar button { padding: 0 12px; white-space: nowrap; }
+#transactionList .is-compact .tx-un.is-ok i { border-color: var(--ui-success-text); color: var(--ui-success-text); }
+.conf-cards .cc.guest .r .gp-ask { flex: 1; white-space: nowrap; color: var(--ui-text); font-weight: 700; }
+.gn-root .gp-r .gp-go { min-height: 40px; padding: 0 16px; white-space: nowrap; }
+.gn-root .gp-old { margin: 6px 0; padding: 4px 6px; border-radius: 12px; background: var(--ui-warn-tint); }
+.gn-root .gp-ot { flex: 1; min-width: 0; min-height: 44px; padding: 0 4px; border: 0; background: none; text-align: left; font-size: 14px; font-weight: 700; color: var(--ui-warn-text); }
+.gn-root .gp-ot b { font-size: 17px; }
+.gn-root .gp-ot small { margin-left: 6px; font-size: 13px; color: var(--ui-warn-text); }
+.gn-root .gp-ob { margin: 2px 0 4px; padding: 2px 8px 10px; border-radius: 10px; background: var(--ui-surface); }
+.gn-root .gp-ib { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.gn-root .gp-ib .gp-p { flex: 1 1 auto; padding: 0 10px; color: var(--ui-text); white-space: nowrap; }
+.gn-root .gp-ib .gp-all { flex-basis: 100%; }
+.gn-root .gp-dl { display: block; width: 100%; min-height: 28px; padding: 0 4px 4px 20px; border: 0; background: none; text-align: left; font-size: 13px; font-weight: 700; color: var(--ui-warn-text); }
+.gn-root .gp-hn { margin: 8px 2px 0; font-size: 12px; color: var(--ui-text-2); }
+.gn-root .gp-all1 { min-height: 44px; margin: 6px 0; padding: 0 12px; border-radius: 12px; background: var(--ui-warn-tint); }
+#guestSmallOrderHistoryOverlay.gn-on { z-index: calc(var(--z-history) + 1); }
 </style>
 </head>
 <body>
@@ -4780,10 +4847,27 @@ const AmountCalculator = {
   getCommissionAmount(ownerAmount, rate) {
     return calculateCommissionAmount(ownerAmount, rate === void 0 ? this.rateOf(null) : rate);
   },
-  /** 一批交易裡每位貨主的抽成（v200 唯一的抽成算法）：每筆「算進抽成的貨主金額」依貨主加總，再各自算 5%（捨去）。
+  /** 一批交易裡每位貨主的抽成（v200 唯一的抽成算法）：每筆「算進抽成的貨主金額」依貨主加總，再各自算 5%（v313：四捨五入）。
    *  之後固定貨、記成待扣的退款只要讓 getCommissionBase 回 0，所有畫面一起對。
    *  Commission per owner: sum each owner's commission base, then apply the rate (the single commission rule since v200). */
   commissionByOwner(transactions) {
+    const out = {};
+    Object.entries(this.commissionBases(transactions)).forEach(([k, m]) => {
+      if (m.size === 1) {
+        const [r, v] = [...m][0];
+        out[k] = this.getCommissionAmount(v, r);
+        return;
+      }
+      let raw = 0;
+      m.forEach((v, r) => {
+        raw += v * r;
+      });
+      out[k] = this.getCommissionAmount(raw, 1);
+    });
+    return out;
+  },
+  /** 貨主 → { 比例 → 算進抽成的合計 }（v273；v313 拆出來）/ commission base per owner and rate */
+  commissionBases(transactions) {
     const base = {};
     (transactions || []).forEach((t) => {
       if (!t) return;
@@ -4791,15 +4875,7 @@ const AmountCalculator = {
       const b = base[cv.owner] || (base[cv.owner] = /* @__PURE__ */ new Map());
       b.set(r, (b.get(r) || 0) + this.getCommissionBase(cv));
     });
-    const out = {};
-    Object.keys(base).forEach((k) => {
-      let sum = 0;
-      base[k].forEach((v, r) => {
-        sum += this.getCommissionAmount(v, r);
-      });
-      out[k] = sum;
-    });
-    return out;
+    return base;
   },
   /** 一批交易的總抽成（各貨主分別算再加總）/ total commission of a set of transactions */
   totalCommission(transactions) {
@@ -4999,12 +5075,12 @@ function roundToTenYuan(amount, rule) {
 function calculateCommissionAmount(totalRevenue, commissionRate) {
   try {
     const rawCommission = Math.round(totalRevenue * commissionRate * 1e6) / 1e6;
-    const flooredCommission = Math.floor(rawCommission);
-    fmLog(`分潤計算: ${totalRevenue} × ${commissionRate} = ${rawCommission} → ${flooredCommission}（捨去小數點）`);
-    return flooredCommission;
+    const rounded = Math.round(rawCommission);
+    fmLog(`分潤計算: ${totalRevenue} × ${commissionRate} = ${rawCommission} → ${rounded}（四捨五入）`);
+    return rounded;
   } catch (error) {
     console.error("分潤計算錯誤:", error);
-    return Math.floor(Math.round(totalRevenue * commissionRate * 1e6) / 1e6);
+    return Math.round(Math.round(totalRevenue * commissionRate * 1e6) / 1e6);
   }
 }
 function splitWeight(weight) {
@@ -5993,7 +6069,7 @@ function showErrorLog() {
   });
   box.querySelector(".snap-close").addEventListener("click", () => ov.remove());
   box.querySelector(".errlog-copy").addEventListener("click", () => {
-    const t = `魚市場銷售系統 ${(document.title.match(/v\d+/) || ["?"])[0]} 錯誤紀錄
+    const t = `魚市場銷售系統 ${HomeInfo.ver() || "?"} 錯誤紀錄
 ` + L.map((x) => `${fmt(x.at)} ${x.where}：${x.msg}${x.stack ? "\n   " + x.stack : ""}`).join("\n");
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => showToast("已複製錯誤紀錄", "success"), () => showToast("複製失敗，請改用截圖", "error"));
     else showToast("這個瀏覽器不能複製，請改用截圖", "info");
@@ -6243,6 +6319,11 @@ function initializeData() {
         slimArchiveSummaries();
       } catch (e) {
         fmErrLog("slimArchiveSummaries", e);
+      }
+      try {
+        CommissionRound.onLoad();
+      } catch (e) {
+        fmErrLog("CommissionRound", e);
       }
       if (LateArchive.left) saveAllData({ type: "late_archive" });
     }, 0);
@@ -6562,7 +6643,7 @@ const SaveSlots = {
     const arch = idb && !archLocal ? Number(idb[this.ARCH]) || 0 : null;
     const held = LateArchive.stored(LateArchive.KEY).length;
     const ok = arch === null ? list : list.filter((r) => r.av <= arch + held);
-    const best = (ok.length ? ok : list).reduce((b, r) => !b || r.v > b.v ? r : b, null);
+    const best = (ok.length ? ok : list).reduce((b, r) => !b || r.v > b.v || r.v === b.v && r.at > b.at ? r : b, null);
     return { best, list, arch, sure: ok.length > 0 };
   },
   /** 開檔：接上版本號（兩邊最大的繼續加） */
@@ -7487,6 +7568,7 @@ function applyFullBackupData(d) {
   allOwners = d.allOwners || allOwners;
   guestItems = d.guestItems || guestItems;
   archivedDailyData = d.archivedDailyData || [];
+  CommissionRound.all(archivedDailyData);
   currentDayGuestSmallOrders = d.currentDayGuestSmallOrders || [];
   if (d.ruleSettings && typeof d.ruleSettings === "object") FMStore.setQuiet(ShiftSettings.LATEST, JSON.stringify(ShiftSettings.stamp(d.ruleSettings)));
   ShiftSettings.apply(d.shiftSettings && typeof d.shiftSettings === "object" ? ShiftSettings.stamp(d.shiftSettings) : ShiftSettings.derive());
@@ -7521,10 +7603,15 @@ function sanitizePinsAfterRestore() {
 function applyShiftBackup(entry, existingIndex) {
   if (Array.isArray(entry.allTransactions) && entry.allTransactions.length && typeof entry.totalCustomerAmount !== "number") recalculateArchivedDayTotals(entry);
   if (!Array.isArray(entry.guestSmallOrders)) entry.guestSmallOrders = [];
+  CommissionRound.fix(entry);
   if (existingIndex > -1) {
     const old = archivedDailyData[existingIndex];
     const l = UndoDelete.list().filter((r) => r.scope === "today" || findArchive(r.scope) !== old);
     UndoDelete.saveList(l);
+    entry.guestSmallOrders.forEach((o) => {
+      const p = (old.guestSmallOrders || []).find((z) => z.id === o.id);
+      if (p && p.paid && !o.paid) GuestPay.put(o, [p.unpaid, p.paid, p.payNote]);
+    });
     archivedDailyData[existingIndex] = entry;
   } else {
     archivedDailyData.push(entry);
@@ -7674,7 +7761,7 @@ const Roster = {
         fixed: allOwners.filter(isFixedOwner).map((o) => ({ name: o.name, ...o.enabled === false ? { enabled: false } : {}, items: F.items.filter((i) => i.ownerId === o.id).map((i) => ({ name: i.name, unit: i.unit, cost: i.cost, profit: i.profit, ...i.enabled === false ? { enabled: false } : {} })) }))
       };
     }
-    if (parts.guests) out.parts.guests = guestItems.filter((g) => g && g.name).map((g) => ({ name: g.name }));
+    if (parts.guests) out.parts.guests = guestItems.filter((g) => g && g.name).map((g) => ({ name: g.name, ...g.payLater ? { payLater: true } : {} }));
     return out;
   },
   sheet(html) {
@@ -7804,7 +7891,7 @@ const Roster = {
     }
     if (Array.isArray(P.guests)) {
       const have = new Set(guestItems.map((g) => g && g.name)), add = uniq(P.guests.map((g) => this.nm(g)).filter((n) => n && !have.has(n)));
-      R.guests = { add, same: P.guests.length - add.length };
+      R.guests = { add, later: new Set(P.guests.filter((g) => g && g.payLater === true).map((g) => this.nm(g))), same: P.guests.length - add.length };
     }
     return R;
   },
@@ -7921,7 +8008,7 @@ const Roster = {
       let n = 0;
       R.guests.add.forEach((g) => {
         if (!have.has(g)) {
-          guestItems.push({ name: g });
+          guestItems.push({ name: g, ...R.guests.later.has(g) ? { payLater: true } : {} });
           n++;
         }
       });
@@ -7988,6 +8075,7 @@ function mergeArchiveEntries(list, label) {
       skipped++;
       return;
     }
+    CommissionRound.all([e]);
     archivedDailyData.push(e);
     have.add(k);
     added++;
@@ -8069,6 +8157,15 @@ function migrateLegacyGuestData() {
   }
 }
 const HomeInfo = {
+  /** 版本號（v.313），由 build/build.js 照檔名填在 meta 裡；開發用的原型沒填，就不顯示（v313） */
+  ver() {
+    const m = document.querySelector('meta[name="fm-version"]');
+    return m ? m.content : "";
+  },
+  version() {
+    const v = this.ver();
+    return v ? `<small class="home-ver">${escapeRevenueHtml(v)}</small>` : "";
+  },
   // 每個農曆年：正月初一（1970 起第幾天）,閏幾月,每個月大小（1＝30 天）。2026～2049 年
   LUNAR: "20501,0,101001001110;20855,0,110100100110;21209,5,1110100100110;21593,0,110101010011;21948,0,010110101010;22302,3,0110101101010;22686,0,100101101101;23041,11,0100101011101;23425,0,010010101101;23779,0,101001001101;24133,6,1101001001011;24517,0,110100100101;24871,0,110101010010;25225,5,1101101010100;25609,0,101101011010;25964,0,010101101101;26319,2,0100101011011;26703,0,010010011011;27057,7,1010010010111;27441,0,101001001011;27795,0,101010100101;28149,5,1011010100101;28533,0,011011010010;28887,0,101011011010".split(";").map((s) => s.split(",")),
   // 基隆乾潮（-）滿潮（+）時刻，一天一段。2026/12/23～12/31 是氣象署基隆市中正區預報，2027 全年是基隆潮位站（F-A0023-001，每年 10 月出隔年的）
@@ -8380,7 +8477,7 @@ function renderHomeContent(state) {
   return `
                 <div class="home-content">
                     <div class="home-logo">${fmIcon("fish")}</div>
-                    <h1 class="home-title">魚市場銷售系統</h1>
+                    <h1 class="home-title">魚市場銷售系統${HomeInfo.version()}</h1>
                     <div class="home-date">${HomeInfo.dateHtml()}</div>
                     <div class="home-clock">${HomeInfo.clock(/* @__PURE__ */ new Date())}</div>
                     ${state === "ready" ? '<div class="home-wx"></div><div class="home-warn"></div>' : ""}
@@ -8780,6 +8877,10 @@ const EndCheck = {
     });
     const empty = (currentDayGuestSmallOrders || []).filter((o) => !(o.transactionIds || []).some((id) => allTransactions.some((t) => t.id === id)));
     out.push({ k: empty.length ? "wa" : "ok", t: "客人小單", d: empty.length ? `有 ${empty.length} 張是空的（裡面沒有交易）：${empty.map((o) => E(o.guestName || "")).join("、")}` : "沒有空的小單。", acts: empty.length ? [["刪掉空的小單", "empty"]] : [] });
+    {
+      const U = GuestPay.unpaid(), T = U.filter((x) => !x.X.key);
+      if (T.length) out.push({ k: "info", t: "未收的小單", d: `這一班有 ${T.length} 張還沒收，共 ${M(T.reduce((s, x) => s + x.sum, 0))} 元：${T.map((x) => E(x.o.guestName || "")).join("、")}。收班後會留在「還沒收錢」，之後再收。`, acts: [["去看還沒收錢", "unpaid"]] });
+    }
     const used = new Set((currentDayGuestSmallOrders || []).flatMap((o) => o.transactionIds || []));
     const none = allTransactions.filter((t) => !used.has(t.id));
     out.push({ k: "info", t: "沒開小單的交易", d: none.length ? `${none.length} 筆沒記客人（散客，正常）。只是讓你看一下有沒有漏記。` : "每一筆都有記客人。", acts: none.length ? [["去今日明細看", "daily"]] : [] });
@@ -8826,6 +8927,12 @@ const EndCheck = {
         if (a.indexOf("owner:") === 0) {
           this.close();
           return openOwnerSettlementModal(a.slice(6));
+        }
+        if (a === "unpaid") {
+          this.close();
+          GuestNew.openToday();
+          GuestNew.st.tab = "un";
+          return GuestNew.renderToday();
         }
         if (a === "daily") {
           this.close();
@@ -9812,7 +9919,7 @@ const AcctSet = {
     const base = 12345, comNow = AmountCalculator.getCommissionAmount(base, cur.commissionRate), comNx = AmountCalculator.getCommissionAmount(base, d.commissionRate);
     const rows = nx.map((r, i) => `<tr><td>${r.t}<br><small>原始 ${+r.raw.toFixed(4)}</small></td><td${now[i].c !== r.c ? ' class="is-chg"' : ""}>${M(r.c)}</td><td${now[i].o !== r.o ? ' class="is-chg"' : ""}>${M(r.o)}</td><td>${r.c - r.o > 0 ? "+" : ""}${r.c - r.o}</td></tr>`).join("");
     const demo = document.getElementById("acctDemo");
-    if (demo) demo.innerHTML = `<h4>示意例子（${ch ? "照新設定" : "目前的設定"}）</h4><table><thead><tr><th>交易</th><th>客人付</th><th>貨主拿</th><th>價差</th></tr></thead><tbody>${rows}</tbody></table><p>抽成＝每位貨主的貨主金額合計 × ${AmountCalculator.pctText([d.commissionRate])}%，捨去小數。例：合計 ${M(base)} 元 → 抽成 ${M(comNx)} 元${comNx !== comNow ? `（目前 ${M(comNow)} 元）` : ""}</p>` + (ch && nx.some((r, i) => r.c !== now[i].c || r.o !== now[i].o) ? `<p>標顏色的是跟目前設定不一樣的金額。</p>` : "");
+    if (demo) demo.innerHTML = `<h4>示意例子（${ch ? "照新設定" : "目前的設定"}）</h4><table><thead><tr><th>交易</th><th>客人付</th><th>貨主拿</th><th>價差</th></tr></thead><tbody>${rows}</tbody></table><p>抽成＝每位貨主的貨主金額合計 × ${AmountCalculator.pctText([d.commissionRate])}%，四捨五入。例：合計 ${M(base)} 元 → 抽成 ${M(comNx)} 元${comNx !== comNow ? `（目前 ${M(comNow)} 元）` : ""}</p>` + (ch && nx.some((r, i) => r.c !== now[i].c || r.o !== now[i].o) ? `<p>標顏色的是跟目前設定不一樣的金額。</p>` : "");
     const sb = document.getElementById("acctSaveBtn"), rb = document.getElementById("acctResetBtn");
     const act = sec.querySelector(".acct-actions");
     if (act) act.hidden = !ch && !this.bad;
@@ -10691,6 +10798,7 @@ const AccNew = {
       if (!el || !this.HUB[k]) return;
       el.textContent = this.HUB[k];
     });
+    GuestPay.paintCard();
     p.classList.add("accn-on");
     const b = computeRevenueBreakdown(allTransactions, currentDayGuestSmallOrders), S = this.st;
     p.innerHTML = `<div class="accn"><div class="accn-head" data-accn="tg"><span class="accn-l" data-accn="tg"><small>本班次・${(allTransactions || []).length} 筆</small>淨收入</span><b class="accn-n" data-accn="tg">${S.show ? Number(b.net || 0).toLocaleString("en-US") : '<span class="accn-mask">＊＊＊</span>'}</b><button type="button" class="accn-eye" data-accn="eye" aria-label="看數字">${S.show ? fmIcon("eyeoff") : fmIcon("eye")}</button><span class="accn-ar" data-accn="tg">${S.open ? "▾" : "▸"}</span></div>${S.open ? `<div class="accn-g">${revTilesHtml(b, "today", S.show)}</div>` : ""}</div>`;
@@ -12504,6 +12612,7 @@ function displayTransactionConfirmationDetails(data) {
     }
     setBasicTransactionInfo(elements, data);
     setGuestInfo(elements, data.guest);
+    ConfCards.un = null;
     ConfCards.render(data);
     showConfirmationDialog(elements);
   } catch (error) {
@@ -12520,6 +12629,19 @@ ${generateGuestNumber("客人")}`, enabled: true, special: true };
 }
 const ConfCards = {
   data: null,
+  un: null,
+  // v313：這筆的小單要不要標未收。沒點過＝接著的那張小單原本的狀態，或客人名單設的「固定晚付款」
+  unpaidNow() {
+    if (this.un !== null) return this.un;
+    const g = (guestInput.value || "").trim(), o = isFieldPinned("guest") && isPinnedGuestMatch(pinnedFields.guest, g) ? getActivePinnedGuestOrder() : null;
+    return o ? !!o.unpaid : GuestPay.isLater(g);
+  },
+  applyUnpaid(o) {
+    if (this.un === null) return;
+    if (this.un) o.unpaid = true;
+    else delete o.unpaid;
+    this.un = null;
+  },
   guestText(g) {
     return !g ? "不記客人" : g === "客人" ? `下一個編號（${generateGuestNumber("客人")}）` : g;
   },
@@ -12536,7 +12658,7 @@ const ConfCards = {
     const calc = fixed ? `<div class="r"><span>數量</span><b>${data.qty} ${E(data.fixedUnit)}</b></div><div class="r"><span>每份</span><b>${data.fixedPrice} <small>元/${E(data.fixedUnit)}</small></b></div>` : lump ? `<div class="r"><span>計價</span><b>免秤</b></div>` : `<div class="r"><span>斤兩</span><b>${nkbWt(data.jin, data.liang) || "0斤"} <small>（${+w.toFixed(4)}斤）</small></b></div><div class="r"><span>單價</span><b>${data.unitPrice} <small>元/斤</small></b></div>`;
     const differ = pinned != null && pinned !== g;
     const note = differ ? `<div class="gnote">這筆改成${g ? "「" + E(this.guestText(g)) + "」" : "不記客人"}，下一筆還是回到 ${fmIcon("pin", 1)}${E(pinned ? this.guestText(pinned) : "不記客人")}<div class="gacts">${g ? `<button type="button" data-cgre="1">改釘${E(g === "客人" ? "下一個編號" : g)}</button>` : ""}<button type="button" data-cgun="1">解開釘選</button></div></div>` : "";
-    box.innerHTML = `<div class="cc who"><div class="r"><span>貨主</span><b class="own">${E(data.owner || "")}</b></div><div class="r"><span>品項</span><b>${E(data.item || "")}</b></div></div><div class="cc calc">${calc}</div><div class="cc guest"><div class="r"><span>客人小單</span><button type="button" class="gpick${g ? "" : " is-none"}" data-cg="1">${g === "客人" ? "<small>下一個編號</small> " + E(generateGuestNumber("客人")) : (g ? fmIcon("person", 1) : "") + E(this.guestText(g))} ▸</button><button type="button" class="gpin${pinned != null && pinned === g ? " on" : ""}" data-cgpin="1" aria-label="釘選客人">${fmIcon("pin")}</button></div>${note}</div><div class="cc total"><span>總金額</span><b>${Number(data.roundedTotal || 0).toLocaleString("en-US")} 元</b></div>`;
+    box.innerHTML = `<div class="cc who"><div class="r"><span>貨主</span><b class="own">${E(data.owner || "")}</b></div><div class="r"><span>品項</span><b>${E(data.item || "")}</b></div></div><div class="cc calc">${calc}</div><div class="cc guest"><div class="r"><span>客人小單</span><button type="button" class="gpick${g ? "" : " is-none"}" data-cg="1">${g === "客人" ? "<small>下一個編號</small> " + E(generateGuestNumber("客人")) : (g ? fmIcon("person", 1) : "") + E(this.guestText(g))} ▸</button><button type="button" class="gpin${pinned != null && pinned === g ? " on" : ""}" data-cgpin="1" aria-label="釘選客人">${fmIcon("pin")}</button></div>${g ? `<div class="r" data-cgpay="1"><span class="gp-ask">${this.unpaidNow() ? "已記成還沒付錢" : "還沒付錢點這裡 →"}</span><button type="button" class="gp-cf${this.unpaidNow() ? " is-on" : ""}" data-cgpay="1" aria-pressed="${this.unpaidNow()}">${this.unpaidNow() ? "✓ 未收" : "標未收"}</button></div>` : ""}${note}</div><div class="cc total"><span>總金額</span><b>${Number(data.roundedTotal || 0).toLocaleString("en-US")} 元</b></div>`;
     Feel.deck([ov.querySelector('[data-act="addTransaction"]'), cancel, box.querySelector(".gpin")], (b) => b !== cancel);
   },
   refresh() {
@@ -12549,15 +12671,20 @@ const ConfCards = {
   pickGuest() {
     showSelectionOverlay("guest", guestInput, (name) => {
       guestInput.value = name || "";
+      this.un = null;
       hideSelectionOverlay();
       this.refresh();
     });
   },
   click(e) {
-    const b = e.target.closest("[data-cg],[data-cgpin],[data-cgre],[data-cgun]");
+    const b = e.target.closest("[data-cg],[data-cgpay],[data-cgpin],[data-cgre],[data-cgun]");
     if (!b) return;
     const g = (guestInput.value || "").trim(), pinned = isFieldPinned("guest") ? pinnedFields.guest : null;
     if (b.dataset.cg) return this.pickGuest();
+    if (b.dataset.cgpay) {
+      this.un = !this.unpaidNow();
+      return this.refresh();
+    }
     if (b.dataset.cgpin) {
       if (pinned != null && pinned === g) togglePin("guest", g);
       else if (g) {
@@ -15713,7 +15840,7 @@ const QeSelTabs = {
   }, true);
   document.addEventListener("pointerup", (e) => {
     const list = document.getElementById("transactionList");
-    const c = e.target.closest && e.target.closest("#transactionList .tx-guest, #transactionList .grid-item, #transactionList .total-amount-display");
+    const c = e.target.closest && e.target.closest("#transactionList .tx-un, #transactionList .tx-guest, #transactionList .grid-item, #transactionList .total-amount-display");
     const moved = !down || Math.abs(e.clientX - down.x) > 10 || Math.abs(e.clientY - down.y) > 10;
     if (!c || !list || moved || isFloatingSelectionMode) {
       DblTap.reset("daily");
@@ -15729,9 +15856,14 @@ const QeSelTabs = {
       DblTap.reset("daily");
       return;
     }
-    const cell = c.classList.contains("tx-guest") ? "guest" : c.classList.contains("total-amount-display") ? "amount" : CELL[[...c.classList].find((k) => CELL[k])] || null;
+    const cell = c.classList.contains("tx-un") ? "unpaid" : c.classList.contains("tx-guest") ? "guest" : c.classList.contains("total-amount-display") ? "amount" : CELL[[...c.classList].find((k) => CELL[k])] || null;
     const key = tid + "|" + cell, now = Date.now();
     if (DblTap.hit("daily", key, c)) {
+      if (cell === "unpaid") {
+        const o = GuestPay.stampOf(tid);
+        if (o) GuestPay.goto(o);
+        return;
+      }
       if (btn && btn.disabled) {
         showToast("這筆現在不能改", "info");
         Feel.no();
@@ -15823,6 +15955,7 @@ const UndoDelete = {
       const inOther = new Set(orderArr.filter((o, k) => k !== at).flatMap((o) => o.transactionIds || []));
       const keep = (ids) => ids.filter((id2) => liveIds.has(id2) && !inOther.has(id2));
       if (at !== -1) {
+        GuestPay.put(order, [orderArr[at].unpaid, orderArr[at].paid, orderArr[at].payNote]);
         order.transactionIds = keep([.../* @__PURE__ */ new Set([...order.transactionIds || [], ...orderArr[at].transactionIds || []])]);
         orderArr[at] = order;
       } else {
@@ -16069,6 +16202,7 @@ function compactDailyCard(li, t) {
   const foot = document.createElement("div");
   foot.className = "tx-foot";
   const g = li.querySelector(".tx-guest"), lights = li.querySelector(".status-lights-container"), ts = li.querySelector(".timestamp-top-right"), btn = li.querySelector(".edit-btn");
+  foot.insertAdjacentHTML("beforeend", GuestPay.stampHtml(t.id));
   if (g) foot.appendChild(g);
   const sp = document.createElement("span");
   sp.className = "tx-sp";
@@ -16430,7 +16564,7 @@ function showDailyList() {
 }
 let _dailyKept = /* @__PURE__ */ new Map();
 function dailyCards(list, inOrder) {
-  const old = isFloatingSelectionMode ? /* @__PURE__ */ new Map() : _dailyKept, tags = dailyGuestTags(), seen = /* @__PURE__ */ new Map(), keyOf = /* @__PURE__ */ new Map(), kept = /* @__PURE__ */ new Map();
+  const old = isFloatingSelectionMode ? /* @__PURE__ */ new Map() : _dailyKept, tags = dailyGuestTags(), pay = new Map((currentDayGuestSmallOrders || []).filter((o) => o.unpaid || o.paid).flatMap((o) => (o.transactionIds || []).map((id) => [id, o.unpaid ? "未" : "結"]))), seen = /* @__PURE__ */ new Map(), keyOf = /* @__PURE__ */ new Map(), kept = /* @__PURE__ */ new Map();
   allTransactions.forEach((t) => {
     const n = (seen.get(t.id) || 0) + 1;
     seen.set(t.id, n);
@@ -16438,7 +16572,7 @@ function dailyCards(list, inOrder) {
     if (old.has(keyOf.get(t))) kept.set(keyOf.get(t), old.get(keyOf.get(t)));
   });
   _dailyKept = kept;
-  const keys = list.map((t) => keyOf.get(t)), sigs = list.map((t) => `${JSON.stringify(t)}|${tags.get(t.id) || ""}|${inOrder.has(t.id)}`);
+  const keys = list.map((t) => keyOf.get(t)), sigs = list.map((t) => `${JSON.stringify(t)}|${tags.get(t.id) || ""}|${inOrder.has(t.id)}|${pay.get(t.id) || ""}`);
   keys.forEach((k, i) => {
     const c = kept.get(k);
     if (c && c.sig !== sigs[i]) kept.delete(k);
@@ -16713,7 +16847,7 @@ function holdOneCard(tid) {
 function dailyCardSig(t) {
   let str = "";
   try {
-    str = JSON.stringify(t, (k, v) => k && k[0] === "_" ? void 0 : v) + "|" + (guestLabel(t.id) || "");
+    str = JSON.stringify(t, (k, v) => k && k[0] === "_" ? void 0 : v) + "|" + (guestLabel(t.id) || "") + GuestPay.stampHtml(t.id);
   } catch (e) {
     return "";
   }
@@ -16901,6 +17035,7 @@ function createNewGuestOrder(transaction, guestName) {
       totalAmount: AmountCalculator.getCustomerAmount(transaction),
       timestamp: formattedTimestamp
     };
+    if (GuestPay.isLater(finalGuestName)) newOrder.unpaid = true;
     currentDayGuestSmallOrders.push(newOrder);
     fmLog(`為客人 "${finalGuestName}" 建立新小單:`, newOrder);
     return newOrder;
@@ -16925,6 +17060,7 @@ function autoCreateOrMergeGuestSmallOrder(transaction, guestName) {
     if (isPinnedGuest && activePinnedGuestOrder) {
       const mergeSuccess = mergeTransactionToExistingOrder(activePinnedGuestOrder, transaction);
       if (mergeSuccess) {
+        ConfCards.applyUnpaid(activePinnedGuestOrder);
         saveAllData({
           scope: "today",
           type: "guest_small_order_merge",
@@ -16941,6 +17077,7 @@ function autoCreateOrMergeGuestSmallOrder(transaction, guestName) {
     } else {
       const newOrder = createNewGuestOrder(transaction, trimmedGuestName);
       if (newOrder) {
+        ConfCards.applyUnpaid(newOrder);
         if (isPinnedGuest) {
           activePinnedGuestOrderId = newOrder.id;
           savePinnedFields();
@@ -17059,7 +17196,8 @@ function confirmGuestSelection(transactionIdsStr, totalAmount) {
   totalAmount = liveTotal(selectedTransactionIds);
   const guestName = generateGuestNumber(document.getElementById("guestSelectionInput").value.trim() || "客人");
   const existingOrdersForGuest = currentDayGuestSmallOrders.filter(
-    (order) => order.guestName === guestName
+    (order) => order.guestName === guestName && !order.paid
+    // v313：收過錢的不再加
   );
   if (existingOrdersForGuest.length > 0 && guestName !== "客人") {
     showMergeConfirmationModal(guestName, selectedTransactionIds, totalAmount, existingOrdersForGuest);
@@ -17104,7 +17242,8 @@ function mergeToExistingOrder(guestName, transactionIdsStr, totalAmount) {
   }
   totalAmount = liveTotal(selectedTransactionIds);
   const existingOrder = currentDayGuestSmallOrders.find(
-    (order) => order.guestName === guestName
+    (order) => order.guestName === guestName && !order.paid
+    // v313
   );
   if (existingOrder) {
     existingOrder.transactionIds = [...existingOrder.transactionIds, ...selectedTransactionIds];
@@ -17139,6 +17278,7 @@ function createNewGuestSmallOrder(guestName, transactionIdsParam, totalAmount) {
     mergeMode: currentMergeMode
     // 保存合併模式狀態
   };
+  if (GuestPay.isLater(guestName)) newSmallOrder.unpaid = true;
   currentDayGuestSmallOrders.push(newSmallOrder);
   saveAllData({ scope: "today" });
   const selectedCheckboxes = document.querySelectorAll("#transactionList .select-checkbox:checked");
@@ -17219,11 +17359,430 @@ function closeMergeRelatedModals() {
 function syncAllDisplaysAfterSmallOrderChange() {
   Views.request({ type: "guest_small_order_update" });
 }
+const GuestPay = {
+  st: { open: {}, one: {}, mg: {}, old: {} },
+  isNum(n) {
+    return /^客人\d+$/.test(n || "");
+  },
+  isLater(name) {
+    const g = guestItems.find((x) => x.name === name);
+    return !!(g && g.payLater);
+  },
+  dayOf(o, e) {
+    const s = String((e ? e.date : o.timestamp) || "").replace(/-/g, "/").match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/), d = /* @__PURE__ */ new Date();
+    return s ? `${+s[1]}/${+s[2]}/${+s[3]}` : `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
+  },
+  short(day) {
+    const p = String(day).split("/");
+    return +p[0] === (/* @__PURE__ */ new Date()).getFullYear() ? `${p[1]}/${p[2]}` : day;
+  },
+  waited(day) {
+    const p = day.split("/").map(Number), n = /* @__PURE__ */ new Date();
+    return Math.max(0, Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(p[0], p[1] - 1, p[2])) / 864e5));
+  },
+  all(test) {
+    const out = [], put = (X, e) => X.orders.forEach((o) => {
+      if (!test(o)) return;
+      const L = (o.transactionIds || []).filter((id) => X.txs.some((t) => t.id === id));
+      if (!L.length) return;
+      out.push({ o, X, day: this.dayOf(o, e), sum: guestOrderSum(o, X.txs), n: L.length });
+    });
+    put(GuestNew.ctx(null), null);
+    (archivedDailyData || []).forEach((e) => {
+      if ((e.guestSmallOrders || []).some(test)) put({ key: archiveKeyOf(e), e, orders: e.guestSmallOrders, txs: e.allTransactions || [] }, e);
+    });
+    const v = (d) => d.split("/").reduce((s, x) => s * 100 + +x, 0), st = (x) => x.X.e && Date.parse(x.X.e.shiftStart) || (x.X.e ? 0 : Infinity), c = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+    return out.sort((a, b) => v(a.day) - v(b.day) || c(st(a), st(b)));
+  },
+  stampOf(tid) {
+    return (currentDayGuestSmallOrders || []).find((o) => (o.unpaid || o.paid) && (o.transactionIds || []).some((id) => String(id) === String(tid))) || null;
+  },
+  // 今日明細卡片的章：未收＝紅「未」，銷帳了＝綠「結」，當場付清的沒有章
+  stampHtml(tid) {
+    const o = this.stampOf(tid);
+    return !o ? "" : o.unpaid ? '<span class="tx-un" aria-label="未收，點兩下看小單"><i>未</i></span>' : '<span class="tx-un is-ok" aria-label="已收，點兩下看小單"><i>結</i></span>';
+  },
+  goto(o) {
+    GuestNew.focus(o.id);
+  },
+  // 點兩下「未」「結」：都到今天那一張，在那裡銷帳或取消銷帳（Casper 2026/12/25）
+  unpaid() {
+    return this.all((o) => o.unpaid);
+  },
+  recent() {
+    const from = Date.now() - 7 * 864e5;
+    return this.all((o) => o.paid && Date.parse(o.paid.at) > from).sort((a, b) => Date.parse(b.o.paid.at) - Date.parse(a.o.paid.at)).slice(0, 10);
+  },
+  groups(list) {
+    const m = /* @__PURE__ */ new Map();
+    (list || this.unpaid()).forEach((x) => {
+      const k = this.isNum(x.o.guestName) ? "o:" + x.o.id : "n:" + x.o.guestName;
+      if (!m.has(k)) m.set(k, []);
+      m.get(k).push(x);
+    });
+    const G = [...m].map(([k, L]) => ({ k, L, name: this.isNum(L[0].o.guestName) && L[0].X.key ? `${this.short(L[0].day)} ${L[0].o.guestName}` : this.label(L[0]), shift: this.isNum(L[0].o.guestName) ? this.shift(L[0]) : "", sum: L.reduce((s, x) => s + x.sum, 0), n: L.reduce((s, x) => s + x.n, 0) }));
+    const no = (g) => +(/^客人(\d+)$/.exec(g.L[0].o.guestName || "") || [0, 0])[1], dk = (x) => x.day + "|" + (x.X.e && x.X.e.shiftStart || ""), at = new Map((list || G.flatMap((g) => g.L)).map((x) => [dk(x), 0]));
+    [...at.keys()].forEach((d, i) => at.set(d, i));
+    const N = G.filter(no).sort((a, b) => at.get(dk(a.L[0])) - at.get(dk(b.L[0])) || no(a) - no(b));
+    return [...G.filter((g) => !no(g)), ...N];
+  },
+  // 同一天收了兩班（例如 12/3 23:00～12/4 04:00 和 12/4 22:00～23:30，都算 12/4）：多寫哪時候開班才分得清楚；一天一班就不寫
+  shift(x) {
+    const e = x.X.e, d = e && e.shiftStart ? new Date(e.shiftStart) : null;
+    if (!d || isNaN(d) || archivedDailyData.filter((z) => z.date === e.date).length < 2) return "";
+    return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} 開班`;
+  },
+  label(x) {
+    const s = this.shift(x);
+    return this.isNum(x.o.guestName) && x.X.key ? `${this.short(x.day)} ${x.o.guestName}${s ? `（${s}）` : ""}` : x.o.guestName || "客人";
+  },
+  brief() {
+    const G = this.groups();
+    return { people: G.length, sum: G.reduce((s, g) => s + g.sum, 0) };
+  },
+  // 小單卡上那一行：按鈕寫現在的狀態（現場付清／未收／已收），旁邊小字寫怎麼改
+  pill(o, X) {
+    const E = escapeRevenueHtml;
+    if (o.paid) {
+      const now = guestOrderSum(o, X.txs), was = Number(o.paid.amount) || 0;
+      return `<div class="gp-r"><button class="gp-p is-ok" data-gn="pay">✓ 已收</button><small>${E(this.short(o.paid.date))} 收到${(o.paid.with || []).length ? `，和 ${E(o.paid.with.map((d) => this.short(d)).join("、"))} 一起收` : ""}${o.payNote ? "・" + E(o.payNote) : ""}</small></div>${now !== was ? `<div class="gp-w">${fmIcon("warn", 1)}收錢後金額改過：當時收 ${GuestNew.M(was)}，現在 ${GuestNew.M(now)}</div>` : ""}`;
+    }
+    if (o.unpaid) return `<div class="gp-r"><button class="gp-p is-un" data-gn="pay">未收</button><small>${E(o.payNote || "")}</small><button class="gp-go" data-gn="payone">收到錢</button></div>`;
+    return '<div class="gp-r"><button class="gp-p" data-gn="pay">現場付清</button><small>還沒付錢，點這裡</small></div>';
+  },
+  HEAD: '<div class="gn-gr gn-rh"><span></span><span>品項</span><span>重量</span><span>單價</span><span>小計</span><span></span></div>',
+  dayHtml(x, mg) {
+    const E = escapeRevenueHtml, M = GuestNew.M;
+    return `<div data-oid="${E(x.o.id)}" data-ak="${E(x.X.key || "")}"><div class="gp-dh"><b>${E(this.short(x.day))}</b><span class="gp-tg${x.X.key ? "" : " is-now"}">${x.X.key ? "已歸檔" : "今天，未歸檔"}</span>${this.shift(x) ? `<small>${E(this.shift(x))}</small>` : x.X.key && this.waited(x.day) ? `<small>等了 ${this.waited(x.day)} 天</small>` : ""}<span class="gp-ds">${M(x.sum)}</span><button class="gn-ib" data-gn="om" aria-label="這張小單的選項">⋯</button></div>${this.HEAD}${GuestNew.rows(x.o, x.X, mg)}</div>`;
+  },
+  // 產圖按鈕：全部一起（all 空白＝不放）、每一天各一顆「只產 12/3」
+  imgBtns(L, all, mg) {
+    const E = escapeRevenueHtml, ic = fmIcon("image", 1);
+    return `<div class="gp-ib">${all ? `<button class="gp-p${L.length > 1 ? " gp-all" : ""}" data-gn="oldimg">${ic}${all}</button>` : ""}${L.map((x) => `<button class="gp-p" data-gn="dayimg" data-oid="${E(x.o.id)}" data-ak="${E(x.X.key || "")}" data-mg="${mg ? 1 : ""}">${ic}只產 ${E(this.short(x.day))}${this.shift(x) ? `（${E(this.shift(x))}）` : ""}</button>`).join("")}</div>`;
+  },
+  // 今天這位客人之前還有沒收的：直接寫在今天的小單上，不用切到另一頁才知道（同一位今天有好幾張時只寫在第一張）
+  // 「一筆一行／同品項同價合併」跟今天這張共用一個切換：舊帳的明細、只產某一天、一起產圖都照它
+  oldDebt(o, X) {
+    if (X.key || this.isNum(o.guestName) || X.orders.find((z) => z.guestName === o.guestName) !== o) return "";
+    const L = this.unpaid().filter((x) => x.o.guestName === o.guestName), P = L.filter((x) => x.X.key);
+    if (!P.length) return "";
+    const sum = (A) => GuestNew.M(A.reduce((s, x) => s + x.sum, 0)), days = [...new Set(P.map((x) => this.short(x.day)))];
+    const on = !!this.st.old[o.guestName], mg = !!GuestNew.st.mg[o.id];
+    return `<div class="gp-old"><div class="gp-r"><button class="gp-ot" data-gn="oldopen" aria-expanded="${on}">${on ? "▾" : "▸"} 之前還欠 <b>${sum(P)}</b>${days.length > 1 ? "" : `<small>${escapeRevenueHtml(days[0])}</small>`}</button><button class="gp-go" data-gn="payall">${L.length > P.length ? `一起收 ${sum(L)}` : "收到錢"}</button></div>${days.length > 1 ? `<button class="gp-dl" data-gn="oldopen" tabindex="-1">${escapeRevenueHtml(days.length > 4 ? days.length + " 天" : days.join("、"))}</button>` : ""}${on ? `<div class="gp-ob">${P.map((x) => this.dayHtml(x, mg)).join("")}${this.imgBtns(P, L.length < 2 ? "" : L.length > P.length ? "連今天一起產圖" : "全部一起產圖", mg)}${mg && L.length > 1 ? '<p class="gp-hn">一起產圖時，不同天的同品項同價也會合成一行</p>' : ""}</div>` : ""}</div>${on ? '<div class="gp-dh"><b>今天</b></div>' : ""}`;
+  },
+  // 歸檔那一天的小單：只看那一天，不把別天的加進來；別天也有沒收的，放一行可以過去看
+  others(o, X) {
+    if (!X.key || this.isNum(o.guestName)) return "";
+    const L = this.unpaid().filter((x) => x.o.guestName === o.guestName);
+    if (!L.some((x) => x.o !== o)) return "";
+    return `<button class="gp-dl gp-all1" data-gn="alldebt">${escapeRevenueHtml(o.guestName)} 到今天一共還欠 ${new Set(L.map((x) => x.day)).size} 天、${GuestNew.M(L.reduce((s, x) => s + x.sum, 0))} 元 ›</button>`;
+  },
+  // 收到錢之後，那張小單又補登、刪除、改金額：不算在還沒收裡，另外列出來，不會沒人發現
+  changed() {
+    return this.all((o) => o.paid).filter((x) => x.sum !== (Number(x.o.paid.amount) || 0));
+  },
+  fixDiff(o, X) {
+    const M = GuestNew.M, now = guestOrderSum(o, X.txs), was = Number(o.paid.amount) || 0;
+    GuestNew.sheet(`${o.guestName} 收錢後金額改過`, `當時收 ${M(was)}，現在 ${M(now)}，${now > was ? "還差" : "多收"} ${M(Math.abs(now - was))} 元`, [
+      [now > was ? "差的收到了" : "多的退了", `改成收 ${M(now)} 元`, "", () => this.change([{ o, X }], (z) => {
+        z.paid = { ...z.paid, amount: now };
+      }, `${o.guestName} 改成收 ${M(now)} 元`, "已收"), "ok"],
+      ["整張改回未收", "會回到「還沒收錢」", "", () => this.unpay(o, X), "undo"]
+    ], "person");
+  },
+  // 補登、移動要放進哪張：收過錢的不列（要另外開一張），寫上未收
+  targets(L) {
+    return L.filter((o) => !o.paid);
+  },
+  tabs(cur) {
+    const n = this.groups().length;
+    if (!n && cur !== "un" && !this.recent().length && !this.changed().length) return "";
+    return `<div class="gp-tabs"><button class="${cur === "un" ? "" : "is-on"}" data-gn="ptab" data-v="today">今天的小單</button><button class="${cur === "un" ? "is-on" : ""}" data-gn="ptab" data-v="un">還沒收錢${n ? ` <i>${n} 位</i>` : ""}</button></div>`;
+  },
+  isOpen(g, G) {
+    return this.st.open[g.k] === void 0 ? G.length < 3 : this.st.open[g.k];
+  },
+  html() {
+    const E = escapeRevenueHtml, M = GuestNew.M, G = this.groups(), R = this.recent(), C = this.changed();
+    const seg = (a, v, on) => `<div class="gn-seg"><button data-gn="${a}" data-v="0" class="${on ? "" : "is-on"}">${v[0]}</button><button data-gn="${a}" data-v="1" class="${on ? "is-on" : ""}">${v[1]}</button></div>`;
+    const head = this.HEAD;
+    const cards = G.map((g) => {
+      const on = this.isOpen(g, G), one = !!this.st.one[g.k] && g.L.length > 1, mg = !!this.st.mg[g.k], num = this.isNum(g.L[0].o.guestName);
+      const notes = [...new Set(g.L.map((x) => x.o.payNote).filter(Boolean))].join("、");
+      const days = [...new Set(g.L.map((x) => this.short(x.day)))].join("、");
+      const body = !on ? "" : `<div class="gn-ot gp-segs">${g.L.length > 1 ? seg("pone", ["分日期", "合成一張"], one) : ""}${seg("pmg", ["一筆一行", "同品項同價合併"], mg)}${g.L.length > 1 ? "" : "<small>點兩下格子改</small>"}</div>` + (one ? head + GuestNew.rowsHtml(g.L.flatMap((x) => GuestNew.rowData(x.o, x.X).map((r) => ({ ...r, o: x.o, ak: x.X.key || "", day: this.short(x.day) }))), mg) : g.L.map((x) => this.dayHtml(x, mg)).join("") + (g.L.length > 1 ? this.imgBtns(g.L, "", mg) : ""));
+      return `<div class="gn-oc gp-g" data-gk="${E(g.k)}"><div class="gn-oh"><button class="gn-nm gp-tg0" data-gn="popen" aria-expanded="${on}"><b>${fmIcon("person", 1)}${E(g.name)}</b><small>${on ? "▾" : "▸"} ${g.L.length > 1 ? `${g.L.length} 張・` : ""}${g.n} 筆${num && g.L[0].X.key || g.L.length > 1 ? "" : `・${E(days)}`}</small>${g.L.length > 1 ? `<small>${E(new Set(g.L.map((x) => x.day)).size > 5 ? new Set(g.L.map((x) => x.day)).size + " 天" : days)}</small>` : ""}${g.shift ? `<small>${E(g.shift)}</small>` : ""}${notes ? `<small class="gp-nt">${E(notes)}</small>` : ""}</button><span class="gn-tot">${M(g.sum)}</span><button class="gn-ib" data-gn="pimg" aria-label="產圖">${fmIcon("image")}</button><button class="gp-go" data-gn="psettle">收到錢</button></div>${body}</div>`;
+    }).join("");
+    const sum = G.reduce((s, g) => s + g.sum, 0);
+    return (G.length ? `<div class="gp-sum"><small>全部還沒收・${G.length} 位</small><b>${M(sum)} 元</b></div>` : '<div class="gn-empty">都收齊了，沒有人欠錢</div>') + cards + (C.length ? `<div class="gp-rh">收錢後金額改過</div>${C.map((x) => `<div class="gp-rc" data-oid="${E(x.o.id)}" data-ak="${E(x.X.key || "")}"><div><b>${E(this.label(x))}</b><small>${E(this.short(x.day))} 的小單，當時收 ${M(x.o.paid.amount)}，現在 ${M(x.sum)}</small></div><span>${x.sum > x.o.paid.amount ? "差" : "多"} ${M(Math.abs(x.sum - x.o.paid.amount))}</span><button class="gp-p" data-gn="pdiff">處理</button></div>`).join("")}` : "") + (R.length ? `<div class="gp-rh">最近 7 天收到的</div>${R.map((x) => `<div class="gp-rc" data-oid="${E(x.o.id)}" data-ak="${E(x.X.key || "")}"><div><b>${E(this.label(x))}</b><small>${E(this.short(x.day))} 的小單，${E(this.short(x.o.paid.date))} 收到</small></div><span>${M(x.o.paid.amount)}</span><button class="gp-p" data-gn="punpay">取消</button></div>`).join("")}` : "");
+  },
+  // 客人小單頁的按鈕（回傳 true＝處理掉了）
+  click(a, b, X, o) {
+    const v = b.dataset.v, gk = (b.closest("[data-gk]") || { dataset: {} }).dataset.gk;
+    if (a === "ptab") {
+      GuestNew.st.tab = v;
+      GuestNew.st.sel = false;
+      GuestNew.st.picked = [];
+      GuestNew.refresh();
+      const s = document.querySelector("#guestNew .gn-scroll");
+      if (s) s.scrollTop = 0;
+      return true;
+    }
+    if (a === "pay") {
+      if (o) this.menu(o, X);
+      return true;
+    }
+    if (a === "payone") {
+      if (o) this.settle([this.ref(o, X)]);
+      return true;
+    }
+    if (a === "oldopen") {
+      if (o) {
+        this.st.old[o.guestName] = !this.st.old[o.guestName];
+        GuestNew.refresh();
+      }
+      return true;
+    }
+    if (a === "oldimg") {
+      const L = o ? this.unpaid().filter((x) => x.o.guestName === o.guestName) : [];
+      const mg = o && !!GuestNew.st.mg[o.id];
+      if (L.length) generateReportImage("guest_small_order", L.length > 1 ? { orders: L, oneSheet: mg, mergeMode: mg } : { orderId: L[0].o.id, mergeMode: mg });
+      return true;
+    }
+    if (a === "dayimg") {
+      if (o) generateReportImage("guest_small_order", { orderId: o.id, mergeMode: b.dataset.mg === "1" });
+      return true;
+    }
+    if (a === "payall") {
+      const L = o ? this.unpaid().filter((x) => x.o.guestName === o.guestName) : [];
+      if (L.length) this.settle(L);
+      return true;
+    }
+    if (a === "pdiff") {
+      if (o) this.fixDiff(o, X);
+      return true;
+    }
+    if (a === "alldebt") {
+      if (!o) return true;
+      const g2 = this.groups().find((x) => x.k === "n:" + o.guestName);
+      GuestNew.openToday();
+      if (g2) {
+        this.st.open[g2.k] = true;
+        GuestNew.st.tab = "un";
+        GuestNew.refresh();
+        const c = [...document.querySelectorAll("#guestNew .gp-g")].find((x) => x.dataset.gk === g2.k);
+        if (c) c.scrollIntoView({ block: "start" });
+      }
+      return true;
+    }
+    if (a === "punpay") {
+      if (o) this.unpay(o, X);
+      return true;
+    }
+    if (!["popen", "pone", "pmg", "pimg", "psettle"].includes(a)) return false;
+    const G = this.groups(), g = G.find((x) => x.k === gk);
+    if (!g) return true;
+    if (a === "popen") {
+      this.st.open[gk] = !this.isOpen(g, G);
+      GuestNew.refresh();
+    } else if (a === "pone") {
+      this.st.one[gk] = v === "1";
+      GuestNew.refresh();
+    } else if (a === "pmg") {
+      this.st.mg[gk] = v === "1";
+      GuestNew.refresh();
+    } else if (a === "pimg") generateReportImage("guest_small_order", g.L.length > 1 ? { orders: g.L, oneSheet: !!this.st.one[gk], mergeMode: !!this.st.mg[gk] } : { orderId: g.L[0].o.id, mergeMode: !!this.st.mg[gk] });
+    else this.settle(g.L);
+    return true;
+  },
+  menu(o, X) {
+    if (o.paid) return GuestNew.sheet(`${o.guestName} 已收`, `${this.short(o.paid.date)} 收到 ${GuestNew.M(o.paid.amount)} 元`, [["還沒收到，改回未收", "會回到「還沒收錢」", "", () => this.unpay(o, X), "undo"]], "person");
+    if (!o.unpaid) return this.mark(o, X, true);
+    GuestNew.sheet(`${o.guestName} 未收`, `${GuestNew.M(guestOrderSum(o, X.txs))} 元`, [["收到錢了", "選哪天收到", "", () => this.settle([this.ref(o, X)]), "ok"], ...this.opts(o, X)], "person");
+  },
+  opts(o, X) {
+    return !o.unpaid ? [] : [[o.payNote ? "改備註" : "寫備註", o.payNote || "例如 戴黃帽子", "", () => this.note(o, X), "edit"], ["現場付清", "標錯了，其實當場就付了", "", () => this.mark(o, X, false), "undo"]];
+  },
+  ref(o, X) {
+    return { o, X, day: this.dayOf(o, X.e), sum: guestOrderSum(o, X.txs), n: (o.transactionIds || []).length };
+  },
+  store(refs) {
+    saveAllData(refs.some((r) => r.X.key) ? { type: "guest_pay" } : { scope: "today", type: "guest_pay" });
+  },
+  // 記下改之前的樣子，8 秒內可以復原（只還原未收／已收／備註，不動帳）
+  change(refs, fn, text, tag) {
+    const was = refs.map((r) => ({ key: r.X.key, id: r.o.id, s: JSON.stringify([r.o.unpaid, r.o.paid, r.o.payNote]) }));
+    refs.forEach((r) => fn(r.o, r));
+    this.store(refs);
+    Feel.play("stamp");
+    Notice.setBase({ kind: "pay", type: tag === "未收" ? "own" : "cust", tag, text, seconds: 8, undo: () => {
+      const back = [];
+      was.forEach((w) => {
+        const X = GuestNew.ctx(w.key ? { arch: w.key } : null), o = X.orders.find((z) => z.id === w.id);
+        if (o) {
+          this.put(o, JSON.parse(w.s));
+          back.push({ X, o });
+        }
+      });
+      if (!back.length) {
+        Notice.clearBase("pay");
+        return showToast("這張小單已經收班或不在了，不能復原", "warning");
+      }
+      this.store(back);
+      Notice.clearBase("pay");
+      showToast("已復原", "success");
+    } });
+  },
+  put(o, [u, p, n]) {
+    ["unpaid", "paid", "payNote"].forEach((k) => delete o[k]);
+    if (u) o.unpaid = u;
+    if (p) o.paid = p;
+    if (n) o.payNote = n;
+  },
+  mark(o, X, on) {
+    this.change([{ o, X }], (z) => {
+      if (on) z.unpaid = true;
+      else {
+        delete z.unpaid;
+        delete z.payNote;
+      }
+    }, on ? `${o.guestName} 標成未收，會列在「還沒收錢」` : `${o.guestName} 改回現場付清`, on ? "未收" : "");
+  },
+  unpay(o, X) {
+    this.change([{ o, X }], (z) => {
+      delete z.paid;
+      z.unpaid = true;
+    }, `${o.guestName} 改回未收`, "未收");
+  },
+  box(title, sub, html) {
+    GuestNew.sheet(title, sub, [], "person");
+    const d = document.querySelector("#gnSheet > div");
+    d.querySelector(".gn-cancel").insertAdjacentHTML("beforebegin", html);
+    return { d, close: () => {
+      document.getElementById("gnSheet").hidden = true;
+    } };
+  },
+  note(o, X) {
+    const { d, close } = this.box(`${o.guestName} 的備註`, "方便認人，只跟著這張小單，不會加進客人名單", `<input class="gp-in" type="text" maxlength="20" placeholder="例如 戴黃帽子"><button class="gn-opt gp-ok"><span>存備註</span></button>`);
+    const i = d.querySelector("input");
+    i.value = o.payNote || "";
+    d.querySelector(".gp-ok").onclick = () => {
+      const v = i.value.trim();
+      close();
+      this.change([{ o, X }], (z) => {
+        if (v) z.payNote = v;
+        else delete z.payNote;
+      }, v ? `${o.guestName}：${v}` : `${o.guestName} 的備註拿掉了`, "備註");
+    };
+  },
+  settle(L) {
+    const E = escapeRevenueHtml, M = GuestNew.M, n = /* @__PURE__ */ new Date(), iso = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
+    const { d, close } = this.box(
+      `${this.label(L[0])} 收到錢`,
+      L.length > 1 ? "勾這次收到的" : "",
+      L.map((x, i) => `<label class="gp-kv">${L.length > 1 ? `<input type="checkbox" checked data-i="${i}">` : ""}<span>${E(this.short(x.day))} 小單${x.X.key ? `（${this.shift(x) || "已歸檔"}）` : "（今天）"}・${x.n} 筆</span><b>${M(x.sum)}</b></label>`).join("") + `<label class="gp-kv"><span>哪天收到</span><input class="gp-in" type="date" value="${iso}" max="${iso}"></label><div class="gp-kv is-sum"><span>收到</span><b></b></div><p>賣魚那天的營業額、抽成、淨收入都不會變</p><button class="gn-opt gp-ok"><span>確認已收到</span></button>`
+    );
+    const pick = () => L.filter((x, i) => {
+      const c = d.querySelector(`[data-i="${i}"]`);
+      return !c || c.checked;
+    });
+    const sum = () => {
+      d.querySelector(".is-sum b").textContent = M(pick().reduce((s, x) => s + x.sum, 0)) + " 元";
+    };
+    sum();
+    d.querySelectorAll("[data-i]").forEach((c) => {
+      c.onchange = sum;
+    });
+    d.querySelector(".gp-ok").onclick = () => {
+      const P = pick(), v = d.querySelector("input[type=date]").value;
+      if (!P.length) {
+        showToast("至少勾一張", "info");
+        Feel.no();
+        return;
+      }
+      if (!v) {
+        showToast("選哪天收到", "info");
+        Feel.no();
+        return;
+      }
+      if (v > iso) {
+        showToast("收到的日期不能是以後", "error");
+        Feel.no();
+        return;
+      }
+      const date = v.split("-").map(Number).join("/");
+      close();
+      if (P.some((x) => !x.X.key && x.o.id === activePinnedGuestOrderId)) {
+        activePinnedGuestOrderId = null;
+        savePinnedFields();
+      }
+      this.change(
+        P,
+        (o, r) => {
+          delete o.unpaid;
+          o.paid = { date, at: (/* @__PURE__ */ new Date()).toISOString(), amount: r.sum };
+          const w = [...new Set(P.filter((x) => x.o !== o).map((x) => x.day))];
+          if (w.length) o.paid.with = w;
+        },
+        `${this.label(P[0])} 收到 ${M(P.reduce((s, x) => s + x.sum, 0))} 元`,
+        "已收"
+      );
+    };
+  },
+  // 勾選幾張小單一起產一張圖：帳還是各自一張。有收過的就寫已付、還要付
+  image(X, os) {
+    if (os.length < 2) {
+      showToast("至少選兩張小單", "info");
+      Feel.no();
+      return;
+    }
+    const names = [...new Set(os.map((o) => o.guestName))], own = names.filter((n) => !this.isNum(n));
+    if (own.length > 1) {
+      showToast(`${own.join("、")} 是不同的客人，不能放在同一張圖`, "error");
+      Feel.no();
+      return;
+    }
+    const R = os.map((o) => this.ref(o, X)), txs = (o) => (o.transactionIds || []).map((id) => X.txs.find((t) => t.id === id)).filter(Boolean), less = (L) => mergeTransactionsByItemAndPrice(L).length < L.length;
+    const same = new Set(os.map((o) => o.paid ? "p" : o.unpaid ? "u" : "")).size === 1;
+    const draw = (name, mg) => generateReportImage("guest_small_order", { orders: R, name, slips: true, mergeMode: mg, oneSheet: mg && same });
+    const go = (name) => !(same ? less(os.flatMap(txs)) : os.some((o) => less(txs(o)))) ? draw(name, false) : GuestNew.sheet("產哪一種圖？", "帳不會改，只有圖不一樣", [["一筆一行", "每張小單分開列", "", () => draw(name, false), "image"], ["同品項同價合併", same ? "這幾張一起合併" : "付過和沒付的分開，各自合併", "", () => draw(name, true), "link"]], "image");
+    if (own.length || names.length === 1) return go(own[0] || names[0]);
+    GuestNew.sheet("圖上寫哪個名字？", "只寫在圖上，小單不會改", names.map((n) => [n, "用這個", "", () => go(n), "person"]), "image");
+  },
+  // 合併小單：收過錢的不能跟沒收的合；有一張未收，合起來整張算未收
+  mergeAsk(os, go) {
+    const p = os.filter((o) => o.paid).length, u = os.filter((o) => o.unpaid).length;
+    if (p && p < os.length) {
+      showToast("有一張是賒帳後來收到的，要分開記，不能合併；要給客人一張就按「合成圖」", "error");
+      Feel.no();
+      return;
+    }
+    if (u && u < os.length) return showGeneralConfirmation("有一張未收", "其他的是現場付清，合併後<b>整張都會變成未收</b>。<br><br>付過的不想算進去，就改按「合成圖」。確定要合併嗎？", go, () => {
+    });
+    go();
+  },
+  merged(os) {
+    const notes = [...new Set(os.map((o) => o.payNote).filter(Boolean))].join("、"), P = os.map((o) => o.paid).filter(Boolean);
+    const paid = P.length === os.length ? { ...P[P.length - 1], amount: P.reduce((s, x) => s + (Number(x.amount) || 0), 0) } : null;
+    return [os.some((o) => o.unpaid), paid, notes];
+  },
+  paintCard() {
+    const c = document.querySelector('#accountingPageContent [data-act="showGuestSmallOrderHistory"]');
+    if (!c) return;
+    const b = this.brief(), t = c.querySelector(".acc-title"), s = c.querySelector(".acc-sub");
+    t.textContent = "客人小單";
+    if (b.people) t.insertAdjacentHTML("beforeend", `<i class="gp-bd">${b.people} 位還沒付</i>`);
+    s.textContent = b.people ? `還沒收 ${GuestNew.M(b.sum)} 元` : "客人小單：合併、拆分、編輯、產圖";
+  },
+  monthHas(y, m) {
+    return archiveEntriesOfMonth(y, m).some((e) => (e.guestSmallOrders || []).some((o) => o.unpaid && (o.transactionIds || []).length));
+  }
+};
 function showGuestSmallOrderHistory() {
   if (GuestNew.openToday()) return;
 }
 const GuestNew = {
-  st: { f: "", sel: false, picked: [], mg: {} },
+  st: { f: "", sel: false, picked: [], mg: {}, tab: "today" },
   ov() {
     return document.getElementById("guestSmallOrderHistoryOverlay");
   },
@@ -17236,6 +17795,7 @@ const GuestNew = {
     this.st.sel = false;
     this.st.picked = [];
     this.st.f = "";
+    this.st.tab = "today";
     o.classList.add("gn-on", "visible");
     this.renderToday();
     return true;
@@ -17256,12 +17816,15 @@ const GuestNew = {
     }
     return { key: null, orders: currentDayGuestSmallOrders || [], txs: allTransactions || [] };
   },
-  cur() {
+  cur(el) {
+    const h = el && el.closest && el.closest("[data-ak]");
+    if (h && h.dataset.ak) return this.ctx({ arch: h.dataset.ak });
     return this.isTodayOpen() ? this.ctx(null) : this.ctx({ arch: AuditNew.st.day });
   },
   renderToday() {
+    const un = this.st.tab === "un", tabs = GuestPay.tabs(this.st.tab);
     const b = this.box(), sc0 = b.querySelector(".gn-scroll"), keep = sc0 ? sc0.scrollTop : 0;
-    b.innerHTML = `<div class="gn-top"><h3>今日客人小單</h3><button class="gn-x" data-gn="close">✕</button></div><div class="gn-scroll">${this.html(null)}</div>`;
+    b.innerHTML = `<div class="gn-top"><h3>${tabs ? "" : "今日"}客人小單</h3><button class="gn-x" data-gn="close">✕</button></div><div class="gn-scroll">${tabs}${un ? GuestPay.html() : this.html(null)}</div>`;
     const sc = b.querySelector(".gn-scroll");
     if (sc) sc.scrollTop = keep;
     this.fit();
@@ -17286,32 +17849,50 @@ const GuestNew = {
     const m = String(o.timestamp || "").match(/(\d{1,2}):(\d{2})/);
     return m ? `${m[1].padStart(2, "0")}:${m[2]}` : "";
   },
+  // v313：排序。自訂客人在前（先來的在前），同一位的放一起；編號客人在後，照編號。看的是開單的先後，之後編輯不會換位置
+  order(L) {
+    const first = /* @__PURE__ */ new Map(), k = /* @__PURE__ */ new Map();
+    L.forEach((o, i) => {
+      if (!first.has(o.guestName)) first.set(o.guestName, i);
+      const m = /^客人(\d+)$/.exec(o.guestName || "");
+      k.set(o, [m ? 1 : 0, m ? +m[1] : first.get(o.guestName), i]);
+    });
+    return [...L].sort((a, b) => {
+      const x = k.get(a), y = k.get(b);
+      return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+    });
+  },
   html(c) {
     const X = this.ctx(c), E = escapeRevenueHtml, st = this.st;
-    const O = X.orders.filter((o) => (o.transactionIds || []).some((id) => X.txs.some((t) => t.id === id)));
+    const O = this.order(X.orders.filter((o) => (o.transactionIds || []).some((id) => X.txs.some((t) => t.id === id))));
     const names = [...new Set(O.map((o) => this.group(o.guestName)))];
     const V = O.filter((o) => !st.f || this.group(o.guestName) === st.f);
-    const ac = X.key ? "" : `<div class="gn-acts"><button class="${st.sel ? "" : "is-p"}" data-gn="sel">${st.sel ? "取消合併" : fmIcon("link", 1) + "合併小單"}</button></div>`;
-    const archSel = X.key ? `<div class="gn-acts"><button class="${st.sel ? "" : "is-p"}" data-gn="sel">${st.sel ? "取消合併" : fmIcon("link", 1) + "合併小單"}</button></div>` : "";
+    const ac = X.key ? "" : `<div class="gn-acts"><button class="${st.sel ? "" : "is-p"}" data-gn="sel">${st.sel ? "取消勾選" : fmIcon("link", 1) + "合併小單・合成一張圖"}</button></div>`;
+    const archSel = X.key ? `<div class="gn-acts"><button class="${st.sel ? "" : "is-p"}" data-gn="sel">${st.sel ? "取消勾選" : fmIcon("link", 1) + "合併小單・合成一張圖"}</button></div>` : "";
     if (!O.length) return ac + archSel + '<div class="gn-empty">這一班沒有客人小單</div>';
     const pills = `<div class="gn-fl"><button class="${!st.f ? "is-on" : ""}" data-gn="f" data-v="">全部 <i>${O.length}張</i></button>${names.map((n) => `<button class="${st.f === n ? "is-on" : ""}" data-gn="f" data-v="${E(n)}">${E(n)}<i>${O.filter((o) => this.group(o.guestName) === n).length}</i></button>`).join("")}</div>`;
     const cards = V.map((o) => {
       const pk = st.picked.includes(o.id), n = (o.transactionIds || []).filter((id) => X.txs.some((t) => t.id === id)).length;
       return `<div class="gn-oc${pk ? " is-pk" : ""}" data-oid="${E(o.id)}"><div class="gn-oh">${st.sel ? '<span class="gn-chk"></span>' : ""}<div class="gn-nm"><b>${fmIcon("person", 1)}${E(o.guestName || "客人")}</b>${guestMergedNumbersNote(o) ? `<small class="gn-mf">（${E(guestMergedNumbersNote(o))}）</small>` : ""}<small>${n} 筆${this.tm(o) ? `・${this.tm(o)} 開的` : ""}</small></div><span class="gn-tot">${this.M(this.tot(o, X.txs))}</span>${st.sel ? "" : `<button class="gn-ib" data-gn="img" aria-label="產圖">${fmIcon("image")}</button><button class="gn-ib" data-gn="om">⋯</button>`}</div>
-${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" data-v="0" class="${st.mg[o.id] ? "" : "is-on"}">一筆一行</button><button data-gn="mg" data-v="1" class="${st.mg[o.id] ? "is-on" : ""}">同品項同價合併</button></div><small>點兩下格子改</small></div>
+${st.sel ? "" : GuestPay.pill(o, X) + `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" data-v="0" class="${st.mg[o.id] ? "" : "is-on"}">一筆一行</button><button data-gn="mg" data-v="1" class="${st.mg[o.id] ? "is-on" : ""}">同品項同價合併</button></div><small>點兩下格子改</small></div>${GuestPay.oldDebt(o, X)}${GuestPay.others(o, X)}
 <div class="gn-gr gn-rh"><span></span><span>品項</span><span>重量</span><span>單價</span><span>小計</span><span></span></div>${this.rows(o, X)}`}</div>`;
     }).join("");
     const P = O.filter((o) => st.picked.includes(o.id));
-    const bar = st.sel ? `<div class="gn-selbar"><div><small>已選 ${P.length} 張</small><b>${this.M(P.reduce((s, o) => s + this.tot(o, X.txs), 0))} 元</b></div><button data-gn="sel">取消</button><button class="is-p" data-gn="mgo">合併</button></div>` : "";
-    return (X.key ? archSel : ac) + pills + (st.sel ? '<p class="gn-hint">點要合併的小單（兩張以上）；同一位客人直接併，不同客人會先問要用哪個名字</p>' : "") + cards + bar;
+    const bar = st.sel ? `<div class="gn-selbar"><div><small>已選 ${P.length} 張</small><b>${this.M(P.reduce((s, o) => s + this.tot(o, X.txs), 0))} 元</b></div><button data-gn="sel">取消</button><button data-gn="mimg">合成圖</button><button class="is-p" data-gn="mgo">合併</button></div>` : "";
+    return (X.key ? archSel : ac) + pills + (st.sel ? '<p class="gn-hint">點兩張以上的小單。「合成圖」只是一起產一張圖，帳還是分開；「合併」會變成同一張小單</p>' : "") + cards + bar;
   },
-  rows(o, X) {
-    const E = escapeRevenueHtml;
-    let L = (o.transactionIds || []).map((id) => X.txs.find((t) => t.id === id)).filter(Boolean).map((t) => {
+  rowData(o, X) {
+    return (o.transactionIds || []).map((id) => X.txs.find((t) => t.id === id)).filter(Boolean).map((t) => {
       const v = txCardView(t, { isGuestOrderEditing: true }), fx = AmountCalculator.isFixed(t), lump = AmountCalculator.isLump(t) && !fx;
       return { t, v, fx, lump, amt: AmountCalculator.getCustomerAmount(t), w16: (Number(v.jin) || 0) * 16 + (Number(v.liang) || 0) };
     });
-    if (this.st.mg[o.id]) {
+  },
+  rows(o, X, mg) {
+    return this.rowsHtml(this.rowData(o, X), mg === void 0 ? this.st.mg[o.id] : mg);
+  },
+  rowsHtml(L, mg) {
+    const E = escapeRevenueHtml;
+    if (mg) {
       const g = {};
       L.forEach((r) => {
         const k = r.fx || r.lump ? "x" + r.t.id : r.v.item + "@" + r.v.price;
@@ -17319,10 +17900,14 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
       });
       L = Object.values(g).map((a) => a.length === 1 ? a[0] : { ...a[0], many: a, w16: a.reduce((s, r) => s + r.w16, 0), amt: a.reduce((s, r) => s + r.amt, 0) });
     }
+    const no = (r) => {
+      const sn = (x) => E(String(x.t.serialNumber || ""));
+      return r.day ? r.many ? [...new Set(r.many.map((x) => x.day))].map(E).join("<br>") : `${E(r.day)}<br>#${sn(r)}` : r.many ? r.many.map((x) => "#" + sn(x)).join("<br>") : `No.<br>${sn(r)}`;
+    };
     return L.map((r, i) => {
       const w = r.fx ? TxText.weight(r.t) : r.lump ? "免秤" : nkbWt(Math.floor(r.w16 / 16), r.w16 % 16) || "0斤";
       const pr = r.fx ? TxText.fixedUnitPrice(r.t, "customer") : r.lump ? "—" : r.v.price;
-      return `<div class="gn-row${i % 2 ? " is-z2" : ""}" data-tid="${E(String(r.t.id))}"${r.many ? ' data-many="1"' : ""}><div class="gn-gr"><span class="gn-no">${r.many ? r.many.map((x) => "#" + E(String(x.t.serialNumber || ""))).join("<br>") : `No.<br>${E(String(r.t.serialNumber || ""))}`}</span>
+      return `<div class="gn-row${i % 2 ? " is-z2" : ""}" data-tid="${E(String(r.t.id))}"${r.many ? ' data-many="1"' : ""}${r.o ? ` data-oid="${E(r.o.id)}" data-ak="${E(r.ak)}"` : ""}><div class="gn-gr"><span class="gn-no">${no(r)}</span>
 <span class="gn-c" data-cell="item"><b class="gn-v">${E(r.v.item)}</b><small>${E(String(r.t.owner || "").replace("號貨主", "號"))}${r.many ? `<span class="gn-cnt">${r.many.length}筆</span>` : ""}</small></span>
 <span class="gn-c${r.lump ? " is-dim" : ""}" data-cell="weight"><b class="gn-v">${E(w)}</b>${r.fx || r.lump ? "" : `<small>${r.w16 / 16}斤</small>`}</span>
 <span class="gn-c${r.lump ? " is-dim" : ""}" data-cell="price"><b class="gn-v">${E(String(pr))}</b></span>
@@ -17410,7 +17995,8 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
   },
   // v272：合併前檢查（業務 2026/12/21）：兩個不同的自訂客人不能合；散客併進自訂客人先問要不要改成那位客人；都是散客照舊。
   //       go(name)：name＝要用的自訂客人名字；都是散客時是 null（由呼叫的地方決定用哪個編號）。
-  mergeAsk(X, os, go) {
+  mergeAsk(X, os, go0) {
+    const go = (nm) => GuestPay.mergeAsk(os, () => go0(nm));
     const isNum = (n) => /^客人\d+$/.test(n || ""), E = escapeRevenueHtml;
     const named = [...new Set(os.map((o) => o.guestName).filter((n) => !isNum(n)))];
     if (named.length > 1) return showToast(`${named.join("、")} 是不同的客人，不能合併；真的是同一位，請先把其中一張改成同一位客人`, "error");
@@ -17430,6 +18016,7 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
       const snap = X.key ? null : this.snap(), keep = os[0], first = X.txs.find((t) => (keep.transactionIds || []).includes(t.id));
       const before = first ? JSON.parse(JSON.stringify(first)) : null;
       keep.transactionIds = [...new Set(os.flatMap((o) => o.transactionIds || []))];
+      GuestPay.put(keep, GuestPay.merged(os));
       const nums = mergedGuestNumbers(os);
       if (nums.length > 1) keep.mergedFrom = nums;
       keep.guestName = name;
@@ -17453,7 +18040,7 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
   },
   click(e, scope) {
     const b = e.target.closest("[data-gn]"), oc = e.target.closest("[data-oid]");
-    const X = this.cur();
+    const X = this.cur(e.target);
     const o = oc && X.orders.find((x) => x.id === oc.dataset.oid);
     if (this.st.sel && oc && (!b || b.dataset.gn !== "sel")) {
       const id = oc.dataset.oid;
@@ -17462,8 +18049,10 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
     }
     if (!b) return;
     const a = b.dataset.gn, v = b.dataset.v;
+    if (GuestPay.click(a, b, X, o)) return;
     if (a === "close") {
       this.ov().classList.remove("visible");
+      if (AuditNew.isOpen()) this.refresh();
       return;
     }
     if (a === "sup") {
@@ -17484,6 +18073,7 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
       return this.refresh();
     }
     if (a === "img") return generateReportImage("guest_small_order", { orderId: o.id, mergeMode: !!this.st.mg[o.id] });
+    if (a === "mimg") return GuestPay.image(X, this.order(X.orders.filter((x) => this.st.picked.includes(x.id))));
     if (a === "mgo") {
       const P = X.orders.filter((x) => this.st.picked.includes(x.id));
       if (P.length < 2) {
@@ -17499,10 +18089,12 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
       });
     }
     if (a === "om") return this.sheet(`${o.guestName}`, `${(o.transactionIds || []).length} 筆・${this.M(this.tot(o, X.txs))} 元`, [
-      ["合併到別張小單", "這張的交易全部移過去", "", () => this.sheet(`把 ${o.guestName} 併到…`, X.key ? "" : "合併後 6 秒內可以復原", X.orders.filter((x) => x !== o).map((x) => [`${x.guestName}`, `${(x.transactionIds || []).length} 筆・${this.M(this.tot(x, X.txs))} 元`, "", () => this.mergeAsk(X, [x, o], (nm) => this.merge(X, [x.id, o.id], nm || x.guestName)), "person"])), "link"],
+      ["合併到別張小單", "這張的交易全部移過去", "", () => this.sheet(`把 ${o.guestName} 併到…`, X.key ? "" : "合併後 6 秒內可以復原", this.order(X.orders.filter((x) => x !== o)).map((x) => [`${x.guestName}`, `${(x.transactionIds || []).length} 筆・${this.M(this.tot(x, X.txs))} 元`, "", () => this.mergeAsk(X, [x, o], (nm) => this.merge(X, [x.id, o.id], nm || x.guestName)), "person"])), "link"],
       // v272：不同客人不能合
+      ...GuestPay.opts(o, X),
+      // v313
       ["改客人", "換成別的客人", "", () => this.rename(X, o), "edit"],
-      ["刪除小單", "交易留著，回到沒開小單", "is-dz", () => this.guard(X, `刪除小單 ${o.guestName}（交易留著）`, () => {
+      ["刪除小單", o.unpaid ? "這張還沒收錢，刪掉就不會列在「還沒收錢」" : "交易留著，回到沒開小單", "is-dz", () => this.guard(X, `刪除小單 ${o.guestName}（交易留著）`, () => {
         const snap = X.key ? null : this.snap(), f = X.txs.find((t) => (o.transactionIds || []).includes(t.id));
         this.setOrders(X, X.orders.filter((x) => x !== o));
         if (!X.key && activePinnedGuestOrderId === o.id) activePinnedGuestOrderId = null;
@@ -17513,7 +18105,7 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
       const r = b.closest(".gn-row"), t = X.txs.find((x) => String(x.id) === r.dataset.tid);
       if (!t) return;
       return this.sheet(`No.${t.serialNumber} ${t.item} ${this.M(AmountCalculator.getCustomerAmount(t))} 元`, `在 ${o.guestName}`, [
-        ["移到別張小單", "只移這一筆", "", () => this.sheet(`No.${t.serialNumber} 移到…`, "", [...X.orders.filter((x) => x !== o).map((x) => [`${x.guestName}`, `${(x.transactionIds || []).length} 筆`, "", () => this.move(X, t, o, x), "person"]), ...X.key ? [] : [["＋ 新開一張", "選客人", "", () => GuestQuick.pick(t, o)]]]), "move"],
+        ["移到別張小單", "只移這一筆", "", () => this.sheet(`No.${t.serialNumber} 移到…`, "", [...this.order(GuestPay.targets(X.orders).filter((x) => x !== o)).map((x) => [`${x.guestName}`, `${(x.transactionIds || []).length} 筆${x.unpaid ? "・未收" : ""}`, "", () => this.move(X, t, o, x), "person"]), ["＋ 新開一張", "選客人", "", () => X.key ? GuestQuick.archPick(X, t, o) : GuestQuick.pick(t, o)]]), "move"],
         ["從小單拿掉", "交易還在，只是不在這張小單", "", () => this.move(X, t, o, null), "undo"],
         ["刪除這筆交易", "走原本的刪除（今日明細也會刪）", "is-dz", () => showDualEditModeSelection(t.id, X.key || null, "general"), "trash"]
       ]);
@@ -17534,7 +18126,7 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
         Feel.no();
         return;
       }
-      const X = this.cur(), t = X.txs.find((x) => String(x.id) === r.dataset.tid);
+      const X = this.cur(c), t = X.txs.find((x) => String(x.id) === r.dataset.tid);
       if (!t) return;
       const lump = AmountCalculator.isLump(t) && !AmountCalculator.isFixed(t), cell = c.dataset.cell;
       if (cell === "amount" && !lump) {
@@ -17556,11 +18148,13 @@ ${st.sel ? "" : `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" dat
     window.__gnSupKey = null;
     const X = { key: archiveKeyOf(entry), e: entry, orders: entry.guestSmallOrders || (entry.guestSmallOrders = []), txs: entry.allTransactions };
     setTimeout(() => this.sheet(`No.${t.serialNumber} 要放進哪張客人小單？`, "補登的這筆（不放也可以）", [
-      ...X.orders.filter((o) => (o.transactionIds || []).length).map((o) => [`${o.guestName}`, `${o.transactionIds.length} 筆`, "", () => {
+      ...this.order(GuestPay.targets(X.orders).filter((o) => (o.transactionIds || []).length)).map((o) => [`${o.guestName}`, `${o.transactionIds.length} 筆${o.unpaid ? "・未收" : ""}`, "", () => {
         o.transactionIds.push(t.id);
         t.guest = o.guestName;
         this.save(X, null, `No.${t.serialNumber} 放進 ${o.guestName}`);
       }, "person"]),
+      ["＋ 新開一張", X.orders.some((o) => o.paid) ? "收過錢的小單不能再加，要另外開" : "選客人", "", () => GuestQuick.archPick(X, t, null)],
+      // v313
       ["不記客人", "不放進小單", "", () => {
       }]
     ]), 300);
@@ -17934,10 +18528,10 @@ ${this.archNo(X)}`, enabled: true, special: true }].concat(visibleSelectionItems
     const final = name === "客人" ? this.archNo(X) : name;
     GuestNew.guard(X, from ? `No.${t.serialNumber} 從 ${from.guestName} 改到 ${final}` : `No.${t.serialNumber} 加到 ${final} 的小單`, () => {
       if (from) OrderOps.detach(X.key, t.id);
-      let to = (X.e.guestSmallOrders || []).find((o) => o.guestName === final);
+      let to = (X.e.guestSmallOrders || []).find((o) => o.guestName === final && !o.paid);
       if (to) to.transactionIds.push(t.id);
       else {
-        to = { id: generateUUID(), guestName: final, transactionIds: [t.id], totalAmount: 0, timestamp: X.e.date || "" };
+        to = { id: generateUUID(), guestName: final, transactionIds: [t.id], totalAmount: 0, timestamp: X.e.date || "", ...GuestPay.isLater(final) ? { unpaid: true } : {} };
         X.e.guestSmallOrders = [...X.e.guestSmallOrders || [], to];
       }
       t.guest = final;
@@ -17955,7 +18549,7 @@ ${this.archNo(X)}`, enabled: true, special: true }].concat(visibleSelectionItems
     let to = null;
     if (name) {
       const final = name === "客人" ? null : name;
-      const ex = final ? [...currentDayGuestSmallOrders].reverse().find((o) => o.guestName === final) : null;
+      const ex = final ? [...currentDayGuestSmallOrders].reverse().find((o) => o.guestName === final && !o.paid) : null;
       if (ex) {
         mergeTransactionToExistingOrder(ex, t);
         to = ex;
@@ -18848,7 +19442,7 @@ function openRevenueDetail(kind, ctx) {
       `<th>貨主</th><th>貨主版金額</th>${mix ? "<th>比例</th>" : ""}<th>抽成</th>`,
       R.map((r) => `<tr><td>${esc(r.owner)}</td><td>${fmt(r.ownerTotal)}</td>${pc((r.rates || []).length ? AmountCalculator.pctText(r.rates) + "%" : "—")}<td>${fmt(r.commission)}</td></tr>`).join(""),
       `<tr class="revenue-detail-total-row"><td>合計</td><td>${fmt(b.ownerTotal)}</td>${pc("")}<td>${fmt(b.commission)}</td></tr>`
-    ) + note(`每位貨主的貨主版金額 ×${(b.rates || []).length > 1 ? "各自的比例 " : ""}${(b.rates || []).length || ctx === "today" ? AmountCalculator.pctText(b.rates) + "%" : "抽成比例"}，各自捨去小數，跟貨主結算單上的抽成一致。`);
+    ) + note(`每位貨主的貨主版金額 ×${(b.rates || []).length > 1 ? "各自的比例 " : ""}${(b.rates || []).length || ctx === "today" ? AmountCalculator.pctText(b.rates) + "%" : "抽成比例"}，各自四捨五入，跟貨主結算單上的抽成一致。`);
   } else if (kind === "spread") {
     title = "總價差";
     const summary = `
@@ -19002,6 +19596,55 @@ function repairArchivedTotals() {
     () => showToast("已取消校正。", "info")
   );
 }
+const CommissionRound = {
+  KEY: "fishMarketCommissionRound",
+  fix(entry) {
+    if (!entry || !Array.isArray(entry.allTransactions) || !entry.allTransactions.length) return false;
+    return AmountCalculator.withRate(AmountCalculator.ratesOfEntry(entry), () => {
+      const now = AmountCalculator.commissionByOwner(entry.allTransactions), was = {};
+      Object.entries(AmountCalculator.commissionBases(entry.allTransactions)).forEach(([k, m]) => {
+        let s = 0;
+        m.forEach((v, r) => {
+          s += Math.floor(Math.round(v * r * 1e6) / 1e6);
+        });
+        was[k] = s;
+      });
+      const add = (o) => Object.values(o).reduce((s, v) => s + v, 0), up = add(now) - add(was);
+      if (!up || entry.totalCommission !== add(was)) return false;
+      entry.totalCommission += up;
+      ["totalNetRevenue", "totalDailyRevenue"].forEach((k) => {
+        if (typeof entry[k] === "number") entry[k] += up;
+      });
+      (entry.ownerSettlementSummaries || []).forEach((s) => {
+        const d = (now[s.ownerName] || 0) - (was[s.ownerName] || 0);
+        if (!d || s.commissionAmount !== was[s.ownerName]) return;
+        s.commissionAmount += d;
+        if (typeof s.netReceiveAmount === "number") s.netReceiveAmount -= d;
+      });
+      return true;
+    });
+  },
+  all(list) {
+    let n = 0;
+    (list || []).forEach((e) => {
+      try {
+        if (this.fix(e)) n++;
+      } catch (x) {
+        fmErrLog("CommissionRound", x);
+      }
+    });
+    return n;
+  },
+  onLoad() {
+    if (LateArchive.pending || FMStore.get(this.KEY) === "1") return;
+    const n = this.all(archivedDailyData);
+    FMStore.setQuiet(this.KEY, "1");
+    if (n) {
+      saveAllData({ type: "commission_round" });
+      updateAllStatistics();
+    }
+  }
+};
 function archiveKeyOf(entry) {
   if (!entry) return null;
   const sameDay = archivedDailyData.filter((e) => e.date === entry.date).length;
@@ -19070,7 +19713,7 @@ function confirmDeleteArchivedDay() {
     showToast("找不到要刪除的歸檔班次，請重新打開歸檔詳情", "error");
     return;
   }
-  showGeneralConfirmation("確認刪除這一班", `您確定要刪除這一班的所有歸檔資料嗎？<br>${rptEsc(archiveShiftLabel(entry))}<br><br>刪除前會自動存一份還原點，萬一誤刪可以從「設定 → 查看自動還原點」救回。`, deleteArchivedDay, () => showToast("已取消刪除。", "info"));
+  showGeneralConfirmation("確認刪除這一班", `您確定要刪除這一班的所有歸檔資料嗎？<br>${rptEsc(archiveShiftLabel(entry))}<br><br>${(entry.guestSmallOrders || []).some((o) => o.unpaid) ? "<b>這一班還有未收的小單，刪掉就不會列在「還沒收錢」。</b><br><br>" : ""}刪除前會自動存一份還原點，萬一誤刪可以從「設定 → 查看自動還原點」救回。`, deleteArchivedDay, () => showToast("已取消刪除。", "info"));
 }
 function deleteArchivedDay() {
   const key = window.archiveDetailsKey || editingFromArchiveDate;
@@ -19971,6 +20614,10 @@ function clearArchivedMonth(y, m) {
     showToast("請先匯出這個月的月結檔（匯出後若又修改過，需要重新匯出）", "error");
     return false;
   }
+  if (GuestPay.monthHas(y, m)) {
+    showToast(`${y} 年 ${m} 月還有未收的小單，收齊才能清除`, "error");
+    return false;
+  }
   const key = ymKey(y, m);
   const entries = archiveEntriesOfMonth(y, m);
   const L = getMonthLedger();
@@ -19981,6 +20628,10 @@ function clearArchivedMonth(y, m) {
   return true;
 }
 function confirmClearArchivedMonth(y, m, after) {
+  if (GuestPay.monthHas(y, m)) {
+    showToast(`${y} 年 ${m} 月還有未收的小單，收齊才能清除`, "error");
+    return;
+  }
   if (!monthExportIsCurrent(y, m)) {
     showGeneralConfirmation("請先匯出月結檔", `${y} 年 ${m} 月的明細清除前，要先匯出這個月的月結檔保存（存雲端或傳 LINE）。<br><br>要現在匯出嗎？`, () => exportMonthFile(y, m), () => {
     });
@@ -20018,7 +20669,7 @@ function checkOldMonthsReminder() {
   try {
     const L = getMonthLedger();
     const now = Date.now();
-    const x = getClearableMonths().find((o) => !(L.snooze[o.key] > now));
+    const x = getClearableMonths().find((o) => !(L.snooze[o.key] > now) && !GuestPay.monthHas(o.y, o.m));
     if (!x) return;
     if (document.querySelector(".confirmation-overlay.visible, .mg-sheet-overlay")) return;
     const snooze = () => {
@@ -20541,7 +21192,7 @@ function displayGuests() {
   }
   list.innerHTML = `<div class="fg-grid">${rows.map((it) => {
     const off = it.enabled === false;
-    return `<button type="button" class="fg-c gt-c${off ? " is-off" : ""}${MgAdd.lit.has(it.name) ? " is-lit" : ""}" data-gt="${escapeRevenueHtml(it.name)}"><b>${escapeRevenueHtml(it.name)}</b>${off || recentNames.has(it.name) ? `<small>${off ? "停用" : "最近用"}</small>` : ""}</button>`;
+    return `<button type="button" class="fg-c gt-c${off ? " is-off" : ""}${MgAdd.lit.has(it.name) ? " is-lit" : ""}" data-gt="${escapeRevenueHtml(it.name)}"><b>${escapeRevenueHtml(it.name)}</b>${off || it.payLater || recentNames.has(it.name) ? `<small>${off ? "停用" : it.payLater ? "晚付款" : "最近用"}</small>` : ""}</button>`;
   }).join("")}</div>`;
   if (!list.dataset.gtBound) {
     list.dataset.gtBound = "1";
@@ -20549,7 +21200,13 @@ function displayGuests() {
       const it = guestItems.find((g) => g.name === b.dataset.gt);
       if (!it) return;
       const off = it.enabled === false;
-      openMgActionSheet(it.name, [{ icon: off ? "power" : "pause", label: off ? "重新啟用" : "停用（輸入頁不再顯示，可隨時恢復）", run: () => toggleGuestEnabled(it.name) }, { icon: "trash", label: "刪除", danger: true, run: () => confirmDeleteGuest(it.name) }]);
+      openMgActionSheet(it.name, [{ icon: off ? "power" : "pause", label: off ? "重新啟用" : "停用（輸入頁不再顯示，可隨時恢復）", run: () => toggleGuestEnabled(it.name) }, ...it.name === "客人" ? [] : [{ icon: "clock", label: it.payLater ? "改回當場付錢" : "固定晚付款（開小單自動標未收）", run: () => {
+        if (it.payLater) delete it.payLater;
+        else it.payLater = true;
+        saveAllData({ type: "guest_management", action: "pay_later", guestName: it.name });
+        displayGuests();
+        showToast(it.payLater ? `${it.name} 之後的小單會自動標未收` : `${it.name} 改回當場付錢`, "success");
+      } }], { icon: "trash", label: "刪除", danger: true, run: () => confirmDeleteGuest(it.name) }]);
     };
     MgPress.bind(list, "[data-gt]", menu);
     list.addEventListener("click", (e) => {
@@ -23220,7 +23877,29 @@ function guestReportMergeMode(data, order) {
   if (data.mergeMode !== void 0) return !!data.mergeMode;
   return !!(order && order.mergeMode);
 }
+function rptPrepareGuestDays(data) {
+  const name = data.name || data.orders[0].o.guestName || "客人", M = !!data.mergeMode, one = !!data.oneSheet;
+  const days = data.orders.map((x, i) => ({ id: i, day: GuestPay.short(x.day), full: x.day, sum: x.sum, txs: (x.o.transactionIds || []).map((id) => x.X.txs.find((t) => t.id === id)).filter(Boolean).map((t) => ({ ...t, __day: i })) }));
+  days.forEach((d, i) => {
+    const x = data.orders[i], m = GuestPay.shift(x) && String(x.o.timestamp || "").match(/(\d{1,2})\/(\d{1,2}) (\d{1,2}:\d{2})/);
+    if (m) d.day = `${+m[1]}/${+m[2]} ${m[3]}`;
+  });
+  const paid = data.slips && data.orders.some((x) => x.o.paid || x.o.unpaid) ? data.orders.reduce((s, x) => s + (x.o.paid ? Number(x.o.paid.amount) || 0 : x.o.unpaid ? 0 : x.sum), 0) : null;
+  if (data.slips) days.forEach((d, i) => {
+    const o = data.orders[i].o, tm = GuestNew.tm(o);
+    d.head = `${data.orders.some((x) => x.o.guestName !== name) ? o.guestName + "　" : ""}${tm ? tm + " 開單" : d.day}　小計 ${rptNum(d.sum)} 元${paid === null ? "" : o.unpaid ? "（未付）" : "（已付）"}`;
+  });
+  const txs = days.flatMap((d) => d.txs);
+  const allData = !M ? txs : one ? mergeTransactionsByItemAndPrice(txs) : days.flatMap((d) => mergeTransactionsByItemAndPrice(d.txs));
+  const total = days.reduce((s, d) => s + d.sum, 0);
+  return {
+    allData,
+    title: `客人小單 ${name} (${[...new Set(days.map((d) => d.day.replace(/ .*/, "").replace(/\//g, "-")))].join("、")})`,
+    extraData: { meta: [`日期 ${[...new Set(days.map((d) => rptEsc(d.full)))].join("、")}`, `產圖 ${rptWhen(/* @__PURE__ */ new Date(), false)}`], txCount: txs.length, allRows: allData, totalAmount: total, transactions: txs, guestName: name, mergeMode: M, days: data.slips && one ? null : days, oneSheet: one, paid }
+  };
+}
 function rptPrepareGuestSmallOrder(data) {
+  if (data.orders) return rptPrepareGuestDays(data);
   const found = findGuestOrderAnywhere(data.orderId);
   if (!found) {
     showToast("找不到該客人小單（今日/歸檔）！", "error");
@@ -23350,7 +24029,7 @@ function rptPage(o) {
   const cols = o.columns;
   const pages = Math.max(1, o.pages || 1), page = Math.min(Math.max(1, o.page || 1), pages);
   const head = cols.map((c) => `<th class="${c.cls || ""}">${c.label}</th>`).join("");
-  const body = o.rows && o.rows.length ? o.rows.map((r) => `<tr${r.merged ? ' class="rpt-merged"' : ""}>${cols.map((c) => `<td class="${c.cls || ""}">${r[c.key] === void 0 ? "" : r[c.key]}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${cols.length}" class="rpt-empty">${rptEsc(o.emptyText || "沒有交易紀錄")}</td></tr>`;
+  const body = o.rows && o.rows.length ? o.rows.map((r) => r.day ? `<tr class="rpt-day"><td colspan="${cols.length}">${r.day}</td></tr>` : `<tr${r.merged ? ' class="rpt-merged"' : ""}>${cols.map((c) => `<td class="${c.cls || ""}">${r[c.key] === void 0 ? "" : r[c.key]}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${cols.length}" class="rpt-empty">${rptEsc(o.emptyText || "沒有交易紀錄")}</td></tr>`;
   const pageSum = pages > 1 && o.rows && o.rows.length ? `<tr class="rpt-subtotal"><td colspan="${cols.length - 1}">本頁合計</td><td class="num">${rptNum(o.rows.reduce((s, r) => s + (Number(r.amountValue) || 0), 0))}</td></tr>` : "";
   const last = page >= pages;
   return `<div class="rpt">
@@ -23453,7 +24132,8 @@ function renderPaginatedArchivedOwnerHTML(currentPageData, currentPage, totalPag
 }
 function renderPaginatedGuestSmallOrderHTML(currentPageData, currentPage, totalPages2, totalItems, extraData) {
   const x = extraData || {};
-  const rows = (currentPageData || []).map((t) => {
+  const dayOf = (t) => x.days[(t.originalTransactions ? t.originalTransactions[0] : t).__day];
+  let rows = (currentPageData || []).map((t) => {
     const origs = Array.isArray(t.originalTransactions) ? t.originalTransactions : null;
     if (origs && origs.length > 1) {
       const w = splitWeight(t.totalWeight);
@@ -23463,9 +24143,22 @@ function renderPaginatedGuestSmallOrderHTML(currentPageData, currentPage, totalP
     const one = origs ? origs[0] : t;
     return rptLedgerRows([one], false)[0];
   });
+  if (x.days && x.oneSheet) rows.forEach((r, i) => {
+    const t = currentPageData[i], L = t.originalTransactions || [t];
+    r.serial = [...new Set(L.map((o) => x.days[o.__day].day))].map(rptEsc).join("<br>");
+  });
+  else if (x.days) {
+    let last = null;
+    rows = rows.flatMap((r, i) => {
+      const d = dayOf(currentPageData[i]);
+      if (d === last) return [r];
+      last = d;
+      return [{ day: rptEsc(d.head || `${d.day}　小計 ${rptNum(d.sum)} 元`) }, r];
+    });
+  }
   const mergedLines = (x.allRows || []).filter((t) => Array.isArray(t.originalTransactions) && t.originalTransactions.length > 1).map((t) => {
     const sn = t.originalTransactions.map((o) => o.serialNumber).filter((v) => v);
-    return `<div>${rptEsc(t.item)}（${rptEsc(t.unitPrice)} 元/斤）：單號 ${rptEsc(formatSerialNumbers(sn))}</div>`;
+    return `<div>${rptEsc(t.item)}（${rptEsc(t.unitPrice)} 元/斤）：${x.days ? [...new Set(t.originalTransactions.map((o) => o.__day))].map((i) => `${rptEsc(x.days[i].day)} 單號 ${rptEsc(formatSerialNumbers(t.originalTransactions.filter((o) => o.__day === i).map((o) => o.serialNumber).filter((v) => v)))}`).join("、") : `單號 ${rptEsc(formatSerialNumbers(sn))}`}</div>`;
   });
   return rptPage({
     kind: "客人小單",
@@ -23478,7 +24171,12 @@ function renderPaginatedGuestSmallOrderHTML(currentPageData, currentPage, totalP
     summaryTitle: "",
     summary: [
       { label: "交易筆數", text: `${x.txCount || 0} 筆` },
-      { label: "客人應付", value: x.totalAmount || 0, total: true }
+      ...x.paid == null ? [{ label: "客人應付", value: x.totalAmount || 0, total: true }] : [
+        // v313：有收過的
+        { label: "總共", value: x.totalAmount || 0 },
+        { label: "已付", value: x.paid },
+        x.totalAmount >= x.paid ? { label: "還要付", value: x.totalAmount - x.paid, total: true } : { label: "多付", value: x.paid - x.totalAmount, total: true }
+      ]
     ],
     after: mergedLines.length ? `<div class="rpt-note"><div class="rpt-note-title">合併明細</div>${mergedLines.join("")}</div>` : "",
     count: x.txCount || totalItems
