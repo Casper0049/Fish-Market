@@ -985,7 +985,7 @@ body.dark-mode input[type=range] { accent-color: var(--p-blue-450-3); }
 .ui-total > :last-child { font-size: var(--fs-32); font-weight: 900; color: var(--ui-success-text); font-variant-numeric: tabular-nums; }
 .ui-actions.is-wide-first { grid-template-columns: 1.5fr 1fr; }
 .ui-actions > .ui-btn.is-span { grid-column: 1 / -1; }
-.ui-dialog.image-display-container { width: min(94vw, 560px); padding: var(--sp-4); }
+.ui-dialog.image-display-container { width: min(94vw, 560px); }
 .ui-dialog.image-display-container .ui-dialog-head { justify-content: center; }
 .ui-light { display: inline-block; flex: none; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; vertical-align: middle; }
 .ui-light.is-orig { background: var(--ui-surface); border: 2px solid var(--ui-text-3); }
@@ -2612,141 +2612,40 @@ body.dark-mode .mg-tab.active { color: var(--p-blue-350-2); }
     z-index: var(--z-under);
 }
 #imageCaptureContainer, body.dark-mode #imageCaptureContainer { background: var(--ui-surface); color: var(--ui-text); border: none; padding: 0; }
-.image-scroll-container {
-    max-height: 70vh;
-    overflow-y: auto;
-    text-align: center;
-    border-radius: var(--r-sm);
-    background: var(--ui-surface-2);
-    padding: var(--sp-2);
-}
-.captured-image {
-    max-width: 100%;
-    height: auto;
-    border-radius: var(--r-sm);
-    box-shadow:var(--sh-md);
-    background: var(--ui-surface);
-}
-.image-pagination-controls {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: var(--sp-4) 0;
-    padding: var(--sp-3) var(--sp-4);
-    background: linear-gradient(135deg, var(--p-white), var(--p-gray-100));
-    border-radius: var(--r-md);
-    box-shadow:var(--sh-md);
-    border: 1px solid var(--ui-border);
-    position: relative;
-    z-index: var(--z-image-controls); }
-.image-pagination-controls .pagination-buttons {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-2);
-}
-.image-pagination-controls .pagination-btn:hover:not(:disabled) {
-    background: linear-gradient(135deg, var(--p-blue-650), var(--p-blue-750));
-    transform: translateY(-1px);
-    box-shadow:var(--sh-md);
-}
-body.dark-mode .image-scroll-container {
-    background: var(--p-gray-900);
-}
-.image-pagination-controls .total-items {
-    font-weight: 600;
-    color: var(--ui-success-text);
-}
-.image-pagination-controls .page-info {
-    font-weight: 500;
-    color: var(--ui-text-3);
-}
-@media (max-width: 480px) { .pagination-btn:hover:not(:disabled) {
-            background: linear-gradient(135deg, var(--p-blue-650), var(--p-blue-750));
-            transform: translateY(-2px);
-            box-shadow:var(--sh-md);
-        } }
-.image-pagination-controls .pagination-btn:disabled {
-    background: var(--ui-text-2);
-    cursor: not-allowed;
-    opacity: 0.6;
-    transform: none;
-    box-shadow: none;
-}
-@media (max-width: 480px) { .pagination-btn:disabled {
-            background: var(--ui-text-2);
-            cursor: not-allowed;
-            opacity: 0.6;
-            transform: none;
-            box-shadow: none;
-        } }
-.image-pagination-controls .pagination-btn {
-    background: linear-gradient(135deg, var(--ui-primary), var(--p-blue-650));
-    color: var(--ui-on-fill);
-    border: none;
-    padding: var(--sp-2) var(--sp-3);
-    border-radius: var(--r-lg);
-    cursor: pointer;
-    font-size: var(--fs-13);
-    font-weight: 500;
-    box-shadow:var(--sh-sm);
-    transition: all 0.3s ease;
-    min-width: 85px;
-    position: relative;
-    z-index: var(--z-image-controls-btn);
-}
-@media (max-width: 480px) { .page-jump-input:focus {
-            outline: none;
-            border-color: var(--p-blue-650);
-            box-shadow:var(--sh-ring);
-            transform: scale(1.05);
-        } }
-@media (max-width: 768px) { .pagination-info {
-            text-align: center;
-            flex-direction: row;
-            justify-content: space-between;
-            width: 100%;
-        } }
-@media (max-width: 768px) { .pagination-buttons {
-            width: 100%;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: var(--sp-2);
-        } }
-.image-pagination-controls .pagination-info {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-1);
-    font-size: var(--fs-13);
-    color: var(--ui-text-2);
-}
-@media (max-width: 480px) { .dark-mode .pagination-info .total-items {
-            color: var(--p-green-400-3);
-        } }
-@media (max-width: 480px) { .dark-mode .pagination-info .page-info {
-            color: var(--p-blue-300-3);
-        } }
-.image-pagination-controls .page-jump-input {
-    width: 50px;
-    padding: var(--sp-1) var(--sp-2);
-    border: 2px solid var(--ui-primary);
-    border-radius: var(--r-md);
-    text-align: center;
-    font-size: var(--fs-13);
-    font-weight: 600;
-    color: var(--ui-primary-text);
-    background: var(--ui-surface);
-    transition: all 0.3s ease;
-    position: relative;
-    z-index: var(--z-image-controls-btn);
-}
-.image-pagination-controls .page-jump-input:focus {
-    outline: none;
-    border-color: var(--p-blue-650);
-    box-shadow:var(--sh-ring);
-    transform: scale(1.03);
-}
-.ui-dialog.image-display-container .image-scroll-container { max-height: 58vh; }
-body.dark-mode .image-pagination-controls { background: var(--ui-surface-2); border-color: var(--ui-border); }
+.ui-dialog.image-display-container { position: relative; display: flex; flex-direction: column; max-height: calc(100% - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding: var(--sp-3); overflow: hidden; }
+.image-display-container.is-multi { height: calc(100% - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+.image-display-container > * { flex: none; }
+.image-display-container .ui-dialog-head { margin-bottom: var(--sp-2); }
+.image-display-container > .img-strip { flex: 1 1 auto; }
+.img-strip { display: flex; gap: 10px; min-height: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; border-radius: var(--r-md); background: var(--ui-surface-2); }
+.img-strip::-webkit-scrollbar { display: none; }
+.img-page { flex: 0 0 100%; box-sizing: border-box; min-width: 0; min-height: 180px; padding: var(--sp-2); overflow-y: auto; overscroll-behavior-y: contain; scroll-snap-align: center; scroll-snap-stop: always; }
+.captured-image { display: block; width: 100%; max-width: 100%; height: auto; border-radius: var(--r-sm); background: var(--p-white); }
+.img-wait { margin: 64px 0; text-align: center; font-size: var(--fs-15); color: var(--ui-text-2); }
+.img-wait.is-bad { color: var(--ui-danger-text); font-weight: 700; }
+.img-pager { display: flex; align-items: center; justify-content: center; gap: var(--sp-4); margin-top: var(--sp-2); }
+.img-pager[hidden], .img-sheet[hidden] { display: none; }
+.img-pager button { min-width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: var(--r-pill); background: var(--ui-surface-2); color: var(--ui-primary-text); font: inherit; font-size: var(--fs-24, 24px); line-height: 1; cursor: pointer; }
+.img-pager button:disabled { opacity: .35; }
+.img-pager .img-pageno { min-width: 136px; padding: 0 var(--sp-3); border: 1.5px solid var(--ui-border); border-radius: var(--r-md); background: transparent; color: var(--ui-text); font-size: var(--fs-17); font-weight: 700; font-variant-numeric: tabular-nums; }
+.image-display-container .ui-dialog-note { margin-top: var(--sp-2); }
+.image-display-container > .ui-actions { margin-top: var(--sp-2); }
+.img-sheet { position: absolute; inset: 0; display: flex; align-items: flex-end; border-radius: inherit; background: rgba(0, 0, 0, .45); }
+.img-sheet-box { box-sizing: border-box; display: flex; flex-direction: column; width: 100%; max-height: 100%; padding: var(--sp-4) var(--sp-3) var(--sp-3); border-radius: var(--r-lg); background: var(--ui-surface); color: var(--ui-text); }
+.img-sheet-box > * { flex: none; }
+.img-sheet-box h3 { margin: 0 0 var(--sp-2); text-align: center; font-size: var(--fs-17); font-weight: 800; }
+.img-sheet-box p { margin: 0 0 var(--sp-2); text-align: center; font-size: var(--fs-15); }
+.img-sheet-box .ui-actions { margin-top: var(--sp-2); }
+.img-quick { display: flex; gap: var(--sp-2); margin-bottom: var(--sp-2); }
+.img-quick button { flex: 1 1 auto; min-height: 44px; margin: 0; padding: 0 6px; border: 1.5px solid var(--ui-border); border-radius: var(--r-md); background: transparent; color: var(--ui-primary-text); font: inherit; font-size: var(--fs-14, 14px); font-weight: 700; cursor: pointer; }
+.img-quick button:disabled { color: var(--ui-text-2); }
+.img-sheet-box > .img-grid { flex: 0 1 auto; }
+.img-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); min-height: 56px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: var(--sp-3); }
+.img-no { position: relative; box-sizing: border-box; height: 52px; margin: 0; padding: 0; border: 2px solid transparent; border-radius: var(--r-md); background: var(--ui-surface-2); color: var(--ui-text); font: inherit; font-size: var(--fs-17); font-weight: 700; line-height: 1.15; cursor: pointer; }
+.img-no small { display: block; font-size: var(--fs-12); font-weight: 400; color: var(--ui-text-2); }
+.img-no.is-now { background: var(--ui-primary); color: var(--ui-on-fill); }
+.img-no.is-on { border-color: var(--ui-primary); }
+.img-no.is-on::after { content: "✓"; position: absolute; top: 2px; right: 2px; width: 17px; height: 17px; border-radius: 50%; background: var(--ui-primary); color: var(--ui-on-fill); font-size: 11px; line-height: 17px; }
 .backup-export-btn, .backup-import-btn {
         background-color: var(--ui-primary);
         color: var(--ui-on-fill);
@@ -4169,31 +4068,42 @@ html.is-switch-practice:not(.is-switch-stuck) .is-to-practice, html.is-switch-re
     <div class="ui-dialog image-display-container">
         <div class="ui-dialog-head"><h2 id="imageDisplayTitle" class="ui-dialog-title"></h2></div>
         
-        <!-- 分頁控制區域 - 獨立於圖片內容 -->
-        <div id="imageDisplayPaginationControls" class="image-pagination-controls" hidden>
-            <div class="pagination-info">
-                <span id="imagePaginationTotalItems" class="total-items"></span>
-                <span id="imagePaginationPageInfo" class="page-info"></span>
-            </div>
-            <div class="pagination-buttons">
-                <button id="imagePaginationPrevBtn" class="pagination-btn prev-btn" data-act="changeImagePage" data-args="[-1]">
-                    ‹ 上一頁
-                </button>
-                <input id="imagePaginationJumpInput" type="number" class="page-jump-input" min="1" 
-                       data-change="jumpToImagePage" data-args="[{&quot;$&quot;: &quot;value&quot;}]" data-enter="jumpToImagePage">
-                <button id="imagePaginationNextBtn" class="pagination-btn next-btn" data-act="changeImagePage" data-args="[1]">
-                    下一頁 ›
-                </button>
-            </div>
+        <!-- v312：左右滑換頁，見 src/features/reports/preview.js、save.js -->
+        <div id="imageStrip" class="img-strip"></div>
+        <img id="capturedImage" alt="" hidden>
+        <div id="imagePager" class="img-pager" hidden>
+            <button type="button" id="imagePrevBtn" data-act="changeImagePage" data-args="[-1]" aria-label="上一頁">‹</button>
+            <button type="button" id="imagePageNo" class="img-pageno" data-act="ImagePreview.openJump" aria-label="選頁碼"></button>
+            <button type="button" id="imageNextBtn" data-act="changeImagePage" data-args="[1]" aria-label="下一頁">›</button>
         </div>
-        
-        <div class="image-scroll-container">
-            <img id="capturedImage" class="captured-image">
-        </div>
-        <p class="ui-dialog-note">長按圖片可以儲存或分享</p>
+        <p class="ui-dialog-note" id="imageHint">長按圖片可以儲存或分享</p>
         <div class="ui-actions">
             <button class="ui-btn is-primary" data-act="downloadReportImage">下載圖片</button>
             <button class="ui-btn is-neutral" data-act="hideImageDisplayOverlay">關閉</button>
+        </div>
+        <div id="imageJump" class="img-sheet" hidden>
+            <div class="img-sheet-box">
+                <h3>跳到第幾頁</h3>
+                <div id="imageJumpGrid" class="img-grid"></div>
+                <button type="button" class="ui-btn is-neutral" data-act="ImagePreview.closeJump">取消</button>
+            </div>
+        </div>
+        <div id="imageSaveSheet" class="img-sheet" hidden>
+            <div class="img-sheet-box">
+                <h3>要存哪幾頁？</h3>
+                <p id="imageSaveNote" aria-live="polite"></p>
+                <div class="img-quick">
+                    <button type="button" data-act="ImageSave.pickThis">只存這一頁</button>
+                    <button type="button" id="imagePickNext" data-act="ImageSave.pickNext"></button>
+                    <button type="button" data-act="ImageSave.pickNone">全部不勾</button>
+                </div>
+                <div id="imageSaveGrid" class="img-grid"></div>
+                <button type="button" id="imageSaveSend" class="ui-btn is-primary" data-act="ImageSave.send"></button>
+                <div class="ui-actions">
+                    <button type="button" id="imageSaveZip" class="ui-btn is-neutral" data-act="ImageSave.sendZip"></button>
+                    <button type="button" class="ui-btn is-neutral" data-act="ImageSave.close">關閉</button>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -5619,6 +5529,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
       this.classList.remove("visible");
       if (this.id === "imageDisplayOverlay") {
+        hideImageDisplayOverlay();
         if (totalLedgerOverlay.classList.contains("visible")) {
           totalLedgerOverlay.classList.remove("visible");
         }
@@ -7300,12 +7211,12 @@ function convertLegacyArchivedData(archivedData) {
     return archivedData;
   }
 }
-async function shareOrDownloadFile(filename, textContent, mimeType = "application/json") {
+async function shareFiles(make) {
   try {
     if (navigator.canShare && navigator.share) {
-      const file = new File([textContent], filename, { type: mimeType });
-      if (navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file] });
+      const files = make();
+      if (navigator.canShare({ files })) {
+        await navigator.share({ files });
         return "shared";
       }
     }
@@ -7313,6 +7224,11 @@ async function shareOrDownloadFile(filename, textContent, mimeType = "applicatio
     if (shareError && shareError.name === "AbortError") return "cancelled";
     console.warn("系統分享失敗，改嘗試瀏覽器下載:", shareError);
   }
+  return "";
+}
+async function shareOrDownloadFile(filename, textContent, mimeType = "application/json") {
+  const r = await shareFiles(() => [new File([textContent], filename, { type: mimeType })]);
+  if (r) return r;
   try {
     const blob = new Blob([textContent], { type: mimeType });
     const url = URL.createObjectURL(blob);
@@ -19325,7 +19241,7 @@ function initializeArchiveOverlayClickOutside() {
     if (imageDisplayOverlay2) {
       imageDisplayOverlay2.addEventListener("click", (e) => {
         if (e.target === imageDisplayOverlay2) {
-          imageDisplayOverlay2.classList.remove("visible");
+          hideImageDisplayOverlay();
         }
       });
     }
@@ -22984,44 +22900,7 @@ const FishPick = {
 };
 function hideImageDisplayOverlay() {
   imageDisplayOverlay.classList.remove("visible");
-  capturedImage.src = "";
-}
-function downloadReportImage() {
-  const img = document.getElementById("capturedImage");
-  const title = document.getElementById("imageDisplayTitle").textContent;
-  if (!img.src) {
-    showToast("沒有可下載的圖片！", "error");
-    return;
-  }
-  const canvas = document.createElement("canvas");
-  const ctx = canvas.getContext("2d");
-  const downloadImg = new Image();
-  downloadImg.crossOrigin = "anonymous";
-  downloadImg.onload = function() {
-    canvas.width = downloadImg.width;
-    canvas.height = downloadImg.height;
-    ctx.fillStyle = "white";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(downloadImg, 0, 0);
-    canvas.toBlob(function(blob) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      const _n = /* @__PURE__ */ new Date(), _p = (v) => String(v).padStart(2, "0");
-      const timestamp = `${_n.getFullYear()}-${_p(_n.getMonth() + 1)}-${_p(_n.getDate())}-${_p(_n.getHours())}-${_p(_n.getMinutes())}-${_p(_n.getSeconds())}`;
-      const cleanTitle = title.replace(/[^\w\u4e00-\u9fa5\s-]/g, "").trim();
-      a.download = Practice.fileName(`${cleanTitle}_${timestamp}.jpg`);
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("圖片下載完成！", "success");
-    }, "image/jpeg", 0.9);
-  };
-  downloadImg.onerror = function() {
-    showToast("圖片下載失敗！", "error");
-  };
-  downloadImg.src = img.src;
+  ImagePreview.reset();
 }
 function closeArchiveImagePicker() {
   const el = document.getElementById("archiveImagePickerOverlay");
@@ -23107,8 +22986,8 @@ function getCurrentPageData(allData, currentPage, itemsPerPage) {
   const endIndex = startIndex + itemsPerPage;
   return allData.slice(startIndex, endIndex);
 }
-function renderCurrentPage() {
-  const { reportType, allData, currentPage, itemsPerPage, title } = currentPaginationData;
+function renderCurrentPage(currentPage) {
+  const { reportType, allData, itemsPerPage } = currentPaginationData;
   const currentPageData = getCurrentPageData(allData, currentPage, itemsPerPage);
   let reportHTML = "";
   switch (reportType) {
@@ -23133,15 +23012,12 @@ function renderCurrentPage() {
   }
   const imageCaptureContainer2 = document.getElementById("imageCaptureContainer");
   imageCaptureContainer2.innerHTML = reportHTML;
-  const imageDisplayTitle2 = document.getElementById("imageDisplayTitle");
-  const pageInfo = currentPaginationData.totalPages > 1 ? ` (第${currentPage}/${currentPaginationData.totalPages}頁)` : "";
-  imageDisplayTitle2.textContent = currentPaginationData.title + pageInfo;
 }
 async function generateReportImage(reportType, data = {}) {
   try {
     fmLog("開始產圖功能", { reportType, data });
     imageDisplayTitle.textContent = `載入中...`;
-    capturedImage.src = "";
+    ImagePreview.reset();
     imageDisplayOverlay.classList.add("visible");
     if (!imageCaptureContainer) {
       throw new Error("找不到 imageCaptureContainer 元素");
@@ -23155,7 +23031,6 @@ async function generateReportImage(reportType, data = {}) {
     const prepared = prepare(data);
     if (!prepared) return;
     const { allData, extraData, title } = prepared;
-    let imageTitle = "";
     const { itemsPerPage } = calculatePagination(allData.length);
     const totalPages2 = Math.max(1, Math.ceil(allData.length / itemsPerPage));
     currentPaginationData = {
@@ -23173,17 +23048,17 @@ async function generateReportImage(reportType, data = {}) {
       itemsPerPage,
       totalPages: totalPages2
     });
-    renderCurrentPage();
-    prepareCaptureContainer();
-    await waitForDOMRender(imageCaptureContainer);
-    imageTitle = title + (totalPages2 > 1 ? ` (第1/${totalPages2}頁)` : "");
-    await captureElementAsImage(imageCaptureContainer, imageTitle);
-    resetCaptureContainer();
+    imageDisplayTitle.textContent = title;
+    ImagePreview.open(totalPages2);
+    showToast("正在生成圖片，請稍候...", "info");
+    if (!await ImagePreview.make(1)) return;
+    showToast("圖片好了，長按或按「下載圖片」儲存", "success");
+    Feel.play("ready");
+    ImagePreview.pump();
   } catch (error) {
     console.error("產圖功能失敗:", error);
     showToast(`產圖失敗：${error.message}`, "error");
     hideImageDisplayOverlay();
-    resetCaptureContainer();
   }
 }
 const REPORT_PREPARERS = {
@@ -23196,7 +23071,7 @@ const REPORT_PREPARERS = {
 };
 function prepareCaptureContainer() {
   imageCaptureContainer.style.position = "absolute";
-  imageCaptureContainer.style.left = "0";
+  imageCaptureContainer.style.left = "-1024px";
   imageCaptureContainer.style.top = "0";
   imageCaptureContainer.style.zIndex = "var(--z-under)";
   imageCaptureContainer.style.opacity = "0";
@@ -23638,9 +23513,8 @@ function renderPaginatedArchivedLedgerHTML(currentPageData, currentPage, totalPa
     count: totalItems
   });
 }
-async function captureElementAsImage(element, title) {
+async function captureElementAsImage(element) {
   try {
-    showToast("正在生成圖片，請稍候...", "info");
     if (typeof html2canvas === "undefined" && !await window.__ensureHtml2Canvas()) {
       throw new Error("產圖元件尚未載入：這台手機需要先在有網路時開過一次 App");
     }
@@ -23675,105 +23549,14 @@ async function captureElementAsImage(element, title) {
       canvasHeight: canvas.height
     });
     Practice.stamp(canvas);
-    element.style.opacity = "0";
-    element.style.zIndex = "var(--z-under)";
     downloadControls.forEach((control, index) => {
       control.style.display = originalDisplayStyles[index] || "";
     });
-    const imageUrl = canvas.toDataURL("image/jpeg", 0.9);
-    showImagePreview(imageUrl, title);
-    showToast("圖片生成成功！", "success");
-    Feel.play("ready");
-  } catch (error) {
-    console.error("圖片生成失敗:", error);
-    showToast("圖片生成失敗，請稍後再試。", "error");
-    hideImageDisplayOverlay();
+    return canvas.toDataURL("image/jpeg", 0.9);
+  } finally {
+    element.style.opacity = "0";
+    element.style.zIndex = "var(--z-under)";
   }
-}
-function updateImagePaginationControls() {
-  const paginationControls = document.getElementById("imageDisplayPaginationControls");
-  const totalItemsSpan = document.getElementById("imagePaginationTotalItems");
-  const pageInfoSpan = document.getElementById("imagePaginationPageInfo");
-  const prevBtn = document.getElementById("imagePaginationPrevBtn");
-  const nextBtn = document.getElementById("imagePaginationNextBtn");
-  const jumpInput = document.getElementById("imagePaginationJumpInput");
-  if (!currentPaginationData || currentPaginationData.totalPages <= 1) {
-    paginationControls.hidden = true;
-    return;
-  }
-  paginationControls.hidden = false;
-  const { currentPage, totalPages: totalPages2, allData } = currentPaginationData;
-  totalItemsSpan.textContent = `共 ${allData.length} 筆`;
-  pageInfoSpan.textContent = `第 ${currentPage}/${totalPages2} 頁`;
-  prevBtn.disabled = currentPage <= 1;
-  nextBtn.disabled = currentPage >= totalPages2;
-  jumpInput.value = currentPage;
-  jumpInput.max = totalPages2;
-}
-function changeImagePage(direction) {
-  if (!currentPaginationData) return;
-  const newPage = currentPaginationData.currentPage + direction;
-  if (newPage < 1 || newPage > currentPaginationData.totalPages) return;
-  currentPaginationData.currentPage = newPage;
-  renderCurrentPage();
-  setTimeout(async () => {
-    const imageCaptureContainer2 = document.getElementById("imageCaptureContainer");
-    const imageTitle = currentPaginationData.title;
-    const pageInfo = currentPaginationData.totalPages > 1 ? ` (第${newPage}/${currentPaginationData.totalPages}頁)` : "";
-    try {
-      await captureElementAsImage(imageCaptureContainer2, imageTitle + pageInfo);
-      updateImagePaginationControls();
-    } catch (error) {
-      console.error("頁面切換失敗:", error);
-      showToast("頁面切換失敗，請稍後再試。", "error");
-    }
-  }, 100);
-}
-function jumpToImagePage(pageInput) {
-  if (!currentPaginationData) return;
-  const page = parseInt(pageInput);
-  if (isNaN(page) || page < 1 || page > currentPaginationData.totalPages) {
-    const jumpInput = document.getElementById("imagePaginationJumpInput");
-    jumpInput.value = currentPaginationData.currentPage;
-    showToast("請輸入有效的頁面號碼", "error");
-    return;
-  }
-  if (page === currentPaginationData.currentPage) return;
-  currentPaginationData.currentPage = page;
-  renderCurrentPage();
-  setTimeout(async () => {
-    const imageCaptureContainer2 = document.getElementById("imageCaptureContainer");
-    const imageTitle = currentPaginationData.title;
-    const pageInfo = currentPaginationData.totalPages > 1 ? ` (第${page}/${currentPaginationData.totalPages}頁)` : "";
-    try {
-      await captureElementAsImage(imageCaptureContainer2, imageTitle + pageInfo);
-      updateImagePaginationControls();
-    } catch (error) {
-      console.error("頁面跳轉失敗:", error);
-      showToast("頁面跳轉失敗，請稍後再試。", "error");
-    }
-  }, 100);
-}
-function showImagePreview(imageUrl, title) {
-  capturedImage.src = imageUrl;
-  imageDisplayTitle.textContent = title;
-  imageDisplayOverlay.classList.add("visible");
-  updateImagePaginationControls();
-  const now = /* @__PURE__ */ new Date();
-  const pad = (n) => n.toString().padStart(2, "0");
-  const dateStr = now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate());
-  const cleanTitle = (title || "報表").replace(/\s+/g, "").replace(/[<>:"/\\|?*]/g, "-");
-  const filename = Practice.fileName(`${dateStr}${cleanTitle}.jpg`);
-  capturedImage.oncontextmenu = function(e) {
-    e.preventDefault();
-    const a = document.createElement("a");
-    a.href = imageUrl;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => a.remove(), 100);
-  };
-  showToast("圖片已生成，長按或右鍵點擊可儲存。", "success");
 }
 async function waitForDOMRender(element) {
   await new Promise((resolve) => requestAnimationFrame(resolve));
@@ -23787,6 +23570,456 @@ async function waitForDOMRender(element) {
     await new Promise((resolve) => setTimeout(resolve, 300));
   }
   element.style.opacity = originalOpacity;
+}
+const ImagePreview = {
+  urls: [],
+  bad: {},
+  run: 0,
+  jobs: Promise.resolve(),
+  pumping: false,
+  movedAt: 0,
+  target: 0,
+  timer: 0,
+  strip() {
+    return document.getElementById("imageStrip");
+  },
+  total() {
+    return this.urls.length ? this.urls.length - 1 : 0;
+  },
+  // 第 0 格不用，頁碼從 1 開始
+  page() {
+    return currentPaginationData ? currentPaginationData.currentPage : 1;
+  },
+  isOpen() {
+    return imageDisplayOverlay.classList.contains("visible");
+  },
+  /** 打開（或換一份報表）：排好每一頁的空格 */
+  open(total) {
+    this.reset();
+    this.urls = new Array(total + 1).fill("");
+    const s = this.strip();
+    for (let p = 1; p <= total; p++) {
+      const d = document.createElement("div");
+      d.className = "img-page";
+      d.dataset.page = p;
+      d.innerHTML = '<p class="img-wait">產圖中…</p>';
+      s.appendChild(d);
+    }
+    s.parentElement.classList.toggle("is-multi", total > 1);
+    s.onscroll = () => this.scrolled();
+    s.ontouchstart = () => {
+      this.target = 0;
+      this.movedAt = performance.now();
+    };
+    s.onclick = (e) => {
+      const d = e.target.closest(".img-page");
+      if (d && this.bad[d.dataset.page]) {
+        delete this.bad[d.dataset.page];
+        this.paint();
+        this.pump();
+      }
+    };
+    this.paint();
+  },
+  /** 關掉：還沒產完的不要了，圖也放掉 */
+  reset() {
+    this.run++;
+    this.urls = [];
+    this.bad = {};
+    this.target = 0;
+    ImageSave.reset();
+    const s = this.strip();
+    s.textContent = "";
+    s.scrollLeft = 0;
+    capturedImage.removeAttribute("src");
+    document.getElementById("imagePager").hidden = true;
+    document.getElementById("imageJump").hidden = true;
+  },
+  /** 產某一頁（排隊，一次一張）；預覽已經關掉或換一份時回傳空字串 */
+  make(p) {
+    const run = this.run;
+    const job = this.jobs.then(async () => {
+      if (run !== this.run || this.urls[p]) return run === this.run ? this.urls[p] : "";
+      try {
+        renderCurrentPage(p);
+        prepareCaptureContainer();
+        await waitForDOMRender(imageCaptureContainer);
+        const url = await captureElementAsImage(imageCaptureContainer);
+        if (run !== this.run) return "";
+        this.urls[p] = url;
+        this.paint();
+        ImageSave.paint();
+        return url;
+      } finally {
+        resetCaptureContainer();
+      }
+    });
+    this.jobs = job.catch(() => {
+    });
+    return job;
+  },
+  /** 下一張該產哪一頁：0＝沒有了，-1＝等手停下來再說 */
+  next() {
+    const c = this.page(), need = (p2) => p2 >= 1 && p2 <= this.total() && !this.urls[p2] && !this.bad[p2];
+    const must = [c, ...ImageSave.need()].find(need);
+    if (must) return must;
+    const later = [c + 1, c - 1];
+    for (let i = 2; i < 10; i++) later.push(c + i);
+    const p = later.find(need);
+    if (!p) return 0;
+    return document.hidden || performance.now() - this.movedAt < (p === c + 1 || p === c - 1 ? 250 : 800) ? -1 : p;
+  },
+  async pump() {
+    if (this.pumping) return;
+    this.pumping = true;
+    try {
+      while (this.isOpen()) {
+        const p = this.next(), run = this.run;
+        if (!p) break;
+        if (p < 0) {
+          await new Promise((r) => setTimeout(r, 200));
+          continue;
+        }
+        try {
+          await this.make(p);
+        } catch (e) {
+          fmErrLog("ImagePreview.make", e);
+          if (run === this.run) {
+            this.bad[p] = true;
+            this.paint();
+            ImageSave.paint();
+          }
+        }
+        await new Promise((r) => setTimeout(r, 30));
+      }
+    } finally {
+      this.pumping = false;
+    }
+  },
+  step() {
+    const c = this.strip().children;
+    return c.length > 1 ? c[1].getBoundingClientRect().left - c[0].getBoundingClientRect().left : 1;
+  },
+  scrolled() {
+    this.movedAt = performance.now();
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => {
+      this.target = 0;
+    }, 150);
+    const p = Math.round(this.strip().scrollLeft / this.step()) + 1;
+    if (this.target) {
+      if (p === this.target) this.target = 0;
+      return;
+    }
+    if (p !== this.page() && p >= 1 && p <= this.total()) this.show(p);
+  },
+  show(p) {
+    currentPaginationData.currentPage = p;
+    const d = this.strip().children[p - 1];
+    if (d) d.scrollTop = 0;
+    this.paint();
+    this.pump();
+  },
+  go(p) {
+    const near = Math.abs(p - this.page()) === 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.target = p;
+    this.show(p);
+    this.movedAt = 0;
+    this.strip().scrollTo({ left: (p - 1) * this.step(), behavior: near ? "smooth" : "auto" });
+  },
+  realign() {
+    if (this.isOpen() && this.total() > 1) {
+      this.target = this.page();
+      this.strip().scrollTo({ left: (this.page() - 1) * this.step(), behavior: "auto" });
+    }
+  },
+  paint() {
+    const c = this.page(), n = this.total();
+    if (!n) return;
+    [...this.strip().children].forEach((d, i) => {
+      const p = i + 1, u = Math.abs(p - c) <= 2 ? this.urls[p] : "", img = d.querySelector("img");
+      if (u && !img) {
+        d.textContent = "";
+        const m = new Image();
+        m.className = "captured-image";
+        m.alt = `第 ${p} 頁`;
+        m.src = u;
+        m.oncontextmenu = (e) => ImageSave.rightClick(e, p);
+        d.appendChild(m);
+      } else if (!u && (img || this.bad[p] || d.querySelector(".is-bad"))) d.innerHTML = this.bad[p] ? '<p class="img-wait is-bad">這一頁沒產出來，點這裡再試一次</p>' : '<p class="img-wait">產圖中…</p>';
+    });
+    if (this.urls[c]) {
+      if (capturedImage.getAttribute("src") !== this.urls[c]) capturedImage.src = this.urls[c];
+    } else capturedImage.removeAttribute("src");
+    document.getElementById("imagePager").hidden = n < 2;
+    document.getElementById("imagePageNo").textContent = `第 ${c}／${n} 頁`;
+    document.getElementById("imagePrevBtn").disabled = c <= 1;
+    document.getElementById("imageNextBtn").disabled = c >= n;
+    document.getElementById("imageHint").textContent = (n > 1 ? "左右滑換頁，" : "") + "長按圖片可以儲存或分享";
+  },
+  openJump() {
+    const n = this.total(), c = this.page();
+    let h = "";
+    for (let p = 1; p <= n; p++) h += `<button type="button" class="img-no${p === c ? " is-now" : ""}" data-act="jumpToImagePage" data-args="[${p}]">${p}</button>`;
+    document.getElementById("imageJumpGrid").innerHTML = h;
+    document.getElementById("imageJump").hidden = false;
+    const now = document.querySelector("#imageJumpGrid .is-now");
+    if (now) now.scrollIntoView({ block: "nearest" });
+  },
+  closeJump() {
+    document.getElementById("imageJump").hidden = true;
+  }
+};
+window.ImagePreview = ImagePreview;
+window.addEventListener("resize", () => ImagePreview.realign());
+function changeImagePage(direction) {
+  if (!currentPaginationData) return;
+  const p = ImagePreview.page() + direction;
+  if (p >= 1 && p <= ImagePreview.total()) ImagePreview.go(p);
+}
+function jumpToImagePage(pageInput) {
+  ImagePreview.closeJump();
+  const p = parseInt(pageInput);
+  if (currentPaginationData && p >= 1 && p <= ImagePreview.total() && p !== ImagePreview.page()) ImagePreview.go(p);
+}
+const ImageSave = {
+  MAX: 10,
+  sel: [],
+  done: [],
+  note: "",
+  zip: false,
+  busy: false,
+  sheet() {
+    return document.getElementById("imageSaveSheet");
+  },
+  isOpen() {
+    return !this.sheet().hidden;
+  },
+  reset() {
+    this.sel = [];
+    this.done = [];
+    this.note = "";
+    this.zip = false;
+    this.sheet().hidden = true;
+  },
+  all() {
+    return Array.from({ length: ImagePreview.total() }, (_, i) => i + 1);
+  },
+  left() {
+    return this.all().filter((p) => !this.done.includes(p));
+  },
+  nextBatch() {
+    return this.left().slice(0, this.MAX);
+  },
+  need() {
+    return !this.isOpen() ? [] : this.zip ? this.all() : this.sel;
+  },
+  /** [1,2,3,7] → 「1～3、7」 */
+  range(list) {
+    const out = [];
+    let s = 0;
+    list.forEach((p, i) => {
+      if (list[i + 1] !== p + 1) {
+        out.push(list[s] === p ? `${p}` : `${list[s]}～${p}`);
+        s = i + 1;
+      }
+    });
+    return out.join("、");
+  },
+  open() {
+    this.note = "";
+    this.zip = false;
+    this.sel = this.nextBatch();
+    this.sheet().hidden = false;
+    this.paint();
+    document.getElementById("imageSaveGrid").scrollTop = 0;
+    ImagePreview.pump();
+  },
+  close() {
+    this.zip = false;
+    this.sheet().hidden = true;
+  },
+  pick(list) {
+    this.note = "";
+    this.zip = false;
+    this.sel = list;
+    this.paint();
+    ImagePreview.pump();
+  },
+  pickThis() {
+    this.pick([ImagePreview.page()]);
+  },
+  pickNext() {
+    this.pick(this.nextBatch());
+  },
+  pickNone() {
+    this.pick([]);
+  },
+  toggle(p) {
+    if (this.sel.includes(p)) return this.pick(this.sel.filter((x) => x !== p));
+    if (this.sel.length >= this.MAX) {
+      this.note = `一次最多 ${this.MAX} 頁，先存這批，再存下一批`;
+      return this.paint();
+    }
+    this.pick([...this.sel, p].sort((a, b) => a - b));
+  },
+  paint() {
+    if (!this.isOpen()) return;
+    const n = ImagePreview.total(), left = this.left(), nb = this.nextBatch(), $ = (id) => document.getElementById(id);
+    $("imageSaveNote").textContent = this.note || (!this.done.length ? `共 ${n} 頁${n > this.MAX ? `，一次最多 ${this.MAX} 頁` : ""}` : left.length ? `還有 ${left.length} 頁沒存` : `全部 ${n} 頁都存過了`);
+    $("imagePickNext").textContent = nb.length ? `勾第 ${this.range(nb)} 頁` : "都存過了";
+    $("imagePickNext").disabled = !nb.length;
+    const g = $("imageSaveGrid"), top = g.scrollTop;
+    g.innerHTML = this.all().map((p) => `<button type="button" class="img-no${this.sel.includes(p) ? " is-on" : ""}" aria-pressed="${this.sel.includes(p)}" data-act="ImageSave.toggle" data-args="[${p}]">${p}${this.done.includes(p) ? "<small>已存</small>" : ""}</button>`).join("");
+    g.scrollTop = top;
+    const state = (list, ready) => {
+      const ok = list.filter((p) => ImagePreview.urls[p]).length;
+      return list.some((p) => ImagePreview.bad[p]) ? "有一頁沒產出來，按這裡再試" : ok < list.length ? `準備中 ${ok}／${list.length}` : ready;
+    };
+    const r = this.range(this.sel), send = $("imageSaveSend"), zip = $("imageSaveZip");
+    send.textContent = !this.sel.length ? "先勾要存的頁" : state(this.sel, r.split("、").length > 3 ? `儲存或分享 ${this.sel.length} 頁` : `儲存或分享第 ${r} 頁`);
+    send.disabled = !this.sel.length || send.textContent.startsWith("準備中");
+    zip.textContent = this.zip ? state(this.all(), "儲存 zip") : "全部打包 zip";
+    zip.disabled = zip.textContent.startsWith("準備中");
+    zip.classList.toggle("is-primary", zip.textContent === "儲存 zip");
+    zip.classList.toggle("is-neutral", zip.textContent !== "儲存 zip");
+  },
+  /** 有頁沒產出來時，再產一次；都好了回傳 true */
+  ready(list) {
+    if (list.every((p) => ImagePreview.urls[p])) return true;
+    list.forEach((p) => {
+      delete ImagePreview.bad[p];
+    });
+    ImagePreview.paint();
+    this.paint();
+    ImagePreview.pump();
+    return false;
+  },
+  async send() {
+    if (this.busy || !this.sel.length || !this.ready(this.sel)) return;
+    const pages = this.sel.slice(), run = ImagePreview.run, r = await this.give(pages.map((p) => this.file(p)));
+    if (run !== ImagePreview.run || r === "cancelled") return;
+    if (r === "failed") {
+      showToast("存不了圖，請改用長按圖片儲存", "error");
+      return;
+    }
+    this.done = [.../* @__PURE__ */ new Set([...this.done, ...pages])];
+    this.sel = this.nextBatch();
+    const n = this.left().length;
+    this.note = `第 ${this.range(pages)} 頁存好了，` + (n ? `剩 ${n} 頁，已勾好下一批` : `全部 ${ImagePreview.total()} 頁都存過了`);
+    this.paint();
+    ImagePreview.pump();
+  },
+  async sendZip() {
+    if (this.busy) return;
+    const all = this.all();
+    if (!this.zip || !this.ready(all)) {
+      this.zip = true;
+      if (!this.ready(all)) return;
+      if (all.length > this.MAX) return this.paint();
+    }
+    const run = ImagePreview.run, r = await this.give([new File([zipStore(all.map((p) => this.file(p, true)))], this.name(`共${all.length}頁.zip`), { type: "application/zip" })]);
+    if (run !== ImagePreview.run) return;
+    this.zip = false;
+    if (r !== "cancelled") this.note = r === "failed" ? "" : "zip 存好了";
+    if (r === "failed") showToast("存不了 zip，請改用勾選儲存", "error");
+    this.paint();
+  },
+  /** 檔名：標題＋時間＋第幾頁（v105：台灣時間；練習模式前面加「練習_」） */
+  name(tail) {
+    const d = /* @__PURE__ */ new Date(), z = (v) => String(v).padStart(2, "0"), t = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}-${z(d.getHours())}-${z(d.getMinutes())}-${z(d.getSeconds())}`;
+    return Practice.fileName(`${currentPaginationData.title.replace(/[^\w\u4e00-\u9fa5\s-]/g, "").trim()}_${t}${tail[0] === "." ? "" : "_"}${tail}`);
+  },
+  bytes(p) {
+    const s = atob(ImagePreview.urls[p].split(",")[1]), b = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+    return b;
+  },
+  /** 某一頁的檔案；raw＝給 zip 用的 {name, bytes} */
+  file(p, raw) {
+    const n = ImagePreview.total(), name = this.name(n > 1 ? `第${String(p).padStart(String(n).length, "0")}頁.jpg` : ".jpg"), bytes = this.bytes(p);
+    return raw ? { name, bytes } : new File([bytes], name, { type: "image/jpeg" });
+  },
+  /** 交給手機：能分享就開分享選單，不能就下載。回傳 shared／downloaded／cancelled／failed */
+  async give(files) {
+    this.busy = true;
+    try {
+      const r = await shareFiles(() => files);
+      if (r) return r;
+      for (const f of files) {
+        this.download(f);
+        if (files.length > 1) await new Promise((r2) => setTimeout(r2, 300));
+      }
+      return "downloaded";
+    } catch (e) {
+      fmErrLog("ImageSave.give", e);
+      return "failed";
+    } finally {
+      this.busy = false;
+    }
+  },
+  download(f) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(f);
+    a.download = f.name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
+  },
+  /** 電腦按右鍵、安卓長按：直接下載那一頁（v103 起的做法） */
+  rightClick(e, p) {
+    e.preventDefault();
+    if (ImagePreview.urls[p]) this.download(this.file(p));
+  }
+};
+window.ImageSave = ImageSave;
+async function downloadReportImage() {
+  if (ImagePreview.total() > 1) {
+    ImageSave.open();
+    return;
+  }
+  if (!ImagePreview.urls[1]) {
+    showToast("圖片還沒產好，請稍候", "info");
+    return;
+  }
+  if (ImageSave.busy) return;
+  const r = await ImageSave.give([ImageSave.file(1)]);
+  if (r === "downloaded") showToast("圖片下載完成！", "success");
+  else if (r === "failed") showToast("圖片下載失敗！", "error");
+}
+function zipStore(files) {
+  const T = zipStore.table || (zipStore.table = Uint32Array.from({ length: 256 }, (_, n) => {
+    for (let k = 0; k < 8; k++) n = n & 1 ? 3988292384 ^ n >>> 1 : n >>> 1;
+    return n >>> 0;
+  }));
+  const crc = (b) => {
+    let c = 4294967295;
+    for (let i = 0; i < b.length; i++) c = T[(c ^ b[i]) & 255] ^ c >>> 8;
+    return (c ^ 4294967295) >>> 0;
+  };
+  const rec = (f) => {
+    const d = new DataView(new ArrayBuffer(f.reduce((s, x) => s + x[0], 0)));
+    let o = 0;
+    f.forEach(([w, v]) => {
+      if (w === 2) d.setUint16(o, v, true);
+      else d.setUint32(o, v, true);
+      o += w;
+    });
+    return new Uint8Array(d.buffer);
+  };
+  const now = /* @__PURE__ */ new Date(), time = now.getHours() << 11 | now.getMinutes() << 5 | now.getSeconds() >> 1, day = now.getFullYear() - 1980 << 9 | now.getMonth() + 1 << 5 | now.getDate();
+  const body = [], dir = [];
+  let at = 0, dirLen = 0;
+  files.forEach(({ name, bytes }) => {
+    const n = new TextEncoder().encode(name), same = [[2, 20], [2, 2048], [2, 0], [2, time], [2, day], [4, crc(bytes)], [4, bytes.length], [4, bytes.length], [2, n.length], [2, 0]];
+    const head = rec([[4, 67324752], ...same]), d = rec([[4, 33639248], [2, 20], ...same, [2, 0], [2, 0], [2, 0], [4, 0], [4, at]]);
+    body.push(head, n, bytes);
+    dir.push(d, n);
+    at += head.length + n.length + bytes.length;
+    dirLen += d.length + n.length;
+  });
+  return new Blob([...body, ...dir, rec([[4, 101010256], [2, 0], [2, 0], [2, files.length], [2, files.length], [4, dirLen], [4, at], [2, 0]])], { type: "application/zip" });
 }
 function saveUserExpandedState() {
   const expandedItems = [];
