@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.323" name="fm-version"/>
+<meta content="v.325" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -1131,7 +1131,7 @@ body.dark-mode input[type=range] { accent-color: var(--p-blue-450-3); }
 .confirmation-overlay.visible .confirmation-box, .edit-transaction-overlay.visible .edit-box, .owner-settlement-overlay.visible .settlement-box, :where(#guestSmallOrderHistoryOverlay).visible .settlement-box, :where(#monthlyCalendarOverlay).visible .calendar-container, :where(#totalLedgerOverlay).visible .ledger-box {
             transform: scale(1);
         }
-body.dark-mode #inputPageContent .main-action-btn, body.dark-mode :where(#recordGuestSmallOrderBtn), body.dark-mode #systemSettingsPageContent #darkModeToggle, body.dark-mode #systemSettingsPageContent .backup-export-btn, body.dark-mode .ledger-transaction-item .edit-btn, body.dark-mode .top-right-edit-btn, body.dark-mode .guest-selection-modal .confirm-guest-btn, body.dark-mode #editTransactionOverlay .edit-actions .save-btn, body.dark-mode #ownerSettlementOverlay .confirm-settle-btn, body.dark-mode #auditSystemOverlay .tab-btn.active, body.dark-mode .mg-chip.active, body.dark-mode :where(#ownerFishManagePageContent) .mg-add-btn { background: var(--ui-primary); background-image: none; color: var(--ui-on-fill);  border-color: var(--ui-primary); box-shadow: none; }
+body.dark-mode #inputPageContent .main-action-btn, body.dark-mode #systemSettingsPageContent #darkModeToggle, body.dark-mode #systemSettingsPageContent .backup-export-btn, body.dark-mode .ledger-transaction-item .edit-btn, body.dark-mode .top-right-edit-btn, body.dark-mode .guest-selection-modal .confirm-guest-btn, body.dark-mode #editTransactionOverlay .edit-actions .save-btn, body.dark-mode #ownerSettlementOverlay .confirm-settle-btn, body.dark-mode #auditSystemOverlay .tab-btn.active, body.dark-mode .mg-chip.active, body.dark-mode :where(#ownerFishManagePageContent) .mg-add-btn { background: var(--ui-primary); background-image: none; color: var(--ui-on-fill);  border-color: var(--ui-primary); box-shadow: none; }
 html[data-ui-size="large"] :where(#ownerSettlementOverlay) .settlement-box, html[data-ui-size="large"] :where(#editTransactionOverlay) .edit-box, html[data-ui-size="large"] :where(#guestSmallOrderHistoryOverlay) .guest-history-box, html[data-ui-size="large"] .guest-selection-modal, html[data-ui-size="large"] .confirmation-overlay .confirmation-box, html[data-ui-size="large"] :where(#monthlyCalendarOverlay) .calendar-container, html[data-ui-size="large"] :where(#totalLedgerOverlay) .lg-box, html[data-ui-size="large"] .mg-sheet { max-height: calc((100vh - 90px) / 1.12); }
 html[data-ui-size="small"] :where(#ownerSettlementOverlay) .settlement-box, html[data-ui-size="small"] :where(#editTransactionOverlay) .edit-box, html[data-ui-size="small"] :where(#guestSmallOrderHistoryOverlay) .guest-history-box, html[data-ui-size="small"] .guest-selection-modal, html[data-ui-size="small"] .confirmation-overlay .confirmation-box, html[data-ui-size="small"] :where(#monthlyCalendarOverlay) .calendar-container, html[data-ui-size="small"] :where(#totalLedgerOverlay) .lg-box, html[data-ui-size="small"] .mg-sheet { max-height: calc((100vh - 90px) / 0.9); }
 .form-group label {
@@ -1762,8 +1762,7 @@ body.dark-mode :where(#editTransactionOverlay)[data-mode="profit_adjustment"] .e
 #dailySummaryPageContent .daily-summary-controls { flex-wrap: wrap; }
 #dailySummaryPageContent .daily-summary-controls button:not(.rd-entry) { flex: 0 0 auto; padding: 0 12px; }
 #dailySummaryPageContent .daily-summary-controls button { flex: 1 1 0; min-width: 0; margin: 0; min-height: 44px; padding: var(--sp-2) var(--sp-1); border-radius: var(--r-md); font-size: var(--fs-15); font-weight: 800; white-space: nowrap; box-shadow: none; }
-:where(#dailySummaryPageContent) .daily-summary-controls button:first-of-type { background: var(--ui-primary); border: 1px solid var(--ui-primary); color: var(--ui-on-fill); }
-#dailySummaryPageContent .daily-summary-controls button:not(:first-of-type) { background: var(--ui-surface); border: 1px solid var(--ui-border); color: var(--ui-text); }
+#dailySummaryPageContent .daily-summary-controls button { background: var(--ui-surface); border: 1px solid var(--ui-border); color: var(--ui-text); }
 :where(#transactionList) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
 .floating-selection-buttons .floating-cancel-btn { flex: 1 1 0; min-height: 46px; background: var(--ui-surface); color: var(--ui-text); border: 1px solid var(--ui-border); border-radius: var(--r-md); font-size: var(--fs-15); }
 .floating-selection-buttons .floating-confirm-btn { flex: 2 1 0; min-height: 46px; background: var(--ui-primary); border: none; border-radius: var(--r-md); font-size: var(--fs-15); }
@@ -1774,7 +1773,7 @@ body.dark-mode :where(#editTransactionOverlay)[data-mode="profit_adjustment"] .e
 html.nav-hidden .floating-selection-buttons { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
 .ds-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: var(--sp-1); min-height: 34px; padding: 0 var(--sp-3); margin: 0; border-radius: var(--r-pill); border: 1px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font-size: var(--fs-15); font-weight: 700; white-space: nowrap; box-shadow: none; }
 .ds-chip b { font-size: var(--fs-13); font-weight: 800; padding: 1px var(--sp-2); border-radius: var(--r-pill); background: var(--ui-surface-2); }
-body.dark-mode #dailySummaryPageContent .daily-summary-controls button:not(:first-of-type) { background: transparent; color: var(--ui-text); }
+body.dark-mode #dailySummaryPageContent .daily-summary-controls button { background: transparent; color: var(--ui-text); }
 body.dark-mode .floating-selection-buttons { background: var(--ui-surface); color: var(--ui-text); border-color: var(--ui-border); }
 body.dark-mode .floating-selection-buttons .floating-cancel-btn { background: transparent; color: var(--ui-text); }
 body.dark-mode .ds-chip { background: var(--ui-surface); border-color: var(--ui-border); color: var(--ui-text); }
@@ -3063,6 +3062,7 @@ body #transactionList .status-lights-container { cursor: pointer; min-height: 32
 .qe-hist .empty { padding: 12px; text-align: center; color: var(--ui-text-2); }
 .resettle-note { margin: 6px 0 8px; padding: 8px 12px; border-radius: 10px; background: var(--ui-warn-tint); color: var(--ui-warn-text); font-weight: 700; font-size: var(--fs-15); }
 .resettle-note[hidden] { display: none; }
+.tx-money-h { margin: 14px 2px 4px; font-size: var(--fs-13); font-weight: 700; color: var(--ui-text-2); text-align: left; }
 .tx-money { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; font-variant-numeric: tabular-nums; }
 .tx-money .mr { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 14px; border-radius: 12px; background: var(--ui-surface-2); white-space: nowrap; }
 @media (max-width: 380px) { .tx-money .mr { gap: 6px; padding: 4px 10px; } }
@@ -3078,6 +3078,17 @@ body #transactionList .status-lights-container { cursor: pointer; min-height: 32
 .tx-money .mk small { font-size: var(--fs-13); font-weight: 600; }
 .qe-ask .qe-modes .tx-money-edit { min-height: 48px; justify-content: center; text-align: center; }
 #selectionList .selection-list-item.sel-special { white-space: pre-line; line-height: 1.3; font-size: var(--fs-16); color: var(--ui-cust-text); background: var(--ui-cust-tint); border-color: var(--ui-cust-line); }
+#selectionOverlay .selection-list-item.sel-cont { grid-column: 1 / -1; justify-content: space-between; gap: 10px; padding: 6px 14px; text-align: left; min-height: 60px; }
+.gc-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gc-l b { font-size: var(--fs-18); font-weight: 800; line-height: 1.25; }
+.gc-l b i { font-style: normal; font-size: var(--fs-13); font-weight: 700; color: var(--ui-text-2); margin-left: 6px; }
+.gc-l small { font-size: var(--fs-13); font-weight: 600; color: var(--ui-text-2); }
+.gc-l em { font-style: normal; color: var(--ui-cust-text); font-weight: 700; }
+.gc-r { flex: none; font-size: var(--fs-16); font-weight: 700; color: var(--ui-cust-text); }
+.conf-cards .gsum { background: var(--ui-cust-tint); border-color: var(--ui-cust-line); }
+.conf-cards .gsum .r { min-height: 32px; font-size: var(--fs-16); }
+.conf-cards .gsum .r b { font-size: var(--fs-20); color: var(--ui-cust-text); }
+.conf-cards .gsum small { display: block; font-size: var(--fs-13); color: var(--ui-text-2); padding-bottom: 4px; }
 :root { --sn-row: var(--ui-surface-2); --sn-row2: #d9e8fa; --sn-cell: var(--ui-surface); --sn-bg: var(--ui-surface-2); }
 body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #1a2e48; --sn-cell: var(--ui-surface-2); --sn-bg: #232325; }
 #ownerSettlementOverlay.sn-on .settlement-box { transform: none; width: 100%; max-width: 560px; height: 100%; max-height: none; margin: 0 auto; border-radius: 0; padding: 0; overflow: hidden; display: flex; flex-direction: column; background: var(--sn-bg); }
@@ -3378,12 +3389,15 @@ body.dark-mode #monthNew .mn-scale i.h1 { background: #22344a; } body.dark-mode 
 #transactionList .is-compact .transaction-item-header { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; margin: 0; padding: 0; border: 0; min-width: 0; }
 #transactionList .is-compact .transaction-item-header > div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; margin: 0; }
 #transactionList .is-compact .transaction-item-header > div:last-child:empty { display: none; }
-#transactionList .is-compact .order-id-top-left .sn-big { word-spacing: 9em; }
 #transactionList .is-compact .order-id-top-left { display: block; text-align: center; line-height: 1.1; }
 #transactionList .is-compact .order-id-top-left .sn-big { font-size: var(--fs-13); font-weight: 800; color: var(--ui-primary-text); white-space: normal; }
 #transactionList .is-compact .order-id-top-left .sn-id { display: none; }
-#transactionList .is-compact .select-checkbox { display: none; margin: 0; }
-#transactionList .is-compact.floating-selectable .select-checkbox, #transactionList .is-compact.used-in-small-order .select-checkbox { display: block; }
+#transactionList .is-compact .transaction-item-header > div:first-child .select-checkbox { display: block; width: 20px; height: 20px; margin: 0; accent-color: var(--ui-primary); }
+#transactionList .is-compact .select-checkbox:disabled { opacity: .35; }
+#transactionList .is-compact .transaction-item-header { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#transactionList .is-compact .transaction-item-header::after { content: ''; position: absolute; inset: -4px -1px -6px -20px; }
+#transactionList .is-compact .sn-no { display: none; }
+#transactionList .is-compact.floating-selected { box-shadow: inset 0 0 0 2px var(--ui-primary); }
 #transactionList .is-compact .transaction-content-grid { display: contents; }
 #transactionList .is-compact .grid-item { grid-row: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 44px; min-width: 0; overflow: hidden; margin: 0; padding: 0 1px; border: 0; border-radius: 9px; background: var(--sn-cell); text-align: center; line-height: 1.2; }
 #transactionList .is-compact .grid-item.top-left { grid-column: 2; } #transactionList .is-compact .grid-item.top-right { grid-column: 3; }
@@ -5418,7 +5432,7 @@ selectionSearchInput.addEventListener("input", () => {
   } else if (currentSelectionType === "owner") {
     data = selectionOwnerOverride || buildOwnerPickerItems();
   } else if (currentSelectionType === "guest") {
-    data = visibleSelectionItems(guestItems);
+    data = GuestCont.view ? GuestCont.data(searchTerm) : visibleSelectionItems(guestItems);
   }
   displaySelectionList(data, searchTerm, currentSelectionCallback);
 });
@@ -9784,6 +9798,7 @@ function loadInputPage() {
     if (currentPageIndex !== pageIndices.input) {
       return;
     }
+    if (GuestCont.order()) return;
     if (activePinnedGuestOrderId && isFieldPinned("guest")) {
       const currentInput = guestInput2.value.trim();
       if (!isPinnedGuestMatch(pinnedFields.guest, currentInput)) {
@@ -9801,8 +9816,7 @@ function loadDailySummaryPage() {
                 <h1 class="pg-head" data-cap="今日明細">交易明細</h1>
                 <div class="daily-summary-controls">
                     <input type="text" id="searchTransactionsInput" class="search-input" placeholder="搜尋">
-                    <button data-act="recordGuestSmallOrder" id="recordGuestSmallOrderBtn" aria-label="記錄客人小單">＋小單</button>
-                    <button data-act="showGuestSmallOrderHistory" aria-label="查看客人小單歷史">${fmIcon("clock", 1)}歷史</button>
+                    <button data-act="showGuestSmallOrderHistory" id="guestOrdersBtn">${fmIcon("person", 1)}客人小單</button>
                     <button id="recentDeletedBtn" class="rd-entry" data-act="showRecentlyDeleted" hidden>最近刪除</button>
                 </div>
                 <div id="dsQuickFilter" class="ds-quick"></div>
@@ -11051,6 +11065,10 @@ var InputNew = {
         l.textContent = t.slice(0, -1);
       }
     });
+    {
+      const l = c.querySelector('label[for="ownerInput"]'), o = getOwnerByName(ownerInput.value);
+      if (l) l.textContent = "貨主" + (isNamedOwner(o) && o.todayTag ? `・${o.todayTag}號` : "");
+    }
     ["jinInput", "liangInput", "unitPriceInput", "lumpAmountInput"].forEach((id) => {
       const e = document.getElementById(id);
       if (e) e.classList.toggle("inn-zero", !e.value || e.value === "0");
@@ -12619,6 +12637,7 @@ function updateUIAfterReset() {
 }
 function resetCurrentTransaction() {
   try {
+    GuestCont.id = null;
     const resetResult = resetAllTransactionInputs();
     setInputMode("weight");
     const lumpEl = document.getElementById("lumpAmountInput");
@@ -12957,7 +12976,7 @@ const ConfCards = {
   // v313：這筆的小單要不要標未收。沒點過＝接著的那張小單原本的狀態，或客人名單設的「固定晚付款」
   unpaidNow() {
     if (this.un !== null) return this.un;
-    const g = (guestInput.value || "").trim(), o = isFieldPinned("guest") && isPinnedGuestMatch(pinnedFields.guest, g) ? getActivePinnedGuestOrder() : null;
+    const g = (guestInput.value || "").trim(), o = GuestCont.target();
     return o ? !!o.unpaid : GuestPay.isLater(g);
   },
   applyUnpaid(o) {
@@ -12982,7 +13001,7 @@ const ConfCards = {
     const calc = fixed ? `<div class="r" data-ce="qty"><span>數量</span><b>${data.qty} ${E(data.fixedUnit)}</b></div><div class="r" data-ce="each"><span>每份</span><b>${data.fixedPrice} <small>元/${E(data.fixedUnit)}</small></b></div>` : lump ? `<div class="r" data-ce="lump"><span>計價</span><b>免秤</b></div>` : `<div class="r" data-ce="weight"><span>斤兩</span><b>${nkbWt(data.jin, data.liang) || "0斤"} <small>（${+w.toFixed(4)}斤）</small></b></div><div class="r" data-ce="price"><span>單價</span><b>${data.unitPrice} <small>元/斤</small></b></div>`;
     const differ = pinned != null && pinned !== g;
     const note = differ ? `<div class="gnote">這筆改成${g ? "「" + E(this.guestText(g)) + "」" : "不記客人"}，下一筆還是回到 ${fmIcon("pin", 1)}${E(pinned ? this.guestText(pinned) : "不記客人")}<div class="gacts">${g ? `<button type="button" data-cgre="1">改釘${E(g === "客人" ? "下一個編號" : g)}</button>` : ""}<button type="button" data-cgun="1">解開釘選</button></div></div>` : "";
-    box.innerHTML = `<div class="cc who"><div class="r" data-ce="owner"><span>貨主</span><b class="own">${E(data.owner || "")}</b></div><div class="r" data-ce="item"><span>品項</span><b>${E(data.item || "")}</b></div></div><div class="cc calc">${calc}</div><div class="cc guest"><div class="r"><span>客人小單</span><button type="button" class="gpick${g ? "" : " is-none"}" data-cg="1">${g === "客人" ? "<small>下一個編號</small> " + E(generateGuestNumber("客人")) : (g ? fmIcon("person", 1) : "") + E(this.guestText(g))} ▸</button><button type="button" class="gpin${pinned != null && pinned === g ? " on" : ""}" data-cgpin="1" aria-label="釘選客人">${fmIcon("pin")}</button></div>${g ? `<div class="r" data-cgpay="1"><span class="gp-ask">${this.unpaidNow() ? "已記成還沒付錢" : "還沒付錢點這裡 →"}</span><button type="button" class="gp-cf${this.unpaidNow() ? " is-on" : ""}" data-cgpay="1" aria-pressed="${this.unpaidNow()}">${this.unpaidNow() ? "✓ 未收" : "標未收"}</button></div>` : ""}${note}</div><div class="cc total"><span>總金額${lump || fixed ? "" : '<i class="kg-hint"></i>'}</span><b>${Number(data.roundedTotal || 0).toLocaleString("en-US")} 元</b></div>`;
+    box.innerHTML = `<div class="cc who"><div class="r" data-ce="owner"><span>貨主</span><b class="own">${E(data.owner || "")}${ownerTagText(data.owner)}</b></div><div class="r" data-ce="item"><span>品項</span><b>${E(data.item || "")}</b></div></div><div class="cc calc">${calc}</div><div class="cc guest"><div class="r"><span>客人小單</span><button type="button" class="gpick${g ? "" : " is-none"}" data-cg="1">${g === "客人" ? "<small>下一個編號</small> " + E(generateGuestNumber("客人")) : (g ? fmIcon("person", 1) : "") + E(this.guestText(g))} ▸</button><button type="button" class="gpin${pinned != null && pinned === g ? " on" : ""}" data-cgpin="1" aria-label="釘選客人">${fmIcon("pin")}</button></div>${g ? `<div class="r" data-cgpay="1"><span class="gp-ask">${this.unpaidNow() ? "已記成還沒付錢" : "還沒付錢點這裡 →"}</span><button type="button" class="gp-cf${this.unpaidNow() ? " is-on" : ""}" data-cgpay="1" aria-pressed="${this.unpaidNow()}">${this.unpaidNow() ? "✓ 未收" : "標未收"}</button></div>` : ""}${note}</div><div class="cc total"><span>總金額${lump || fixed ? "" : '<i class="kg-hint"></i>'}</span><b>${Number(data.roundedTotal || 0).toLocaleString("en-US")} 元</b></div>` + GuestCont.sumCard(data);
     Feel.deck([ov.querySelector('[data-act="addTransaction"]'), cancel, box.querySelector(".gpin")], (b) => b !== cancel);
   },
   refresh() {
@@ -12993,8 +13012,9 @@ const ConfCards = {
     }
   },
   pickGuest() {
-    showSelectionOverlay("guest", guestInput, (name) => {
+    showSelectionOverlay("guest", guestInput, (name, it) => {
       guestInput.value = name || "";
+      GuestCont.id = it && it.cont || null;
       this.un = null;
       hideSelectionOverlay();
       this.refresh();
@@ -13239,7 +13259,7 @@ const SentCard = {
   rec: null,
   timer: null,
   before() {
-    return { counter: dailyTransactionCounter, orders: JSON.stringify(currentDayGuestSmallOrders), active: activePinnedGuestOrderId, prices: JSON.stringify(itemLastPrices) };
+    return { counter: dailyTransactionCounter, orders: JSON.stringify(currentDayGuestSmallOrders), active: activePinnedGuestOrderId, cont: GuestCont.id, prices: JSON.stringify(itemLastPrices) };
   },
   show(tx, snap, data) {
     if (!snap) return;
@@ -13313,6 +13333,7 @@ const SentCard = {
       }
     }
     guestInput.value = d.guestRaw;
+    GuestCont.id = r.snap.cont || null;
     hideAllKeyboards();
     const nd = calculateAndDisplayTotal();
     if (nd) displayTransactionConfirmationDetails(nd);
@@ -13626,8 +13647,9 @@ function showSelectionOverlay(type, targetInput, onSelectCallback = null, ownerL
     const selectableOwners = selectionOwnerOverride || buildOwnerPickerItems();
     displaySelectionList(selectableOwners, "", onSelectCallback);
   } else if (type === "guest") {
+    GuestCont.view = targetInput === guestInput ? { none: true } : null;
     const gl = visibleSelectionItems(guestItems);
-    displaySelectionList(guestPickerExtras(true).concat(gl.filter((x) => x.name !== "客人")), "", onSelectCallback);
+    displaySelectionList(GuestCont.view ? GuestCont.data("") : guestPickerExtras(true).concat(gl.filter((x) => x.name !== "客人")), "", onSelectCallback);
   }
   selCatsInit();
   safeScrollIntoView(selectionOverlay);
@@ -13687,19 +13709,20 @@ function displaySelectionList(data, searchTerm, onSelectCallback) {
   }
   filteredData.forEach((item) => {
     const li = document.createElement("li");
-    li.className = `selection-list-item ${item.pinned ? "pinned" : ""} ${item.enabled === false || item.isActiveForDay === false ? "disabled-for-day" : ""}${item.fixedId ? " sel-fixed" : ""}${item.special ? " sel-special" : ""}`;
+    li.className = `selection-list-item ${item.pinned ? "pinned" : ""} ${item.enabled === false || item.isActiveForDay === false ? "disabled-for-day" : ""}${item.fixedId ? " sel-fixed" : ""}${item.special ? " sel-special" : ""}${item.cont ? " sel-cont" : ""}`;
     setIconText(li, item.icon, (item.label || item.name) + ((currentSelectionType === "fish" || currentSelectionType === "guest") && item.enabled === false ? "（已停用）" : ""));
     if (item.sub) li.innerHTML = `<span class="os-nm"><b>${escapeRevenueHtml(selCats ? selOwnerTop(item) : item.name)}</b></span><span class="os-st">${escapeRevenueHtml(item.sub)}</span>`;
     if (item.html) li.innerHTML = item.html;
-    if (item.special) li.dataset.sp = String(data.indexOf(item));
+    if (item.special || item.cont) li.dataset.sp = String(data.indexOf(item));
     if (!(currentSelectionType === "owner" && (item.enabled === false || item.isActiveForDay === false))) {
       li.addEventListener("click", () => pickSelectionItem(item, onSelectCallback));
     }
     selectionList.appendChild(li);
   });
-  [...selectionList.querySelectorAll(".sel-special")].sort((a, b) => b.dataset.sp - a.dataset.sp).forEach((li) => selectionList.prepend(li));
+  [...selectionList.querySelectorAll(".sel-special, .sel-cont")].sort((a, b) => b.dataset.sp - a.dataset.sp).forEach((li) => selectionList.prepend(li));
   if (addNew) selectionList.appendChild(addNew);
   selSectionsDecorate();
+  if (currentSelectionType === "guest") GuestCont.decorate(selectionList);
   addInteractiveEffectToNewButtons(selectionList);
 }
 function sortSelectionData(list) {
@@ -13723,6 +13746,7 @@ function sortSelectionData(list) {
 }
 function pickSelectionItem(item, onSelectCallback) {
   Feel.fx("key");
+  if (item.pickName) item = getOwnerByName(item.pickName) || item;
   if (item.isOtherPool) {
     selectionFishOwnerList = null;
     displaySelectionList(visibleSelectionItems(fishItems), "", onSelectCallback);
@@ -13739,6 +13763,7 @@ function pickSelectionItem(item, onSelectCallback) {
   const target = currentSelectionTargetInput;
   if (!target) return;
   if (target.id === "itemInput" && getInputMode() === "fixed") exitFixedMode();
+  if (target === guestInput) GuestCont.id = item.cont || null;
   target.value = item.name;
   target.dispatchEvent(new Event("input"));
   if (target.id === "ownerInput" && afterOwnerPicked(item.name)) return;
@@ -14559,7 +14584,7 @@ function editOwnerChoices() {
     return [...allOwners.filter((o) => o.enabled || ownersThatDay.has(o.name)), ...NumOwners.archiveExtra(ownersThatDay)];
   }
   const held = getNamedOwnerTagMap();
-  return allOwners.filter((o) => o.enabled && o.isActiveForDay && ownerVisibleInPickers(o)).map((o) => isNumberOwner(o) && held[o.id] ? { id: o.id, name: o.name, label: `${o.name}（今日是${held[o.id].name}）`, sub: held[o.id].name, enabled: true, isActiveForDay: false } : o);
+  return allOwners.filter((o) => o.enabled && o.isActiveForDay && ownerVisibleInPickers(o)).map((o) => isNumberOwner(o) && held[o.id] ? heldNumberItem(o, held[o.id]) : o);
 }
 function handleEditInputClick(event) {
   try {
@@ -16414,7 +16439,7 @@ const QeSelTabs = {
         if (o) GuestPay.goto(o);
         return;
       }
-      if (cell === "amount") return TxMoney.open(tid);
+      if (cell === "amount") return TxImage.open(tid);
       if (btn && btn.disabled) {
         showToast("這筆現在不能改", "info");
         Feel.no();
@@ -16732,8 +16757,8 @@ function createUnifiedTransactionItem(transaction, options = {}) {
     let checkboxHtml = "";
     if (options.showCheckbox && options.isGuestOrderEditing !== true) {
       const isAssignedToGuestOrder = checkIfTransactionAssignedToGuestOrder(transaction.id);
-      const shouldDisableCheckbox = options.isDisabled || isAssignedToGuestOrder;
-      checkboxHtml = `<input type="checkbox" class="select-checkbox" data-transaction-id="${transaction.id}"${shouldDisableCheckbox ? " disabled" : ""}${!shouldDisableCheckbox && window.__selKeep && window.__selKeep.has(String(transaction.id)) ? " checked" : ""}${isAssignedToGuestOrder ? ' title="此交易已被分配到客人小單中"' : ""}>`;
+      const shouldDisableCheckbox = isAssignedToGuestOrder && !GuestCont.openOrder(transaction.id);
+      checkboxHtml = `<input type="checkbox" class="select-checkbox" data-transaction-id="${transaction.id}"${shouldDisableCheckbox ? " disabled" : ""}${!shouldDisableCheckbox && window.__selKeep && window.__selKeep.has(String(transaction.id)) ? " checked" : ""}${isAssignedToGuestOrder ? ' title="這筆已經在客人小單裡"' : ""}>`;
     }
     li.innerHTML = txCardHeaderHtml(transaction, options, checkboxHtml) + txCardGridHtml(transaction, txCardView(transaction, options));
     if (options.editContext === "daily" && options.showCheckbox) {
@@ -16754,6 +16779,11 @@ function createUnifiedTransactionItem(transaction, options = {}) {
 }
 function compactDailyCard(li, t) {
   li.classList.add("is-compact");
+  {
+    const sn = li.querySelector(".sn-big"), cb = li.querySelector(".select-checkbox");
+    if (sn) sn.innerHTML = `<i class="sn-no">No. </i>${escapeRevenueHtml(t.serialNumber || "")}`;
+    if (cb) cb.setAttribute("aria-label", `選取 No.${t.serialNumber}`);
+  }
   const foot = document.createElement("div");
   foot.className = "tx-foot";
   const g = li.querySelector(".tx-guest"), lights = li.querySelector(".status-lights-container"), ts = li.querySelector(".timestamp-top-right"), btn = li.querySelector(".edit-btn");
@@ -17173,8 +17203,10 @@ function displayDailyTransactions() {
       return;
     }
     window.__selKeep = isFloatingSelectionMode ? new Set([...transactionList.querySelectorAll(".select-checkbox:checked")].map((c) => c.dataset.transactionId)) : null;
-    if (window.__selKeep && window.__selKeep.size) queueMicrotask(() => {
+    if (window.__selKeep) queueMicrotask(() => {
       try {
+        if (!isFloatingSelectionMode) return;
+        markFloatingItems();
         document.querySelectorAll("#transactionList .select-checkbox:checked").forEach((c) => {
           const li = c.closest(".ledger-transaction-item");
           if (li) li.classList.add("floating-selected");
@@ -17230,13 +17262,16 @@ function bindTransactionCheckboxEvents(items) {
       const isDisabled = checkbox.disabled;
       listItem.classList.remove("used-in-small-order");
       listItem.addEventListener("click", function(e) {
-        const shouldEnableClick = isFloatingSelectionMode && !isDisabled;
+        const head = !!e.target.closest(".transaction-item-header");
+        const shouldEnableClick = (isFloatingSelectionMode || head) && !isDisabled;
         if (shouldEnableClick) {
           if (e.target === checkbox) return;
           if (e.target.classList.contains("edit-btn") || e.target.closest(".edit-btn")) {
             return;
           }
           if (checkbox && !checkbox.disabled) {
+            if (!checkbox.checked && !GuestCont.allow(checkbox)) return;
+            if (!isFloatingSelectionMode) enterFloatingSelectionMode();
             checkbox.checked = !checkbox.checked;
             Feel.tap(checkbox.checked);
             const isMobile = window.innerWidth <= 768;
@@ -17253,11 +17288,17 @@ function bindTransactionCheckboxEvents(items) {
             }
             updateFloatingSelectionCount();
             updateSelectedTransactionsTotal();
+            leaveIfNoneChecked();
           }
         }
       });
       checkbox.addEventListener("change", function() {
+        if (!isFloatingSelectionMode && this.checked) enterFloatingSelectionMode();
         if (isFloatingSelectionMode) {
+          if (this.checked && !GuestCont.allow(this)) {
+            this.checked = false;
+            return;
+          }
           Feel.tap(this.checked);
           const isMobile = window.innerWidth <= 768;
           if (this.checked) {
@@ -17274,6 +17315,7 @@ function bindTransactionCheckboxEvents(items) {
           updateFloatingSelectionCount();
         }
         updateSelectedTransactionsTotal();
+        leaveIfNoneChecked();
       });
     });
     fmLog(`已綁定 ${transactionItems.length} 個交易項目的選擇框事件`);
@@ -17293,34 +17335,31 @@ function updateSelectedTransactionsTotal() {
   let currentSelectedTotal = 0;
   document.querySelectorAll(".select-checkbox:checked").forEach((cb) => {
     const transaction = allTransactions.find((t) => t.id === cb.dataset.transactionId);
-    if (transaction) currentSelectedTotal += AmountCalculator.getCustomerAmount(transaction);
+    if (transaction && !checkIfTransactionAssignedToGuestOrder(transaction.id)) currentSelectedTotal += AmountCalculator.getCustomerAmount(transaction);
   });
   document.getElementById("selectedTransactionsTotal").textContent = currentSelectedTotal;
 }
-function enterFloatingSelectionMode() {
-  isFloatingSelectionMode = true;
-  dropDailyCards();
-  document.body.classList.add("fsel");
+function markFloatingItems() {
   const transactionItems = document.querySelectorAll(".ledger-transaction-item");
   transactionItems.forEach((item) => {
     item.classList.add("floating-selectable");
     const checkbox = item.querySelector(".select-checkbox");
     if (!checkbox) return;
     const transactionId = checkbox.dataset.transactionId;
-    const isUsedInSmallOrder = checkIfTransactionAssignedToGuestOrder(transactionId);
+    const isUsedInSmallOrder = checkIfTransactionAssignedToGuestOrder(transactionId) && !GuestCont.openOrder(transactionId);
     fmLog(`檢查交易 ${transactionId} 是否已分配:`, isUsedInSmallOrder);
     if (isUsedInSmallOrder) {
       item.classList.add("used-in-small-order");
       item.classList.remove("floating-selectable");
     }
   });
+}
+function enterFloatingSelectionMode() {
+  isFloatingSelectionMode = true;
+  dropDailyCards();
+  document.body.classList.add("fsel");
+  markFloatingItems();
   showFloatingConfirmButtons();
-  const recordBtn = document.getElementById("recordGuestSmallOrderBtn");
-  if (recordBtn) {
-    recordBtn.textContent = "取消";
-    recordBtn.setAttribute("aria-label", "取消選取");
-    recordBtn.dataset.act = "exitFloatingSelectionMode";
-  }
 }
 function exitFloatingSelectionMode() {
   isFloatingSelectionMode = false;
@@ -17332,13 +17371,10 @@ function exitFloatingSelectionMode() {
     item.classList.remove("floating-selectable", "floating-selected", "used-in-small-order", "mobile-selected");
   });
   hideFloatingConfirmButtons();
-  const recordBtn = document.getElementById("recordGuestSmallOrderBtn");
-  if (recordBtn) {
-    recordBtn.textContent = "＋小單";
-    recordBtn.setAttribute("aria-label", "記錄客人小單");
-    recordBtn.dataset.act = "recordGuestSmallOrder";
-  }
   updateSelectedTransactionsTotal();
+}
+function leaveIfNoneChecked() {
+  if (isFloatingSelectionMode && !document.querySelector("#transactionList .select-checkbox:checked")) exitFloatingSelectionMode();
 }
 function showFloatingConfirmButtons() {
   if (floatingSelectionButton) {
@@ -17349,7 +17385,7 @@ function showFloatingConfirmButtons() {
   floatingSelectionButton.innerHTML = `
                 <button class="floating-cancel-btn" data-act="exitFloatingSelectionMode">取消</button>
                 <button class="floating-confirm-btn" data-act="proceedWithSelectedTransactions" disabled>確認選取</button>
-                <div class="floating-selection-count">已選: <span id="floatingSelectionCount">0</span> 筆</div>
+                <div class="floating-selection-count">已選: <span id="floatingSelectionCount">0</span> 筆<span id="floatingSelectionNote"></span></div>
             `;
   document.body.appendChild(floatingSelectionButton);
 }
@@ -17360,7 +17396,7 @@ function hideFloatingConfirmButtons() {
   }
 }
 function updateFloatingSelectionCount() {
-  const selectedCount = document.querySelectorAll("#transactionList .select-checkbox:checked").length;
+  const { free, order } = GuestCont.picked(), selectedCount = free.length;
   const countElement = document.getElementById("floatingSelectionCount");
   if (countElement) {
     countElement.textContent = selectedCount;
@@ -17368,15 +17404,24 @@ function updateFloatingSelectionCount() {
   const confirmBtn = document.querySelector(".floating-confirm-btn");
   if (confirmBtn) {
     confirmBtn.disabled = selectedCount === 0;
-    confirmBtn.textContent = selectedCount > 0 ? `確認選取 (${selectedCount}筆)` : "確認選取";
+    confirmBtn.textContent = order ? selectedCount ? `加到${order.guestName}（${selectedCount}筆）` : "再勾沒客人的交易" : selectedCount > 0 ? `確認選取 (${selectedCount}筆)` : "確認選取";
   }
+  const note = document.getElementById("floatingSelectionNote");
+  if (note) note.textContent = order && !selectedCount ? `・要加給${order.guestName}` : order ? `・加進${order.guestName}後一共 ${order.transactionIds.length + selectedCount} 筆、${(guestOrderSum(order, allTransactions) + liveTotal(free)).toLocaleString("en-US")} 元` : "";
 }
 function proceedWithSelectedTransactions() {
   const selectedCheckboxes = document.querySelectorAll("#transactionList .select-checkbox:checked");
   if (selectedCheckboxes.length === 0) {
     return;
   }
-  const selectedTransactionIds = Array.from(selectedCheckboxes).map((cb) => cb.dataset.transactionId);
+  const { free: selectedTransactionIds, order } = GuestCont.picked();
+  if (order) {
+    if (selectedTransactionIds.length) {
+      exitFloatingSelectionMode();
+      GuestCont.add(order, selectedTransactionIds);
+    }
+    return;
+  }
   const selectedTransactions = allTransactions.filter((t) => selectedTransactionIds.includes(t.id));
   const totalAmount = selectedTransactions.reduce((sum, t) => sum + AmountCalculator.getCustomerAmount(t), 0);
   if (isFloatingSelectionMode) {
@@ -17472,16 +17517,16 @@ const TxHistory = {
   open(tid, tx) {
     const t = tx || allTransactions.find((x) => String(x.id) === String(tid));
     if (!t) return;
-    const E = escapeRevenueHtml, rows = this.rows(t);
+    const rows = this.rows(t);
+    this.sheet(`No.${t.serialNumber} 修改紀錄`, rows.length ? `共 ${rows.length} 次（${Practice.on ? "紫" : "藍"}＝修正錯誤、綠＝客人入帳、橘＝貨主入帳）` : "", this.html(rows));
+  },
+  html(rows) {
+    const E = escapeRevenueHtml;
     const tm = (s) => {
       const d = new Date(s);
       return isNaN(d) ? "" : d.toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit", hour12: false });
     };
-    this.sheet(
-      `No.${t.serialNumber} 修改紀錄`,
-      rows.length ? `共 ${rows.length} 次（${Practice.on ? "紫" : "藍"}＝修正錯誤、綠＝客人入帳、橘＝貨主入帳）` : "",
-      `<div class="qe-hist">${rows.length ? rows.map((x) => `<div class="hr k-${x.k}"><b>${x.name}</b><span>${E(x.text)}${x.note ? `（${E(x.note)}）` : ""}</span><small>${tm(x.ts)}</small></div>`).join("") : '<div class="empty">這筆沒有改過</div>'}</div>`
-    );
+    return `<div class="qe-hist">${rows.length ? rows.map((x) => `<div class="hr k-${x.k}"><b>${x.name}</b><span>${E(x.text)}${x.note ? `（${E(x.note)}）` : ""}</span><small>${tm(x.ts)}</small></div>`).join("") : '<div class="empty">這筆沒有改過</div>'}</div>`;
   },
   sheet(title, sub, html) {
     const box = document.getElementById("qeAsk");
@@ -17510,6 +17555,18 @@ const TxHistory = {
     obs.observe(box, { attributes: true, attributeFilter: ["hidden"] });
   }
 };
+const TxImage = {
+  open(tid) {
+    const t = allTransactions.find((x) => String(x.id) === String(tid));
+    if (!t) return;
+    const o = GuestQuick.orderOf(t.id);
+    Feel.tap(true);
+    if (!o) return generateReportImage("guest_small_order", { order: { guestName: "客人", transactionIds: [t.id], timestamp: t.timestamp }, mergeMode: false });
+    const L = currentDayGuestSmallOrders.filter((x) => x.guestName === o.guestName && (x.transactionIds || []).length);
+    if (L.length === 1) return generateReportImage("guest_small_order", { orderId: o.id, mergeMode: !!GuestNew.st.mg[o.id] });
+    return GuestPay.sheetOf(GuestNew.ctx(null), L);
+  }
+};
 const TxMoney = {
   how(t, d, side) {
     if (AmountCalculator.isLump(t)) return "免秤";
@@ -17522,11 +17579,12 @@ const TxMoney = {
     const E = escapeRevenueHtml, A = AmountCalculator, n = (x) => Number(x || 0).toLocaleString("en-US"), fixed = A.isFixed(t), b = t.base || t;
     const c = editSourceData(t, "profit_adjustment", "customer"), o = editSourceData(t, "profit_adjustment", "owner"), C = A.getCustomerAmount(t), O = A.getOwnerAmount(t);
     const row = (k, name, how, amt) => `<div class="mr k-${k}"><b>${name}</b><span>${E(how)}</span><em>${amt}</em></div>`;
+    const hist = TxHistory.rows(t);
     const base = fixed ? `${TxText.weight(t)} × ${(t.fixed || {}).price}` : this.how(t, b, "customer");
     const was = (t.modifications || []).length ? `<p>原本：${E(base)}${A.isLump(t) ? "" : " ＝"} ${n(A.getOriginalAmount(t))} 元</p>` : "";
     const g = A.mode(t) === "weight" && KgPeek.of(c.jin, c.liang, c.unitPrice);
     const kg = g ? `<div class="mk"><span>客人問公斤</span><b>${g.w}<small> 公斤</small></b><b><small>每公斤 </small>${g.p}<small> 元</small></b></div>` : "";
-    TxHistory.sheet(`No.${t.serialNumber} 這筆的錢`, `${t.owner}・${t.item}`, `<div class="tx-money">${row("cust", "客人付", this.how(t, c, "customer"), n(C))}${row("own", "貨主收", this.how(t, o, "owner"), n(O))}${row("diff", fixed ? "利潤" : "價差", fixed ? "" : "還沒算抽成", n(C - O))}${was}${kg}</div>${A.isLump(t) ? '<button type="button" class="tx-money-edit">改金額</button>' : ""}`);
+    TxHistory.sheet(`No.${t.serialNumber} 這筆的錢`, `${t.owner}・${t.item}`, `<div class="tx-money">${row("cust", "客人付", this.how(t, c, "customer"), n(C))}${row("own", "貨主收", this.how(t, o, "owner"), n(O))}${row("diff", fixed ? "利潤" : "價差", fixed ? "" : "還沒算抽成", n(C - O))}${was}${kg}</div>${A.isLump(t) ? '<button type="button" class="tx-money-edit">改金額</button>' : ""}<div class="tx-money-h">修改紀錄${hist.length ? `（${hist.length} 次）` : ""}</div>${TxHistory.html(hist)}`);
     const t1 = performance.now(), eb = document.querySelector("#qeAskModes .tx-money-edit");
     if (eb) eb.onclick = (e) => {
       if (e.isTrusted && performance.now() - t1 < 300) return;
@@ -17547,7 +17605,7 @@ document.addEventListener("click", (e) => {
   }
   if (tid) {
     e.stopPropagation();
-    TxHistory.open(tid);
+    TxMoney.open(tid);
   }
 });
 function validateGuestOrderData(transaction, guestName) {
@@ -17576,6 +17634,7 @@ function mergeTransactionToExistingOrder(existingOrder, transaction) {
       return false;
     }
     existingOrder.transactionIds.push(transaction.id);
+    OrderOps.touch(existingOrder);
     existingOrder.timestamp = transaction.timestamp;
     fmLog(`交易 ${transaction.serialNumber} 已合併到客人 "${existingOrder.guestName}" 的小單`);
     return true;
@@ -17622,7 +17681,8 @@ function createNewGuestOrder(transaction, guestName) {
       guestName: finalGuestName,
       transactionIds: [transaction.id],
       totalAmount: AmountCalculator.getCustomerAmount(transaction),
-      timestamp: formattedTimestamp
+      timestamp: formattedTimestamp,
+      addedAt: Date.now()
     };
     if (GuestPay.isLater(finalGuestName)) newOrder.unpaid = true;
     currentDayGuestSmallOrders.push(newOrder);
@@ -17646,7 +17706,16 @@ function autoCreateOrMergeGuestSmallOrder(transaction, guestName) {
     const trimmedGuestName = guestName.trim();
     const isPinnedGuest = isFieldPinned("guest") && isPinnedGuestMatch(pinnedFields.guest, trimmedGuestName);
     const activePinnedGuestOrder = getActivePinnedGuestOrder();
-    if (isPinnedGuest && activePinnedGuestOrder) {
+    const cont = GuestCont.order();
+    if (cont && mergeTransactionToExistingOrder(cont, transaction)) {
+      ConfCards.applyUnpaid(cont);
+      if (isPinnedGuest) {
+        activePinnedGuestOrderId = cont.id;
+        savePinnedFields();
+      }
+      saveAllData({ scope: "today", type: "guest_small_order_merge", action: "continue_guest", orderId: cont.id, transactionId: transaction.id, guestName: cont.guestName });
+      showToast(`已加到「${cont.guestName}」的小單`, "success");
+    } else if (isPinnedGuest && activePinnedGuestOrder) {
       const mergeSuccess = mergeTransactionToExistingOrder(activePinnedGuestOrder, transaction);
       if (mergeSuccess) {
         ConfCards.applyUnpaid(activePinnedGuestOrder);
@@ -17722,14 +17791,6 @@ function getTransactionGuestInfo(transactionId) {
     return null;
   }
 }
-function recordGuestSmallOrder() {
-  const selectedCheckboxes = document.querySelectorAll("#transactionList .select-checkbox:checked");
-  if (selectedCheckboxes.length > 0) {
-    proceedWithSelectedTransactions();
-    return;
-  }
-  enterFloatingSelectionMode();
-}
 function showGuestSelectionModal(selectedTransactionIds, selectedTransactions, totalAmount) {
   const guestSelectionOverlay = document.createElement("div");
   guestSelectionOverlay.className = "overlay guest-selection-overlay gs-on";
@@ -17766,10 +17827,14 @@ function showGuestSelectionModal(selectedTransactionIds, selectedTransactions, t
 function showGuestSelectionList() {
   const guestInput2 = document.getElementById("guestSelectionInput");
   if (!guestInput2) return;
-  showSelectionOverlay("guest", guestInput2, (selectedGuestName) => {
+  showSelectionOverlay("guest", guestInput2, (selectedGuestName, item) => {
     guestInput2.value = selectedGuestName;
+    guestInput2.dataset.cont = item && item.cont || "";
+    const go = document.querySelector(".guest-selection-overlay .confirm-guest-btn");
+    if (go) go.textContent = item && item.cont ? `加到${selectedGuestName}的小單` : "確認建立小單";
     hideSelectionOverlay();
   });
+  GuestCont.show({ none: false });
 }
 function liveUnassignedIds(ids) {
   const list = Array.isArray(ids) ? ids : String(ids || "").split(",");
@@ -17787,6 +17852,12 @@ function confirmGuestSelection(transactionIdsStr, totalAmount) {
     return;
   }
   totalAmount = liveTotal(selectedTransactionIds);
+  const pick = document.getElementById("guestSelectionInput"), cont = pick.dataset.cont && currentDayGuestSmallOrders.find((o) => o.id === pick.dataset.cont && !o.paid);
+  if (cont) {
+    closeMergeRelatedModals();
+    GuestCont.add(cont, selectedTransactionIds);
+    return;
+  }
   const guestName = generateGuestNumber(document.getElementById("guestSelectionInput").value.trim() || "客人");
   const existingOrdersForGuest = currentDayGuestSmallOrders.filter(
     (order) => order.guestName === guestName && !order.paid
@@ -17840,6 +17911,7 @@ function mergeToExistingOrder(guestName, transactionIdsStr, totalAmount) {
   );
   if (existingOrder) {
     existingOrder.transactionIds = [...existingOrder.transactionIds, ...selectedTransactionIds];
+    OrderOps.touch(existingOrder);
     const now = /* @__PURE__ */ new Date();
     existingOrder.timestamp = `${now.getFullYear()}/${(now.getMonth() + 1).toString().padStart(2, "0")}/${now.getDate().toString().padStart(2, "0")} ${now.getHours().toString().padStart(2, "0")}:${now.getMinutes().toString().padStart(2, "0")}`;
     saveAllData({ scope: "today" });
@@ -17868,6 +17940,8 @@ function createNewGuestSmallOrder(guestName, transactionIdsParam, totalAmount) {
     timestamp: formattedTimestamp,
     transactionIds: selectedTransactionIds,
     guestName,
+    addedAt: Date.now(),
+    // v325：小單排序看最後加交易的時間
     mergeMode: currentMergeMode
     // 保存合併模式狀態
   };
@@ -18323,6 +18397,10 @@ const GuestPay = {
       );
     };
   },
+  // v325 雙擊金額：同一位客人的幾張直接產一張，不問；付過和沒付的才分段
+  sheetOf(X, os) {
+    generateReportImage("guest_small_order", { orders: os.map((o) => this.ref(o, X)), name: os[0].guestName, slips: true, mergeMode: false, oneSheet: new Set(os.map((o) => o.paid ? "p" : o.unpaid ? "u" : "")).size === 1 });
+  },
   // 勾選幾張小單一起產一張圖：帳還是各自一張。有收過的就寫已付、還要付
   image(X, os) {
     if (os.length < 2) {
@@ -18443,22 +18521,22 @@ const GuestNew = {
     const m = String(o.timestamp || "").match(/(\d{1,2}):(\d{2})/);
     return m ? `${m[1].padStart(2, "0")}:${m[2]}` : "";
   },
-  // v313：排序。自訂客人在前（先來的在前），同一位的放一起；編號客人在後，照編號。看的是開單的先後，之後編輯不會換位置
-  order(L) {
-    const first = /* @__PURE__ */ new Map(), k = /* @__PURE__ */ new Map();
-    L.forEach((o, i) => {
-      if (!first.has(o.guestName)) first.set(o.guestName, i);
-      const m = /^客人(\d+)$/.exec(o.guestName || "");
-      k.set(o, [m ? 1 : 0, m ? +m[1] : first.get(o.guestName), i]);
+  // v325：排序（Casper 2026-12-26）。最後加交易的在最上面，自訂和編號混著排；同一位的放一起，跟著他最新那張。改斤兩、單價不會換位置（取代 v313 的自訂在前、編號在後）
+  order(L, txs) {
+    const at = new Map(L.map((o, i) => [o, [OrderOps.lastAt(o, txs), i]])), top = /* @__PURE__ */ new Map(), newer = (x, y) => y[0] - x[0] || y[1] - x[1];
+    L.forEach((o) => {
+      const k = at.get(o), g = top.get(o.guestName);
+      if (!g || newer(k, g) < 0) top.set(o.guestName, k);
     });
-    return [...L].sort((a, b) => {
-      const x = k.get(a), y = k.get(b);
-      return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
-    });
+    return [...L].sort((a, b) => newer(top.get(a.guestName), top.get(b.guestName)) || newer(at.get(a), at.get(b)));
+  },
+  when(o, n, txs) {
+    const p = (x) => String(x).padStart(2, "0"), d = new Date(OrderOps.lastAt(o, txs));
+    return n > 1 && d.getTime() ? `・最後 ${p(d.getHours())}:${p(d.getMinutes())}` : this.tm(o) ? `・${this.tm(o)} 開的` : "";
   },
   html(c) {
     const X = this.ctx(c), E = escapeRevenueHtml, st = this.st;
-    const O = this.order(X.orders.filter((o) => (o.transactionIds || []).some((id) => X.txs.some((t) => t.id === id))));
+    const O = this.order(X.orders.filter((o) => (o.transactionIds || []).some((id) => X.txs.some((t) => t.id === id))), X.txs);
     const names = [...new Set(O.map((o) => this.group(o.guestName)))];
     const V = O.filter((o) => !st.f || this.group(o.guestName) === st.f);
     const ac = X.key ? "" : `<div class="gn-acts"><button class="${st.sel ? "" : "is-p"}" data-gn="sel">${st.sel ? "取消勾選" : fmIcon("link", 1) + "合併小單・合成一張圖"}</button></div>`;
@@ -18467,7 +18545,7 @@ const GuestNew = {
     const pills = `<div class="gn-fl"><button class="${!st.f ? "is-on" : ""}" data-gn="f" data-v="">全部 <i>${O.length}張</i></button>${names.map((n) => `<button class="${st.f === n ? "is-on" : ""}" data-gn="f" data-v="${E(n)}">${E(n)}<i>${O.filter((o) => this.group(o.guestName) === n).length}</i></button>`).join("")}</div>`;
     const cards = V.map((o) => {
       const pk = st.picked.includes(o.id), n = (o.transactionIds || []).filter((id) => X.txs.some((t) => t.id === id)).length;
-      return `<div class="gn-oc${pk ? " is-pk" : ""}" data-oid="${E(o.id)}"><div class="gn-oh">${st.sel ? '<span class="gn-chk"></span>' : ""}<div class="gn-nm"><b>${fmIcon("person", 1)}${E(o.guestName || "客人")}</b>${guestMergedNumbersNote(o) ? `<small class="gn-mf">（${E(guestMergedNumbersNote(o))}）</small>` : ""}<small>${n} 筆${this.tm(o) ? `・${this.tm(o)} 開的` : ""}</small></div><span class="gn-tot">${this.M(this.tot(o, X.txs))}</span>${st.sel ? "" : `<button class="gn-ib" data-gn="img" aria-label="產圖">${fmIcon("image")}</button><button class="gn-ib" data-gn="om">⋯</button>`}</div>
+      return `<div class="gn-oc${pk ? " is-pk" : ""}" data-oid="${E(o.id)}"><div class="gn-oh">${st.sel ? '<span class="gn-chk"></span>' : ""}<div class="gn-nm"><b>${fmIcon("person", 1)}${E(o.guestName || "客人")}</b>${guestMergedNumbersNote(o) ? `<small class="gn-mf">（${E(guestMergedNumbersNote(o))}）</small>` : ""}<small>${n} 筆${this.when(o, n, X.txs)}</small></div><span class="gn-tot">${this.M(this.tot(o, X.txs))}</span>${st.sel ? "" : `<button class="gn-ib" data-gn="img" aria-label="產圖">${fmIcon("image")}</button><button class="gn-ib" data-gn="om">⋯</button>`}</div>
 ${st.sel ? "" : GuestPay.pill(o, X) + `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" data-v="0" class="${st.mg[o.id] ? "" : "is-on"}">一筆一行</button><button data-gn="mg" data-v="1" class="${st.mg[o.id] ? "is-on" : ""}">同品項同價合併</button></div><small>點兩下格子改</small></div>${GuestPay.oldDebt(o, X)}${GuestPay.others(o, X)}
 <div class="gn-gr gn-rh"><span></span><span>品項</span><span>重量</span><span>單價</span><span>小計</span><span></span></div>${this.rows(o, X)}`}</div>`;
     }).join("");
@@ -18611,6 +18689,7 @@ ${st.sel ? "" : GuestPay.pill(o, X) + `<div class="gn-ot"><div class="gn-seg"><b
       const before = first ? JSON.parse(JSON.stringify(first)) : null;
       keep.transactionIds = [...new Set(os.flatMap((o) => o.transactionIds || []))];
       GuestPay.put(keep, GuestPay.merged(os));
+      if (!X.key) OrderOps.touch(keep);
       const nums = mergedGuestNumbers(os);
       if (nums.length > 1) keep.mergedFrom = nums;
       keep.guestName = name;
@@ -18628,6 +18707,7 @@ ${st.sel ? "" : GuestPay.pill(o, X) + `<div class="gn-ot"><div class="gn-seg"><b
       if (to) {
         to.transactionIds = [...to.transactionIds || [], t.id];
         t.guest = to.guestName;
+        if (!X.key) OrderOps.touch(to);
       } else t.guest = "";
       this.save(X, snap, to ? `No.${t.serialNumber} 移到 ${to.guestName}` : `No.${t.serialNumber} 從 ${from.guestName} 拿掉`, { before });
     });
@@ -18667,7 +18747,7 @@ ${st.sel ? "" : GuestPay.pill(o, X) + `<div class="gn-ot"><div class="gn-seg"><b
       return this.refresh();
     }
     if (a === "img") return generateReportImage("guest_small_order", { orderId: o.id, mergeMode: !!this.st.mg[o.id] });
-    if (a === "mimg") return GuestPay.image(X, this.order(X.orders.filter((x) => this.st.picked.includes(x.id))));
+    if (a === "mimg") return GuestPay.image(X, X.orders.filter((x) => this.st.picked.includes(x.id)));
     if (a === "mgo") {
       const P = X.orders.filter((x) => this.st.picked.includes(x.id));
       if (P.length < 2) {
@@ -18683,7 +18763,7 @@ ${st.sel ? "" : GuestPay.pill(o, X) + `<div class="gn-ot"><div class="gn-seg"><b
       });
     }
     if (a === "om") return this.sheet(`${o.guestName}`, `${(o.transactionIds || []).length} 筆・${this.M(this.tot(o, X.txs))} 元`, [
-      ["合併到別張小單", "這張的交易全部移過去", "", () => this.sheet(`把 ${o.guestName} 併到…`, X.key ? "" : "合併後 6 秒內可以復原", this.order(X.orders.filter((x) => x !== o)).map((x) => [`${x.guestName}`, `${(x.transactionIds || []).length} 筆・${this.M(this.tot(x, X.txs))} 元`, "", () => this.mergeAsk(X, [x, o], (nm) => this.merge(X, [x.id, o.id], nm || x.guestName)), "person"])), "link"],
+      ["合併到別張小單", "這張的交易全部移過去", "", () => this.sheet(`把 ${o.guestName} 併到…`, X.key ? "" : "合併後 6 秒內可以復原", this.order(X.orders.filter((x) => x !== o), X.txs).map((x) => [`${x.guestName}`, `${(x.transactionIds || []).length} 筆・${this.M(this.tot(x, X.txs))} 元`, "", () => this.mergeAsk(X, [x, o], (nm) => this.merge(X, [x.id, o.id], nm || x.guestName)), "person"])), "link"],
       // v272：不同客人不能合
       ...GuestPay.opts(o, X),
       // v313
@@ -18699,7 +18779,7 @@ ${st.sel ? "" : GuestPay.pill(o, X) + `<div class="gn-ot"><div class="gn-seg"><b
       const r = b.closest(".gn-row"), t = X.txs.find((x) => String(x.id) === r.dataset.tid);
       if (!t) return;
       return this.sheet(`No.${t.serialNumber} ${t.item} ${this.M(AmountCalculator.getCustomerAmount(t))} 元`, `在 ${o.guestName}`, [
-        ["移到別張小單", "只移這一筆", "", () => this.sheet(`No.${t.serialNumber} 移到…`, "", [...this.order(GuestPay.targets(X.orders).filter((x) => x !== o)).map((x) => [`${x.guestName}`, `${(x.transactionIds || []).length} 筆${x.unpaid ? "・未收" : ""}`, "", () => this.move(X, t, o, x), "person"]), ["＋ 新開一張", "選客人", "", () => X.key ? GuestQuick.archPick(X, t, o) : GuestQuick.pick(t, o)]]), "move"],
+        ["移到別張小單", "只移這一筆", "", () => this.sheet(`No.${t.serialNumber} 移到…`, "", [...this.order(GuestPay.targets(X.orders).filter((x) => x !== o), X.txs).map((x) => [`${x.guestName}`, `${(x.transactionIds || []).length} 筆${x.unpaid ? "・未收" : ""}`, "", () => this.move(X, t, o, x), "person"]), ["＋ 新開一張", "選客人", "", () => X.key ? GuestQuick.archPick(X, t, o) : GuestQuick.pick(t, o)]]), "move"],
         ["從小單拿掉", "交易還在，只是不在這張小單", "", () => this.move(X, t, o, null), "undo"],
         ["刪除這筆交易", "走原本的刪除（今日明細也會刪）", "is-dz", () => showDualEditModeSelection(t.id, X.key || null, "general"), "trash"]
       ]);
@@ -18742,7 +18822,7 @@ ${st.sel ? "" : GuestPay.pill(o, X) + `<div class="gn-ot"><div class="gn-seg"><b
     window.__gnSupKey = null;
     const X = { key: archiveKeyOf(entry), e: entry, orders: entry.guestSmallOrders || (entry.guestSmallOrders = []), txs: entry.allTransactions };
     setTimeout(() => this.sheet(`No.${t.serialNumber} 要放進哪張客人小單？`, "補登的這筆（不放也可以）", [
-      ...this.order(GuestPay.targets(X.orders).filter((o) => (o.transactionIds || []).length)).map((o) => [`${o.guestName}`, `${o.transactionIds.length} 筆${o.unpaid ? "・未收" : ""}`, "", () => {
+      ...this.order(GuestPay.targets(X.orders).filter((o) => (o.transactionIds || []).length), X.txs).map((o) => [`${o.guestName}`, `${o.transactionIds.length} 筆${o.unpaid ? "・未收" : ""}`, "", () => {
         o.transactionIds.push(t.id);
         t.guest = o.guestName;
         this.save(X, null, `No.${t.serialNumber} 放進 ${o.guestName}`);
@@ -19025,6 +19105,99 @@ function guestLabel(transactionId, orders) {
   }
   return "";
 }
+const GuestCont = {
+  id: null,
+  // 這一筆要接著哪張小單
+  view: null,
+  // 現在開著的客人選單：{ none: 有沒有「不記客人」, from: 從哪張小單移走 }；null＝這個選單不列
+  order() {
+    if (!this.id) return null;
+    const g = (guestInput.value || "").trim();
+    return currentDayGuestSmallOrders.find((o) => o.id === this.id && !o.paid && o.guestName === g) || null;
+  },
+  target() {
+    const g = (guestInput.value || "").trim();
+    return this.order() || (g && isFieldPinned("guest") && isPinnedGuestMatch(pinnedFields.guest, g) ? getActivePinnedGuestOrder() : null);
+  },
+  recent() {
+    const at = new Map(allTransactions.map((t, i) => [t.id, i])), seen = /* @__PURE__ */ new Set();
+    return currentDayGuestSmallOrders.map((o) => {
+      const L = (o.transactionIds || []).filter((id) => at.has(id)).map((id) => at.get(id)).sort((a, b) => a - b);
+      return { o, n: L.length, i: L.length ? L[L.length - 1] : -1, at: OrderOps.lastAt(o, allTransactions) };
+    }).filter((x) => x.n).sort((a, b) => b.at - a.at || b.i - a.i).map((x, k) => ({ ...x, last: k === 0 })).filter((x) => !x.o.paid && !seen.has(x.o.guestName) && seen.add(x.o.guestName));
+  },
+  what(t) {
+    const w = t.pricingMode === "lump" ? "免秤" : t.pricingMode === "fixed" ? `${t.qty || 1}${t.fixed && t.fixed.unit || ""}` : wtShort(formatWeight((t.customer || t).totalWeight));
+    return `${(t.customer || t).item || t.item} ${w}`;
+  },
+  rows(q) {
+    const E = escapeRevenueHtml, from = this.view && this.view.from;
+    return this.recent().filter((x) => (!from || x.o.guestName !== from.guestName) && (!q || x.o.guestName.toLowerCase().includes(q))).slice(0, q ? 6 : 3).map((x) => {
+      const t = allTransactions[x.i];
+      return { name: x.o.guestName, cont: x.o.id, enabled: true, html: `<span class="gc-l"><b>${E(this.what(t))}${x.n > 1 ? `<i>共 ${x.n} 筆</i>` : ""}</b><small><em>${E(x.o.guestName)}</em>${x.last ? "・上個客人" : ""}・${E(String(t.timestamp || "").split(" ").pop().slice(0, 5))}</small></span><span class="gc-r">${guestOrderSum(x.o, allTransactions).toLocaleString("en-US")} 元</span>` };
+    });
+  },
+  data(q) {
+    const v = this.view, list = visibleSelectionItems(guestItems).filter((x) => (q || x.name !== "客人") && (!v.from || x.name !== v.from.guestName));
+    return [...q ? [] : guestPickerExtras(v.none), ...this.rows(q), ...list];
+  },
+  show(view) {
+    this.view = view;
+    displaySelectionList(this.data(""), "", currentSelectionCallback);
+  },
+  // 今日明細打勾（Casper 2026-12-26 提的）：沒客人的交易＋一位客人的任一筆＝加進他那張小單。一次只能勾一位客人；兩張小單要合起來照舊到歷史「合併小單」。
+  openOrder(tid) {
+    return currentDayGuestSmallOrders.find((o) => !o.paid && (o.transactionIds || []).includes(tid)) || null;
+  },
+  picked() {
+    const ids = [...document.querySelectorAll("#transactionList .select-checkbox:checked")].map((c) => c.dataset.transactionId);
+    return { free: ids.filter((id) => !checkIfTransactionAssignedToGuestOrder(id)), order: ids.map((id) => this.openOrder(id)).find(Boolean) || null };
+  },
+  allow(cb) {
+    const o = this.openOrder(cb.dataset.transactionId);
+    if (!o) return !checkIfTransactionAssignedToGuestOrder(cb.dataset.transactionId);
+    const other = [...document.querySelectorAll("#transactionList .select-checkbox:checked")].filter((c) => c !== cb).map((c) => this.openOrder(c.dataset.transactionId)).find((x) => x && x !== o);
+    if (!other) return true;
+    showToast(other.guestName === o.guestName ? `不能合併：${o.guestName}有兩張小單，只能勾一張` : `不能合併：${other.guestName}、${o.guestName}都有小單`, "warning");
+    Feel.no();
+    return false;
+  },
+  add(o, ids) {
+    const L = liveUnassignedIds(ids);
+    if (!L.length) {
+      showToast("選的交易已經不在或已經有小單了，請重新勾選", "error");
+      return;
+    }
+    const snap = GuestNew.snap(), txs = allTransactions.filter((t) => L.includes(t.id)), first = JSON.parse(JSON.stringify(txs[0]));
+    txs.forEach((t) => mergeTransactionToExistingOrder(o, t));
+    window.__qeOne = null;
+    saveAllData({ scope: "today", type: "guest_order_add", orderId: o.id });
+    syncAllDisplaysAfterSmallOrderChange();
+    UndoEdit.push({ tx: first, after: JSON.stringify(txs[0]), label: `${txs.map((t) => "No." + t.serialNumber).join("、")} 加到${o.guestName}的小單`, orders: snap.orders, active: snap.active });
+  },
+  decorate(list) {
+    const li = [...list.querySelectorAll(".sel-cont")];
+    if (!li.length) return;
+    const head = (txt, before) => {
+      const h = document.createElement("li");
+      h.className = "sel-sec";
+      h.textContent = txt;
+      list.insertBefore(h, before);
+    };
+    const next = li[li.length - 1].nextElementSibling;
+    list.classList.add("has-secs");
+    head("接著同一位客人（最近的在前）", li[0]);
+    if (next) head("客人名單", next);
+  },
+  sumCard(data) {
+    const o = this.target();
+    if (!o) return "";
+    const L = allTransactions.filter((t) => (o.transactionIds || []).includes(t.id));
+    if (!L.length) return "";
+    const E = escapeRevenueHtml, sum = guestOrderSum(o, allTransactions) + (Number(data.roundedTotal) || 0);
+    return `<div class="cc gsum"><div class="r"><span>${E(o.guestName)} 連這筆一共 ${L.length + 1} 筆</span><b>${sum.toLocaleString("en-US")} 元</b></div><small>前面記過：${E(L.slice(-2).map((t) => this.what(t)).join("、"))}${L.length > 2 ? ` 等 ${L.length} 筆` : ""}</small></div>`;
+  }
+};
 const GuestQuick = {
   orderOf(tid) {
     return (currentDayGuestSmallOrders || []).find((o) => (o.transactionIds || []).includes(tid)) || null;
@@ -19063,7 +19236,7 @@ const GuestQuick = {
       if (from && from.guestName === name) return;
       this.apply(t, from, name);
     });
-    displaySelectionList(guestPickerExtras(false).concat(visibleSelectionItems(guestItems).filter((x) => x.name !== "客人" && (!from || x.name !== from.guestName))), "", currentSelectionCallback);
+    GuestCont.show({ none: false, from });
     const ttl = document.getElementById("selectionTitle");
     if (ttl) ttl.textContent = from ? `No.${t.serialNumber} 改到哪位客人？` : `No.${t.serialNumber} 加到誰的小單？`;
   },
@@ -19183,6 +19356,14 @@ const OrderOps = {
     });
     this.dropEmpty(key);
     return from;
+  },
+  touch(o) {
+    o.addedAt = Date.now();
+  },
+  // v325：剛加進交易；小單排序用
+  // 最後加交易的時間：剛加的（也算後來才放進來的舊交易），沒有記的用裡面最晚那一筆
+  lastAt(o, txs) {
+    return Math.max(Number(o.addedAt) || 0, ...txs.filter((t) => (o.transactionIds || []).includes(t.id)).map((t) => parseTxTimestamp(t.timestamp) || 0));
   },
   dropEmpty(key) {
     const L = this.list(key), kept = L.filter((o) => !Array.isArray(o.transactionIds) || o.transactionIds.length);
@@ -21995,6 +22176,13 @@ function ownerNameWithTag(name, dateKey) {
   }
   return tag ? `${name}（${tag}號牌）` : name;
 }
+function ownerTagText(name) {
+  const o = getOwnerByName(name);
+  return isNamedOwner(o) && o.todayTag ? ` <small>（${o.todayTag}號）</small>` : "";
+}
+function heldNumberItem(o, who) {
+  return { id: o.id, name: o.name, pickName: who.name, label: `${o.name}（今日是${who.name}）`, sub: who.name, enabled: true, isActiveForDay: !!(who.enabled && who.isActiveForDay) };
+}
 function buildOwnerPickerItems() {
   const tagMap = getNamedOwnerTagMap();
   const items = [];
@@ -22008,7 +22196,7 @@ function buildOwnerPickerItems() {
     if (isNamedOwner(o)) {
       items.push({ id: -1e5 + o.id, name: o.name, label: o.todayTag ? `${o.name}（${o.todayTag}號牌）` : o.name, sub: o.todayTag ? `${o.todayTag}號牌` : "", enabled: true, isActiveForDay: true });
     } else if (tagMap[o.id]) {
-      items.push({ id: o.id, name: o.name, label: `${o.name}（今日是${tagMap[o.id].name}）`, sub: tagMap[o.id].name, enabled: true, isActiveForDay: false });
+      items.push(heldNumberItem(o, tagMap[o.id]));
     } else {
       items.push(o);
     }
@@ -25038,7 +25226,7 @@ function rptPrepareGuestDays(data) {
 }
 function rptPrepareGuestSmallOrder(data) {
   if (data.orders) return rptPrepareGuestDays(data);
-  const found = findGuestOrderAnywhere(data.orderId);
+  const found = data.order ? { order: data.order, transactions: allTransactions.filter((t) => data.order.transactionIds.includes(t.id)), entry: null } : findGuestOrderAnywhere(data.orderId);
   if (!found) {
     showToast("找不到該客人小單（今日/歸檔）！", "error");
     hideImageDisplayOverlay();
