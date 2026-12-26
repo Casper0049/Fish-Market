@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.326" name="fm-version"/>
+<meta content="v.327" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -3272,6 +3272,7 @@ html[data-ui-size="large"] #auditSystemContent .an-hd h3 { font-size: var(--fs-1
 #auditSystemContent .an-c { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 46px; min-width: 0; overflow: hidden; padding: 0 3px; border-radius: 9px; background: var(--sn-cell); font-weight: 700; text-align: center; line-height: 1.2; user-select: none; -webkit-user-select: none; }
 #auditSystemContent .an-c .an-v { display: block; white-space: nowrap; max-width: 100%; }
 #auditSystemContent .an-c small { font-size: var(--fs-13); color: var(--ui-text-2); font-weight: 400; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+#auditSystemContent .an-c small[data-fit="2"] { -webkit-line-clamp: 3; }
 #auditSystemContent .an-c.is-dim { color: var(--ui-text-3); }
 #auditSystemContent .an-c.is-m { align-items: flex-end; padding-right: 7px; font-weight: 900; font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
 #auditSystemContent .an-c.is-cu { color: var(--ui-success-text); }
@@ -3408,6 +3409,7 @@ body.dark-mode #monthNew .mn-scale i.h1 { background: #22344a; } body.dark-mode 
 #transactionList .is-compact .grid-item.top-left .field-value { color: var(--ui-text); }
 #transactionList .is-compact .tx-unit { display: block; font-size: var(--fs-13); font-weight: 400; color: var(--ui-text-2); }
 #transactionList .is-compact .grid-item .field-sub-value { font-size: var(--fs-13); color: var(--ui-text-2); white-space: nowrap; }
+#transactionList .is-compact .tx-tag { font-style: normal; }
 #transactionList .is-compact .total-amount-display { grid-column: 6; grid-row: 1; display: flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 0; overflow: hidden; margin: 0; padding: 0 4px 0 1px; border: 0; border-radius: 9px; background: var(--ui-success-tint); color: var(--ui-success-text); font-size: var(--fs-16); font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: none; }
 #transactionList .is-compact .total-amount-display::before { display: none; }
 body #transactionList .is-compact .total-amount-display { justify-content: flex-end; }
@@ -13769,7 +13771,7 @@ function sortSelectionData(list) {
 }
 function pickSelectionItem(item, onSelectCallback) {
   Feel.fx("key");
-  if (item.pickName) item = getOwnerByName(item.pickName) || item;
+  if (item.pickName) item = getOwnerByName(item.pickName) || { name: item.pickName };
   if (item.isOtherPool) {
     selectionFishOwnerList = null;
     displaySelectionList(visibleSelectionItems(fishItems), "", onSelectCallback);
@@ -14604,10 +14606,19 @@ function editOwnerChoices() {
   if (window.editingFromArchiveDate && window.editingFromArchiveDate !== "daily") {
     const archEntry = findArchiveEntry(window.editingFromArchiveDate);
     const ownersThatDay = new Set((archEntry && archEntry.allTransactions || []).map((t) => t.owner));
-    return [...allOwners.filter((o) => o.enabled || ownersThatDay.has(o.name)), ...NumOwners.archiveExtra(ownersThatDay)];
+    const tags = archEntry && archEntry.ownerTags || {}, holder = {};
+    const tagged = (o) => {
+      if (!isNamedOwner(o)) return o;
+      const day = [o.name, ...Array.isArray(o.aka) ? o.aka : []].find((n) => tags[n]);
+      return !day ? o : day === o.name ? withTag(o, tags[day]) : { ...withTag(o, tags[day]), pickName: day };
+    };
+    Object.keys(tags).forEach((n) => {
+      holder[tags[n]] = { name: n, enabled: true, isActiveForDay: true };
+    });
+    return [...allOwners.filter((o) => o.enabled || ownersThatDay.has(o.name)), ...NumOwners.archiveExtra(ownersThatDay)].map((o) => isNumberOwner(o) && holder[o.id] ? heldNumberItem(o, holder[o.id], "當天") : tagged(o)).map((o) => ({ ...o, enabled: true, isActiveForDay: true }));
   }
   const held = getNamedOwnerTagMap();
-  return allOwners.filter((o) => o.enabled && o.isActiveForDay && ownerVisibleInPickers(o)).map((o) => isNumberOwner(o) && held[o.id] ? heldNumberItem(o, held[o.id]) : o);
+  return allOwners.filter((o) => o.enabled && o.isActiveForDay && ownerVisibleInPickers(o)).map((o) => isNumberOwner(o) && held[o.id] ? heldNumberItem(o, held[o.id]) : isNamedOwner(o) ? withTag(o, o.todayTag) : o);
 }
 function handleEditInputClick(event) {
   try {
@@ -16828,7 +16839,11 @@ function compactDailyCard(li, t) {
   }
   li.appendChild(foot);
   const ow = li.querySelector(".grid-item.top-left .field-value");
-  if (ow) ow.textContent = String(t.owner || "").replace(/號貨主$/, "號");
+  if (ow) {
+    ow.textContent = String(t.owner || "").replace(/號貨主$/, "號");
+    const g2 = ownerTagOf(t.owner);
+    if (g2) ow.insertAdjacentHTML("afterend", `<div class="field-sub-value tx-tag">${g2}號</div>`);
+  }
   const wv = li.querySelector(".grid-item.bottom-left .field-value");
   if (wv && !AmountCalculator.isLump(t) && !AmountCalculator.isFixed(t)) {
     const v = txCardView(t, {});
@@ -17072,7 +17087,7 @@ function renderDailyQuickFilter(all, inOrder, owners, current) {
   const esc = safeHtml;
   const chip = (key, label, n, cls) => `<button type="button" class="ds-chip ${cls || ""} ${current === key ? "on" : ""}" data-k="${esc(key)}">${esc(label)}<b>${n}</b></button>`;
   const noOrder = all.filter((t) => !inOrder.has(t.id)).length;
-  box.innerHTML = chip("all", "全部", all.length) + chip("noorder", "未開小單", noOrder, "warn") + sorted.map((o) => chip("owner:" + o, o, all.filter((t) => t.owner === o).length, "owner")).join("");
+  box.innerHTML = chip("all", "全部", all.length) + chip("noorder", "未開小單", noOrder, "warn") + sorted.map((o) => chip("owner:" + o, ownerTagOf(o) ? `${o}（${ownerTagOf(o)}號）` : o, all.filter((t) => t.owner === o).length, "owner")).join("");
   box.querySelectorAll(".ds-chip").forEach((b) => b.addEventListener("click", () => {
     window.__dsQuick = window.__dsQuick === b.dataset.k && b.dataset.k !== "all" ? "all" : b.dataset.k;
     displayDailyTransactions();
@@ -17090,7 +17105,7 @@ function dailySearchFields(t, guest) {
   const v = txCardView(t, {}), weighed = !AmountCalculator.isLump(t) && !AmountCalculator.isFixed(t);
   const weight = weighed ? [nkbWt(v.jin, v.liang) || "0斤", `${v.totalW}斤`] : [TxText.weight(t, v.jin, v.liang)];
   if (weighed && Number(v.liang) === 8 && Number(v.jin)) weight.push(`${v.jin}斤8兩`);
-  return { serial: [t.serialNumber], owner: [t.owner], item: [v.item], weight, price: [TxText.price(t, v.price, "元/斤", v.side)], amount: [`${v.amount}元`], guest: [guest] };
+  return { serial: [t.serialNumber], owner: [t.owner, ownerTagOf(t.owner) ? `${ownerTagOf(t.owner)}號` : ""], item: [v.item], weight, price: [TxText.price(t, v.price, "元/斤", v.side)], amount: [`${v.amount}元`], guest: [guest] };
 }
 function dailySearchHits(fields, parts) {
   const hits = /* @__PURE__ */ new Set();
@@ -17161,7 +17176,7 @@ function applyDailyQuickFilter(list, all) {
 let _dailyDrawn = "";
 function dailyListSig() {
   try {
-    return [FMStore.rev(), window.__dsQuick || "all", document.getElementById("searchTransactionsInput")?.value || "", !!isFloatingSelectionMode, document.querySelectorAll("#transactionList .ledger-transaction-item").length, UndoDelete.list().length, JSON.stringify([allTransactions, currentDayGuestSmallOrders])].join("|");
+    return [FMStore.rev(), window.__dsQuick || "all", document.getElementById("searchTransactionsInput")?.value || "", !!isFloatingSelectionMode, document.querySelectorAll("#transactionList .ledger-transaction-item").length, UndoDelete.list().length, JSON.stringify([allTransactions, currentDayGuestSmallOrders, getNamedOwnerTagNames()])].join("|");
   } catch (e) {
     return "";
   }
@@ -17181,7 +17196,7 @@ function dailyCards(list, inOrder) {
     if (old.has(keyOf.get(t))) kept.set(keyOf.get(t), old.get(keyOf.get(t)));
   });
   _dailyKept = kept;
-  const keys = list.map((t) => keyOf.get(t)), sigs = list.map((t) => `${JSON.stringify(t)}|${tags.get(t.id) || ""}|${inOrder.has(t.id)}|${pay.get(t.id) || ""}`);
+  const keys = list.map((t) => keyOf.get(t)), sigs = list.map((t) => `${JSON.stringify(t)}|${tags.get(t.id) || ""}|${inOrder.has(t.id)}|${pay.get(t.id) || ""}|${ownerTagOf(t.owner) || ""}`);
   keys.forEach((k, i) => {
     const c = kept.get(k);
     if (c && c.sig !== sigs[i]) kept.delete(k);
@@ -17470,7 +17485,7 @@ function holdOneCard(tid) {
 function dailyCardSig(t) {
   let str = "";
   try {
-    str = JSON.stringify(t, (k, v) => k && k[0] === "_" ? void 0 : v) + "|" + (guestLabel(t.id) || "") + GuestPay.stampHtml(t.id);
+    str = JSON.stringify(t, (k, v) => k && k[0] === "_" ? void 0 : v) + "|" + (guestLabel(t.id) || "") + (ownerTagOf(t.owner) || "") + GuestPay.stampHtml(t.id);
   } catch (e) {
     return "";
   }
@@ -20655,6 +20670,8 @@ function generateArchiveOwnerSettlementsHTML(ownerSettlementSummaries, date) {
     const _net = AmountCalculator.ownerNetReceive(calculatedTotalSales, calculatedCommission, ownerSummary.fridgeCost, ownerSummary.iceCost, miscTotal(ownerSummary.miscItems));
     const extraData = {
       ownerName: ownerSummary.ownerName,
+      dateKey: date,
+      // v327：寫那天的號碼（原本寫成今天的）
       totalSales: calculatedTotalSales,
       totalRevenue: calculatedTotalSales,
       commissionAmount: calculatedCommission,
@@ -20909,7 +20926,10 @@ const AuditNew = {
     const E = escapeRevenueHtml, ff = (this.FIL.find((x) => x[0] === this.st.f[k]) || this.FIL[0])[2], own = this.st.o[k];
     const V = R.filter((x) => ff(x) && (!own || x.t.owner === own));
     const owners = [...new Set(R.map((x) => x.t.owner))].sort((a, b) => (parseInt(a) || 999) - (parseInt(b) || 999) || String(a).localeCompare(String(b)));
-    const short = (o) => String(o).replace("號貨主", "號");
+    const short = (o) => {
+      const g = ownerTagOf(o, k === "arch" ? this.st.day : void 0);
+      return String(o).replace("號貨主", "號") + (g ? `（${g}號）` : "");
+    };
     const pills = this.FIL.map((x) => {
       const n = R.filter(x[2]).length;
       return x[0] !== "all" && !n ? "" : `<button class="${x[3] || ""}${this.st.f[k] === x[0] ? " is-on" : ""}" data-an="f" data-v="${x[0]}" data-k="${k}">${x[1]}<i>${n}</i></button>`;
@@ -22232,23 +22252,30 @@ function getNamedOwnerTagMap() {
   });
   return m;
 }
-function ownerNameWithTag(name, dateKey) {
-  let tag = null;
+function getNamedOwnerTagNames() {
+  return allOwners.filter((o) => isNamedOwner(o) && o.todayTag).map((o) => [o.name, o.todayTag]);
+}
+function ownerTagOf(name, dateKey) {
   if (dateKey) {
     const e = findArchive(dateKey);
-    if (e && e.ownerTags) tag = e.ownerTags[name] || null;
-  } else {
-    const o = getOwnerByName(name);
-    if (isNamedOwner(o)) tag = o.todayTag || null;
+    return e && e.ownerTags && e.ownerTags[name] || null;
   }
+  const o = getOwnerByName(name);
+  return isNamedOwner(o) && o.todayTag || null;
+}
+function ownerNameWithTag(name, dateKey) {
+  const tag = ownerTagOf(name, dateKey);
   return tag ? `${name}（${tag}號牌）` : name;
 }
 function ownerTagText(name) {
   const o = getOwnerByName(name);
   return isNamedOwner(o) && o.todayTag ? ` <small>（${o.todayTag}號）</small>` : "";
 }
-function heldNumberItem(o, who) {
-  return { id: o.id, name: o.name, pickName: who.name, label: `${o.name}（今日是${who.name}）`, sub: who.name, enabled: true, isActiveForDay: !!(who.enabled && who.isActiveForDay) };
+function heldNumberItem(o, who, day = "今日") {
+  return { id: o.id, name: o.name, pickName: who.name, label: `${o.name}（${day}是${who.name}）`, sub: who.name, enabled: true, isActiveForDay: !!(who.enabled && who.isActiveForDay) };
+}
+function withTag(o, tag) {
+  return tag ? { ...o, label: `${o.name}（${tag}號牌）`, sub: `${tag}號牌` } : o;
 }
 function buildOwnerPickerItems() {
   const tagMap = getNamedOwnerTagMap();
@@ -22327,10 +22354,12 @@ function openOwnerTagPicker(ownerId) {
   tip.className = "of-tip";
   box.appendChild(tip);
   const apply = (tag) => {
+    const had = owner.todayTag;
     owner.todayTag = tag;
     if (tag && owner.enabled && !Presence.hasTx(owner)) owner.isActiveForDay = true;
     Presence.syncTags();
     saveAllData();
+    if (had !== tag) displayDailyTransactions();
     displayOwners();
     {
       const sp = document.getElementById("shiftPrep");
@@ -25579,7 +25608,7 @@ function renderPaginatedOwnerStatementHTML(currentPageData, currentPage, totalPa
   const x = extraData || {};
   return rptPage({
     kind: "貨主結算",
-    subject: rptEsc(ownerNameWithTag(x.ownerName)),
+    subject: rptEsc(ownerNameWithTag(x.ownerName, x.dateKey)),
     meta: x.meta,
     page: currentPage,
     pages: totalPages2,
