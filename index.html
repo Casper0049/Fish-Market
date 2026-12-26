@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.325" name="fm-version"/>
+<meta content="v.326" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -2983,7 +2983,7 @@ body:not(.nkb-side) #selectionOverlay.sel-big .selection-container { max-height:
 #transactionConfirmationOverlay .conf-cards { display: none; }
 #transactionConfirmationOverlay .conf-tip { margin-left: auto; font-size: var(--fs-13); color: var(--ui-text-2); }
 .conf-cards .r[data-ce] { cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; border-radius: 8px; }
-#transactionConfirmationOverlay.is-cards .conf-cards { display: grid; gap: 8px; margin: 4px 0 12px; }
+#transactionConfirmationOverlay.is-cards .conf-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 4px 0 12px; }
 #transactionConfirmationOverlay.is-cards .ui-summary, #transactionConfirmationOverlay.is-cards .ui-total { display: none; }
 .conf-cards .cc { border-radius: 14px; padding: 6px 14px; background: var(--ui-surface-2); border: 1.5px solid transparent; }
 .conf-cards .cc .r { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 40px; font-size: var(--fs-18); }
@@ -2992,7 +2992,7 @@ body:not(.nkb-side) #selectionOverlay.sel-big .selection-container { max-height:
 .conf-cards .cc .r b { flex: 1; min-width: 0; white-space: nowrap; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
 .conf-cards .cc .r b small { font-weight: 400; font-size: var(--fs-13); color: var(--ui-text-2); }
 .conf-cards .cc.who b.own { color: var(--ui-owner-text); }
-.conf-cards .cc.guest { background: var(--ui-cust-tint); border-color: var(--ui-cust-line); }
+.conf-cards .cc.guest:has(.gp-owe) { padding-bottom: 0; }
 .conf-cards .cc .r > span { flex: none; }
 .conf-cards .cc.guest .gpick { flex: 1; min-width: 0; padding: 0 6px; white-space: nowrap; min-height: 44px; border: 0; background: transparent; text-align: right; font-size: var(--fs-18); font-weight: 800; color: var(--ui-cust-text); }
 .conf-cards .cc.guest .gpick small { font-size: var(--fs-13); font-weight: 600; }
@@ -3085,10 +3085,11 @@ body #transactionList .status-lights-container { cursor: pointer; min-height: 32
 .gc-l small { font-size: var(--fs-13); font-weight: 600; color: var(--ui-text-2); }
 .gc-l em { font-style: normal; color: var(--ui-cust-text); font-weight: 700; }
 .gc-r { flex: none; font-size: var(--fs-16); font-weight: 700; color: var(--ui-cust-text); }
-.conf-cards .gsum { background: var(--ui-cust-tint); border-color: var(--ui-cust-line); }
+.conf-cards .gsum { min-width: 0; background: var(--ui-primary-tint); }
 .conf-cards .gsum .r { min-height: 32px; font-size: var(--fs-16); }
-.conf-cards .gsum .r b { font-size: var(--fs-20); color: var(--ui-cust-text); }
-.conf-cards .gsum small { display: block; font-size: var(--fs-13); color: var(--ui-text-2); padding-bottom: 4px; }
+.conf-cards .gsum .r > span { color: var(--ui-primary-text); }
+.conf-cards .gsum .r b { flex: none; font-size: var(--fs-20); color: var(--ui-primary-text); }
+.conf-cards .gsum small { display: block; font-size: var(--fs-13); color: var(--ui-text); padding-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 :root { --sn-row: var(--ui-surface-2); --sn-row2: #d9e8fa; --sn-cell: var(--ui-surface); --sn-bg: var(--ui-surface-2); }
 body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #1a2e48; --sn-cell: var(--ui-surface-2); --sn-bg: #232325; }
 #ownerSettlementOverlay.sn-on .settlement-box { transform: none; width: 100%; max-width: 560px; height: 100%; max-height: none; margin: 0 auto; border-radius: 0; padding: 0; overflow: hidden; display: flex; flex-direction: column; background: var(--sn-bg); }
@@ -4065,6 +4066,16 @@ html.is-switch-practice:not(.is-switch-stuck) .is-to-practice, html.is-switch-re
 .gn-root .gp-hn { margin: 8px 2px 0; font-size: var(--fs-13); color: var(--ui-text-2); }
 .gn-root .gp-all1 { min-height: 44px; margin: 6px 0; padding: 0 12px; border-radius: 12px; background: var(--ui-warn-tint); }
 #guestSmallOrderHistoryOverlay.gn-on { z-index: calc(var(--z-history) + 1); }
+.conf-cards .cc.guest .gp-ow > span, .conf-cards .cc.guest .gp-ow b, .conf-cards .cc.guest .gp-ow b small { color: var(--ui-warn-text); }
+.conf-cards .gp-al, .gn-root .gp-al { display: flex; align-items: center; gap: 8px; min-height: 50px; font-size: var(--fs-15); }
+.gp-al span { flex: 1; min-width: 0; color: var(--ui-text); font-weight: 700; }
+.gp-al button { flex: none; min-height: 40px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font: inherit; font-weight: 700; }
+.conf-cards .cc .r + .gp-al { border-top: 1px solid var(--ui-border); }
+#transactionConfirmationOverlay.is-cards .ui-actions { position: sticky; bottom: calc(-1 * var(--sp-4)); z-index: 1; margin-bottom: calc(-1 * var(--sp-4)); padding-bottom: var(--sp-4); background: var(--ui-surface); }
+.conf-cards .gp-owe { margin: 4px -14px 0; padding: 2px 14px; border-radius: 0 0 13px 13px; background: linear-gradient(var(--ui-warn-tint), var(--ui-warn-tint)), var(--ui-surface); }
+.conf-cards .cc.guest .gp-owe .gp-ask, .conf-cards .gp-owe .gp-al span { color: var(--ui-warn-text); }
+.conf-cards .gp-owe .gp-cf.is-on { background: var(--ui-surface); }
+.conf-cards .gp-owe .r + .r, .conf-cards .gp-owe .r + .gp-al { border-top-color: var(--ui-warn-line); }
 </style>
 </head>
 <body>
@@ -12979,6 +12990,13 @@ const ConfCards = {
     const g = (guestInput.value || "").trim(), o = GuestCont.target();
     return o ? !!o.unpaid : GuestPay.isLater(g);
   },
+  // 客人卡下半：付錢了沒。還沒付的錢（這筆未收、之前還欠）自己一塊橘底，付清又沒欠的不會出現橘色（v326，Casper 定的一色一義）
+  payHtml(g) {
+    const un = this.unpaidNow(), cont = GuestCont.target();
+    const pay = `<div class="r" data-cgpay="1"><span class="gp-ask">${un ? "已記成還沒付錢" : "還沒付錢點這裡 →"}</span><button type="button" class="gp-cf${un ? " is-on" : ""}" data-cgpay="1" aria-pressed="${un}">${un ? "✓ 未收" : "標未收"}</button></div>`;
+    const owe = (un ? pay : "") + GuestPay.owedHtml(g, cont) + (un && !cont ? GuestPay.askHtml(g, null) : "");
+    return (un ? "" : pay) + (owe ? `<div class="gp-owe">${owe}</div>` : "");
+  },
   applyUnpaid(o) {
     if (this.un === null) return;
     if (this.un) o.unpaid = true;
@@ -13001,7 +13019,8 @@ const ConfCards = {
     const calc = fixed ? `<div class="r" data-ce="qty"><span>數量</span><b>${data.qty} ${E(data.fixedUnit)}</b></div><div class="r" data-ce="each"><span>每份</span><b>${data.fixedPrice} <small>元/${E(data.fixedUnit)}</small></b></div>` : lump ? `<div class="r" data-ce="lump"><span>計價</span><b>免秤</b></div>` : `<div class="r" data-ce="weight"><span>斤兩</span><b>${nkbWt(data.jin, data.liang) || "0斤"} <small>（${+w.toFixed(4)}斤）</small></b></div><div class="r" data-ce="price"><span>單價</span><b>${data.unitPrice} <small>元/斤</small></b></div>`;
     const differ = pinned != null && pinned !== g;
     const note = differ ? `<div class="gnote">這筆改成${g ? "「" + E(this.guestText(g)) + "」" : "不記客人"}，下一筆還是回到 ${fmIcon("pin", 1)}${E(pinned ? this.guestText(pinned) : "不記客人")}<div class="gacts">${g ? `<button type="button" data-cgre="1">改釘${E(g === "客人" ? "下一個編號" : g)}</button>` : ""}<button type="button" data-cgun="1">解開釘選</button></div></div>` : "";
-    box.innerHTML = `<div class="cc who"><div class="r" data-ce="owner"><span>貨主</span><b class="own">${E(data.owner || "")}${ownerTagText(data.owner)}</b></div><div class="r" data-ce="item"><span>品項</span><b>${E(data.item || "")}</b></div></div><div class="cc calc">${calc}</div><div class="cc guest"><div class="r"><span>客人小單</span><button type="button" class="gpick${g ? "" : " is-none"}" data-cg="1">${g === "客人" ? "<small>下一個編號</small> " + E(generateGuestNumber("客人")) : (g ? fmIcon("person", 1) : "") + E(this.guestText(g))} ▸</button><button type="button" class="gpin${pinned != null && pinned === g ? " on" : ""}" data-cgpin="1" aria-label="釘選客人">${fmIcon("pin")}</button></div>${g ? `<div class="r" data-cgpay="1"><span class="gp-ask">${this.unpaidNow() ? "已記成還沒付錢" : "還沒付錢點這裡 →"}</span><button type="button" class="gp-cf${this.unpaidNow() ? " is-on" : ""}" data-cgpay="1" aria-pressed="${this.unpaidNow()}">${this.unpaidNow() ? "✓ 未收" : "標未收"}</button></div>` : ""}${note}</div><div class="cc total"><span>總金額${lump || fixed ? "" : '<i class="kg-hint"></i>'}</span><b>${Number(data.roundedTotal || 0).toLocaleString("en-US")} 元</b></div>` + GuestCont.sumCard(data);
+    box.innerHTML = `<div class="cc who"><div class="r" data-ce="owner"><span>貨主</span><b class="own">${E(data.owner || "")}${ownerTagText(data.owner)}</b></div><div class="r" data-ce="item"><span>品項</span><b>${E(data.item || "")}</b></div></div><div class="cc calc">${calc}</div><div class="cc guest"><div class="r"><span>客人小單</span><button type="button" class="gpick${g ? "" : " is-none"}" data-cg="1">${g === "客人" ? "<small>下一個編號</small> " + E(generateGuestNumber("客人")) : (g ? fmIcon("person", 1) : "") + E(this.guestText(g))} ▸</button><button type="button" class="gpin${pinned != null && pinned === g ? " on" : ""}" data-cgpin="1" aria-label="釘選客人">${fmIcon("pin")}</button></div>${note}${g ? this.payHtml(g) : ""}</div><div class="cc total"><span>總金額${lump || fixed ? "" : '<i class="kg-hint"></i>'}</span><b>${Number(data.roundedTotal || 0).toLocaleString("en-US")} 元</b></div>` + GuestCont.sumCard(data);
+    GuestCont.fitSum(box);
     Feel.deck([ov.querySelector('[data-act="addTransaction"]'), cancel, box.querySelector(".gpin")], (b) => b !== cancel);
   },
   refresh() {
@@ -13021,10 +13040,14 @@ const ConfCards = {
     });
   },
   click(e) {
-    const b = e.target.closest("[data-cg],[data-cgpay],[data-cgpin],[data-cgre],[data-cgun]");
+    const b = e.target.closest("[data-cg],[data-cglater],[data-cgpay],[data-cgpin],[data-cgre],[data-cgun]");
     if (!b) return;
     const g = (guestInput.value || "").trim(), pinned = isFieldPinned("guest") ? pinnedFields.guest : null;
     if (b.dataset.cg) return this.pickGuest();
+    if (b.dataset.cglater) {
+      GuestPay.setLater(g, b.dataset.cglater === "1");
+      return this.refresh();
+    }
     if (b.dataset.cgpay) {
       this.un = !this.unpaidNow();
       return this.refresh();
@@ -18035,6 +18058,34 @@ const GuestPay = {
     const g = guestItems.find((x) => x.name === name);
     return !!(g && g.payLater);
   },
+  /** 這位客人之前還欠多少（確認頁提醒用）；編號客人每班重編，不提醒。cur＝這一筆要加進去的那張，已經寫在「連這筆一共」，不重複算 */
+  owed(name, cur) {
+    if (!name || name === "客人" || this.isNum(name)) return null;
+    const L = this.all((o) => o.unpaid && o !== cur && o.guestName === name);
+    return L.length ? { sum: L.reduce((s, x) => s + x.sum, 0), days: [...new Set(L.map((x) => x.day))] } : null;
+  },
+  owedHtml(name, cur) {
+    const w = this.owed(name, cur);
+    if (!w) return "";
+    return `<div class="r gp-ow"><span>之前還欠</span><b>${GuestNew.M(w.sum)} 元 <small>${w.days.length > 1 ? `${w.days.length} 天，最早 ` : ""}${escapeRevenueHtml(this.short(w.days[0]))}</small></b></div>`;
+  },
+  // 以前的班也晚付過的客人又標未收：在旁邊問一次要不要以後自動標。不擋操作，不理它也可以；按「不用」就不再問
+  askLater(name, key) {
+    const g = guestItems.find((x) => x.name === name);
+    if (!g || g.payLater || g.noLater || name === "客人" || this.isNum(name)) return false;
+    return (archivedDailyData || []).some((e) => archiveKeyOf(e) !== key && (e.guestSmallOrders || []).some((o) => o.guestName === name && (o.unpaid || o.paid) && (o.transactionIds || []).length));
+  },
+  askHtml(name, key) {
+    return this.askLater(name, key) ? `<div class="gp-al"><span>以後都自動標？</span><button type="button" data-gn="later" data-cglater="1" data-v="1">自動標</button><button type="button" data-gn="later" data-cglater="0" data-v="0">不用</button></div>` : "";
+  },
+  setLater(name, on) {
+    const g = guestItems.find((x) => x.name === name);
+    if (!g) return;
+    if (on) g.payLater = true;
+    else g.noLater = true;
+    saveAllData({ type: "guest_management", action: "pay_later", guestName: name });
+    showToast(on ? `${name} 以後自動標未收` : `好，${name} 不再問`, "success");
+  },
   dayOf(o, e) {
     const s = String((e ? e.date : o.timestamp) || "").replace(/-/g, "/").match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/), d = /* @__PURE__ */ new Date();
     return s ? `${+s[1]}/${+s[2]}/${+s[3]}` : `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
@@ -18114,7 +18165,7 @@ const GuestPay = {
       const now = guestOrderSum(o, X.txs), was = Number(o.paid.amount) || 0;
       return `<div class="gp-r"><button class="gp-p is-ok" data-gn="pay">✓ 已收</button><small>${E(this.short(o.paid.date))} 收到${(o.paid.with || []).length ? `，和 ${E(o.paid.with.map((d) => this.short(d)).join("、"))} 一起收` : ""}${o.payNote ? "・" + E(o.payNote) : ""}</small></div>${now !== was ? `<div class="gp-w">${fmIcon("warn", 1)}收錢後金額改過：當時收 ${GuestNew.M(was)}，現在 ${GuestNew.M(now)}</div>` : ""}`;
     }
-    if (o.unpaid) return `<div class="gp-r"><button class="gp-p is-un" data-gn="pay">未收</button><small>${E(o.payNote || "")}</small><button class="gp-go" data-gn="payone">收到錢</button></div>`;
+    if (o.unpaid) return `<div class="gp-r"><button class="gp-p is-un" data-gn="pay">未收</button><small>${E(o.payNote || "")}</small><button class="gp-go" data-gn="payone">收到錢</button></div>${X.key ? "" : this.askHtml(o.guestName, X.key)}`;
     return '<div class="gp-r"><button class="gp-p" data-gn="pay">現場付清</button><small>還沒付錢，點這裡</small></div>';
   },
   HEAD: '<div class="gn-gr gn-rh"><span></span><span>品項</span><span>重量</span><span>單價</span><span>小計</span><span></span></div>',
@@ -18193,6 +18244,13 @@ const GuestPay = {
       GuestNew.refresh();
       const s = document.querySelector("#guestNew .gn-scroll");
       if (s) s.scrollTop = 0;
+      return true;
+    }
+    if (a === "later") {
+      if (o) {
+        this.setLater(o.guestName, v === "1");
+        GuestNew.refresh();
+      }
       return true;
     }
     if (a === "pay") {
@@ -19195,7 +19253,16 @@ const GuestCont = {
     const L = allTransactions.filter((t) => (o.transactionIds || []).includes(t.id));
     if (!L.length) return "";
     const E = escapeRevenueHtml, sum = guestOrderSum(o, allTransactions) + (Number(data.roundedTotal) || 0);
-    return `<div class="cc gsum"><div class="r"><span>${E(o.guestName)} 連這筆一共 ${L.length + 1} 筆</span><b>${sum.toLocaleString("en-US")} 元</b></div><small>前面記過：${E(L.slice(-2).map((t) => this.what(t)).join("、"))}${L.length > 2 ? ` 等 ${L.length} 筆` : ""}</small></div>`;
+    return `<div class="cc gsum"><div class="r"><span>${E(o.guestName)} 連這筆一共 ${L.length + 1} 筆</span><b>${sum.toLocaleString("en-US")} 元</b></div><small>前面記過：${E(L.reverse().map((t) => this.what(t)).join("、"))}</small></div>`;
+  },
+  fitSum(box) {
+    const s = box.querySelector(".gsum small");
+    if (!s || !s.clientWidth) return;
+    const L = s.textContent.split("、");
+    while (L.length > 1 && s.scrollWidth > s.clientWidth) {
+      L.pop();
+      s.textContent = L.join("、") + "…";
+    }
   }
 };
 const GuestQuick = {
