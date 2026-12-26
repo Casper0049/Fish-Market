@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.319" name="fm-version"/>
+<meta content="v.320" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -368,7 +368,7 @@ if (window.FMStore.practice.on) {
 } else if (window.FMStore.get("darkMode") === "true") {
   (function() {
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.content = "#1c1c1e";
+    if (m) m.content = "#2c2c2e";
   })();
 }
 (function() {
@@ -913,12 +913,10 @@ body.dark-mode input[type=range] { accent-color: var(--p-blue-450-3); }
 .toast-message {  position: fixed; top: 20px; background-color: var(--p-blue-500-a95); color: var(--ui-on-fill); z-index: var(--z-toast);  opacity: 0; visibility: hidden; transition: all 0.3s ease; border: 1px solid var(--p-white-a20); top: calc(env(safe-area-inset-top, 0px) + 14px); left: 12px; right: auto; transform: none; width: calc(100vw - 24px); max-width: 420px; box-sizing: border-box; white-space: normal; text-align: center; padding: var(--sp-3) var(--sp-5); border-radius: var(--r-lg); font-size: var(--fs-16); font-weight: 700; line-height: 1.4; box-shadow:var(--sh-lg); }
 @media (max-width: 600px) {
     .content {
-            width: calc(100vw - 30px);
-            margin: var(--sp-4) auto;
-            padding: var(--sp-4);
-            border-radius: var(--r-sm);
-            height: calc(100% - 30px);
+            margin: 0; padding: var(--sp-4); max-width: none; height: 100%; border-radius: 0; box-shadow: none;
         }
+    .main-content-wrapper { background-color: var(--ui-surface); }
+    .bottom-nav.bottom-nav { box-shadow: 0 -1px 0 var(--ui-border); }
     .selection-container {
             width: 90%;
             max-width: 350px;
@@ -926,7 +924,7 @@ body.dark-mode input[type=range] { accent-color: var(--p-blue-450-3); }
 }
 @media (max-width: 380px) {
     .content {
-            padding: var(--sp-2);         }
+            padding: var(--sp-3);         }
 }
 @media (max-width: 600px) {
     .selection-container h2 {
@@ -1935,6 +1933,11 @@ body.dark-mode .ds-chip.on { background: var(--ui-primary); border-color: var(--
         font-size: var(--fs-18);
         padding: 50px 0;
     }
+.ds-empty { display: flex; flex-direction: column; align-items: center; padding: 56px var(--sp-4) 0; text-align: center; color: var(--ui-text-3); }
+.ds-empty > .ic { width: 52px; height: 52px; stroke-width: 1.4; }
+.ds-empty b { margin-top: var(--sp-3); font-size: var(--fs-18); color: var(--ui-text); }
+.ds-empty span { margin-top: var(--sp-1); font-size: var(--fs-15); color: var(--ui-text-2); }
+.ds-empty button { margin-top: var(--sp-5); min-height: 48px; padding: 0 28px; border: 0; border-radius: var(--r-lg); background: var(--ui-primary); color: var(--ui-on-fill); font: inherit; font-size: var(--fs-16); font-weight: 700; cursor: pointer; }
 .guest-selection-overlay {
     position: fixed;
     top: 0;
@@ -9211,7 +9214,7 @@ const StatusBar = {
     if (Practice.on) return "#6d20c5";
     const dark = document.body.classList.contains("dark-mode"), h = document.getElementById("homeScreen");
     if (h && h.classList.contains("visible")) return dark ? "#10243d" : "#0071eb";
-    return dark ? "#1c1c1e" : "#0a6fd6";
+    return dark ? "#2c2c2e" : "#0a6fd6";
   },
   sync() {
     const m = document.querySelector('meta[name="theme-color"]'), c = this.color();
@@ -17022,8 +17025,7 @@ function displayDailyTransactions() {
     list = quick.list;
     const guestSmallOrderSummaryDiv = document.querySelector(".guest-small-order-summary");
     if (list.length === 0) {
-      const emptyMessage = rawSearchTerm || quick.qf !== "all" ? "沒有符合篩選條件的交易。" : "今天還沒有交易記錄。";
-      transactionList.innerHTML = `<div class="no-transactions">${emptyMessage}</div>`;
+      transactionList.innerHTML = rawSearchTerm || quick.qf !== "all" ? '<div class="no-transactions">沒有符合篩選條件的交易。</div>' : `<div class="ds-empty">${fmIcon("fish")}<b>今天還沒有交易</b><span>記好的每一筆會排在這裡</span><button type="button" data-act="showPage" data-args="[&quot;input&quot;]">去記第一筆</button></div>`;
       if (guestSmallOrderSummaryDiv) guestSmallOrderSummaryDiv.hidden = true;
     } else {
       if (guestSmallOrderSummaryDiv) guestSmallOrderSummaryDiv.hidden = false;
@@ -25447,7 +25449,8 @@ const DblTap = {
       restT = 0;
       if (down) return rest();
       const c = document.documentElement.classList;
-      const want = c.contains("nav-hidden") || !!document.querySelector("#nkb.visible");
+      const want = c.contains("nav-hidden") && innerWidth > 600 || /* v320：手機上頁面滿版，下面本來就同色 */
+      !!document.querySelector("#nkb.visible");
       if (c.contains("nav-rest") !== want) c.toggle("nav-rest", want);
     }, 300);
   }
