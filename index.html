@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.329" name="fm-version"/>
+<meta content="v.330" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -774,7 +774,6 @@ body {
         touch-action: manipulation;
         display: flex;
         flex-direction: column;
-        min-height: 100vh;
     }
 h1 {
         text-align: center;
@@ -863,6 +862,8 @@ html, body {  margin: 0; padding: 0; height: 100%; overflow-x: hidden; overscrol
 .lg-scroll { flex: 1; overflow-y: auto; padding: var(--sp-1) var(--sp-3) var(--sp-4); -webkit-overflow-scrolling: touch; }
 .main-content-wrapper { flex-grow: 1; overflow: hidden; position: relative;  width: 100%; box-sizing: border-box; padding-bottom: calc(var(--nav-h) + var(--safe-b) + 4px); }
 html.nav-hidden .main-content-wrapper { padding-bottom: 0; }
+.main-content-wrapper .content:not(#inputPageContent) { padding-bottom: calc(var(--sp-4) + env(safe-area-inset-bottom, 0px)); }
+.main-content-wrapper #systemSettingsPageContent.content { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 .main-content-wrapper { overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
 .main-content-wrapper::-webkit-scrollbar { display: none; }
 .content .ds-quick, .content .mg-tabs, .content .mg-chips, .content .mg-filter { overscroll-behavior-x: contain; }
@@ -1694,7 +1695,7 @@ body.dark-mode .pin-button:hover {
 :where(#editTransactionOverlay)[class] .flex-container { gap: var(--sp-2); }
 :where(#editTransactionOverlay)[class] .edit-actions .delete-btn { background: var(--ui-btn-outline); color: var(--ui-danger-text); border: 1px solid var(--ui-danger-line); }
 :where(#editTransactionOverlay)[class] .edit-actions .cancel-btn { background: var(--ui-btn-outline); color: var(--ui-text); border: 1px solid var(--ui-border); }
-:where(#editTransactionOverlay)[class] .edit-box {  padding: var(--sp-4); box-sizing: border-box; max-height: calc(100vh - 24px); overflow-y: auto; -webkit-overflow-scrolling: touch; display: block; }
+:where(#editTransactionOverlay)[class] .edit-box {  padding: var(--sp-4); box-sizing: border-box; max-height: calc(100% - 24px); overflow-y: auto; -webkit-overflow-scrolling: touch; display: block; }
 :where(#editTransactionOverlay)[class] .edit-box h2 { text-align: left; margin: 0 0 var(--sp-2); color: var(--ui-text); font-size: var(--fs-20); }
 :where(#editTransactionOverlay)[class] .edit-description { margin: 0 0 var(--sp-3); padding: var(--sp-2) var(--sp-3); border: none; border-left: 4px solid var(--ui-primary); border-radius: var(--r-sm); background: var(--ui-primary-tint); color: var(--ui-text); font-size: var(--fs-13); text-align: left; line-height: 1.4;  }
 #editTransactionOverlay.visible #editOwner, #editTransactionOverlay.visible #editItem { pointer-events: auto; cursor: pointer; opacity: 1; }
@@ -2775,7 +2776,7 @@ body.dark-mode #systemSettingsPageContent .reset-archived-btn { background: tran
 @keyframes nkbFlash { 50% { background: var(--ui-pin-bg); transform: scale(1.04); } }
 #contentPagesContainer.nkb-pad #inputPageContent::after { content: ''; display: block; height: var(--nkb-h, 0px); }
 #editTransactionOverlay.nkb-up { align-items: flex-start; }
-#editTransactionOverlay.nkb-up .edit-box { margin-top: 8px; max-height: calc(100vh - var(--nkb-h, 0px) - 16px) !important; }
+#editTransactionOverlay.nkb-up .edit-box { margin-top: 8px; max-height: calc(100% - var(--nkb-h, 0px) - 16px) !important; }
 .nkb-active { outline: 3px solid var(--ui-primary) !important; outline-offset: 1px; border-radius: 10px; }
 body:has(#nkb.visible) .to-top.to-top { visibility: hidden; }
 :is(#kbSection, #keepAwakeRow) .kb-seg { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
@@ -2829,7 +2830,7 @@ html[data-ui-size="small"] #nkb .nkb-k { font-size: 25px; }
 html[data-ui-size="small"] #nkb .nkb-k.is-sm, html[data-ui-size="small"] #nkb .nkb-k.is-reset, html[data-ui-size="small"] #nkb .nkb-k.is-li { font-size: 18px; }
 html[data-ui-size="small"] #nkb .nkb-val { font-size: 36px; }
 #ownerSettlementOverlay.nkb-up, #auditSystemOverlay.nkb-up { align-items: flex-start; }
-#ownerSettlementOverlay.nkb-up .settlement-box, #auditSystemOverlay.nkb-up .audit-system-box { margin-top: 8px; max-height: calc(100vh - var(--nkb-h, 0px) - 16px) !important; overflow-y: auto; }
+#ownerSettlementOverlay.nkb-up .settlement-box, #auditSystemOverlay.nkb-up .audit-system-box { margin-top: 8px; max-height: calc(100% - var(--nkb-h, 0px) - 16px) !important; overflow-y: auto; }
 #mainResetBtn, #clearPinButton { min-height: 44px; }
 .pin-button { min-width: 44px; min-height: 44px; }
 .ds-chip { min-height: 44px; }
@@ -3141,7 +3142,7 @@ body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #2e2e31; --sn-cell: var(--ui-surf
 .ec-bar button.is-p { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
 .ec-hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; padding-right: 14px; }
 .ec-hd h2 { flex: 1; min-width: 0; }
-#systemSettingsPageContent .sg { margin: 0 0 10px; border-radius: 16px; background: var(--ui-surface); border: 1px solid var(--ui-border); overflow: hidden; }
+#systemSettingsPageContent .sg { scroll-margin-top: 8px; margin: 0 0 10px; border-radius: 16px; background: var(--ui-surface); border: 1px solid var(--ui-border); overflow: hidden; }
 #systemSettingsPageContent .sg > summary { list-style: none; display: grid; grid-template-columns: 34px 1fr 18px; align-items: center; gap: 6px; min-height: 64px; padding: 8px 14px; cursor: pointer; text-align: left; }
 #systemSettingsPageContent .sg > summary::-webkit-details-marker { display: none; }
 #systemSettingsPageContent .sg > summary .sg-i { display: flex; font-size: var(--fs-24); color: var(--ui-primary-text); }
@@ -3937,8 +3938,8 @@ html.is-practice .sent-card { top: calc(var(--pr-h) + 8px + env(safe-area-inset-
 html.is-practice .undo-bar.is-top { top: calc(var(--sp-3) + var(--pr-h) + env(safe-area-inset-top)); }
 html.is-practice .undo-bar.nt-on.is-docked { top: calc(env(safe-area-inset-top) + var(--nt-top) + var(--pr-h)); }
 html.is-practice .fs-ov::before { top: var(--pr-h); }
-html.is-practice #editTransactionOverlay[class] .edit-box { max-height: calc(100vh - var(--pr-h) - 24px); }
-html.is-practice #editTransactionOverlay.nkb-up .edit-box, html.is-practice #ownerSettlementOverlay.nkb-up .settlement-box, html.is-practice #auditSystemOverlay.nkb-up .audit-system-box { max-height: calc(100vh - var(--nkb-h, 0px) - var(--pr-h) - 16px) !important; }
+html.is-practice #editTransactionOverlay[class] .edit-box { max-height: calc(100% - var(--pr-h) - 24px); }
+html.is-practice #editTransactionOverlay.nkb-up .edit-box, html.is-practice #ownerSettlementOverlay.nkb-up .settlement-box, html.is-practice #auditSystemOverlay.nkb-up .audit-system-box { max-height: calc(100% - var(--nkb-h, 0px) - var(--pr-h) - 16px) !important; }
 .pr-card { margin: 0 0 var(--sp-4); padding: var(--sp-4); border: 1.5px solid #9551e2; border-radius: var(--r-lg); background: var(--ui-surface); }
 .pr-card h3 { margin: 0 0 var(--sp-1); font-size: var(--fs-18); color: var(--ui-text); }
 .pr-card p { margin: 0 0 var(--sp-3); font-size: var(--fs-15); line-height: 1.5; color: var(--ui-text-2); }
@@ -10300,6 +10301,9 @@ const SetGroups = {
         const a = x.getBoundingClientRect(), v = r.getBoundingClientRect();
         if (a.top < v.top || a.bottom > v.bottom) x.scrollIntoView({ block: "start", behavior: "smooth" });
       }));
+      d.addEventListener("toggle", () => {
+        if (d.open) d.scrollIntoView({ block: "start", behavior: "smooth" });
+      });
       r.appendChild(d);
     });
     const fs = document.getElementById("fontSizeSelect"), dm = document.getElementById("darkModeToggle");
