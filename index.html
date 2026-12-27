@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.333" name="fm-version"/>
+<meta content="v.334" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -1786,6 +1786,7 @@ body.dark-mode :where(#editTransactionOverlay)[data-mode="profit_adjustment"] .e
 .floating-selection-buttons .floating-selection-count { order: -1; flex: 1 0 100%; background: none; text-align: left; font-size: var(--fs-13); opacity: 0.75; padding: 0 2px; margin: 0; line-height: 1.2; min-height: 0; height: auto; }
 :where(#dailySummaryPageContent) .guest-order-panel, .guest-order-panel { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); margin: var(--sp-3) 0 var(--sp-1); padding: var(--sp-3) var(--sp-3); border-radius: var(--r-md); border: 1px solid var(--ui-border); border-left: 5px solid var(--ui-primary); background: var(--ui-primary-tint); background-image: none; box-shadow: none; }
 .floating-selection-buttons {  position: fixed; z-index: var(--z-nav); display: flex; backdrop-filter: blur(10px);  left: 12px; right: 12px; min-width: 0; padding: var(--sp-2); flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--sp-2); background: var(--ui-surface); color: var(--ui-text); border: 1px solid var(--ui-border); border-radius: var(--r-lg); box-shadow:var(--sh-lg); bottom: calc(var(--nav-h) + var(--safe-b) + 12px); transition: bottom 0.25s ease; }
+@media (min-width: 768px) { .floating-selection-buttons { width: 500px; margin: 0 auto; box-sizing: border-box; } }
 html.nav-hidden .floating-selection-buttons { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
 .ds-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: var(--sp-1); min-height: 34px; padding: 0 var(--sp-3); margin: 0; border-radius: var(--r-pill); border: 1px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font-size: var(--fs-15); font-weight: 700; white-space: nowrap; box-shadow: none; }
 .ds-chip b { font-size: var(--fs-13); font-weight: 800; padding: 1px var(--sp-2); border-radius: var(--r-pill); background: var(--ui-surface-2); }
@@ -2746,6 +2747,32 @@ body.dark-mode #systemSettingsPageContent .reset-archived-btn { background: tran
 #nkb.is-dock .nkb-sheet { width: min(420px, 45vw); border-radius: 0; border-left: 1px solid var(--ui-border); }
 #nkb.is-dock.visible { background-color: transparent; }
 #nkb.visible.is-right .nkb-sheet, #nkb.visible.is-dock .nkb-sheet { transform: none; }
+#nkb.is-dock .nkb-sheet { top: auto; max-height: 100%; border-radius: 18px 0 0 0; border-top: 1px solid var(--ui-border); }
+body.pg-full .content.content { max-width: none; width: calc(var(--page-w) - 24px); height: calc(100% - 24px); margin: 12px; }
+body.pg-duo .content.content:not(#systemSettingsPageContent) { width: calc(var(--page-w) / 2 - 18px); }
+body.pg-duo .content:is(#inputPageContent, #accountingPageContent) { margin-right: 6px; scroll-snap-align: start; }
+body.pg-duo .content:is(#dailySummaryPageContent, #ownerFishManagePageContent) { margin-left: 6px; scroll-snap-align: none; }
+body.pg-duo #mainContentWrapper { scroll-padding: 0 12px; }
+body.pg-duo.pg-solo #inputPageContent { display: none; }
+body.pg-duo.pg-solo #dailySummaryPageContent.content { width: calc(var(--page-w) - 24px); margin-left: 12px; scroll-snap-align: center; }
+body.pg-duo #systemSettingsPageContent.sg-on { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; grid-auto-rows: max-content; align-content: start; align-items: start; }
+body.pg-duo #systemSettingsPageContent.sg-on > :not(.sg) { grid-column: 1 / -1; }
+body.pg-duo :is(#navDailySummary, #navOwnerFishManage) { display: none; }
+body.pg-duo:not(.pg-solo) .floating-selection-buttons { left: calc(50% + 6px); right: 12px; width: auto; }
+body.pg-full:not(.pg-duo) #editTransactionOverlay.etn.nkb-up { align-items: flex-end; box-sizing: border-box; padding-bottom: var(--nkb-h, 0px); }
+body.pg-full:not(.pg-duo) #editTransactionOverlay.etn.nkb-up .edit-box { max-height: calc(100% - 8px) !important; }
+body.pg-full:not(.pg-duo):has(#nkb.visible) #transactionConfirmationOverlay { align-items: flex-start; padding-top: calc(12px + env(safe-area-inset-top)); }
+body.pg-full :is(#auditSystemOverlay.an-on .audit-system-box, #guestSmallOrderHistoryOverlay.gn-on .guest-history-box, #monthlyCalendarOverlay.mn-on .calendar-container, #totalLedgerOverlay.lgn-on .ledger-box.lg-box, #ownerSettlementOverlay.sn-on .settlement-box, .sp-box) { max-width: 820px; }
+@media (min-width: 768px) {
+  body { --dock-w: min(420px, 45vw); }
+  #nkb.is-right .nkb-sheet { width: var(--dock-w); }
+  #mainContentWrapper { transition: translate .2s cubic-bezier(.2,.8,.2,1); }
+  body:has(#nkb.visible:is(.is-dock, .is-right)):not(.pg-full):not(:has(:is(#ownerSettlementOverlay, #editTransactionOverlay, #auditSystemOverlay, #transactionConfirmationOverlay).visible)) #mainContentWrapper { translate: calc(var(--dock-w) / -2) 0; }
+  body:has(#nkb.visible:is(.is-dock, .is-right)):not(.pg-full):not(:has(:is(#ownerSettlementOverlay, #editTransactionOverlay, #auditSystemOverlay, #transactionConfirmationOverlay).visible)) #mainContentWrapper .content { max-width: min(500px, 100vw - var(--dock-w) - 24px); }
+  body.pg-full:not(.pg-duo):has(#nkb.visible.is-right) .content.content { width: calc(100vw - var(--dock-w) - 24px); margin-right: calc(var(--dock-w) + 12px); }
+  body:has(#nkb.visible:is(.is-dock, .is-right)) :is(#ownerSettlementOverlay, #editTransactionOverlay, #auditSystemOverlay, #transactionConfirmationOverlay) { box-sizing: border-box; padding-right: var(--dock-w); }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) { #mainContentWrapper { transition: none; } }
 #nkb .nkb-head { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 #nkb .nkb-title { flex: 1; font-size: var(--fs-15); font-weight: 700; color: var(--ui-text-2); }
 #nkb .nkb-mode { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font-size: var(--fs-15); font-weight: 700; }
@@ -3256,6 +3283,7 @@ body .floating-selection-buttons.fs-away { display: none; }
 #auditSystemContent .ao-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 #auditSystemContent .ao-h > div { min-width: 0; }
 #auditSystemContent .ao-h small { font-size: var(--fs-13); font-weight: 400; color: var(--ui-text-2); }
+html[data-ui-size="small"] #auditSystemContent .ao { --fs-13: 13.4px; }
 #auditSystemContent .ao-h > div > b { display: block; }
 #auditSystemContent .ao-h .an-cown { font-size: var(--fs-18); font-weight: 800; color: var(--ui-owner-text); overflow-wrap: anywhere; }
 #auditSystemContent .ao-h > span { flex: none; white-space: nowrap; font-size: var(--fs-15); font-weight: 700; color: var(--ui-success-text); }
@@ -3417,6 +3445,12 @@ html.nt-float .undo-bar.nt-on:not(.is-docked) { transition: none; left: 6px; rig
 html.nt-float .undo-bar.nt-on.t-sent:not(.is-docked) { left: 4px; right: 4px; padding: 0 0 0 6px; }
 html.nt-float .undo-bar.nt-on:not(.is-docked)::after { bottom: 0; }
 html.nt-float .to-top.to-top { bottom: calc(var(--nav-h) + var(--safe-b) + 78px); }
+@media (min-width: 768px) {
+  html.nt-float .undo-bar.nt-on:not(.is-docked) { width: 500px; margin: 0 auto; box-sizing: border-box; }
+}
+@media (min-width: 768px) and (min-height: 700px) {
+  body:has(#nkb.visible:is(.is-dock, .is-right)) .undo-bar.nt-on.is-docked { left: auto; right: 8px; width: calc(var(--dock-w) - 16px); box-sizing: border-box; top: calc(env(safe-area-inset-top) + 8px); }
+}
 body .revenue-dashboard-panel.accn-on { padding: 0; background: none; background-image: none; border: 0; box-shadow: none; }
 .accn { border: 1px solid var(--ui-border); background: var(--ui-surface); border-radius: 16px; overflow: hidden; }
 .accn-head { display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 0 10px 0 14px; cursor: pointer; }
@@ -3880,6 +3914,9 @@ body .gn-root .gn-seg button::after, body #transactionList .is-compact .tx-foot 
 #editTransactionOverlay.etn[class] .form-group .wt-wrap > input[type] { text-align: left; padding-right: 26px; }
 #editTransactionOverlay.etn[class] .form-group .wt-wrap.wt-price > input[type] { padding-right: 44px; }
 #editTransactionOverlay.etn .wt-wrap::after { right: 0; font-size: var(--fs-13); }
+#inputPageContent.inn .fg-weight .flex-container, #editTransactionOverlay.etn[class] .et-weight .flex-container { gap: 6px; }
+#inputPageContent.inn .fg-weight .flex-container > .wt-wrap:first-child, #editTransactionOverlay.etn[class] .et-weight .flex-container > .wt-wrap:first-child { flex: 1.4; }
+#inputPageContent.inn .fg-weight .flex-container > .wt-wrap > input[type], #editTransactionOverlay.etn[class] .et-weight .flex-container > .wt-wrap > input[type] { min-width: 0; padding-right: 17px; }
 #editTransactionOverlay.etn .et-switch-link:not([hidden]) { min-height: 30px; height: 30px; display: block; position: absolute; left: 4px; bottom: 2px; margin: 0; padding: 6px 8px; font-size: var(--fs-13); }
 #editTransactionOverlay.etn .edit-box > .form-group.et-weight:has(.et-switch-link:not([hidden])) { padding-bottom: 32px; }
 #editTransactionOverlay.etn .edit-box > .form-group.etn-amt { min-height: 0; padding: 0; border: 0; background: none; cursor: default; }
@@ -9296,7 +9333,7 @@ function showPage(pageId) {
     fmErrLog("showPage", e);
   }
   try {
-    if (floatingSelectionButton) floatingSelectionButton.classList.toggle("fs-away", pageId !== "daily_summary");
+    if (floatingSelectionButton) floatingSelectionButton.classList.toggle("fs-away", pageId !== "daily_summary" && !(pageId === "input" && Split.duo()));
   } catch (e) {
     fmErrLog("showPage", e);
   }
@@ -9317,23 +9354,77 @@ function showPage(pageId) {
   [selectionOverlay, transactionConfirmationOverlay, generalConfirmationOverlay, editTransactionOverlay, ownerSettlementOverlay, guestSmallOrderHistoryOverlay, monthlyCalendarOverlay, totalLedgerOverlay, imageDisplayOverlay].forEach((el) => el.classList.remove("visible"));
   currentActiveInput = null;
   lastFocusedInputBeforeKeyboard = null;
-  document.querySelectorAll(".bottom-nav .nav-item").forEach((item) => item.classList.remove("active"));
-  const activeNavItem = document.querySelector(`.nav-item[data-page-index="${pageIndices[pageId]}"]`);
-  if (activeNavItem) activeNavItem.classList.add("active");
+  PageSwipe.mark(pageIndices[pageId]);
   currentPageIndex = pageIndices[pageId];
+  Split.sync();
   snapToCurrentPage(true);
   ToTop.sync();
   const ready = PagePrep.take(currentPageIndex);
   setTimeout(() => {
     if (!ready || pageId === "daily_summary") PagePrep.refresh(pageId);
+    const m = Split.mate(pageId);
+    if (m) PagePrep.refresh(m);
   }, 50);
   PagePrep.soon();
 }
+const Split = {
+  PAIRS: [["input", "daily_summary"], ["accounting", "owner_fish_manage"], ["system_settings"]],
+  NAMES: { navInput: ["交易輸入", "交易輸入與明細"], navAccounting: ["帳務", "帳務與管理"] },
+  tablet() {
+    return innerWidth >= 768 && Math.min(screen.width, screen.height) >= 600;
+  },
+  duo() {
+    return this.tablet() && innerWidth > innerHeight;
+  },
+  row(i) {
+    return Math.floor(i / 2);
+  },
+  // 第 i 頁在第幾組
+  pos(i) {
+    return (this.duo() ? this.row(i) : i) * _pageW();
+  },
+  // 第 i 頁停在哪裡
+  near(x) {
+    const k = Math.round(x / (_pageW() || 1));
+    if (!this.duo()) return Math.max(0, Math.min(totalPages - 1, k));
+    const g = Math.max(0, Math.min(this.PAIRS.length - 1, k));
+    if (g === this.row(currentPageIndex)) return currentPageIndex;
+    return g === 0 && getHomeState() !== "running" ? pageIndices.daily_summary : g * 2;
+  },
+  mate(id) {
+    const p = this.duo() && this.PAIRS.find((x) => x.includes(id));
+    return p ? p.find((x) => x !== id) : null;
+  },
+  // 旁邊那一頁
+  sees(id) {
+    return typeof currentPageIndex !== "undefined" && (currentPageIndex === pageIndices[id] || this.duo() && this.row(currentPageIndex) === this.row(pageIndices[id]));
+  },
+  // 現在看得到這一頁
+  sync() {
+    const c = document.body.classList, duo = this.duo(), solo = duo && currentPageIndex === pageIndices.daily_summary && getHomeState() !== "running", was = c.contains("pg-duo");
+    const set = (k, on) => {
+      if (c.contains(k) !== on) c.toggle(k, on);
+    };
+    set("pg-full", this.tablet());
+    set("pg-duo", duo);
+    set("pg-solo", solo);
+    if (was !== duo) {
+      Object.entries(this.NAMES).forEach(([id, t]) => {
+        const e = document.getElementById(id);
+        if (e) e.lastElementChild.textContent = t[duo ? 1 : 0];
+      });
+      PageSwipe.mark(currentPageIndex);
+      if (document.querySelector("#nkb.visible")) NKB.place();
+    }
+    if (duo && this.sees("daily_summary")) PagePrep.soon();
+  }
+};
 function setContentPagesContainerDimensions() {
   const wrapperWidth = mainContentWrapper.offsetWidth;
   if (wrapperWidth > 0) {
-    contentPagesContainer.style.width = `${totalPages * wrapperWidth}px`;
+    contentPagesContainer.style.width = `${(Split.duo() ? Split.PAIRS.length : totalPages) * wrapperWidth}px`;
     contentPagesContainer.style.setProperty("--page-w", `${wrapperWidth}px`);
+    Split.sync();
     snapToCurrentPage(false);
   }
 }
@@ -9375,7 +9466,7 @@ const PagePrep = {
     this.done.clear();
     return had;
   },
-  soon(ms = 600) {
+  soon(ms = Split.duo() && Split.sees("daily_summary") ? 80 : 600) {
     clearTimeout(this.timer);
     this.timer = setTimeout(() => {
       this.timer = 0;
@@ -9403,10 +9494,10 @@ const PageSwipe = {
   last: null,
   prev: null,
   at() {
-    return Math.max(0, Math.min(totalPages - 1, Math.round(mainContentWrapper.scrollLeft / (_pageW() || 1))));
+    return Split.near(mainContentWrapper.scrollLeft);
   },
   aligned(i) {
-    return Math.abs(mainContentWrapper.scrollLeft - i * _pageW()) <= 2;
+    return Math.abs(mainContentWrapper.scrollLeft - Split.pos(i)) <= 2;
   },
   go(animate) {
     clearTimeout(this.guard);
@@ -9418,7 +9509,7 @@ const PageSwipe = {
     this.goal = currentPageIndex;
     const smooth = animate && !this.first;
     this.first = false;
-    mainContentWrapper.scrollTo({ left: currentPageIndex * _pageW(), behavior: smooth ? "smooth" : "instant" });
+    mainContentWrapper.scrollTo({ left: Split.pos(currentPageIndex), behavior: smooth ? "smooth" : "instant" });
     if (smooth) this.guard = setTimeout(() => {
       this.goal = null;
       if (!this.touch && !this.aligned(currentPageIndex)) this.go(false);
@@ -9426,6 +9517,7 @@ const PageSwipe = {
     else this.goal = null;
   },
   mark(i) {
+    if (Split.duo()) i = Split.row(i) * 2;
     document.querySelectorAll(".bottom-nav .nav-item").forEach((n) => {
       const on = n.dataset.pageIndex === String(i);
       if (n.classList.contains("active") !== on) n.classList.toggle("active", on);
@@ -9434,8 +9526,13 @@ const PageSwipe = {
   onScroll() {
     if (this.byHand && this.goal === null) {
       this.mark(this.at());
-      const dx = mainContentWrapper.scrollLeft - currentPageIndex * _pageW();
-      if (Math.abs(dx) > 8) PagePrep.ahead(dx > 0 ? Math.ceil((mainContentWrapper.scrollLeft - 8) / _pageW()) : Math.floor((mainContentWrapper.scrollLeft + 8) / _pageW()));
+      const dx = mainContentWrapper.scrollLeft - Split.pos(currentPageIndex), k = dx > 0 ? Math.ceil((mainContentWrapper.scrollLeft - 8) / _pageW()) : Math.floor((mainContentWrapper.scrollLeft + 8) / _pageW());
+      if (Math.abs(dx) > 8) {
+        if (Split.duo()) {
+          PagePrep.ahead(k * 2);
+          PagePrep.ahead(k * 2 + 1);
+        } else PagePrep.ahead(k);
+      }
     }
     this.wait();
   },
@@ -9551,7 +9648,7 @@ const ToTop = {
     if (b.classList.contains("tt-on") !== on) b.classList.toggle("tt-on", on);
   },
   now() {
-    return contentPagesContainer.children[currentPageIndex];
+    return contentPagesContainer.children[Split.duo() && currentPageIndex < 4 ? Split.row(currentPageIndex) * 2 + 1 : currentPageIndex];
   },
   sync() {
     const el = this.now(), on = !!el && el.id !== "inputPageContent" && this.far(el);
@@ -9780,7 +9877,7 @@ function loadInputPage() {
     safeScrollIntoView(event.target);
   });
   guestInput2.addEventListener("input", () => {
-    if (currentPageIndex !== pageIndices.input) {
+    if (!Split.sees("input")) {
       return;
     }
     if (GuestCont.order()) return;
@@ -11739,7 +11836,7 @@ function bindCostInputsToNkb() {
 function applyKbBodyClass() {
   const p = kbPrefs();
   document.body.classList.add("nkb-mode");
-  document.body.classList.toggle("nkb-side", p.place === "right" || p.place === "auto" && innerWidth >= 768);
+  document.body.classList.toggle("nkb-side", p.place === "right" || p.place === "auto" && innerWidth >= 768 && innerWidth > innerHeight);
   try {
     InputNew && InputNew.paint();
   } catch (e) {
@@ -12198,7 +12295,7 @@ const NKB = {
   },
   // v248：歸檔改了冰箱費／水冰，鍵盤收起才重畫查帳
   place() {
-    const p = kbPrefs(), r = this.$("nkb"), wide = innerWidth >= 768;
+    const p = kbPrefs(), r = this.$("nkb"), wide = innerWidth >= 768 && innerWidth > innerHeight;
     applyKbBodyClass();
     r.classList.toggle("is-right", p.place === "right");
     r.classList.toggle("is-dock", p.place === "auto" && wide);
@@ -26329,7 +26426,7 @@ const Views = {
     const o = document.getElementById(id);
     return !!(o && o.classList.contains("visible"));
   };
-  const page = (k) => typeof currentPageIndex !== "undefined" && currentPageIndex === pageIndices[k];
+  const page = (k) => Split.sees(k);
   Views.add("輸入頁", () => page("input"), () => {
     calculateAndDisplayTotal();
     InputNew.paintSoon();
