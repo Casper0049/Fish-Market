@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.328" name="fm-version"/>
+<meta content="v.329" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -1131,7 +1131,7 @@ body.dark-mode input[type=range] { accent-color: var(--p-blue-450-3); }
 .confirmation-overlay.visible .confirmation-box, .edit-transaction-overlay.visible .edit-box, .owner-settlement-overlay.visible .settlement-box, :where(#guestSmallOrderHistoryOverlay).visible .settlement-box, :where(#monthlyCalendarOverlay).visible .calendar-container, :where(#totalLedgerOverlay).visible .ledger-box {
             transform: scale(1);
         }
-body.dark-mode #inputPageContent .main-action-btn, body.dark-mode #systemSettingsPageContent #darkModeToggle, body.dark-mode #systemSettingsPageContent .backup-export-btn, body.dark-mode .ledger-transaction-item .edit-btn, body.dark-mode .top-right-edit-btn, body.dark-mode .guest-selection-modal .confirm-guest-btn, body.dark-mode #editTransactionOverlay .edit-actions .save-btn, body.dark-mode #ownerSettlementOverlay .confirm-settle-btn, body.dark-mode #auditSystemOverlay .tab-btn.active, body.dark-mode .mg-chip.active, body.dark-mode :where(#ownerFishManagePageContent) .mg-add-btn { background: var(--ui-primary); background-image: none; color: var(--ui-on-fill);  border-color: var(--ui-primary); box-shadow: none; }
+body.dark-mode #inputPageContent .main-action-btn, body.dark-mode #systemSettingsPageContent #darkModeToggle, body.dark-mode #systemSettingsPageContent .backup-export-btn, body.dark-mode .ledger-transaction-item .edit-btn, body.dark-mode .top-right-edit-btn, body.dark-mode .guest-selection-modal .confirm-guest-btn, body.dark-mode #editTransactionOverlay .edit-actions .save-btn, body.dark-mode #ownerSettlementOverlay .confirm-settle-btn, body.dark-mode .mg-chip.active, body.dark-mode :where(#ownerFishManagePageContent) .mg-add-btn { background: var(--ui-primary); background-image: none; color: var(--ui-on-fill);  border-color: var(--ui-primary); box-shadow: none; }
 html[data-ui-size="large"] :where(#ownerSettlementOverlay) .settlement-box, html[data-ui-size="large"] :where(#editTransactionOverlay) .edit-box, html[data-ui-size="large"] :where(#guestSmallOrderHistoryOverlay) .guest-history-box, html[data-ui-size="large"] .guest-selection-modal, html[data-ui-size="large"] .confirmation-overlay .confirmation-box, html[data-ui-size="large"] :where(#monthlyCalendarOverlay) .calendar-container, html[data-ui-size="large"] :where(#totalLedgerOverlay) .lg-box, html[data-ui-size="large"] .mg-sheet { max-height: calc((100vh - 90px) / 1.12); }
 html[data-ui-size="small"] :where(#ownerSettlementOverlay) .settlement-box, html[data-ui-size="small"] :where(#editTransactionOverlay) .edit-box, html[data-ui-size="small"] :where(#guestSmallOrderHistoryOverlay) .guest-history-box, html[data-ui-size="small"] .guest-selection-modal, html[data-ui-size="small"] .confirmation-overlay .confirmation-box, html[data-ui-size="small"] :where(#monthlyCalendarOverlay) .calendar-container, html[data-ui-size="small"] :where(#totalLedgerOverlay) .lg-box, html[data-ui-size="small"] .mg-sheet { max-height: calc((100vh - 90px) / 0.9); }
 .form-group label {
@@ -1165,6 +1165,13 @@ html[data-ui-size="small"] :where(#ownerSettlementOverlay) .settlement-box, html
     margin-bottom: var(--sp-5);
 }
 .sg[data-sg="acct"] #acctSection > h3 { display: none; }
+:root { --seg-bg: var(--p-gray-100); --seg-on: var(--p-white); }
+body.dark-mode { --seg-bg: #1c1c1e; --seg-on: #3a3a3c; }
+:is(.ui-seg, #_) { display: flex; gap: 2px; padding: 3px; border-radius: 13px; background: var(--seg-bg); }
+:is(.an-top, .mn-top) > .ui-seg { flex: 1; min-width: 0; }
+:is(.ui-seg, #_#_) > button { flex: 1; min-width: 0; min-height: 44px; margin: 0; padding: 0 4px; border: 0; border-radius: 10px; background: none; box-shadow: none; color: var(--ui-text-2); font-family: inherit; font-size: var(--fs-16); font-weight: 700; white-space: nowrap; }
+:is(.ui-seg, #_#_) > button:nth-last-child(n + 3), :is(.ui-seg, #_#_) > button:nth-last-child(n + 3) ~ button { font-size: var(--fs-15); }
+:is(.ui-seg, #_#_) > button:is(.is-on, .active, [aria-pressed="true"]) { background: var(--seg-on); color: var(--ui-primary-text); box-shadow: var(--sh-sm); }
 .selection-list-item.disabled-for-day, .selection-list-item.disabled-for-day:active { background: var(--ui-surface-2); color: var(--ui-text-3); border-color: var(--ui-border); }
 .keypad-button:active { background: var(--ui-primary-tint); box-shadow: none; }
 .keyboard-overlay.visible {
@@ -2344,39 +2351,6 @@ body.dark-mode .acc-card.archive-btn { box-shadow: none; }
 .archived-details-overlay { z-index: var(--z-archive); }
 .rpt-inline { display: flex; flex-direction: column; gap: 14px; }
 .rpt-inline > .rpt { border: 1px solid var(--p-blue-100); border-radius: 12px; box-shadow: 0 1px 3px var(--p-black-a06); }
-.archive-content-tabs {
-    display: flex;
-    gap: var(--sp-1);
-    margin-bottom: var(--sp-5);
-    border-bottom: 2px solid var(--ui-border);
-    overflow-x: auto;
-    padding-bottom: var(--sp-2);
-}
-.archive-content-tabs .tab-btn {
-    background: var(--ui-surface-2);
-    border: 1px solid var(--ui-border);
-    color: var(--ui-text-3);
-    padding: var(--sp-3) var(--sp-5);
-    border-radius: var(--r-sm) var(--r-sm) 0 0;
-    cursor: pointer;
-    font-size: var(--fs-15);
-    font-weight: 500;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-    min-width: 120px;
-    text-align: center;
-}
-.archive-content-tabs .tab-btn:hover {
-    background: var(--ui-surface-2);
-    color: var(--ui-text-2);
-}
-.archive-content-tabs .tab-btn.active {
-    background: linear-gradient(135deg, var(--ui-primary), var(--p-blue-650));
-    color: var(--ui-on-fill);
-    border-color: var(--ui-primary);
-    transform: translateY(-2px);
-    box-shadow:var(--sh-md);
-}
 .archive-tab-content {
     background: var(--ui-surface);
     border-radius: var(--r-sm);
@@ -2427,14 +2401,6 @@ body.dark-mode .acc-card.archive-btn { box-shadow: none; }
     font-weight: 600;
 }
 @media (max-width: 768px) {
-                    .archive-content-tabs {
-            flex-direction: column;
-            gap: var(--sp-2);
-        }
-    .archive-content-tabs .tab-btn {
-            border-radius: var(--r-sm);
-            min-width: auto;
-        }
     .archive-tab-content {
             padding: var(--sp-4);
         }
@@ -2473,11 +2439,8 @@ body.dark-mode input:disabled:where(:not(.form-group input)), body.dark-mode inp
 #auditSystemOverlay .export-btn { background: var(--ui-primary); background-image: none; color: var(--ui-on-fill); border: none; border-radius: var(--r-md); box-shadow: none; min-height: 44px; font-size: var(--fs-15); font-weight: 800; }
 #auditSystemOverlay .export-btn { background: var(--ui-primary-tint); background-image: none; color: var(--ui-primary-text); border: 1px solid var(--ui-primary-line); box-shadow: none; border-radius: var(--r-md); }
 #auditSystemOverlay .calendar-container, #auditSystemOverlay .archive-tab-content { background: var(--ui-surface); background-image: none; border: 1px solid var(--ui-border); border-radius: var(--r-lg); box-shadow: none; }
-#auditSystemOverlay .tab-btn { border-radius: var(--r-pill); background: var(--ui-surface-2); background-image: none; border: 1px solid var(--ui-border); color: var(--ui-text); box-shadow: none; font-weight: 800; min-height: 40px; }
-#auditSystemOverlay .tab-btn.active { transform: none; background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
 body.dark-mode #auditSystemOverlay .confirmation-actions button { background: transparent; color: var(--ui-text); }
 body.dark-mode #auditSystemOverlay .calendar-container, body.dark-mode #auditSystemOverlay .archive-tab-content { background: var(--ui-surface); border-color: var(--ui-border); color: var(--ui-text); }
-body.dark-mode #auditSystemOverlay .tab-btn:not(.active) { background: var(--p-gray-900); border-color: var(--ui-border); color: var(--ui-text); }
 body.dark-mode #auditSystemOverlay .export-btn { color: var(--ui-primary-text); background: var(--ui-primary-tint); }
 body.dark-mode #auditSystemOverlay select { background-image: none; border: 1px solid var(--ui-border); }
 #auditSystemOverlay select { background-color: var(--ui-field-sunk); color: var(--ui-field-text); }
@@ -2490,9 +2453,7 @@ body.dark-mode #auditSystemOverlay select { background-image: none; border: 1px 
 .mg-hub-title { font-size: var(--fs-18); font-weight: 800; }
 .mg-hub-sub { font-size: var(--fs-13);  margin-top: var(--sp-1); line-height: 1.4; color: var(--ui-text-3); }
 .mg-hub-chevron { font-size: var(--fs-24); color: var(--ui-text-3); }
-.mg-tabs { display: flex; background: var(--ui-surface-2); border-radius: var(--r-md); padding: var(--sp-1); margin-bottom: var(--sp-3); }
-.mg-tab { flex: 1; border: none; background: transparent; color: var(--ui-text-3); padding: var(--sp-2) 0; border-radius: var(--r-sm); font-size: var(--fs-15); font-weight: 700; cursor: pointer;  }
-.mg-tab.active { background: var(--ui-surface); opacity: 1; color: var(--ui-primary-text); box-shadow:var(--sh-sm); }
+.mg-tabs { margin-bottom: var(--sp-3); }
 .mg-search { position: relative; margin-bottom: var(--sp-2); }
 .mg-search input { width: 100%; box-sizing: border-box; padding: var(--sp-2) 34px var(--sp-2) 38px; font-size: var(--fs-16); border: 1px solid var(--ui-border); border-radius: var(--r-md); background: var(--ui-field); color: var(--ui-field-text); }
 .mg-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); opacity: 0.5; pointer-events: none; }
@@ -2567,7 +2528,6 @@ body.dark-mode .mg-badge.off { color: var(--p-red-250); }
 .mg-chip.active b { background: var(--p-black-a15); }
 .mg-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
 .mg-chip.active { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
-body.dark-mode .mg-tab.active { color: var(--p-blue-350-2); }
 .mg-add input { flex: 1; min-width: 0; padding: var(--sp-3) var(--sp-3); font-size: var(--fs-16); border: 1px solid var(--ui-border); border-radius: var(--r-md); background: var(--ui-field); color: var(--ui-field-text); }
 :where(#imageDisplayOverlay) { z-index: var(--z-image); }
 :is(#imageCaptureContainer, .rpt-inline) .rpt { width: 400px; max-width: 100%; margin: 0 auto; box-sizing: border-box; padding: 22px 18px 16px; background: var(--p-white); color: var(--p-gray-950);
@@ -3082,8 +3042,8 @@ body #transactionList .status-lights-container { cursor: pointer; min-height: 32
 .conf-cards .gsum .r > span { color: var(--ui-primary-text); }
 .conf-cards .gsum .r b { flex: none; font-size: var(--fs-20); color: var(--ui-primary-text); }
 .conf-cards .gsum small { display: block; font-size: var(--fs-13); color: var(--ui-text); padding-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-:root { --sn-row: var(--ui-surface-2); --sn-row2: #d9e8fa; --sn-cell: var(--ui-surface); --sn-bg: var(--ui-surface-2); }
-body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #1a2e48; --sn-cell: var(--ui-surface-2); --sn-bg: #232325; }
+:root { --sn-row: var(--ui-surface-2); --sn-row2: #e6e7ed; --sn-cell: var(--ui-surface); --sn-bg: var(--ui-surface-2); }
+body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #2e2e31; --sn-cell: var(--ui-surface-2); --sn-bg: #232325; }
 #ownerSettlementOverlay.sn-on .settlement-box { transform: none; width: 100%; max-width: 560px; height: 100%; max-height: none; margin: 0 auto; border-radius: 0; padding: 0; overflow: hidden; display: flex; flex-direction: column; background: var(--sn-bg); }
 #ownerSettlementOverlay.sn-on .settlement-box > :not(#settleNew) { display: none !important; }
 #ownerSettlementOverlay.sn-on.nkb-up .settlement-box { margin-top: 0; }
@@ -3179,6 +3139,8 @@ body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #1a2e48; --sn-cell: var(--ui-surf
 .ec-bar { display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--ui-surface); border-top: 1px solid var(--ui-border); }
 .ec-bar button { flex: 1; min-height: 52px; border-radius: 14px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); font-weight: 800; font-size: var(--fs-18); color: var(--ui-text); }
 .ec-bar button.is-p { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
+.ec-hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; padding-right: 14px; }
+.ec-hd h2 { flex: 1; min-width: 0; }
 #systemSettingsPageContent .sg { margin: 0 0 10px; border-radius: 16px; background: var(--ui-surface); border: 1px solid var(--ui-border); overflow: hidden; }
 #systemSettingsPageContent .sg > summary { list-style: none; display: grid; grid-template-columns: 34px 1fr 18px; align-items: center; gap: 6px; min-height: 64px; padding: 8px 14px; cursor: pointer; text-align: left; }
 #systemSettingsPageContent .sg > summary::-webkit-details-marker { display: none; }
@@ -3208,39 +3170,20 @@ body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #1a2e48; --sn-cell: var(--ui-surf
 #auditSystemOverlay.an-on .audit-system-box { transform: none; width: 100%; max-width: 560px; height: 100%; max-height: none; margin: 0 auto; border-radius: 0; padding: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--sn-bg); }
 #auditSystemOverlay.an-on .audit-system-box > h2, #auditSystemOverlay.an-on .audit-system-box > .confirmation-actions { display: none; }
 #auditSystemOverlay.an-on #auditSystemContent { flex: 1; min-height: 0; max-height: none !important; height: auto !important; margin: 0 !important; display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left; color: var(--ui-text); }
-#auditSystemContent .an-top { display: flex; gap: 6px; align-items: center; padding: 8px 10px; background: var(--ui-surface); border-bottom: 1px solid var(--ui-border); }
-#auditSystemContent .an-top button { min-height: 44px; border-radius: var(--r-pill); border: 1.5px solid var(--ui-border); background: var(--ui-surface); font-family: inherit; font-size: var(--fs-16); font-weight: 700; color: var(--ui-text); }
-#auditSystemContent .an-top .an-tab { flex: 1; }
-#auditSystemContent .an-top .an-tab.is-on { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
+#auditSystemContent .an-top { display: flex; gap: 6px; align-items: center; padding: 5px 10px; background: var(--ui-surface); border-bottom: 1px solid var(--ui-border); }
+#auditSystemContent .an-top .an-x { min-height: 44px; border-radius: var(--r-pill); border: 1.5px solid var(--ui-border); background: var(--ui-surface); font-family: inherit; font-size: var(--fs-16); font-weight: 700; color: var(--ui-text); }
 #auditSystemContent .an-top .an-x { width: 44px; flex: none; border-radius: 12px; font-size: var(--fs-18); }
 #auditSystemContent .an-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 10px 12px 24px; }
 #auditSystemContent .an-hd { display: flex; align-items: center; gap: 8px; margin: 2px 2px 8px; }
 #auditSystemContent .an-hd h3 { flex: 1; min-width: 0; white-space: nowrap; margin: 0; font-size: var(--fs-20); color: var(--ui-text); text-align: left; }
-#auditSystemContent .an-hd h3 small { display: block; font-size: var(--fs-13); color: var(--ui-text-2); font-weight: 400; }
+#auditSystemContent .an-hd h3 small { display: block; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-13); color: var(--ui-text-2); font-weight: 400; }
 #auditSystemContent .an-ib { white-space: nowrap; flex: none; font-size: var(--fs-15); min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); font-weight: 700; color: var(--ui-text); }
 #auditSystemContent .an-chip { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: var(--r-pill); font-size: var(--fs-13); font-weight: 800; background: var(--ui-surface-2); color: var(--ui-text-2); white-space: nowrap; }
 #auditSystemContent .an-chip.is-live { background: var(--ui-success-tint); color: var(--ui-success-text); }
 #auditSystemContent .an-del { display: block; width: 100%; min-height: 44px; margin: 18px 0 6px; border: 1px solid var(--p-red-400-a40); border-radius: 12px; background: transparent; color: var(--ui-danger-text); font-size: var(--fs-15); font-weight: 700; }
-#auditSystemContent .an-cost { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 6px; padding: 10px 12px; border-radius: 12px; background: var(--ui-surface-2); font-size: var(--fs-15); font-weight: 700; }
-#auditSystemContent .an-cost label { display: flex; align-items: center; gap: 6px; }
-#auditSystemContent .an-cost input { width: 84px; min-height: 44px; box-sizing: border-box; padding: 0 8px; border: 1px solid var(--ui-border); border-radius: 10px; background: var(--ui-surface); color: var(--ui-text); font-size: var(--fs-16); font-weight: 700; text-align: right; }
-#auditSystemContent .an-cost span { margin-left: auto; }
-#auditSystemContent .an-cost .an-rate { min-height: 44px; margin: 0; padding: 0 14px; border: 1px solid var(--ui-border); border-radius: 10px; background: var(--ui-surface); color: var(--ui-primary-text); font-size: var(--fs-15); font-weight: 700; }
-#auditSystemContent .an-cost b { margin: 0 2px 0 6px; font-size: var(--fs-18); }
 #auditSystemContent .an-no .supplement-badge { display: block; margin: 2px 0 0; font-size: var(--fs-13); }
 #auditSystemContent .an-warn { margin: 0 0 10px; padding: 8px 12px; border-radius: 12px; background: var(--ui-warn-tint); color: var(--ui-warn-text); font-size: var(--fs-15); font-weight: 700; }
 #auditSystemContent .an-card { background: var(--ui-surface); border-radius: 16px; padding: 8px 12px; margin-bottom: 10px; }
-#auditSystemContent .an-sumh { display: flex; justify-content: space-between; align-items: center; min-height: 40px; }
-#auditSystemContent .an-sumh b { font-size: var(--fs-16); }
-#auditSystemContent .an-sumh button { font-size: var(--fs-15); min-height: 40px; border: 0; background: none; color: var(--ui-primary-text); font-weight: 800; }
-#auditSystemContent .an-sg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px 0 6px; }
-#auditSystemContent .an-sg div { background: var(--sn-row); border-radius: 12px; padding: 8px 10px; }
-#auditSystemContent .an-sg span { display: block; font-size: var(--fs-13); color: var(--ui-text-2); }
-#auditSystemContent .an-sg b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; }
-#auditSystemContent .an-sg .an-net { grid-column: span 2; background: var(--ui-success-tint); }
-#auditSystemContent .an-sg .an-net span, #auditSystemContent .an-sg .an-net b { color: var(--ui-success-text); }
-#auditSystemContent .an-sg .an-net b { font-size: var(--fs-24); }
-#auditSystemContent .an-mask { letter-spacing: 2px; color: var(--ui-text-3); }
 #auditSystemContent .an-fl { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 8px; }
 #auditSystemContent .an-fl::-webkit-scrollbar { display: none; }
 #auditSystemContent .an-fl button { flex: none; white-space: nowrap; min-height: 40px; padding: 0 12px; border-radius: var(--r-pill); border: 1.5px solid var(--ui-border); background: var(--ui-surface); font-weight: 700; font-size: var(--fs-15); color: var(--ui-text); }
@@ -3257,8 +3200,7 @@ body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #1a2e48; --sn-cell: var(--ui-surf
 #auditSystemContent .an-rh span { text-align: center; white-space: nowrap; }
 html[data-ui-size="large"] #auditSystemContent .an-rh { letter-spacing: -.5px; }
 html[data-ui-size="large"] #auditSystemContent .an-hd h3 { font-size: var(--fs-18); }
-#auditSystemContent .an-row { margin-top: 6px; padding: 4px; border-radius: 12px; background: var(--sn-row); }
-#auditSystemContent .an-row.is-z2 { background: var(--sn-row2); }
+#auditSystemContent .an-row { margin-top: 6px; padding: 4px; border-radius: 12px; background: var(--sn-row2); }
 #auditSystemContent .an-no { align-self: center; text-align: center; font-size: var(--fs-13); font-weight: 800; color: var(--ui-primary-text); line-height: 1.1; border-radius: 8px; padding: 3px 0; }
 #auditSystemContent .an-no.is-fix { background: var(--ui-primary); color: var(--ui-on-fill); }
 #auditSystemContent .an-c { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 46px; min-width: 0; overflow: hidden; padding: 0 3px; border-radius: 9px; background: var(--sn-cell); font-weight: 700; text-align: center; line-height: 1.2; user-select: none; -webkit-user-select: none; }
@@ -3286,26 +3228,41 @@ body .floating-selection-buttons.fs-away { display: none; }
 #auditSystemContent .an-cal button.is-fx small { color: var(--ui-owner-text); }
 #auditSystemContent .an-mh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
 #auditSystemContent .an-mh b { font-size: var(--fs-18); }
-#auditSystemContent .an-seg2 { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 6px; margin: 0 0 10px; padding: 0; background: none; border: 0; }
-#auditSystemContent .an-seg2 .tab-btn { width: auto !important; margin: 0 !important; }
-#auditSystemContent .an-seg2 .tab-btn { flex: 1; min-height: 44px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); font-weight: 800; font-size: var(--fs-15); color: var(--ui-text); padding: 0 4px; }
-#auditSystemContent .an-seg2 .tab-btn.active { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
-#auditSystemOverlay.an-on .archive-tab-content { max-height: none !important; height: auto !important; overflow: visible !important; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+:is(#auditSystemOverlay.an-on, #_#_) .archive-tab-content { max-height: none !important; height: auto !important; overflow: visible !important; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
 #auditSystemContent .an-sheet { position: fixed; inset: 0; z-index: 5; display: flex; align-items: flex-end; justify-content: center; background: var(--ui-backdrop); }
 #auditSystemContent .an-sheet[hidden] { display: none; }
 #auditSystemContent .an-sheet > div { width: 100%; max-width: 560px; background: var(--ui-surface); border-radius: 18px 18px 0 0; padding: 16px 14px calc(14px + env(safe-area-inset-bottom)); }
 #auditSystemContent .an-sheet h3 { margin: 0 0 8px; font-size: var(--fs-18); }
 #auditSystemContent .an-sheet .an-opt { display: flex; justify-content: space-between; width: 100%; min-height: 52px; margin-bottom: 8px; padding: 0 14px; align-items: center; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface-2); font-weight: 800; color: var(--ui-text); }
-#auditSystemContent .an-cost .an-cown { flex: 1 1 100%; margin: 0; font-size: var(--fs-16); overflow-wrap: anywhere; }
 #auditSystemContent .an-hd:has([data-an="back"]) .an-chip { display: none; }
+#auditSystemContent .an-seg2 { margin: 0 0 8px; }
+#auditSystemContent .ao-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 4px 6px; font-size: var(--fs-13); color: var(--ui-text-2); }
+#auditSystemContent .ao-top small { font-size: inherit; }
+#auditSystemContent .ao-top button { flex: none; min-height: 44px; margin: 0; padding: 0 4px; border: 0; background: none; color: var(--ui-primary-text); font-size: var(--fs-15); font-weight: 800; }
+#auditSystemContent .ao { padding: 10px 12px; border-radius: 16px; background: var(--ui-surface); }
+#auditSystemContent .ao-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+#auditSystemContent .ao-h > div { min-width: 0; }
+#auditSystemContent .ao-h small { font-size: var(--fs-13); font-weight: 400; color: var(--ui-text-2); }
+#auditSystemContent .ao-h > div > b { display: block; }
+#auditSystemContent .ao-h .an-cown { font-size: var(--fs-18); font-weight: 800; color: var(--ui-owner-text); overflow-wrap: anywhere; }
+#auditSystemContent .ao-h > span { flex: none; white-space: nowrap; font-size: var(--fs-15); font-weight: 700; color: var(--ui-success-text); }
+#auditSystemContent .ao-h > span b { margin-left: 6px; font-size: var(--fs-20); font-weight: 900; font-variant-numeric: tabular-nums; }
+#auditSystemContent .ao-g { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+#auditSystemContent .ao-f { display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: 46px; margin: 0; padding: 0 12px; border: 1.5px solid var(--ui-border); border-radius: 12px; font-size: var(--fs-15); font-weight: 400; color: var(--ui-text-2); white-space: nowrap; }
+#auditSystemContent .ao-f:focus-within { border-color: var(--ui-primary); }
+#auditSystemContent .ao-f input { flex: 1; width: 0; min-width: 0; min-height: 44px; margin: 0; padding: 0; border: 0; outline: 0; box-shadow: none; background: none; color: var(--ui-text); font-size: var(--fs-18); font-weight: 800; text-align: right; }
+#auditSystemContent .ao .ao-b { min-height: 44px; margin: 0; padding: 0; border: 0; background: none; text-align: left; white-space: nowrap; }
+#auditSystemContent .ao .ao-b i { margin-left: 8px; font-style: normal; font-size: var(--fs-15); font-weight: 700; color: var(--ui-primary-text); }
+#auditSystemContent .ao .an-rate { min-height: 44px; margin: 0; padding: 0 8px; border: 1.5px solid var(--ui-border); border-radius: 12px; background: var(--ui-surface); color: var(--ui-text); font-size: var(--fs-15); font-weight: 700; }
+#auditSystemContent .ao-g + .ao-g { margin-top: 8px; }
+#auditSystemContent .ao-st { margin-top: 10px; }
+#auditSystemContent .ao-st > .rpt { border: 1px solid var(--p-blue-100); border-radius: 12px; }
 #monthlyCalendarOverlay.mn-on .calendar-container { transform: none; width: 100%; max-width: 560px; height: 100%; max-height: none; margin: 0 auto; border-radius: 0; padding: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--sn-bg); }
 #monthlyCalendarOverlay.mn-on .calendar-container > :not(#monthNew) { display: none !important; }
 #monthNew { flex: 1; min-height: 0; display: flex; flex-direction: column; color: var(--ui-text); text-align: left; }
 #monthNew button { font: inherit; cursor: pointer; touch-action: manipulation; }
-#monthNew .mn-top { display: flex; gap: 6px; padding: 8px 10px; background: var(--ui-surface); border-bottom: 1px solid var(--ui-border); }
-#monthNew .mn-top button { min-height: 44px; border-radius: var(--r-pill); border: 1.5px solid var(--ui-border); background: var(--ui-surface); font-size: var(--fs-16); font-weight: 700; color: var(--ui-text); }
-#monthNew .mn-top .mn-tab { flex: 1; }
-#monthNew .mn-top .mn-tab.is-on { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
+#monthNew .mn-top { display: flex; gap: 6px; align-items: center; padding: 5px 10px; background: var(--ui-surface); border-bottom: 1px solid var(--ui-border); }
+#monthNew .mn-top .mn-x { min-height: 44px; border-radius: var(--r-pill); border: 1.5px solid var(--ui-border); background: var(--ui-surface); font-size: var(--fs-16); font-weight: 700; color: var(--ui-text); }
 #monthNew .mn-top .mn-x { width: 44px; flex: none; border-radius: 12px; font-size: var(--fs-18); }
 #monthNew .mn-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 8px; padding: 8px; }
 #monthNew .mn-scroll > * { flex: none; }
@@ -3319,7 +3276,8 @@ body .floating-selection-buttons.fs-away { display: none; }
 #monthNew .mn-ib:disabled { opacity: .35; }
 #monthNew .mn-card { background: var(--ui-surface); border-radius: 16px; padding: 8px 10px; }
 #monthNew .mn-sumh { display: flex; align-items: center; min-height: 44px; gap: 4px; padding-bottom: 4px; border-bottom: 1px solid var(--ui-border); }
-#monthNew .mn-sumh > button { flex: none; white-space: nowrap; min-width: 44px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--ui-primary-text); font-weight: 800; font-size: var(--fs-15); }
+#monthNew .mn-sheet.is-still > div { animation: none; }
+#monthNew .mn-dayh { display: flex; align-items: center; justify-content: space-between; }
 #monthNew .mn-st { font-size: var(--fs-13); font-weight: 800; color: var(--ui-warn-text); }
 #monthNew .mn-st.is-ok { color: var(--ui-success-text); }
 #monthNew .mn-big { flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -3331,12 +3289,9 @@ body .floating-selection-buttons.fs-away { display: none; }
 #monthNew .mn-mini div { min-width: 0; line-height: 1.25; }
 #monthNew .mn-mini span { display: block; font-size: var(--fs-13); color: var(--ui-text-2); }
 #monthNew .mn-mini b { font-size: var(--fs-15); font-variant-numeric: tabular-nums; white-space: nowrap; }
-#monthNew .mn-mask { letter-spacing: 2px; color: var(--ui-text-3); }
 #monthNew .mn-bar2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
 #monthNew .mn-bar2 > small { font-size: var(--fs-13); color: var(--ui-text-2); }
-#monthNew .mn-seg { display: flex; width: 200px; background: var(--sn-row); border-radius: 12px; padding: 2px; }
-#monthNew .mn-seg button { flex: 1; min-height: 44px; border: 0; border-radius: 10px; background: none; font-weight: 700; color: var(--ui-text-2); }
-#monthNew .mn-seg button.is-on { background: var(--ui-surface); color: var(--ui-text); box-shadow: var(--sh-sm); }
+#monthNew .mn-seg { flex: none; width: 200px; }
 #monthNew .mn-scroll > .mn-calc { flex: 1 0 auto; display: flex; flex-direction: column; }
 #monthNew .mn-calc > .mn-cal { flex: 1 0 auto; }
 #monthNew .mn-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: auto; grid-auto-rows: minmax(43px, 1fr); gap: 2px; margin: 0 -4px; }
@@ -3356,7 +3311,7 @@ body.dark-mode #monthNew .mn-cal button.h1 { background: #22344a; } body.dark-mo
 #monthNew .mn-scale i.h1 { background: #e3eefb; } #monthNew .mn-scale i.h2 { background: #c3dbf7; } #monthNew .mn-scale i.h3 { background: #8fbcf0; } #monthNew .mn-scale i.h4 { background: #2c74c7; }
 body.dark-mode #monthNew .mn-scale i.h1 { background: #22344a; } body.dark-mode #monthNew .mn-scale i.h2 { background: #24476e; } body.dark-mode #monthNew .mn-scale i.h3 { background: #2d5f96; } body.dark-mode #monthNew .mn-scale i.h4 { background: #3673b8; }
 #monthNew .mn-lst .mn-r { box-sizing: border-box; display: grid; grid-template-columns: 96px 1fr auto; gap: 8px; align-items: center; width: 100%; padding: 8px 6px; border: 0; border-radius: 10px; background: none; color: var(--ui-text); text-align: left; }
-#monthNew .mn-lst .mn-r:nth-child(even) { background: var(--sn-row2); }
+#monthNew .mn-lst .mn-r:nth-child(even) { background: var(--sn-row); }
 #monthNew .mn-lst .mn-r b { font-variant-numeric: tabular-nums; }
 #monthNew .mn-lst .mn-r small { color: var(--ui-text-2); font-size: var(--fs-13); font-weight: 400; }
 #monthNew .mn-lst .mn-r.is-none { color: var(--ui-text-3); }
@@ -3382,7 +3337,7 @@ body.dark-mode #monthNew .mn-scale i.h1 { background: #22344a; } body.dark-mode 
 #monthNew .mn-sheet .mn-acts button { min-height: 50px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface-2); font-weight: 800; color: var(--ui-text); }
 #monthNew .mn-sheet .mn-acts button.is-p { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
 #transactionList .ledger-transaction-item.is-compact { display: grid; grid-template-columns: 30px .72fr 1.05fr 1.25fr .88fr 1.1fr; gap: 3px; margin: 0 0 6px; padding: 4px 4px 6px; border: 0; border-radius: 12px; background: var(--sn-row); box-shadow: none; }
-#transactionList .ledger-transaction-item.is-compact:nth-child(even) { background: var(--sn-row2); }
+#transactionList .ledger-transaction-item.is-compact:is(.floating-selected, .mobile-selected) { background: var(--ui-primary-tint); }
 #transactionList .is-compact .transaction-item-header { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; margin: 0; padding: 0; border: 0; min-width: 0; }
 #transactionList .is-compact .transaction-item-header > div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; margin: 0; }
 #transactionList .is-compact .transaction-item-header > div:last-child:empty { display: none; }
@@ -3455,18 +3410,7 @@ body .revenue-dashboard-panel.accn-on { padding: 0; background: none; background
 .accn-l { flex: 1; font-weight: 900; font-size: var(--fs-16); color: var(--ui-text); }
 .accn-l small { display: block; font-size: var(--fs-13); color: var(--ui-text-2); font-weight: 700; }
 .accn-n { font-size: var(--fs-24); font-weight: 900; color: var(--ui-success-text); font-variant-numeric: tabular-nums; }
-.accn-mask { letter-spacing: 2px; color: var(--ui-text-3, var(--ui-text-2)); font-weight: 700; }
-.accn-eye { white-space: nowrap; min-width: 44px; min-height: 40px; border-radius: 10px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font-size: var(--fs-15); font-weight: 800; padding: 0 10px; }
 .accn-ar { color: var(--ui-text-2); font-size: var(--fs-15); }
-.accn-g { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 12px 12px; }
-.accn-t { border: 0; border-radius: 12px; background: var(--ui-surface-2); padding: 8px 10px; min-height: 64px; text-align: left; color: var(--ui-text); }
-.accn-t span { display: block; font-size: var(--fs-13); color: var(--ui-text-2); font-weight: 700; }
-.accn-t span i { float: right; font-style: normal; opacity: .6; }
-.accn-t b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; }
-.accn-t.is-net { grid-column: span 2; background: var(--ui-success-tint); }
-.accn-t.is-net span, .accn-t.is-net b { color: var(--ui-success-text); }
-.accn-t.is-net b { font-size: var(--fs-24); }
-.accn-t.is-wide { grid-column: span 2; }
 #totalLedgerOverlay.lgn-on .lg-summary { display: block; padding: 0 14px; }
 #totalLedgerOverlay.lgn-on { padding: 0; align-items: stretch; justify-content: center; background: var(--ui-backdrop); }
 #totalLedgerOverlay.lgn-on .ledger-box.lg-box { width: 100%; max-width: 560px; height: 100%; max-height: none; margin: 0 auto; padding: 0 0 env(safe-area-inset-bottom); border-radius: 0; transform: none; box-shadow: none; background: var(--ui-surface); }
@@ -3476,13 +3420,28 @@ body .revenue-dashboard-panel.accn-on { padding: 0; background: none; background
 #totalLedgerOverlay.lgn-on .lg-close { width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font-size: var(--fs-18); }
 #totalLedgerOverlay.lgn-on .lg-scroll { padding-left: 14px; padding-right: 14px; }
 #totalLedgerOverlay.lgn-on .lg-legend { padding-left: 35px; padding-right: 27px; }
-#totalLedgerOverlay.lgn-on .lgn-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; font-size: var(--fs-13); color: var(--ui-text-2); }
-#totalLedgerOverlay.lgn-on .accn-g { padding: 0 0 8px; }
 #totalLedgerOverlay.lgn-on .lg-row { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
 #totalLedgerOverlay.lgn-on .lg-original .lg-label { color: var(--ui-primary-text); }
 #totalLedgerOverlay:has(.ds-empty) .lg-legend { display: none; }
 #totalLedgerOverlay.lgn-on .lg-row.qe-hit { box-shadow: inset 0 0 0 2px var(--ui-primary); }
 body #auditSystemContent .an-sg > div:not(:empty), body #monthNew .mn-big, body #monthNew .mn-mini > div:nth-child(-n+3) { cursor: pointer; }
+.me-mask { letter-spacing: 2px; color: var(--ui-text-3, var(--ui-text-2)); font-weight: 700; }
+:is(button.me-eye, #_#_) { flex: none; white-space: nowrap; min-width: 44px; min-height: 44px; margin: 0; padding: 0 4px; border: 0; background: none; box-shadow: none; color: var(--ui-primary-text); font-size: var(--fs-15); font-weight: 800; }
+.rv-net .me-mask, .mn-big .me-mask, .accn-n .me-mask, .ec-net .me-mask { color: inherit; }
+.rv-h { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--ui-border); }
+.rv button.rv-net { flex: 1; min-width: 0; min-height: 48px; margin: 0; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; font-family: inherit; color: var(--ui-success-text); }
+.rv-net span { font-size: var(--fs-15); font-weight: 700; line-height: 1.25; }
+.rv-net small { display: block; font-size: var(--fs-13); font-weight: 400; color: var(--ui-text-2); }
+.rv-net b { font-size: var(--fs-24); font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rv-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 8px; padding-top: 4px; }
+.rv-g.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.accn > .rv-g { padding: 4px 14px 8px; border-top: 1px solid var(--ui-border); }
+.rv-g button.rv-t { min-width: 0; min-height: 48px; margin: 0; padding: 0; border: 0; background: none; text-align: left; font-family: inherit; color: var(--ui-text); line-height: 1.3; }
+.rv-t span { display: block; font-size: var(--fs-13); font-weight: 400; color: var(--ui-text-2); white-space: nowrap; }
+.rv-t b { font-size: var(--fs-16); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rv-sub { display: block; font-size: var(--fs-13); color: var(--ui-text-2); }
+#totalLedgerOverlay.lgn-on .rv { padding-bottom: 8px; }
+@media (max-width: 359px) { .rv-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .og-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .og-t { position: relative; min-height: 56px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text-2); font-weight: 900; font-size: var(--fs-20); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; padding: 2px; min-width: 0; }
 .og-t small { font-size: var(--fs-13); font-weight: 700; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
@@ -3543,7 +3502,6 @@ ul#ownerList.og-on, ul#fishList.fg-on { list-style: none; padding: 0; }
 #selectionTabs.is-cats .sel-sub-row { flex: 1 1 100%; }
 #selectionTabs.is-cats .sel-cat-row[hidden] { display: none; }
 #selectionTabs .sel-cat.sel-sub { min-height: 40px; font-size: var(--fs-15); }
-.mg-tab { min-height: 40px; }
 .mg-sheet .tool-btn { min-height: 44px; }
 .gn-root .edit-btn { position: relative; min-width: 40px; }
 .gn-root .edit-btn::after { content: ""; position: absolute; inset: -5px 0; }
@@ -3686,13 +3644,13 @@ ul#guestList.gt-on { list-style: none; padding: 0; }
 .fs-find .sp-new { border: 1.5px dashed var(--ui-primary-line); background: var(--ui-surface); color: var(--ui-primary-text); overflow-wrap: anywhere; }
 .fs-find .sp-t small { display: block; font-size: var(--fs-13); font-weight: 700; color: var(--ui-text-2); }
 .fs-find .sp-t.is-have { border-style: dashed; background: transparent; color: var(--ui-text-2); }
-.fs-renx, .fs-two button, .fs-seg button, .fs-gh button, .fs-hint button, .fs-bar button { min-height: 44px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font: inherit; font-size: var(--fs-15); font-weight: 800; padding: 0 6px; }
+.fs-renx, .fs-two button, .fs-gh button, .fs-hint button, .fs-bar button { min-height: 44px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font: inherit; font-size: var(--fs-15); font-weight: 800; padding: 0 6px; }
 .fs-renx { flex: none; padding: 0 12px; }
 .fs-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .fs-two button { border: 1.5px dashed var(--ui-primary-line); color: var(--ui-primary-text); }
 .fs-nav { position: sticky; top: env(safe-area-inset-top); z-index: 5; background: var(--ui-surface-2); padding: 8px 0 6px; }
-.fs-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
-.fs-seg button[aria-pressed="true"], .fs-bar .is-main { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
+.fs-seg { margin-bottom: 8px; }
+.fs-bar .is-main { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
 .fs-hint { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .fs-hint p { flex: 1; min-width: 0; margin: 0 2px; font-size: var(--fs-15); line-height: 1.45; color: var(--ui-text-2); max-height: 62px; overflow-y: auto; }
 .fs-hint p.is-go { color: var(--ui-primary-text); font-weight: 700; }
@@ -3959,9 +3917,9 @@ html.is-practice {
     --p-blue-550-aa-a25: rgba(149, 81, 226, 0.25);
     --p-blue-300-dk-a18: rgba(179, 131, 234, 0.18);
     --p-blue-300-dk-a35: rgba(179, 131, 234, 0.35);
-    --nt-fix: #8538de; --sn-row2: #ede1fa;
+    --nt-fix: #8538de;
 }
-html.is-practice body.dark-mode { --nt-fix: #c7a4f0; --sn-row2: #3f265e; }
+html.is-practice body.dark-mode { --nt-fix: #c7a4f0; }
 html.is-practice #monthNew :is(.mn-cal button, .mn-scale i).h1 { background: #f1e9fb; }
 html.is-practice #monthNew :is(.mn-cal button, .mn-scale i).h2 { background: #e3d1f7; }
 html.is-practice #monthNew :is(.mn-cal button, .mn-scale i).h3 { background: #cbaaf1; }
@@ -4012,9 +3970,7 @@ html.is-switch-practice:not(.is-switch-stuck) .is-to-practice, html.is-switch-re
 .gn-root .gp-p.is-un { background: var(--ui-warn-tint); border-color: var(--ui-warn-line); color: var(--ui-warn-text); }
 .gn-root .gp-p.is-ok { background: var(--ui-success-tint); border-color: var(--ui-success-line); color: var(--ui-success-text); }
 .gn-root .gp-w { margin: 4px 0; font-size: var(--fs-13); font-weight: 700; color: var(--ui-warn-text); }
-.gn-root .gp-tabs { display: flex; gap: 4px; padding: 4px; margin-bottom: 10px; border-radius: 14px; background: var(--ui-border); }
-.gn-root .gp-tabs button { flex: 1; min-height: 44px; border: 0; border-radius: 11px; background: none; font-weight: 800; font-size: var(--fs-16); color: var(--ui-text-2); }
-.gn-root .gp-tabs button.is-on { background: var(--ui-surface); color: var(--ui-text); box-shadow: var(--sh-sm); }
+.gn-root .gp-tabs { margin-bottom: 10px; }
 .gn-root .gp-tabs i { font-style: normal; color: var(--ui-warn-text); }
 .gn-root .gp-sum { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding: 12px 14px; border-radius: 16px; background: var(--ui-surface); }
 .gn-root .gp-sum small { font-size: var(--fs-15); color: var(--ui-text-2); }
@@ -9190,6 +9146,7 @@ const EndCheck = {
     this.dueDone = false;
     this.render();
     o.hidden = false;
+    if (!Notice.bar().hidden) Notice.place();
   },
   render() {
     const o = document.getElementById("endCheckOverlay"), E = escapeRevenueHtml, M = (n) => (Number(n) || 0).toLocaleString("en-US");
@@ -9204,7 +9161,7 @@ const EndCheck = {
     }
     this.warn = bad.length ? `<br><br>${fmIcon("warn", 1)}還沒處理：${bad.map((x) => x.t).join("、")}（收班後到歸檔還是可以補）` : "";
     o.classList.toggle("is-still", !o.hidden);
-    o.innerHTML = `<div class="ec-box"><h2>收班前檢查</h2><div class="ec-sum"><div><span>今日交易</span><b>${allTransactions.length} 筆</b></div><div><span>客人金額</span><b>${M(cust)} 元</b></div><div><span>淨收入（抽成＋價差＋固定貨利潤）</span><b class="ec-net">${M(net)} 元</b></div></div>
+    o.innerHTML = `<div class="ec-box"><div class="ec-hd"><h2>收班前檢查</h2>${MoneyEye.btn()}</div><div class="ec-sum"><div><span>今日交易</span><b>${allTransactions.length} 筆</b></div><div><span>客人金額</span><b>${MoneyEye.V(cust, " 元")}</b></div><div><span>淨收入</span><b class="ec-net">${MoneyEye.V(net, " 元")}</b></div></div>
 <div class="ec-list">${its.map((x) => `<div class="ec-it is-${x.k}"><i>${fmIcon(x.k === "ok" ? "ok" : x.k === "wa" ? "warn" : "info")}</i><b>${x.t}</b><p>${x.d}</p>${x.acts && x.acts.length ? `<div class="ec-acts">${x.acts.map((a) => `<button data-ec="${E(a[1])}" class="${a[2] ? "is-wa" : ""}">${E(a[0])}</button>`).join("")}</div>` : ""}</div>`).join("")}</div>
 <div class="ec-bar">${bad.length ? `<button data-ec="force">照樣收班</button><button class="is-p" data-ec="back">回去處理</button>` : `<button data-ec="back">取消</button><button class="is-p" data-ec="go">收班</button>`}</div></div>`;
     Feel.deck([o.querySelector('[data-ec="force"], [data-ec="go"]')]);
@@ -11128,8 +11085,44 @@ document.addEventListener("click", (e) => {
   if (i && !i.disabled && e.isTrusted) Feel.fx("key");
   if (i && i !== e.target) i.click();
 });
+const MoneyEye = {
+  on: false,
+  left: 0,
+  AWAY: 5 * 60 * 1e3,
+  V(n, unit) {
+    return this.on ? Number(n || 0).toLocaleString("en-US") + (unit || "") : '<span class="me-mask">＊＊＊</span>';
+  },
+  btn() {
+    return `<button type="button" class="me-eye" data-eye="1" aria-pressed="${this.on}" aria-label="${this.on ? "收起數字" : "看數字"}">${this.on ? fmIcon("eyeoff") : fmIcon("eye", 1) + "看數字"}</button>`;
+  },
+  set(on) {
+    this.on = !!on;
+    this.paint();
+  },
+  paint() {
+    const vis = (id) => {
+      const o = document.getElementById(id);
+      return !!o && o.classList.contains("visible");
+    }, ec = document.getElementById("endCheckOverlay");
+    AccNew.sync();
+    if (vis("totalLedgerOverlay")) LedgerNew.refresh();
+    AuditNew.refresh();
+    if (vis("monthlyCalendarOverlay")) MonthNew.repaint();
+    if (ec && !ec.hidden) EndCheck.render();
+    if (document.getElementById("revenueDetailOverlay") && window.__revDetailArgs) openRevenueDetail(...window.__revDetailArgs);
+  },
+  away(hidden) {
+    if (hidden) {
+      this.left = Date.now();
+      return;
+    }
+    if (this.on && this.left && Date.now() - this.left >= this.AWAY) this.set(false);
+    this.left = 0;
+  }
+};
+document.addEventListener("visibilitychange", () => MoneyEye.away(document.hidden));
 const AccNew = {
-  st: { open: false, show: false },
+  st: { open: false },
   HUB: { showTodayTotalLedger: "今日總帳", showOwnerSettlementSelection: "貨主結算", showGuestSmallOrderHistory: "客人小單", showAuditSystem: "查帳", showMonthlyCalendar: "月結・年結" },
   panel() {
     return document.querySelector("#accountingPageContent .revenue-dashboard-panel");
@@ -11145,19 +11138,18 @@ const AccNew = {
     GuestPay.paintCard();
     p.classList.add("accn-on");
     const b = computeRevenueBreakdown(allTransactions, currentDayGuestSmallOrders), S = this.st;
-    p.innerHTML = `<div class="accn"><div class="accn-head" data-accn="tg"><span class="accn-l" data-accn="tg"><small>本班次・${(allTransactions || []).length} 筆</small>淨收入</span><b class="accn-n" data-accn="tg">${S.show ? Number(b.net || 0).toLocaleString("en-US") : '<span class="accn-mask">＊＊＊</span>'}</b><button type="button" class="accn-eye" data-accn="eye" aria-label="看數字">${S.show ? fmIcon("eyeoff") : fmIcon("eye")}</button><span class="accn-ar" data-accn="tg">${S.open ? "▾" : "▸"}</span></div>${S.open ? `<div class="accn-g">${revTilesHtml(b, "today", S.show)}</div>` : ""}</div>`;
+    p.innerHTML = `<div class="accn"><div class="accn-head" data-accn="tg"><span class="accn-l" data-accn="tg"><small>本班次・${(allTransactions || []).length} 筆</small>淨收入</span><b class="accn-n" data-accn="tg">${MoneyEye.V(b.net)}</b>${MoneyEye.btn()}<span class="accn-ar" data-accn="tg">${S.open ? "▾" : "▸"}</span></div>${S.open ? `<div class="rv-g${revWide(b)}">${revTilesHtml(b, "today")}</div>` : ""}</div>`;
     return true;
   }
 };
 const LedgerNew = {
-  show: false,
   apply(txs) {
     const title = document.getElementById("totalLedgerTitle"), sum = document.getElementById("totalLedgerSummary"), box = document.getElementById("totalLedgerOverlay");
     if (box) box.classList.add("lgn-on");
     if (title) title.textContent = "今日總帳";
     if (sum && txs.length) {
       const b = computeRevenueBreakdown(txs, currentDayGuestSmallOrders);
-      sum.innerHTML = `<div class="lgn-h"><span>點格子看各貨主・點兩下一行改那一份帳</span><button type="button" class="accn-eye" data-lgn="eye">${this.show ? fmIcon("eyeoff", 1) + "收起" : fmIcon("eye", 1) + "看數字"}</button></div><div class="accn-g">${revTilesHtml(b, "today", this.show)}</div>`;
+      sum.innerHTML = revStripHtml(b, "today", "今天淨收入", "點數字看各貨主・點兩下一行改那一份帳");
     }
   },
   refresh() {
@@ -11190,39 +11182,28 @@ function combineRevenueBreakdowns(list) {
   return out;
 }
 document.addEventListener("click", (e) => {
-  const a = e.target.closest && e.target.closest("[data-accn],[data-lgn],[data-rdk]");
+  if (e.target.closest && e.target.closest("[data-eye]")) return MoneyEye.set(!MoneyEye.on);
+  const a = e.target.closest && e.target.closest("[data-accn],[data-rdk]");
   if (a) {
-    if (a.dataset.accn === "eye") {
-      AccNew.st.show = !AccNew.st.show;
-      return AccNew.sync();
-    }
     if (a.dataset.accn === "tg") {
       AccNew.st.open = !AccNew.st.open;
       return AccNew.sync();
     }
-    if (a.dataset.lgn === "eye") {
-      LedgerNew.show = !LedgerNew.show;
-      return LedgerNew.refresh();
-    }
     if (a.dataset.rdk) return openRevenueDetail(a.dataset.rdk, a.dataset.rdc || "today");
   }
-  const t = e.target.closest && e.target.closest("#auditSystemContent .an-sg > div, #monthNew .mn-big, #monthNew .mn-mini > div");
+  const t = e.target.closest && e.target.closest("#monthNew .mn-big, #monthNew .mn-mini > div");
   if (!t || !t.textContent.trim()) return;
   const lab = (t.querySelector("span") || t).textContent;
   const k = /淨收入/.test(lab) ? "net" : /客人總付/.test(lab) ? "customer" : /貨主總收/.test(lab) ? "owner" : /抽成/.test(lab) ? "commission" : /價差/.test(lab) ? "spread" : /固定貨/.test(lab) ? "fixed" : null;
   if (!k) return;
-  if (t.closest("#monthNew")) {
-    if (MonthNew.st.tab === "y") return;
-    const ym = MonthNew.ym(), mt = getMonthTotals(ym[0], ym[1]);
-    if (mt.fromSummary) {
-      showToast("這個月的明細已清除，只剩總數", "info");
-      Feel.no();
-      return;
-    }
-    return openRevenueDetail(k, `month:${ym[0]}-${ym[1]}`);
+  if (MonthNew.st.tab === "y") return;
+  const ym = MonthNew.ym(), mt = getMonthTotals(ym[0], ym[1]);
+  if (mt.fromSummary) {
+    showToast("這個月的明細已清除，只剩總數", "info");
+    Feel.no();
+    return;
   }
-  const ctx = AuditNew.st.tab === "today" ? "today" : AuditNew.st.day ? "archive:" + AuditNew.st.day : null;
-  if (ctx) openRevenueDetail(k, ctx);
+  openRevenueDetail(k, `month:${ym[0]}-${ym[1]}`);
 });
 (function bindLedgerTaps() {
   let down = null;
@@ -16191,8 +16172,9 @@ const Notice = {
   place(dur) {
     const bar = this.bar();
     if (!bar) return;
-    const hit = this.panel(), img = document.querySelector("#imageDisplayOverlay.visible"), full = !hit && [...document.querySelectorAll("#ownerSettlementOverlay, #auditSystemOverlay, #guestSmallOrderHistoryOverlay, #monthlyCalendarOverlay")].some((e) => e.getClientRects().length && getComputedStyle(e).visibility !== "hidden");
-    const cov = !hit && !full && this.covered(), p = hit || cov && !img;
+    const hit = this.panel(), img = document.querySelector("#imageDisplayOverlay.visible"), ec = document.getElementById("endCheckOverlay"), full = !hit && !(ec && !ec.hidden) && [...document.querySelectorAll("#ownerSettlementOverlay, #auditSystemOverlay, #guestSmallOrderHistoryOverlay, #monthlyCalendarOverlay")].some((e) => e.getClientRects().length && getComputedStyle(e).visibility !== "hidden");
+    const sel = [...document.querySelectorAll(".floating-selection-buttons")].some((e) => e.getClientRects().length);
+    const cov = !hit && !full && (sel || this.covered()), p = hit || cov && !img;
     this.low(full);
     this.float(!p && !full && !cov);
     if (p) {
@@ -17089,7 +17071,7 @@ function createThreeVersionTransactionItem(transaction) {
                             <span class="lg-w">${wtShort(TxText.weight(transaction, transaction.jin, transaction.liang))}</span>
                             <span class="lg-p">${TxText.price(transaction, transaction.unitPrice)}</span>
                             <span class="lg-a">${N(originalAmount)}</span>
-                            <span class="lg-note">${N(commissionAmount)} (抽成)</span>
+                            <span class="lg-note">${MoneyEye.V(commissionAmount)} (抽成)</span>
                         </div>
                         ${hasCustomerModification || guestDisplay ? `
                         <div class="lg-row lg-customer">
@@ -17097,14 +17079,14 @@ function createThreeVersionTransactionItem(transaction) {
                             <span class="lg-w">${custWeight}</span>
                             <span class="lg-p">${TxText.price(transaction, pickDisplayField(convertedTransaction.customerData?.unitPrice, transaction.unitPrice))}</span>
                             <span class="lg-a">${N(customerAmount)}</span>
-                            <span class="lg-note">${N(priceDifferenceProfit)} (價差)</span>
+                            <span class="lg-note">${MoneyEye.V(priceDifferenceProfit)} (價差)</span>
                         </div>` : ""}
                         <div class="lg-row lg-owner">
                             <span class="lg-label">貨主${hasOwnerModification ? '<small class="ui-mode-tag is-owner">改單</small>' : ""}</span>
                             <span class="lg-w">${ownerWeight}</span>
                             <span class="lg-p">${TxText.price(transaction, pickDisplayField(convertedTransaction.ownerData?.unitPrice, transaction.unitPrice), "", "owner")}</span>
                             <span class="lg-a">${N(ownerAmount)}</span>
-                            <span class="lg-note">${N(totalTransactionProfit)} (總收益)</span>
+                            <span class="lg-note">${MoneyEye.V(totalTransactionProfit)} (總收益)</span>
                         </div>
                     </div>`;
     return li;
@@ -18273,7 +18255,7 @@ const GuestPay = {
   tabs(cur) {
     const n = this.groups().length;
     if (!n && cur !== "un" && !this.recent().length && !this.changed().length) return "";
-    return `<div class="gp-tabs"><button class="${cur === "un" ? "" : "is-on"}" data-gn="ptab" data-v="today">今天的小單</button><button class="${cur === "un" ? "is-on" : ""}" data-gn="ptab" data-v="un">還沒收錢${n ? ` <i>${n} 位</i>` : ""}</button></div>`;
+    return `<div class="gp-tabs ui-seg"><button class="${cur === "un" ? "" : "is-on"}" data-gn="ptab" data-v="today">今天的小單</button><button class="${cur === "un" ? "is-on" : ""}" data-gn="ptab" data-v="un">還沒收錢${n ? ` <i>${n} 位</i>` : ""}</button></div>`;
   },
   isOpen(g, G) {
     return this.st.open[g.k] === void 0 ? G.length < 3 : this.st.open[g.k];
@@ -19563,7 +19545,7 @@ function showOwnerSettlementSelection() {
     const numeric = isPersonOwner(info) ? -1e5 + info.id : info && typeof info.id === "number" ? info.id : parseInt(name, 10) || 99999;
     const [cls, st] = needsResettle(name) ? ["is-re", fmIcon("warn", 1) + "要重新結算"] : isOwnerSettled(name) ? ["is-done", "✓ 已結算"] : ["", "還沒結算"];
     const tag = isNamedOwner(info) && info.todayTag ? `${info.todayTag}號牌・` : "", E = escapeRevenueHtml;
-    return { id: numeric, name, html: `<span class="os-nm"><b>${E(name)}</b><i>(${count}筆)</i></span><small class="os-st ${cls}">${E(tag)}${st}</small>`, enabled: true, isActiveForDay: true };
+    return { id: numeric, name, html: `<span class="os-nm"><b>${E(name)}</b><i>&nbsp;${count} 筆</i></span><small class="os-st ${cls}">${E(tag)}${st}</small>`, enabled: true, isActiveForDay: true };
   }).sort((a, b) => a.id - b.id || a.name.localeCompare(b.name, "zh-TW", { numeric: true }));
   showSelectionOverlay("owner", null, (selectedOwnerName) => {
     hideSelectionOverlay();
@@ -20256,7 +20238,6 @@ function generateTodayOwnerReport() {
 }
 function showTodayTotalLedger(keep) {
   const wasOpen = totalLedgerOverlay.classList.contains("visible");
-  if (!keep && !wasOpen) LedgerNew.show = false;
   const listEl = document.getElementById("totalLedgerList");
   const summaryEl = document.getElementById("totalLedgerSummary");
   const subEl = document.getElementById("totalLedgerSub");
@@ -20287,10 +20268,15 @@ const REV_NAMES = { net: "淨收入", customer: "客人總付", owner: "貨主�
 function commissionLabel(rates, today) {
   return rates && rates.length || today ? `抽成 ${AmountCalculator.pctText(rates)}%` : "抽成";
 }
-function revTilesHtml(b, ctx, show) {
-  const V = (n) => show ? Number(n || 0).toLocaleString("en-US") : '<span class="accn-mask">＊＊＊</span>';
-  const t = (k, n, cls, lab) => `<button type="button" class="accn-t${cls ? " " + cls : ""}" data-rdk="${k}" data-rdc="${escapeRevenueHtml(ctx)}"><span>${lab || REV_NAMES[k]}<i>›</i></span><b>${V(n)}</b></button>`;
-  return t("net", b.net, "is-net", `淨收入（抽成＋價差${b.hasFixed ? "＋固定貨" : ""}）`) + t("customer", b.customerTotal) + t("owner", b.ownerTotal) + t("commission", b.commission, "", commissionLabel(b.rates, ctx === "today")) + t("spread", b.spread) + (b.hasFixed ? t("fixed", b.fixedProfit, "is-wide", fmIcon("box", 1) + "固定貨利潤（不抽成）") : "");
+function revTilesHtml(b, ctx) {
+  const t = (k, n, lab) => `<button type="button" class="rv-t" data-rdk="${k}" data-rdc="${escapeRevenueHtml(ctx)}"><span>${lab || REV_NAMES[k]}</span><b>${MoneyEye.V(n)}</b></button>`;
+  return t("customer", b.customerTotal) + t("owner", b.ownerTotal) + t("commission", b.commission, commissionLabel(b.rates, ctx === "today")) + t("spread", b.spread) + (b.hasFixed ? t("fixed", b.fixedProfit) : "");
+}
+function revWide(b) {
+  return b.hasFixed || Math.max(b.customerTotal || 0, b.ownerTotal || 0) >= 1e6 ? " is-3" : "";
+}
+function revStripHtml(b, ctx, name, sub) {
+  return `<div class="rv"><div class="rv-h"><button type="button" class="rv-net" data-rdk="net" data-rdc="${escapeRevenueHtml(ctx)}"><span>${name}</span><b>${MoneyEye.V(b.net, " 元")}</b></button>${MoneyEye.btn()}</div><div class="rv-g${revWide(b)}">${revTilesHtml(b, ctx)}</div>${sub ? `<small class="rv-sub">${sub}</small>` : ""}</div>`;
 }
 function hideTotalLedger() {
   totalLedgerOverlay.classList.remove("visible");
@@ -20306,7 +20292,6 @@ function renderTodayRevenueCards() {
 }
 function setRevenueDashboardExpanded(expanded) {
   AccNew.st.open = !!expanded;
-  if (!expanded) AccNew.st.show = false;
   AccNew.sync();
 }
 function toggleRevenueDashboard() {
@@ -20330,8 +20315,8 @@ function closeRevenueDetail() {
 function openRevenueDetail(kind, ctx) {
   const src = resolveRevenueSource(ctx);
   const b = src.b || computeRevenueBreakdown(src.transactions, src.orders);
-  const fmt = (n) => Number(n).toLocaleString();
-  const sign = (n) => (n > 0 ? "+" : "") + fmt(n);
+  const fmt = (n) => MoneyEye.V(n);
+  const sign = (n) => (MoneyEye.on && n > 0 ? "+" : "") + fmt(n);
   const esc = escapeRevenueHtml;
   const noData = '<tr><td colspan="9" class="rev-detail-empty">目前沒有交易</td></tr>';
   const table = (head, rows, total) => `<div class="rev-detail-scroll"><table class="revenue-detail-table"><thead><tr>${head}</tr></thead><tbody>${rows || noData}</tbody><tfoot>${total}</tfoot></table></div>`;
@@ -20418,6 +20403,7 @@ function openRevenueDetail(kind, ctx) {
                 <div class="revenue-detail-box ui-sheet">
                     <div class="revenue-detail-header ui-sheet-head">
                         <h3 class="ui-sheet-title">${esc(src.label)}｜${title}</h3>
+                        ${MoneyEye.btn()}
                         <button class="revenue-detail-close ui-sheet-close" data-act="closeRevenueDetail" aria-label="關閉">✕</button>
                     </div>
                     ${body}
@@ -20620,7 +20606,7 @@ function updateArchivedOwnerCost(ownerName) {
     ownerSummary.netReceiveAmount = AmountCalculator.ownerNetReceive(sales, AmountCalculator.totalCommission(tx), fridgeCost, iceCost, miscTotal(ownerSummary.miscItems));
   }
   const _netEl = document.getElementById(`archived-net-receive-${safeOwnerName}`);
-  if (_netEl) _netEl.textContent = ownerSummary.netReceiveAmount;
+  if (_netEl) _netEl.textContent = Number(ownerSummary.netReceiveAmount || 0).toLocaleString("en-US");
   recalculateArchivedDayTotals(entry);
   persistCoreDataNow();
   if (typeof AuditNew !== "undefined") AuditNew._costDirty = true;
@@ -20753,24 +20739,17 @@ function generateArchiveOwnerSettlementsHTML(ownerSettlementSummaries, date) {
       finalExtraData: extraData
     });
     const _sn = escapeRevenueHtml(String(ownerSummary.ownerName || "").replace(/\s/g, "")), _an = fmArgs(String(ownerSummary.ownerName || ""));
-    const _cost = `<div class="an-cost"><b class="an-cown">${escapeRevenueHtml(String(ownerSummary.ownerName))}</b><label for="archived-fridge-cost-${_sn}">冰箱費<input type="number" min="0" step="1" inputmode="numeric" id="archived-fridge-cost-${_sn}" value="${AmountCalculator.costValue(ownerSummary.fridgeCost)}" data-input="updateArchivedOwnerCost" data-args="${_an}"></label><label for="archived-ice-cost-${_sn}">冰錢<input type="number" min="0" step="1" inputmode="numeric" id="archived-ice-cost-${_sn}" value="${AmountCalculator.costValue(ownerSummary.iceCost)}" data-input="updateArchivedOwnerCost" data-args="${_an}"></label><span>實拿<b id="archived-net-receive-${_sn}">${_net}</b>元</span>${ownerTransactions.some((t) => !AmountCalculator.isFixed(t)) && ShiftSettings.canSetEntryRate(ownerSummary.ownerName) ? `<button type="button" class="an-rate" data-arate="${escapeRevenueHtml(String(ownerSummary.ownerName))}" data-akey="${escapeRevenueHtml(String(date))}">抽成 ${AmountCalculator.pctText(AmountCalculator.ratesOf(ownerTransactions))}%　改</button>` : ""}</div>`;
-    return _cost + renderPaginatedOwnerStatementHTML(
-      ownerTransactions,
-      1,
-      1,
-      // 單頁顯示所有交易
-      ownerTransactions.length,
-      extraData
-    );
+    const _E = escapeRevenueHtml, _nm = _E(String(ownerSummary.ownerName)), _open = !!AuditNew.st.st[ownerSummary.ownerName], _misc = extraData.miscCost;
+    const _fld = (k, label, v) => `<label class="ao-f" for="archived-${k}-cost-${_sn}">${label}<input type="number" min="0" step="1" inputmode="numeric" id="archived-${k}-cost-${_sn}" value="${AmountCalculator.costValue(v)}" data-input="updateArchivedOwnerCost" data-args="${_an}"></label>`;
+    const _rate = ownerTransactions.some((t) => !AmountCalculator.isFixed(t)) && ShiftSettings.canSetEntryRate(ownerSummary.ownerName) ? `<button type="button" class="an-rate" data-arate="${_nm}" data-akey="${_E(String(date))}">抽成 ${AmountCalculator.pctText(AmountCalculator.ratesOf(ownerTransactions))}%　改</button>` : "";
+    return `<div class="ao an-cost"><div class="ao-h"><div><b class="an-cown">${_E(ownerNameWithTag(String(ownerSummary.ownerName), date))}</b><button type="button" class="ao-b" data-an="st" data-v="${_nm}" aria-expanded="${_open}"><small>${ownerTransactions.length} 筆${_misc ? `・雜項 −${_misc.toLocaleString("en-US")}` : ""}</small><i>${_open ? "收起 ▴" : "看單子 ▾"}</i></button></div><span><small>貨主實拿</small><b id="archived-net-receive-${_sn}">${Number(_net || 0).toLocaleString("en-US")}</b> 元</span></div>
+<div class="ao-g">${_fld("fridge", "冰箱費", ownerSummary.fridgeCost)}${_fld("ice", "冰錢", ownerSummary.iceCost)}</div>
+${_rate ? `<div class="ao-g">${_rate}</div>` : ""}
+<div class="ao-st"${_open ? "" : " hidden"}>${renderPaginatedOwnerStatementHTML(ownerTransactions, 1, 1, ownerTransactions.length, extraData)}</div></div>`;
   }).join("");
   return `
                 <div class="archive-owner-settlements-section">
-                    <div class="section-header">
-                        <h4>貨主結算明細</h4>
-                        <div class="section-actions">
-                            <button class="export-btn" data-act="exportArchiveOwnerSettlements" data-args="${fmArgs(String(date))}">${fmIcon("image", 1)}選貨主產圖</button>
-                        </div>
-                    </div>
+                    <div class="ao-top"><small>改冰箱費、冰錢，實拿會跟著算</small><button type="button" data-act="exportArchiveOwnerSettlements" data-args="${fmArgs(String(date))}">${fmIcon("image", 1)}選貨主產圖</button></div>
                     <div class="owner-settlements-content rpt-inline">
                         ${ownerSettlementsHTML}
                     </div>
@@ -20911,7 +20890,7 @@ function closeAuditSystem() {
   auditOverlay.classList.remove("visible");
 }
 const AuditNew = {
-  st: { tab: "today", day: null, show: {}, f: { today: "all", arch: "all" }, o: { today: "", arch: "" }, open: {}, ym: null, atab: "transactions" },
+  st: { tab: "today", day: null, st: {}, f: { today: "all", arch: "all" }, o: { today: "", arch: "" }, open: {}, ym: null, atab: "transactions" },
   ov() {
     return document.getElementById("auditSystemOverlay");
   },
@@ -20926,6 +20905,7 @@ const AuditNew = {
     }
     if (tab === "arch" && day !== void 0) {
       if (day !== this.st.day) {
+        this.st.st = {};
         this.st.f.arch = "all";
         this.st.o.arch = "";
         if (day) this.st.atab = "transactions";
@@ -20972,11 +20952,9 @@ const AuditNew = {
     return [...L].sort((a, b) => (a.serialNumber || 0) - (b.serialNumber || 0)).map((t) => ({ t, f: auditEditFlags(t), fix: (t.corrections || []).length > 0, g: gm[t.id] || "" }));
   },
   summary(R, orders, k) {
-    const L = R.map((x) => x.t), b = computeRevenueBreakdown(L, orders), sh = !!this.st.show[k], V = (n) => sh ? `${this.M(n)} 元` : '<span class="an-mask">＊＊＊</span>';
-    const C = R.reduce((s, x) => s + x.f.cust, 0), O = R.reduce((s, x) => s + x.f.own, 0), owners = new Set(L.map((t) => t.owner)).size;
-    return `<div class="an-card" id="${k === "arch" ? "archiveStatsSummary" : "anTodayStats"}"><div class="an-sumh"><b>${L.length} 筆・${owners} 位貨主</b><button data-an="show" data-k="${k}">${sh ? fmIcon("eyeoff", 1) + "收起數字" : fmIcon("eye", 1) + "看數字"}</button></div>
-<div class="an-sg"><div><span>客人總付</span><b>${V(C)}</b></div><div><span>貨主總收</span><b>${V(O)}</b></div><div><span>${commissionLabel(b.rates, k !== "arch")}</span><b>${V(b.commission)}</b></div><div><span>價差</span><b>${V(b.spread)}</b></div>${b.fixedProfit ? `<div><span>固定貨利潤</span><b>${V(b.fixedProfit)}</b></div><div></div>` : ""}
-<div class="an-net"><span>淨收入（抽成＋價差${b.fixedProfit ? "＋固定貨利潤" : ""}）</span><b>${V(b.net)}</b></div></div></div>`;
+    const L = R.map((x) => x.t), b = computeRevenueBreakdown(L, orders), owners = new Set(L.map((t) => t.owner)).size;
+    const C = R.reduce((s, x) => s + x.f.cust, 0), O = R.reduce((s, x) => s + x.f.own, 0);
+    return `<div class="an-card" id="${k === "arch" ? "archiveStatsSummary" : "anTodayStats"}">${revStripHtml({ ...b, customerTotal: C, ownerTotal: O }, k === "arch" ? "archive:" + this.st.day : "today", `${k === "arch" ? "這一班" : "今天"}淨收入<small>${L.length} 筆・${owners} 位貨主</small>`)}</div>`;
   },
   list(R, k) {
     const E = escapeRevenueHtml, ff = (this.FIL.find((x) => x[0] === this.st.f[k]) || this.FIL[0])[2], own = this.st.o[k];
@@ -20995,15 +20973,15 @@ const AuditNew = {
       const d = new Date(ts);
       return isNaN(d) ? "" : `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
     };
-    const rows = V.map((x, i) => {
+    const rows = V.map((x) => {
       const t = x.t, f = x.f, cv = f.cv, cd = cv.customerData || cv.customer || {}, od = cv.ownerData || {}, fx = AmountCalculator.isFixed(t), lump = AmountCalculator.isLump(t) && !fx;
       const w = fx ? TxText.weight(t) : lump ? "免秤" : nkbWt(t.jin, t.liang) || "0斤";
       const cp = pickDisplayField(cd.unitPrice, t.unitPrice), op = pickDisplayField(od.unitPrice, t.unitPrice);
       const pr = fx ? `${TxText.fixedUnitPrice(t, "customer")}/${E(t.fixed && t.fixed.unit || "包")}` : lump ? "" : Number(cp) === Number(op) ? `${E(cp)}元` : `客${E(cp)}・主${E(op)}`;
       const kk = k + ":" + t.id, op2 = this.st.open[kk];
-      const com = fx ? `固定貨利潤 <b>${this.M(AmountCalculator.getFixedProfit(cv))}</b>（不抽成）` : `抽成 <b>${this.M(AmountCalculator.getRowCommission(cv))}</b>　價差 <b>${this.M(f.cust - f.own)}</b>`;
+      const com = fx ? `固定貨利潤 <b>${MoneyEye.V(AmountCalculator.getFixedProfit(cv))}</b>（不抽成）` : `抽成 <b>${MoneyEye.V(AmountCalculator.getRowCommission(cv))}</b>　價差 <b>${MoneyEye.V(f.cust - f.own)}</b>`;
       const nh = TxHistory.rows(t).length;
-      return `<div class="an-row${i % 2 ? " is-z2" : ""}" data-tid="${E(String(t.id))}"><div class="an-g"><span class="an-no${x.fix ? " is-fix" : ""}" data-cell="no">No.<br>${E(String(t.serialNumber || ""))}${t.isSupplement ? '<span class="supplement-badge">補登</span>' : ""}</span>
+      return `<div class="an-row" data-tid="${E(String(t.id))}"><div class="an-g"><span class="an-no${x.fix ? " is-fix" : ""}" data-cell="no">No.<br>${E(String(t.serialNumber || ""))}${t.isSupplement ? '<span class="supplement-badge">補登</span>' : ""}</span>
 <span class="an-c" data-cell="item"><b class="an-v">${E(t.item)}</b><small>${E(short(t.owner))}${x.g ? "・" + E(x.g) : ""}</small></span>
 <span class="an-c${lump ? " is-dim" : ""}" data-cell="weight"><b class="an-v">${E(w)}</b>${pr ? `<small>${pr}</small>` : ""}</span>
 <span class="an-c is-m is-cu${f.customer ? " is-ed" : ""}" data-cell="cu"><b class="an-v">${this.M(f.cust)}</b></span>
@@ -21016,7 +20994,7 @@ ${op2 ? `<div class="an-det">時間 <b>${hm(t.timestamp)}</b>　客人 <b>${x.g 
   },
   tabs() {
     const T = this.st.tab;
-    return `<div class="an-top"><button class="an-tab${T === "today" ? " is-on" : ""}" data-an="tab" data-v="today">今日查帳</button><button class="an-tab${T === "arch" ? " is-on" : ""}" data-an="tab" data-v="arch">歸檔查帳</button><button class="an-x" data-an="close" title="關閉">✕</button></div>`;
+    return `<div class="an-top"><div class="ui-seg"><button class="an-tab${T === "today" ? " is-on" : ""}" data-an="tab" data-v="today">今日查帳</button><button class="an-tab${T === "arch" ? " is-on" : ""}" data-an="tab" data-v="arch">歸檔查帳</button></div><button class="an-x" data-an="close" title="關閉">✕</button></div>`;
   },
   render() {
     const b = this.box(), sc0 = b.querySelector(".an-scroll"), keep = sc0 && sc0.dataset.view === this.view() ? sc0.scrollTop : 0;
@@ -21073,7 +21051,7 @@ ${op2 ? `<div class="an-det">時間 <b>${hm(t.timestamp)}</b>　客人 <b>${x.g 
       const l = keys[keys.length - 1].split("/");
       this.st.ym = [+l[0], +l[1]];
     }
-    const [y, m] = this.st.ym, p2 = (n) => String(n).padStart(2, "0"), sh = !!this.st.show.cal;
+    const [y, m] = this.st.ym, p2 = (n) => String(n).padStart(2, "0"), sh = MoneyEye.on;
     const first = new Date(y, m - 1, 1).getDay(), last = new Date(y, m, 0).getDate();
     let cells = "";
     for (let i = 0; i < first; i++) cells += "<span></span>";
@@ -21086,20 +21064,20 @@ ${op2 ? `<div class="an-det">時間 <b>${hm(t.timestamp)}</b>　客人 <b>${x.g 
       const net = L.reduce((s, e) => s + (Number(e.totalNetRevenue) || 0), 0), fx = L.some((e) => this.afterN(e) > 0);
       cells += `<button class="${fx ? "is-fx" : ""}" data-an="day" data-v="${y}/${p2(m)}/${p2(d)}">${d}<small>${sh ? this.M(net) : L.length > 1 ? "●●" : "●"}</small></button>`;
     }
-    return `<div class="an-hd"><h3><small>歸檔查帳</small>選一天來看</h3><button class="an-ib" data-an="show" data-k="cal" aria-label="看數字">${fmIcon(sh ? "eyeoff" : "eye")}</button></div>
+    return `<div class="an-hd"><h3><small>歸檔查帳</small>選一天來看</h3>${MoneyEye.btn()}</div>
 <div class="an-card"><div class="an-mh"><button class="an-ib" data-an="mv" data-v="-1">‹</button><b>${y} 年 ${m} 月</b><button class="an-ib" data-an="mv" data-v="1">›</button></div>
 <div class="an-cal">${"日一二三四五六".split("").map((w) => `<span class="an-w">${w}</span>`).join("")}${cells}</div>
-<div class="an-leg">有點的日子有歸檔（●● 是兩班），點進去看；橘框＝歸檔後又改過；按右上角的眼睛，每天會寫淨收入</div></div>`;
+<div class="an-leg">有點的日子有歸檔（●● 是兩班），點進去看；橘框＝歸檔後又改過；按「看數字」，每天會寫淨收入</div></div>`;
   },
   dayView() {
     const d = this.data(), e = d.e, R = this.rows(d.L, d.gm), E = escapeRevenueHtml, key = this.st.day;
     const dt = new Date(String(e.date || "").replace(/\//g, "-")), wd = isNaN(dt) ? "" : `（${"日一二三四五六"[dt.getDay()]}）`;
     const nlog = this.afterN(e), range = archiveShiftRangeText(e);
-    return `<div class="an-hd"><button class="an-ib" data-an="back">‹ 月曆</button><h3><small>歸檔查帳${range ? "・" + E(range) : ""}</small>${E(String(e.date || ""))}${wd}</h3><span class="an-chip">已歸檔</span><button class="an-ib" data-an="img" title="產圖">${fmIcon("image")}</button></div>
+    return `<div class="an-hd"><button class="an-ib" data-an="back">‹ 月曆</button><h3><small>${range ? E(range) : "歸檔查帳"}</small>${E(String(e.date || ""))}${wd}</h3><span class="an-chip">已歸檔</span><button class="an-ib" data-an="img" title="產圖">${fmIcon("image")}</button></div>
 ${nlog ? `<div class="an-warn">${fmIcon("warn", 1)}這一班歸檔後改過 ${nlog} 次，月結已經跟著重算</div>` : ""}
 <div class="gn-root"><div class="gn-acts"><button data-gn="sup">＋ 補登一筆</button></div></div>
 ${this.summary(R, d.orders, "arch")}
-<div class="an-seg2 archive-content-tabs"><button class="tab-btn" id="transactionsTab" data-an="atab" data-v="transactions">交易 ${R.length}</button><button class="tab-btn" id="guestsTab" data-an="atab" data-v="guests">${fmIcon("person", 1)}客人小單 ${d.orders.length}</button><button class="tab-btn" id="ownersTab" data-an="atab" data-v="owners">${fmIcon("people", 1)}貨主結算 ${(e.ownerSettlementSummaries || []).length}</button></div>
+<div class="an-seg2 ui-seg archive-content-tabs"><button class="tab-btn" id="transactionsTab" data-an="atab" data-v="transactions">交易 ${R.length}</button><button class="tab-btn" id="guestsTab" data-an="atab" data-v="guests">客人小單 ${d.orders.length}</button><button class="tab-btn" id="ownersTab" data-an="atab" data-v="owners">貨主結算 ${(e.ownerSettlementSummaries || []).length}</button></div>
 <div class="archive-tab-content" id="transactionsContent">${R.length ? this.list(R, "arch") : fmEmpty("這一班沒有交易", "", "an-empty")}</div>
 <div class="archive-tab-content" id="guestsContent" hidden><div class="gn-root" id="gnArch">${GuestNew.html({ arch: key })}</div></div>
 <div class="archive-tab-content" id="ownersContent" hidden>${generateArchiveOwnerSettlementsHTML(e.ownerSettlementSummaries || [], key)}</div>
@@ -21129,9 +21107,12 @@ ${this.summary(R, d.orders, "arch")}
       this.st.tab = v;
       return this.render();
     }
-    if (a === "show") {
-      this.st.show[k] = !this.st.show[k];
-      return this.render();
+    if (a === "st") {
+      const c = b.closest(".ao"), on = this.st.st[v] = !this.st.st[v];
+      c.querySelector(".ao-st").hidden = !on;
+      b.setAttribute("aria-expanded", on);
+      b.querySelector("i").textContent = on ? "收起 ▴" : "看單子 ▾";
+      return;
     }
     if (a === "f") {
       this.st.f[k] = v;
@@ -21231,7 +21212,7 @@ function showMonthlyCalendar() {
   monthlyCalendarOverlay.classList.add("visible");
 }
 const MonthNew = {
-  st: { tab: "m", show: false, view: "cal", yy: null },
+  st: { tab: "m", view: "cal", yy: null },
   ov() {
     return document.getElementById("monthlyCalendarOverlay");
   },
@@ -21259,7 +21240,7 @@ const MonthNew = {
     return Math.abs(n) >= 99999.5 ? `${(n / 1e4).toFixed(1)}萬` : this.M(n);
   },
   V(n) {
-    return this.st.show ? `${this.M(n)}` : '<span class="mn-mask">＊＊＊</span>';
+    return MoneyEye.V(n);
   },
   /** v289：抽成的比例照這幾個月實際用到的寫；有月份明細已清除就查不到，只寫「抽成」 */
   com(months) {
@@ -21288,7 +21269,7 @@ const MonthNew = {
   render() {
     const b = this.box(), sc0 = b.querySelector(".mn-scroll"), keep = sc0 && sc0.dataset.v === this.st.tab ? sc0.scrollTop : 0;
     const T = this.st.tab;
-    b.innerHTML = `<div class="mn-top"><button class="mn-tab${T === "m" ? " is-on" : ""}" data-mn="tab" data-v="m">月結</button><button class="mn-tab${T === "y" ? " is-on" : ""}" data-mn="tab" data-v="y">年結</button><button class="mn-x" data-mn="close" title="關閉">✕</button></div>
+    b.innerHTML = `<div class="mn-top"><div class="ui-seg"><button class="mn-tab${T === "m" ? " is-on" : ""}" data-mn="tab" data-v="m">月結</button><button class="mn-tab${T === "y" ? " is-on" : ""}" data-mn="tab" data-v="y">年結</button></div><button class="mn-x" data-mn="close" title="關閉">✕</button></div>
 <div class="mn-scroll${T === "m" && this.st.view === "list" ? " is-list" : ""}" data-v="${T}">${T === "m" ? this.month() : this.year()}</div>${T === "m" ? this.foot() : ""}<div class="mn-sheet" id="mnDay" hidden><div id="mnDayIn"></div></div>`;
     const sc = b.querySelector(".mn-scroll");
     if (sc) sc.scrollTop = keep;
@@ -21314,14 +21295,14 @@ const MonthNew = {
         continue;
       }
       const n = dayNet(k), lv = 1 + Math.min(3, Math.floor(n / mx * 4)), fx = L.some((e) => AuditNew.afterN(e) > 0);
-      cells += `<button class="h${lv}${fx ? " is-fx" : ""}" data-mn="day" data-v="${k}">${d}<small>${this.st.show ? this.C(n) : L.length > 1 ? "●●" : "●"}</small></button>`;
+      cells += `<button class="h${lv}${fx ? " is-fx" : ""}" data-mn="day" data-v="${k}">${d}<small>${MoneyEye.on ? this.C(n) : L.length > 1 ? "●●" : "●"}</small></button>`;
     }
     const list = dk.map((k) => {
       const n = dayNet(k), dt = new Date(k.replace(/\//g, "-")), fx = D[k].some((e) => AuditNew.afterN(e) > 0);
       return `<button class="mn-r" data-mn="day" data-v="${k}"><b>${m}/${+k.slice(8)}<br><small>${"日一二三四五六"[dt.getDay()]}・${D[k].reduce((s, e) => s + archiveEntryTotals(e).count, 0)}筆${D[k].length > 1 ? "・兩班" : ""}</small></b><div class="mn-bar mn-w${this.step(n, mx)}"></div><b>${this.V(n)}${fx ? " <small>改過</small>" : ""}</b></button>`;
     }).join("");
     const st = mt.fromSummary ? "明細已清除" : done ? "✓ 已結清" : ex ? fmIcon("warn", 1) + "匯出後又改過" : cur ? "這個月還在進行" : "還沒結清";
-    const seg = `<div class="mn-bar2"><div class="mn-seg"><button data-mn="view" data-v="cal" class="${this.st.view === "cal" ? "is-on" : ""}">月曆</button><button data-mn="view" data-v="list" class="${this.st.view === "list" ? "is-on" : ""}">一天一行</button></div><small>點一天看那天</small></div>`;
+    const seg = `<div class="mn-bar2"><div class="mn-seg ui-seg"><button data-mn="view" data-v="cal" class="${this.st.view === "cal" ? "is-on" : ""}">月曆</button><button data-mn="view" data-v="list" class="${this.st.view === "list" ? "is-on" : ""}">一天一行</button></div><small>點一天看那天</small></div>`;
     return `<div class="mn-mh"><button class="mn-ib" data-mn="mv" data-v="-1">‹</button><div><b>${y} 年 ${m} 月</b><span class="mn-st${done ? " is-ok" : ""}">${st}</span></div><button class="mn-ib" data-mn="mv" data-v="1" ${cur ? "disabled" : ""}>›</button></div>
 ${mt.fromSummary ? `<div class="mn-note">這個月的明細已清除，只保留總數（${mt.shifts} 班、${mt.txCount} 筆）。要看明細請匯入「魚市場月結_${ymKey(y, m)}.json」。</div>` : ""}
 ${this.sum("本月淨收入", mt.net, this.pct(mt.net, pnet, cur ? "上月同期" : "上月"), [[this.com([mt]), this.V(mt.commission)], ["價差", this.V(mt.spread)], ["固定貨利潤", this.V(mt.fixedProfit)], ["開了幾天", `${nd} 天`], ["平均一天", this.V(nd ? Math.round(mt.net / nd) : 0)], ["最好的一天", best ? `${m}/${+best.slice(8)}` : "—"]])}
@@ -21330,8 +21311,8 @@ ${mt.fromSummary || !dk.length ? dk.length ? "" : '<div class="mn-card"><p class
   },
   /** v321：月結、年結共用的上面那張卡：淨收入一行，六個數字排兩列 */
   sum(name, net, pct, six) {
-    const on = this.st.show;
-    return `<div class="mn-card"><div class="mn-sumh"><div class="mn-big"><span>${name}${on ? pct : ""}</span><b>${this.V(net)}${on ? " 元" : ""}</b></div><button data-mn="show" title="${on ? "收起數字" : "看數字"}">${on ? fmIcon("eyeoff") : fmIcon("eye", 1) + "看數字"}</button></div>
+    const on = MoneyEye.on;
+    return `<div class="mn-card"><div class="mn-sumh"><div class="mn-big"><span>${name}${on ? pct : ""}</span><b>${this.V(net)}${on ? " 元" : ""}</b></div>${MoneyEye.btn()}</div>
 <div class="mn-mini">${six.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div></div>`;
   },
   foot() {
@@ -21360,10 +21341,22 @@ ${this.sum("今年淨收入", T.net, P ? this.pct(T.net, P, "去年同期") : ""
 <div class="mn-card mn-lst mn-yr">${ms.map((x, i) => x.hasData ? `<button class="mn-r" data-mn="gom" data-v="${i + 1}"><b>${i + 1} 月</b><small>${nd(x)} ${x.fromSummary ? "班・已清" : `天${monthExportIsCurrent(yy, i + 1) ? " ✓" : ""}`}</small><div class="mn-bar mn-w${this.step(Math.max(0, x.net), mx)}"></div><b>${this.V(x.net)}</b></button>` : `<div class="mn-r is-none"><b>${i + 1} 月</b><small>沒資料</small><span></span><span></span></div>`).join("")}
 <div class="mn-scale">點一個月看月結<span>✓＝已結清${ms.some((x) => x.fromSummary) ? "　已清＝明細已清除" : ""}</span></div></div>`;
   },
+  /** v329：看數字的開關變了就重畫；點開的那一天留著（MoneyEye.paint） */
+  repaint() {
+    const o = document.getElementById("mnDay"), k = o && !o.hidden ? this.day : null, top = k ? o.firstElementChild.scrollTop : 0;
+    this.render();
+    if (k) {
+      document.getElementById("mnDay").classList.add("is-still");
+      this.daySheet(k);
+      document.getElementById("mnDayIn").scrollTop = top;
+    }
+  },
   daySheet(k) {
+    this.day = k;
+    const on = MoneyEye.on;
     const [y, m] = this.ym(), L = this.days(getMonthTotals(y, m).entries)[k] || [], dt = new Date(k.replace(/\//g, "-"));
-    const E = escapeRevenueHtml, M = (n) => `${this.M(n)} 元`;
-    document.getElementById("mnDayIn").innerHTML = `<h3>${m}/${+k.slice(8)}（${"日一二三四五六"[dt.getDay()]}）${L.length > 1 ? `${L.length} 班` : "這一班"}</h3>` + L.map((e) => {
+    const E = escapeRevenueHtml, M = (n) => on ? `${this.M(n)} 元` : this.V(n);
+    document.getElementById("mnDayIn").innerHTML = `<div class="mn-dayh"><h3>${m}/${+k.slice(8)}（${"日一二三四五六"[dt.getDay()]}）${L.length > 1 ? `${L.length} 班` : "這一班"}</h3>${MoneyEye.btn()}</div>` + L.map((e) => {
       const t = archiveEntryTotals(e), key = archiveKeyOf(e), n = AuditNew.afterN(e);
       return `<p>${E(archiveShiftRangeText(e) || "")}・${t.count} 筆交易${n ? "・" + fmIcon("warn", 1) + "歸檔後改過" : ""}</p>
 <div class="mn-row2"><span>${commissionLabel(AmountCalculator.ratesOf(e.allTransactions))}</span><b>${M(t.commission)}</b></div><div class="mn-row2"><span>價差</span><b>${M(t.spread)}</b></div>${t.fixedProfit ? `<div class="mn-row2"><span>固定貨利潤</span><b>${M(t.fixedProfit)}</b></div>` : ""}<div class="mn-row2"><span>淨收入</span><b class="is-net">${M(t.net)}</b></div>
@@ -21382,10 +21375,6 @@ ${this.sum("今年淨收入", T.net, P ? this.pct(T.net, P, "去年同期") : ""
     if (a === "tab") {
       this.st.tab = v;
       if (v === "y" && !this.st.yy) this.st.yy = this.ym()[0];
-      return this.render();
-    }
-    if (a === "show") {
-      this.st.show = !this.st.show;
       return this.render();
     }
     if (a === "view") {
@@ -22485,7 +22474,7 @@ function mgEsc(s) {
 }
 function mgTabsHtml(active) {
   const tabs = [["owner", "貨主", "showOwnerManagementView"], ["fish", "魚種", "showFishManagementView"], ["guest", "客人", "showGuestManagementView"], ["fixed", "固定貨", "showFixedManagementView"]];
-  return `<div class="mg-tabs">${tabs.map(([k, label, fn]) => `<button type="button" class="mg-tab ${k === active ? "active" : ""}" data-act="${fn}">${label}</button>`).join("")}</div>`;
+  return `<div class="mg-tabs ui-seg">${tabs.map(([k, label, fn]) => `<button type="button" class="mg-tab ${k === active ? "active" : ""}" data-act="${fn}">${label}</button>`).join("")}</div>`;
 }
 function mgRenderChips(containerId, defs, current, onSelect) {
   const box = document.getElementById(containerId);
@@ -23831,7 +23820,7 @@ const FishSort = {
                     ${this.adds === false ? "" : `<div class="mg-add fs-add">${this.finds ? mgSearchHtml("fsNew", "fsClear", "搜尋或新增魚種") : '<input id="fsNew" placeholder="打魚名加進來" autocomplete="off" enterkeyhint="done">'}<button type="button" class="mg-add-btn" id="fsAdd" data-fs="add">加入</button></div>`}
                     ${this.finds ? '<div class="fs-find" id="fsFind" hidden></div>' : ""}<div id="fsMain">
                     <div class="fs-two">${t.tools}</div>
-                    <div class="fs-nav"><div class="fs-seg">${m("group", t.group)}${m("sort", "排順序")}${this.adds === false ? "" : m("view", "開單預覽")}</div>
+                    <div class="fs-nav"><div class="fs-seg ui-seg">${m("group", t.group)}${m("sort", "排順序")}${this.adds === false ? "" : m("view", "開單預覽")}</div>
                     ${t.ren ? `<div class="mg-add fs-add"><input id="fsName" value="${E(t.ren.value)}" placeholder="${E(t.ren.ph)}" autocomplete="off"><button type="button" class="mg-add-btn" data-fs="renok">存</button><button type="button" class="fs-renx" data-fs="renx">取消</button></div>` : ""}
                     <div class="fs-hint"><p class="${this.hold || this.sel.length ? "is-go" : ""}" aria-live="polite">${E(this.hint())}</p>${this.hist.length ? '<button type="button" data-fs="undo">復原</button>' : ""}</div></div>
                     <div class="fs-grid">${this.grid()}</div></div></div>${bar ? `<div class="fs-bar">${bar}</div>` : ""}`;
