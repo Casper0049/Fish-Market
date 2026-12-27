@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.335" name="fm-version"/>
+<meta content="v.336" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -28,6 +28,76 @@
   }
   pick();
   if (night.addEventListener) night.addEventListener("change", pick);
+})();
+(function() {
+  var root = document.documentElement;
+  function side() {
+    return Math.min(screen.width, screen.height);
+  }
+  function phone() {
+    return navigator.maxTouchPoints > 0 && side() < 600;
+  }
+  var tops = /* @__PURE__ */ new Map(), was = false, nav = false;
+  document.addEventListener("scroll", function(e) {
+    var t = e.target;
+    if (!was && t && t.nodeType === 1) tops.set(t, t.scrollTop);
+  }, { capture: true, passive: true });
+  function back() {
+    tops.forEach(function(y, el) {
+      if (!el.isConnected) tops.delete(el);
+      else if (el.scrollTop !== y) el.scrollTop = y;
+    });
+  }
+  function twice(f) {
+    requestAnimationFrame(function() {
+      requestAnimationFrame(f);
+    });
+  }
+  function check() {
+    var now = phone() && innerWidth > innerHeight && innerWidth > side() * 1.2;
+    if (now === root.classList.contains("is-sideways")) return;
+    root.classList.toggle("is-sideways", now);
+    if (now) {
+      if (!was) nav = !root.classList.contains("nav-hidden");
+      was = true;
+      return;
+    }
+    var end = function() {
+      clearTimeout(t);
+      document.removeEventListener("touchstart", end, true);
+      if (!root.classList.contains("is-sideways")) was = false;
+    };
+    var t = setTimeout(function() {
+      if (!root.classList.contains("is-sideways")) back();
+      twice(function() {
+        if (was && nav && window.showBottomNav && !root.classList.contains("is-sideways")) {
+          window.showBottomNav();
+          back();
+        }
+        twice(end);
+      });
+    }, 450);
+    document.addEventListener("touchstart", end, true);
+    twice(function() {
+      if (was && !root.classList.contains("is-sideways")) back();
+    });
+  }
+  ["resize", "orientationchange", "pageshow"].forEach(function(e) {
+    window.addEventListener(e, check);
+  });
+  window.addEventListener("orientationchange", function() {
+    setTimeout(check, 300);
+  });
+  check();
+  try {
+    var o = screen.orientation;
+    if (phone() && o && o.lock) {
+      var p = o.lock("portrait");
+      if (p && p.catch) p.catch(function() {
+      });
+    }
+  } catch (e) {
+  }
 })();
 </script>
 <script>
@@ -4142,9 +4212,14 @@ body.pg-full #nkb .nkb-sum.is-tabs .nkb-chip small { font-size: 14px; }
 body.pg-full .undo-bar.nt-on:not(.is-docked) { width: 500px; margin: 0 auto; box-sizing: border-box; border-radius: 14px; }
 body.pg-duo #totalLedgerOverlay.lgn-on .lg-legend { width: calc(50% - 6px); box-sizing: border-box; }
 @media (max-height: 1100px) { body.pg-full:not(.pg-duo) #nkb:not(.is-right):not(.kh-56):not(.kh-72) .nkb-pad { grid-template-rows: repeat(4, 66px); } body.pg-full:not(.pg-duo) #nkb.kh-72:not(.is-right) .nkb-pad { grid-template-rows: repeat(4, 74px); } }
+.upright { position: fixed; inset: 0; z-index: 2147483600; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 0 var(--sp-6); background: linear-gradient(180deg, var(--ui-primary) 0%, var(--p-blue-650) 55%, var(--p-blue-750) 100%); color: #fff; font-size: var(--fs-24); font-weight: 700; text-align: center; }
+html.is-sideways .upright { display: flex; }
+body.dark-mode .upright { background: linear-gradient(180deg, var(--p-blue-850-2) 0%, var(--p-blue-900-2) 55%, var(--p-blue-950) 100%); }
+.upright svg { width: 60px; height: 60px; }
 </style>
 </head>
 <body>
+<div class="upright" id="uprightCover" role="status"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="19" y="6" width="26" height="52" rx="5"/><path d="M29 50h6"/></svg><b>請把手機轉直並開啟直向鎖定</b></div>
 <div class="pr-switch" id="practiceSwitch" role="status"><b class="is-to-practice">切換到練習模式…</b><b class="is-to-real">回到正式版…</b><button type="button" data-act="location.reload">載入太久了，按這裡重新載入</button></div>
 <!-- ====================================================================================
      畫面結構 Page structure
@@ -10591,6 +10666,7 @@ const Practice = {
   },
   /** 開檔最後 */
   ready() {
+    setTimeout(() => this.fresh(), 4e3);
     if (this.on) {
       this.cover("");
       return;
@@ -10681,10 +10757,32 @@ const Practice = {
       }));
     });
   },
+  /** 手機裡存好的首頁是不是現在這一版。不是（留著好幾版以前的）就用這一版的補上；補不了回傳 false，換邊改跟網路拿 */
+  async fresh() {
+    try {
+      const own = (document.querySelector('meta[name="fm-version"]') || {}).content;
+      if (!own || !window.caches) return true;
+      const ver = async (m) => m ? ((await m.text()).slice(0, 4e3).match(/content="(v\.[^"]+)" name="fm-version"/) || [])[1] : "";
+      if (await ver(await caches.match("index.html")) === own) return true;
+      const cs = await Promise.all((await caches.keys()).map((k) => caches.open(k))), old = [];
+      let good = null;
+      for (const c of cs) {
+        const m = await c.match("index.html");
+        if (await ver(m && m.clone()) === own) good = m;
+        else if (m) old.push(c);
+      }
+      if (!good) return false;
+      for (const c of old) await c.put("index.html", good.clone());
+      return true;
+    } catch (e) {
+      fmErrLog("Practice.fresh", e);
+      return false;
+    }
+  },
   /** v301 重新開檔：先跟 sw.js 說這次直接用手機裡存好的那份，不用等網路；沒有 sw 或 0.3 秒沒回應就照舊 */
   async reload() {
     const w = navigator.serviceWorker && navigator.serviceWorker.controller;
-    if (w) await new Promise((r) => {
+    if (w && await Promise.race([this.fresh(), new Promise((r) => setTimeout(() => r(false), 2e3))])) await new Promise((r) => {
       const ch = new MessageChannel(), t = setTimeout(r, 300);
       ch.port1.onmessage = () => {
         clearTimeout(t);
