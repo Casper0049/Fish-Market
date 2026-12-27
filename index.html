@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.336" name="fm-version"/>
+<meta content="v.337" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -35,7 +35,7 @@
     return Math.min(screen.width, screen.height);
   }
   function phone() {
-    return navigator.maxTouchPoints > 0 && side() < 600;
+    return navigator.maxTouchPoints > 0 && side() < 520;
   }
   var tops = /* @__PURE__ */ new Map(), was = false, nav = false;
   document.addEventListener("scroll", function(e) {
@@ -529,7 +529,6 @@ if (window.FMStore.practice.on) {
 #editTransactionOverlay, #ownerSettlementOverlay, #guestSmallOrderHistoryOverlay, #monthlyCalendarOverlay, :where(#totalLedgerOverlay), #auditSystemOverlay { background-color: var(--ui-backdrop); }
 .mg-sheet-overlay { z-index: var(--z-image-controls); }
 :where(#archiveImagePickerOverlay) { z-index: var(--z-archive-picker); }
-.audit-details { background: var(--ui-surface-2); }
     :root {
         --ui-surface: var(--p-white);
         --ui-surface-2: var(--p-gray-50);
@@ -555,7 +554,6 @@ if (window.FMStore.practice.on) {
         --ui-danger-tint: var(--p-red-550-aa-a10);  --ui-danger-line: var(--p-red-550-aa-a25);
         --ui-warn: var(--p-orange-650);             --ui-warn-text: var(--p-orange-700-aa);
         --ui-warn-tint: var(--p-orange-650-a10);    --ui-warn-line: var(--p-orange-650-a25);
-      --ui-fix-text: var(--ui-primary-text);      --ui-fix-tint: var(--ui-primary-tint);
   --ui-cust-text: var(--p-green-750-aa);      --ui-cust-tint: var(--p-green-700-4-a10); --ui-cust-line: var(--p-green-700-4-a30);
   --ui-owner-text: var(--p-orange-700-aa);    --ui-owner-tint: var(--p-orange-650-a10); --ui-owner-line: var(--p-orange-650-a30);
         --ui-backdrop: var(--p-black-a55-bd);
@@ -592,7 +590,6 @@ if (window.FMStore.practice.on) {
         --ui-danger-tint: var(--p-red-300-a18);     --ui-danger-line: var(--p-red-300-a35);
         --ui-warn-text: var(--p-orange-350);
         --ui-warn-tint: var(--p-orange-350-a18);    --ui-warn-line: var(--p-orange-350-a35);
-      --ui-fix-text: var(--ui-primary-text);      --ui-fix-tint: var(--ui-primary-tint);
         --ui-cust-text: var(--p-green-300-dk); --ui-cust-tint: var(--p-green-300-dk-a14); --ui-cust-line: var(--p-green-300-dk-a40);
         --ui-owner-text: var(--p-orange-350);  --ui-owner-tint: var(--p-orange-350-a14);  --ui-owner-line: var(--p-orange-350-a40);
         --ui-backdrop: var(--p-black-a70);
@@ -606,24 +603,19 @@ if (window.FMStore.practice.on) {
         --z-sheet: 2000;
         --z-archive: 2010;
         --z-settlement: 2020;
-        --z-guest-edit: 2040;
         --z-monthly: 2045;
         --z-ledger: 2046;
-        --z-yearly: 2047;
         --z-edit-tx: 2050;
         --z-home: 2055;
         --z-confirm: 2060;
         --z-picker: 2070;
         --z-keyboard: 2080;
         --z-keyboard-box: 2085;
-        --z-keyboard-content: 2090;
         --z-undo: 2095;
         --z-image: 2100;
         --z-capture: 2101;
         --z-archive-picker: 2200;
-        --z-pagination: 2201;
         --z-image-controls: 2300;
-        --z-image-controls-btn: 2301;
         --z-dual-edit: 3000;
         --z-correction-confirm: 3500;
         --z-top-dialog: 4000;
@@ -638,7 +630,6 @@ if (window.FMStore.practice.on) {
         --fs-30: 30px;
         --fs-12: 12px;
         --fs-14: 14px;
-        --fs-17: 17px;
         --fs-22: 22px;
         --fs-26: 26px;        }
     :root {
@@ -663,12 +654,10 @@ if (window.FMStore.practice.on) {
         --p-gray-100: #e5e7eb;
         --p-gray-100-2: #e0e0e0;
         --p-gray-150: #d1d5db;
-        --p-gray-200: #cccccc;
         --p-gray-300-2: #b0b0b0;
         --p-gray-350: #9ca3af;
         --p-gray-350-3: #a0a0a0;
         --p-gray-50: #f2f2f7;
-        --p-gray-50-2: #f0f0f0;
         --p-gray-500-a06: rgba(120, 120, 128, 0.06);
         --p-gray-500-a08: rgba(120, 120, 128, 0.08);
         --p-gray-500-a10: rgba(120, 120, 128, 0.1);
@@ -676,10 +665,8 @@ if (window.FMStore.practice.on) {
         --p-gray-500-a25: rgba(120, 120, 128, 0.25);
         --p-gray-500-a35: rgba(120, 120, 128, 0.35);
         --p-gray-550: #6c757d;
-        --p-gray-600-2: #5a6268;
         --p-gray-650: #555555;
         --p-gray-700: #495057;
-        --p-gray-700-2: #4a4a4a;
         --p-gray-750: #3a3a3c;
         --p-gray-750-3: #444444;
         --p-gray-750-4: #343a40;
@@ -690,111 +677,59 @@ if (window.FMStore.practice.on) {
         --p-gray-850-a95: rgba(44, 44, 44, 0.95);
         --p-gray-900: #1c1c1e;
         --p-gray-950: #111111;
-        --p-red-250: #ff8a80;
-        --p-red-350-2: #ff5252;
-        --p-red-400: #ff3b30;
         --p-red-400-a08: rgba(255, 59, 48, 0.08);
-        --p-red-400-a14: rgba(255, 59, 48, 0.14);
         --p-red-400-a40: rgba(255, 59, 48, 0.4);
         --p-red-400-a55: rgba(255, 59, 48, 0.55);
         --p-red-450: #dc3545;
-        --p-red-450-2: #e53e3e;
-        --p-red-500-2: #d32f2f;
         --p-red-550: #c82333;
-        --p-red-550-2: #c4271d;
         --p-red-600: #d70015;
-        --p-red-600-2: #b71c1c;
-        --p-orange-150: #ffe0b2;
         --p-orange-200: #ffd8a3;
         --p-orange-350: #ffb340;
         --p-orange-450: #fd7e14;
-        --p-orange-500-3: #e6850e;
         --p-orange-500-4: #e8690b;
         --p-orange-500-6: #f59e0b;
-        --p-orange-500-a07: rgba(255, 149, 0, 0.07);
         --p-orange-500-a10: rgba(255, 149, 0, 0.1);
         --p-orange-500-a14: rgba(255, 149, 0, 0.14);
         --p-orange-500-a16: rgba(255, 159, 10, 0.16);
         --p-orange-500-a18: rgba(255, 149, 0, 0.18);
-        --p-orange-500-a20: rgba(255, 149, 0, 0.2);
-        --p-orange-500-a25: rgba(255, 149, 0, 0.25);
         --p-orange-500-a50: rgba(255, 159, 10, 0.5);
         --p-orange-500-a50-2: rgba(255, 149, 0, 0.5);
         --p-orange-500-a55: rgba(255, 149, 0, 0.55);
-        --p-orange-500-a65: rgba(255, 149, 0, 0.65);
-        --p-orange-550: #cc7a0d;
         --p-orange-650: #b45309;
-        --p-orange-650-2: #b36b0b;
         --p-yellow-100: #fff3cd;
         --p-yellow-250-a90: rgba(255, 224, 130, 0.9);
         --p-yellow-500: #ffc107;
         --p-yellow-500-a22: rgba(255, 193, 7, 0.22);
         --p-yellow-550: #e0a800;
         --p-yellow-750: #856404;
-        --p-green-400-3: #68d391;
-        --p-green-50: #e3f9e5;
         --p-green-50-2: #e8f5ec;
         --p-green-500: #34c759;
-        --p-green-500-2: #4caf50;
-        --p-green-500-a20: rgba(52, 199, 89, 0.2);
-        --p-green-500-a35: rgba(52, 199, 89, 0.35);
-        --p-green-550: #45a049;
         --p-green-550-3: #30b350;
         --p-green-600: #28a745;
-        --p-green-600-2: #3d8b40;
         --p-green-600-3: #279e46;
-        --p-green-650-3: #2e7d32;
         --p-green-700: #1b8a3a;
         --p-green-700-2: #1f7a3a;
         --p-green-700-4: #1a7f37;
-        --p-green-750: #2d5a2d;
         --p-cyan-250: #87ceeb;
-        --p-cyan-250-a20: rgba(135, 206, 235, 0.2);
-        --p-cyan-250-a30: rgba(135, 206, 235, 0.3);
-        --p-cyan-250-a50: rgba(135, 206, 235, 0.5);
         --p-blue-100: #e2e8f0;
-        --p-blue-150-2: #bbdefb;
         --p-blue-150-4: #cfd8e3;
         --p-blue-250: #b8c4d2;
         --p-blue-250-2: #7cc0ff;
-        --p-blue-250-3: #8ab4ff;
-        --p-blue-300-3: #a0aec0;
-        --p-blue-350: #667eea;
-        --p-blue-350-2: #4a9eff;
-        --p-blue-350-4: #63b3ed;
-        --p-blue-400: #3b82f6;
-        --p-blue-400-3: #5a6fd8;
-        --p-blue-400-a02: rgba(59, 130, 246, 0.02);
-        --p-blue-450: #2196f3;
-        --p-blue-450-2: #4299e1;
         --p-blue-450-3: #4a8fd8;
-        --p-blue-50: #e6f0fb;
-        --p-blue-50-2: #e3f2fd;
         --p-blue-50-4: #f0f8ff;
-        --p-blue-500-a05: rgba(0, 122, 255, 0.05);
-        --p-blue-500-a15: rgba(0, 122, 255, 0.15);
         --p-blue-500-a40: rgba(0, 122, 255, 0.4);
         --p-blue-500-a50: rgba(0, 122, 255, 0.5);
         --p-blue-500-a95: rgba(0, 122, 255, 0.95);
-        --p-blue-550: #1976d2;
         --p-blue-600: #1a5fa8;
         --p-blue-600-3: #0062cc;
         --p-blue-600-4: #0056cc;
         --p-blue-650: #0056b3;
-        --p-blue-650-5: #2c5282;
         --p-blue-650-6: #004bb5;
         --p-blue-750: #003d82;
-        --p-blue-750-4: #2d3748;
-        --p-blue-750-5: #1a365d;
         --p-blue-800: #002a5c;
         --p-blue-850-2: #10243d;
         --p-blue-900-2: #0b1a2e;
         --p-blue-950: #060d18;
-        --p-indigo-550: #764ba2;
-        --p-purple-150: #e1bee7;
-        --p-purple-50: #f3e5f5;
-        --p-purple-600-2: #6a4190;
-        --p-pink-150: #f8bbd9;
         --p-blue-550-aa: #0071eb;
         --p-blue-550-dk: #2d6fc1;
         --p-blue-300-dk: #72b8ff;
@@ -852,16 +787,6 @@ h1 {
         font-size: var(--fs-30);
         font-weight: 600;
         flex-grow: 1;
-    }
-@keyframes fadeInDown {
-        from {
-            opacity: 0;
-            transform: translateY(-10px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
     }
 :root {   --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif; color-scheme: light; --nav-h: 52px;
     --safe-b: max(0px, calc(env(safe-area-inset-bottom, 0px) - 12px));  }
@@ -936,7 +861,7 @@ html.nav-hidden .main-content-wrapper { padding-bottom: 0; }
 .main-content-wrapper #systemSettingsPageContent.content { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 .main-content-wrapper { overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
 .main-content-wrapper::-webkit-scrollbar { display: none; }
-.content .ds-quick, .content .mg-tabs, .content .mg-chips, .content .mg-filter { overscroll-behavior-x: contain; }
+.content .ds-quick, .content .mg-tabs, .content .mg-chips { overscroll-behavior-x: contain; }
 .content input[type="range"] { touch-action: pan-y; }
 .is-setting-top { overflow-y: hidden !important; }
 .to-top.to-top { position: fixed; right: 16px; bottom: calc(var(--nav-h) + var(--safe-b) + 14px); z-index: var(--z-nav); display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin: 0; padding: 0; border: 1px solid var(--ui-border); border-radius: 50%; background: var(--ui-surface-2); color: var(--ui-primary-text); box-shadow: 0 4px 14px var(--p-black-a30); opacity: 0; visibility: hidden; transition: opacity .18s, visibility .18s, transform .25s ease; touch-action: manipulation; }
@@ -2437,19 +2362,6 @@ body.dark-mode .acc-card.archive-btn { box-shadow: none; }
     border: 1px solid var(--ui-border);
     min-height: 400px;
 }
-.section-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: var(--sp-4);
-    flex-wrap: wrap;
-    gap: var(--sp-2);
-}
-.section-actions {
-    display: flex;
-    gap: var(--sp-2);
-    flex-wrap: wrap;
-}
 @media (max-width: 480px) {
     .export-icon-btn {
          margin: 2px;
@@ -2473,12 +2385,6 @@ body.dark-mode .acc-card.archive-btn { box-shadow: none; }
             box-shadow:var(--sh-lg);
         }
 }
-.section-header h3 {
-    margin: 0;
-    color: var(--ui-text);
-    font-size: var(--fs-18);
-    font-weight: 600;
-}
 @media (max-width: 768px) {
     .archive-tab-content {
             padding: var(--sp-4);
@@ -2495,43 +2401,16 @@ body.dark-mode input:disabled:where(:not(.form-group input)), body.dark-mode inp
         color: var(--p-gray-350-3);
         border-color: var(--ui-border);
     }
-.export-btn {
-    background: linear-gradient(135deg, var(--ui-primary), var(--p-blue-650));
-    color: var(--ui-on-fill);
-    border: none;
-    padding: var(--sp-2) var(--sp-4);
-    border-radius: var(--r-sm);
-    cursor: pointer;
-    font-size: var(--fs-15);
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    gap: var(--sp-1);
-}
-.export-btn:hover {
-    transform: translateY(-2px);
-    box-shadow:var(--sh-md);
-}
 :where(#auditSystemOverlay) .audit-system-box { height: auto; }
 :where(#auditSystemOverlay) :where(#auditSystemContent) { max-height: 70vh; overflow-y: auto; }
 #auditSystemOverlay .confirmation-actions button { background: var(--ui-btn-outline); color: var(--ui-text); border: 1px solid var(--ui-border); box-shadow: none; border-radius: var(--r-md); min-height: 44px; font-weight: 800; }
-#auditSystemOverlay .export-btn { background: var(--ui-primary); background-image: none; color: var(--ui-on-fill); border: none; border-radius: var(--r-md); box-shadow: none; min-height: 44px; font-size: var(--fs-15); font-weight: 800; }
-#auditSystemOverlay .export-btn { background: var(--ui-primary-tint); background-image: none; color: var(--ui-primary-text); border: 1px solid var(--ui-primary-line); box-shadow: none; border-radius: var(--r-md); }
 #auditSystemOverlay .calendar-container, #auditSystemOverlay .archive-tab-content { background: var(--ui-surface); background-image: none; border: 1px solid var(--ui-border); border-radius: var(--r-lg); box-shadow: none; }
 body.dark-mode #auditSystemOverlay .confirmation-actions button { background: transparent; color: var(--ui-text); }
 body.dark-mode #auditSystemOverlay .calendar-container, body.dark-mode #auditSystemOverlay .archive-tab-content { background: var(--ui-surface); border-color: var(--ui-border); color: var(--ui-text); }
-body.dark-mode #auditSystemOverlay .export-btn { color: var(--ui-primary-text); background: var(--ui-primary-tint); }
 body.dark-mode #auditSystemOverlay select { background-image: none; border: 1px solid var(--ui-border); }
 #auditSystemOverlay select { background-color: var(--ui-field-sunk); color: var(--ui-field-text); }
 :where(#auditSystemOverlay) { z-index: var(--z-audit); }
 :where(#monthlyCalendarOverlay) { z-index: var(--z-monthly); }
-.mg-hub-card { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-4); border: 1px solid var(--ui-border); border-radius: var(--r-lg); background: var(--ui-surface); color: var(--ui-text); box-shadow:var(--sh-sm); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.mg-hub-card:active { transform: scale(0.985); }
-.mg-hub-icon { font-size: var(--fs-30); width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: var(--r-md); background: var(--ui-primary-tint); flex: 0 0 auto; }
-.mg-hub-main { flex: 1; min-width: 0; }
-.mg-hub-title { font-size: var(--fs-18); font-weight: 800; }
-.mg-hub-sub { font-size: var(--fs-13);  margin-top: var(--sp-1); line-height: 1.4; color: var(--ui-text-3); }
-.mg-hub-chevron { font-size: var(--fs-24); color: var(--ui-text-3); }
 .mg-tabs { margin-bottom: var(--sp-3); }
 .mg-search { position: relative; margin-bottom: var(--sp-2); }
 .mg-search input { width: 100%; box-sizing: border-box; padding: var(--sp-2) 34px var(--sp-2) 38px; font-size: var(--fs-16); border: 1px solid var(--ui-border); border-radius: var(--r-md); background: var(--ui-field); color: var(--ui-field-text); }
@@ -2539,9 +2418,6 @@ body.dark-mode #auditSystemOverlay select { background-image: none; border: 1px 
 .mg-search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border: none; border-radius: 50%; background: var(--p-gray-500-a25); color: inherit; font-size: var(--fs-16); line-height: 1; cursor: pointer; display: block; }
 .mg-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); min-height: 58px; box-sizing: border-box; border: 1px solid var(--ui-border); border-radius: var(--r-md); background: var(--ui-surface); color: var(--ui-text); }
 .mg-row.mg-off { opacity: 0.55; }
-.mg-avatar { width: 40px; height: 40px; border-radius: var(--r-md); background: var(--ui-primary-tint); color: var(--ui-primary-text); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: var(--fs-16); flex: 0 0 auto; }
-.mg-avatar.named { background: var(--p-orange-500-a18); color: var(--ui-warn-text); font-size: var(--fs-20); }
-.mg-avatar.fixed { background: var(--ui-primary-tint); color: var(--ui-primary-text); font-size: var(--fs-20); }
 .fx-master { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3); margin-bottom: var(--sp-2); border: 1px solid var(--ui-border); border-radius: var(--r-md); background: var(--ui-surface); }
 .fx-master-main { flex: 1; min-width: 0; }
 .fx-master-title { font-size: var(--fs-16); font-weight: 800; }
@@ -2562,22 +2438,13 @@ body.dark-mode #auditSystemOverlay select { background-image: none; border: 1px 
 .fx-check-line { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-3); font-size: var(--fs-15); }
 .fx-form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); margin-top: var(--sp-2); }
 .restore-warn { color: var(--ui-warn-text); }
-.mg-main { flex: 1; min-width: 0; }
 .mg-name { font-size: var(--fs-18); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mg-sub { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-top: var(--sp-1); }
-.mg-badge { font-size: var(--fs-13); padding: 2px var(--sp-2); border-radius: var(--r-pill); background: var(--p-gray-500-a18); }
-.mg-badge.ok { background: var(--p-green-500-a20); color: var(--ui-success-text); }
-.mg-badge.tag { background: var(--p-blue-500-a15); color: var(--ui-primary-text); }
-.mg-badge.off { background: var(--p-red-400-a14); color: var(--p-red-550-2); }
 .mg-mini-btn { padding: var(--sp-1) var(--sp-2); font-size: var(--fs-13); border-radius: var(--r-sm); border: 1px solid var(--ui-border); background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
-.mg-actions { display: flex; align-items: center; gap: var(--sp-2); flex: 0 0 auto; }
 .mg-switch { position: relative; width: 50px; height: 30px; border: none; border-radius: var(--r-lg); background: var(--p-gray-500-a35); cursor: pointer; padding: 0; transition: background 0.15s; flex: 0 0 auto; }
 .mg-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--ui-surface); box-shadow:var(--sh-sm); transition: transform 0.15s; }
 .mg-switch.mg-on { background: var(--p-green-500); }
 .mg-switch.mg-on::after { transform: translateX(20px); }
 .mg-switch:disabled { opacity: 0.4; cursor: not-allowed; }
-.mg-icon-btn { width: 36px; height: 36px; border: none; border-radius: var(--r-sm); background: var(--ui-surface-2); color: inherit; font-size: var(--fs-18); cursor: pointer; flex: 0 0 auto; }
-.mg-icon-btn.mg-on { background: var(--p-orange-500-a25); }
 .mg-empty { text-align: center; padding: 28px var(--sp-2); color: var(--ui-text-3); }
     .mg-sheet .of-title { margin:0 0 var(--sp-2) 0; font-size:var(--fs-18); }
     .of-tip { font-size:var(--fs-13);  margin:0 0 var(--sp-2); color: var(--ui-text-3); }
@@ -2592,10 +2459,6 @@ body.dark-mode #auditSystemOverlay select { background-image: none; border: 1px 
 .tag-cell.is-off { border-style: dashed; background: transparent; opacity: .45; cursor: default; }
 .mg-sheet .tool-btn { padding: var(--sp-2) var(--sp-3); margin: var(--sp-1) var(--sp-1) var(--sp-1) 0; font-size: var(--fs-15); border: none; background: var(--ui-surface-2); color: inherit; border-radius: var(--r-md); cursor: pointer; }
 .mg-sheet .tool-btn.tool-btn-wide { display: block; width: 100%; font-weight: 700; }
-.mg-sheet .tool-btn.tool-btn-close { margin-top: var(--sp-2); text-align: center; }
-body.dark-mode .mg-badge.tag { color: var(--p-blue-250-2); }
-body.dark-mode .mg-badge.off { color: var(--p-red-250); }
-.mg-badge.warn { background: var(--p-orange-500-a20); color: var(--ui-warn-text);  }
 .manage-section.mg-section { margin: 0; padding: 0 0 var(--sp-6); border-bottom: none; }
 .mg-add { display: flex; gap: var(--sp-2); margin-bottom: var(--sp-2); }
 .mg-add-btn { padding: 0 var(--sp-4); border: none; border-radius: var(--r-md); background: var(--ui-primary); color: var(--ui-on-fill); font-size: var(--fs-16); font-weight: 800; cursor: pointer; white-space: nowrap; }
@@ -3541,7 +3404,7 @@ body .revenue-dashboard-panel.accn-on { padding: 0; background: none; background
 #totalLedgerOverlay.lgn-on .lg-original .lg-label { color: var(--ui-primary-text); }
 #totalLedgerOverlay:has(.ds-empty) .lg-legend { display: none; }
 #totalLedgerOverlay.lgn-on .lg-row.qe-hit { box-shadow: inset 0 0 0 2px var(--ui-primary); }
-body #auditSystemContent .an-sg > div:not(:empty), body #monthNew .mn-big, body #monthNew .mn-mini > div:nth-child(-n+3) { cursor: pointer; }
+body #monthNew .mn-big, body #monthNew .mn-mini > div:nth-child(-n+3) { cursor: pointer; }
 .me-mask { letter-spacing: 2px; color: var(--ui-text-3, var(--ui-text-2)); font-weight: 700; }
 :is(button.me-eye, #_#_) { flex: none; white-space: nowrap; min-width: 44px; min-height: 44px; margin: 0; padding: 0 4px; border: 0; background: none; box-shadow: none; color: var(--ui-primary-text); font-size: var(--fs-15); font-weight: 800; }
 .rv-net .me-mask, .mn-big .me-mask, .accn-n .me-mask, .ec-net .me-mask { color: inherit; }
@@ -4016,11 +3879,8 @@ html.is-practice {
     --p-blue-150-4: #dcd3e5;
     --p-blue-250: #c9bed6;
     --p-blue-250-2: #ccacf1;
-    --p-blue-300-3: #b4a7c4;
-    --p-blue-350-2: #b586eb;
     --p-blue-450-3: #a673e0;
     --p-blue-50-4: #f9f5fd;
-    --p-blue-500-a15: rgba(157, 95, 229, 0.15);
     --p-blue-500-a40: rgba(157, 95, 229, 0.4);
     --p-blue-500-a50: rgba(157, 95, 229, 0.5);
     --p-blue-500-a95: rgba(157, 95, 229, 0.95);
@@ -4649,10 +4509,6 @@ body.dark-mode .upright { background: linear-gradient(180deg, var(--p-blue-850-2
 })();
 window.eventSystem = {
   events: {},
-  // 防抖緩存
-  _debounceTimers: {},
-  // 節流緩存
-  _throttleFlags: {},
   // 訂閱事件
   on(event, callback, options = {}) {
     if (!this.events[event]) this.events[event] = [];
@@ -4697,31 +4553,9 @@ window.eventSystem = {
   once(event, callback) {
     return this.on(event, callback, { once: true });
   },
-  // 防抖觸發
-  emitDebounced(event, data, delay = 300) {
-    clearTimeout(this._debounceTimers[event]);
-    this._debounceTimers[event] = setTimeout(() => {
-      this.emit(event, data);
-      delete this._debounceTimers[event];
-    }, delay);
-    return this;
-  },
-  // 節流觸發
-  emitThrottled(event, data, limit = 300) {
-    if (!this._throttleFlags[event]) {
-      this._throttleFlags[event] = true;
-      this.emit(event, data);
-      setTimeout(() => {
-        this._throttleFlags[event] = false;
-      }, limit);
-    }
-    return this;
-  },
   // 清空所有事件監聽
   clearAll() {
     this.events = {};
-    this._debounceTimers = {};
-    this._throttleFlags = {};
     return this;
   }
 };
@@ -4786,7 +4620,6 @@ const FishMarketApp = {
       GUEST_ORDERS: "fishMarketCurrentDayGuestSmallOrders",
       OWNER_COSTS: "fishMarketOwnerSettlementCostsForDay",
       DAILY_COUNTER: "fishMarketDailyTransactionCounter",
-      LAST_ACTIVE_DATE: "lastActiveDate",
       SHIFT_ACTIVE: "fishMarketShiftActive",
       SHIFT_START_TIME: "fishMarketShiftStartTime",
       SHIFT_SETTINGS: "fishMarketShiftSettings",
@@ -4810,12 +4643,10 @@ let ownerSettlementCostsForDay = {};
 let shiftActive = false;
 let shiftStartTime = null;
 let currentActiveInput = null;
-let currentConfirmAction = null;
 let currentSelectionTargetInput = null;
 let currentSelectionType = "";
 let currentSelectionCallback = null;
 let lastFocusedInputBeforeKeyboard = null;
-let isProgrammaticFocus = false;
 let editingTransactionId = null;
 let editingFromArchiveDate = null;
 Object.defineProperty(window, "editingTransactionId", { get: () => editingTransactionId, set: (v) => {
@@ -4862,11 +4693,7 @@ const SNAP_INDEX_KEY = "__snapIndex";
 const SNAP_MAX = 12;
 const STALE_SHIFT_HOURS = 8;
 let _storageFullWarned = false;
-let syncDebounceTimer = null;
-let pendingSyncContext = null;
 let toastTimeout;
-let currentArchivedTransactions = [];
-let currentArchiveDate = null;
 const PIN_STORAGE_KEY = "fishMarketPinnedFields";
 let pinnedFields = {
   owner: null,
@@ -4887,7 +4714,6 @@ window.safeScrollIntoView = safeScrollIntoView;
   contentPagesContainer.addEventListener("scroll", fix, { passive: true });
   window.addEventListener("scroll", fix, { passive: true });
   setInterval(fix, 1500);
-  window.__lockPageFrame = fix;
 })();
 window.snapToCurrentPage = snapToCurrentPage;
 ["resize", "orientationchange", "pageshow"].forEach((ev) => window.addEventListener(ev, () => setTimeout(() => {
@@ -4898,15 +4724,6 @@ document.addEventListener("visibilitychange", () => {
     if (!PageSwipe.touch) snapToCurrentPage(false);
   }, 120);
 });
-const UI_SCALE = { small: 0.9, medium: 1, large: 1.12 };
-const KEYBOARD_Z_INDEX = {
-  OVERLAY: "var(--z-keyboard)",
-  // 鍵盤覆蓋層（v144：改用 CSS 疊放層級表）
-  CONTAINER: "var(--z-keyboard-box)",
-  // 鍵盤容器
-  CONTENT: "var(--z-keyboard-content)"
-  // 鍵盤內容元素
-};
 const AmountCalculator = {
   // v80：拿掉計算快取。原本快取用「交易ID＋原始金額」當鍵，入帳改單後鍵不變，會讀到改單前的舊金額
   //      （實測：客人入帳改成 880 後仍讀到 790）。這些計算都只是簡單算術，直接算就好。
@@ -5170,7 +4987,6 @@ const TxText = {
     if (AmountCalculator.isFixed(t)) return `${t.qty || 0} ${t.fixed && t.fixed.unit || "包"}`;
     return AmountCalculator.isLump(t) ? "免秤" : `${jin}斤${sep}${liang}兩`;
   },
-  /** 單價格：免秤寫「免秤」，秤重寫單價加單位 / unit-price cell text */
   /** v209：固定貨每包（盒）的價錢＝那一邊的金額÷數量（客人＝售價、貨主＝成本）/ per-unit price of a fixed-goods row */
   fixedUnitPrice(t, side) {
     const q = Number(t.qty) || 0;
@@ -5590,37 +5406,14 @@ selectionSearchInput.addEventListener("input", () => {
 });
 let isFloatingSelectionMode = false;
 let floatingSelectionButton = null;
-let isGuestOrderMergeMode = false;
-let filteredGuestOrders = [];
-let isHistoryMergeMode = false;
 let selectionIncludeDisabled = false;
 let selectionOwnerOverride = null;
-let todayAuditStatsExpanded = false;
 const NAMED_OWNER_ID_START = 1001;
 const FIXED_OWNER_ID_START = 5001;
 let selectionFishOwnerList = null;
 const _TOOL_BTN = "tool-btn";
 let mgOwnerFilter = "all", mgFishFilter = "all", mgGuestFilter = "all";
 let mgOwnerMore = null, mgFishMore = null;
-(function() {
-  window.vibrateKeyboard = function() {
-    try {
-      if (window.navigator && window.navigator.vibrate && typeof window.navigator.vibrate === "function") {
-        Promise.resolve().then(() => {
-          try {
-            window.navigator.vibrate(10);
-          } catch (vibrateError) {
-            /* @__PURE__ */ console.debug("Vibrate execution failed:", vibrateError.message);
-          }
-        }).catch((promiseError) => {
-          /* @__PURE__ */ console.debug("Vibrate promise rejected:", promiseError.message);
-        });
-      }
-    } catch (error) {
-      /* @__PURE__ */ console.debug("Vibrate API not supported:", error.message);
-    }
-  };
-})();
 document.addEventListener("DOMContentLoaded", async () => {
   window.currentEditMode = "correction";
   window.currentEditContext = "general";
@@ -6177,7 +5970,7 @@ async function hydrateFromIndexedDB() {
   const localTs = Number(FMStore.get("fishMarketSavedAt")) || 0;
   const idbNewer = idbTs > localTs;
   const toMirrorBack = {};
-  const fallback = (v) => window.__hydrateFallback = window.__hydrateFallback || {};
+  const fallback = () => window.__hydrateFallback = window.__hydrateFallback || {};
   let restored = 0;
   coreKeys.forEach((key) => {
     const idbHas = Object.prototype.hasOwnProperty.call(idbData, key);
@@ -8510,7 +8303,6 @@ function migrateLegacyGuestData() {
       updateAllStatistics();
       fmLog(`數據遷移完成，共處理 ${migrationCount} 個項目`);
       showToast(`已遷移 ${migrationCount} 個舊客人名稱為新格式`, "success");
-    } else {
     }
   } catch (error) {
     console.error("數據遷移時發生錯誤:", error);
@@ -9330,7 +9122,7 @@ const EndCheck = {
     if (!Notice.bar().hidden) Notice.place();
   },
   render() {
-    const o = document.getElementById("endCheckOverlay"), E = escapeRevenueHtml, M = (n) => (Number(n) || 0).toLocaleString("en-US");
+    const o = document.getElementById("endCheckOverlay"), E = escapeRevenueHtml;
     const its = this.items(), bad = its.filter((x) => x.k === "wa");
     const cust = allTransactions.reduce((s, t) => s + (AmountCalculator.getCustomerAmount(t) || 0), 0);
     let net = 0;
@@ -10366,7 +10158,6 @@ function loadSystemSettingsPage() {
   });
 }
 function applyUiScale(size) {
-  const z = UI_SCALE[size] || 1;
   document.documentElement.setAttribute("data-ui-size", size || "medium");
   try {
     FitText.run();
@@ -10444,7 +10235,7 @@ const AcctSet = {
   render(typing) {
     const sec = document.getElementById("acctSection");
     if (!sec || !this.draft) return;
-    const cur = AmountCalculator.current(), d = this.draft, M = (n2) => Number(n2).toLocaleString("en-US");
+    const cur = AmountCalculator.current(), d = this.draft, M = (n) => Number(n).toLocaleString("en-US");
     sec.querySelectorAll("#acctRuleSeg [data-v]").forEach((b) => b.classList.toggle("is-on", Number(b.dataset.v) === d.roundRule));
     const rv = document.getElementById("acctRateVal");
     if (rv && !typing) rv.value = AmountCalculator.pctText([d.commissionRate]);
@@ -10455,11 +10246,11 @@ const AcctSet = {
     const rows = nx.map((r, i) => `<tr><td>${r.t}<br><small>原始 ${+r.raw.toFixed(4)}</small></td><td${now[i].c !== r.c ? ' class="is-chg"' : ""}>${M(r.c)}</td><td${now[i].o !== r.o ? ' class="is-chg"' : ""}>${M(r.o)}</td><td>${r.c - r.o > 0 ? "+" : ""}${r.c - r.o}</td></tr>`).join("");
     const demo = document.getElementById("acctDemo");
     if (demo) demo.innerHTML = `<h4>示意例子（${ch ? "照新設定" : "目前的設定"}）</h4><table><thead><tr><th>交易</th><th>客人付</th><th>貨主拿</th><th>價差</th></tr></thead><tbody>${rows}</tbody></table><p>抽成＝每位貨主的貨主金額合計 × ${AmountCalculator.pctText([d.commissionRate])}%，四捨五入。例：合計 ${M(base)} 元 → 抽成 ${M(comNx)} 元${comNx !== comNow ? `（目前 ${M(comNow)} 元）` : ""}</p>` + (ch && nx.some((r, i) => r.c !== now[i].c || r.o !== now[i].o) ? `<p>標顏色的是跟目前設定不一樣的金額。</p>` : "");
-    const sb = document.getElementById("acctSaveBtn"), rb = document.getElementById("acctResetBtn");
+    const sb = document.getElementById("acctSaveBtn");
     const act = sec.querySelector(".acct-actions");
     if (act) act.hidden = !ch && !this.bad;
     if (sb) sb.disabled = this.bad;
-    const n = (allTransactions || []).length, nowEl = document.getElementById("acctNow");
+    const nowEl = document.getElementById("acctNow");
     if (nowEl) nowEl.textContent = `目前：${this.desc(cur)}。` + (ch && !this.bad ? `還沒套用：${this.desc(d)}。` : "");
     try {
       SetGroups.sum();
@@ -11214,9 +11005,6 @@ const FitText = {
 };
 if (document.body) FitText.init();
 else document.addEventListener("DOMContentLoaded", () => FitText.init());
-function fitCompactDaily() {
-  FitText.run();
-}
 function ensureDailyColHead() {
   const list = document.getElementById("transactionList");
   if (!list) return;
@@ -11494,7 +11282,7 @@ document.addEventListener("click", (e) => {
     }
     if (!tid) return;
     const side = row.classList.contains("lg-customer") ? "customer" : row.classList.contains("lg-owner") ? "owner" : "correction";
-    const key = tid + "|" + side, now = Date.now();
+    const key = tid + "|" + side;
     if (DblTap.hit("ledger", key, row)) {
       const t = allTransactions.find((x) => String(x.id) === String(tid));
       if (!t) return;
@@ -12781,7 +12569,6 @@ function hideAllKeyboards() {
 }
 function handleKeyboardDismiss() {
   try {
-    if (window.__qe) window.__qe.doneKey = true;
     hideAllKeyboards();
     currentActiveInput = null;
   } catch (error) {
@@ -13086,8 +12873,7 @@ function checkPriceAnomaly(item, currentPrice) {
     fmLog(`單價檢查: ${item} 當前=${currentPrice}, 上次=${lastPrice}, 差異比=${(priceDifferenceRatio * 100).toFixed(1)}%, 異常=${isAnomalous}`);
     return {
       isAnomalous,
-      lastPrice,
-      differenceRatio: priceDifferenceRatio
+      lastPrice
     };
   } catch (error) {
     console.error("檢查單價異常時發生錯誤:", error);
@@ -14950,8 +14736,8 @@ function enhanceEditTransactionVirtualKeyboard() {
 function enhanceEditTransactionInputBinding() {
   try {
     const editInputConfigs = [
-      { id: "editOwner", type: "owner", handler: handleEditSelectionClick },
-      { id: "editItem", type: "fish", handler: handleEditSelectionClick }
+      { id: "editOwner", type: "owner" },
+      { id: "editItem", type: "fish" }
     ];
     editInputConfigs.forEach((config) => {
       const inputElement = document.getElementById(config.id);
@@ -15029,7 +14815,6 @@ var EditNew = {
     box.querySelectorAll(".form-group > label").forEach((l) => {
       const f = l.firstChild;
       if (f && f.nodeType === 3 && /：\s*$/.test(f.nodeValue)) {
-        l.dataset.etnLb = f.nodeValue;
         f.nodeValue = f.nodeValue.replace(/：\s*$/, " ");
       }
     });
@@ -16672,7 +16457,7 @@ const QuickEdit = {
   open(t, field, mode, arch) {
     const ctx = mode === "correction" ? null : mode, editMode = mode === "correction" ? "correction" : "profit_adjustment";
     const ov = document.getElementById("editTransactionOverlay");
-    window.__qe = { tid: t.id, before: JSON.parse(JSON.stringify(t)), mode, field, phase: "open", picked: false, sn: t.serialNumber, doneKey: false, arch: arch || null };
+    window.__qe = { tid: t.id, before: JSON.parse(JSON.stringify(t)), mode, field, phase: "open", picked: false, sn: t.serialNumber, arch: arch || null };
     ov.classList.add("qe-ghost");
     openEditTransactionModal(String(t.id), arch || null, editMode, ctx || void 0);
     setTimeout(() => {
@@ -16778,7 +16563,7 @@ const QeSelTabs = {
       return;
     }
     const cell = c.classList.contains("tx-un") ? "unpaid" : c.classList.contains("tx-guest") ? "guest" : c.classList.contains("total-amount-display") ? "amount" : CELL[[...c.classList].find((k) => CELL[k])] || null;
-    const key = tid + "|" + cell, now = Date.now();
+    const key = tid + "|" + cell;
     if (DblTap.hit("daily", key, c)) {
       if (cell === "unpaid") {
         const o = GuestPay.stampOf(tid);
@@ -17058,7 +16843,6 @@ function markEditChanges() {
 function getTransactionStatusLights(transaction) {
   try {
     const modifications = transaction.modifications || [];
-    const hasOriginalData = true;
     const hasCustomerModification = modifications.some((m) => m.target === "customer");
     const hasOwnerModification = modifications.some((m) => m.target === "owner");
     const originalLight = '<i class="ui-light is-orig" aria-hidden="true"></i>';
@@ -17291,39 +17075,24 @@ function renderThreeVersionTransactionList(transactions, listElement) {
   try {
     if (!listElement) {
       console.error("列表容器元素不存在");
-      return { totalRevenue: 0, totalCommission: 0, totalProfit: 0 };
+      return;
     }
     listElement.innerHTML = "";
-    let totalRevenue = 0;
-    let totalCommission = 0;
-    let totalProfit = 0;
     if (!transactions || transactions.length === 0) {
       listElement.innerHTML = `<li class="no-data-message">今天還沒有交易紀錄</li>`;
-      return { totalRevenue: 0, totalCommission: 0, totalProfit: 0 };
+      return;
     }
     const fragment = document.createDocumentFragment();
     transactions.forEach((transaction) => {
       const transactionItem = createThreeVersionTransactionItem(transaction);
       if (transactionItem) {
         fragment.appendChild(transactionItem);
-        const convertedTransaction = convertLegacyTransaction(transaction);
-        const originalAmount = AmountCalculator.getOriginalAmount(convertedTransaction);
-        const customerAmount = AmountCalculator.getCustomerAmount(convertedTransaction);
-        const ownerAmount = AmountCalculator.getOwnerAmount(convertedTransaction);
-        const commissionAmount = AmountCalculator.getRowCommission(convertedTransaction);
-        const priceDifferenceProfit = customerAmount - ownerAmount;
-        const totalTransactionProfit = commissionAmount + priceDifferenceProfit;
-        totalRevenue += customerAmount;
-        totalCommission += commissionAmount;
-        totalProfit += totalTransactionProfit;
       }
     });
     listElement.appendChild(fragment);
-    fmLog(`已渲染 ${transactions.length} 筆三版本對照交易，總營收: ${totalRevenue}，總收益: ${totalProfit}`);
-    return { totalRevenue, totalCommission, totalProfit };
+    fmLog(`已渲染 ${transactions.length} 筆三版本對照交易`);
   } catch (error) {
     console.error("渲染三版本對照交易列表時發生錯誤:", error);
-    return { totalRevenue: 0, totalCommission: 0, totalProfit: 0 };
   }
 }
 function createThreeVersionTransactionItem(transaction) {
@@ -17570,7 +17339,6 @@ function displayDailyTransactions() {
     if (window.__qeOne != null && redrawOneDailyCard(transactionList, window.__qeOne)) return;
     updateRecentDeletedEntry();
     const rawSearchTerm = document.getElementById("searchTransactionsInput")?.value?.toLowerCase()?.trim() || "";
-    let todayTotalRevenue = 0;
     const safeAllTransactions = Array.isArray(allTransactions) ? allTransactions : [];
     let list = dailyOrder(safeAllTransactions);
     if (rawSearchTerm) list = searchDailyTransactions(list, rawSearchTerm);
@@ -17584,7 +17352,7 @@ function displayDailyTransactions() {
       if (guestSmallOrderSummaryDiv) guestSmallOrderSummaryDiv.hidden = false;
       const rows = list.map((t) => dailyRow(t, quick.inOrder));
       const cards = dailyCards(list, quick.inOrder);
-      todayTotalRevenue = renderUnifiedTransactionList(rows, transactionList, {
+      renderUnifiedTransactionList(rows, transactionList, {
         cards,
         showCheckbox: true,
         editContext: "daily",
@@ -17594,8 +17362,7 @@ function displayDailyTransactions() {
       if (currentPageIndex === pageIndices.daily_summary) maybeQuickEditHint();
       if (rawSearchTerm) markDailySearchHits(transactionList, list, rawSearchTerm);
     }
-    const todayOwnerTotalRevenue = list.reduce((sum, t) => sum + AmountCalculator.getOwnerAmount(convertLegacyTransaction(t)), 0);
-    updateDailySummaryStats(todayTotalRevenue, todayOwnerTotalRevenue);
+    updateDailySummaryStats();
     ensureDailyColHead();
     _dailyDrawn = dailyListSig();
   } catch (error) {
@@ -17673,7 +17440,7 @@ function bindTransactionCheckboxEvents(items) {
     console.error("綁定交易選擇框事件時發生錯誤:", error);
   }
 }
-function updateDailySummaryStats(customerTotalRevenue, ownerTotalRevenue = null) {
+function updateDailySummaryStats() {
   try {
     renderTodayRevenueCards();
     updateSelectedTransactionsTotal();
@@ -17840,9 +17607,7 @@ function redrawOneDailyCard(listEl, tid) {
   if (!li) return false;
   old.replaceWith(li);
   bindTransactionCheckboxEvents([li]);
-  const cust = allTransactions.reduce((s, x) => s + AmountCalculator.getCustomerAmount(x), 0);
-  const own = allTransactions.reduce((s, x) => s + AmountCalculator.getOwnerAmount(convertLegacyTransaction(x)), 0);
-  updateDailySummaryStats(cust, own);
+  updateDailySummaryStats();
   return true;
 }
 const TxHistory = {
@@ -19098,7 +18863,7 @@ ${n > 1 ? '<div class="gn-gr gn-rh"><span></span><span>品項</span><span>重量
       this.save(X, snap, to ? `No.${t.serialNumber} 移到 ${to.guestName}` : `No.${t.serialNumber} 從 ${from.guestName} 拿掉`, { before });
     });
   },
-  click(e, scope) {
+  click(e) {
     const b = e.target.closest("[data-gn]"), oc = e.target.closest("[data-oid]");
     const X = this.cur(e.target);
     const o = oc && X.orders.find((x) => x.id === oc.dataset.oid);
@@ -19179,7 +18944,7 @@ ${n > 1 ? '<div class="gn-gr gn-rh"><span></span><span>品項</span><span>重量
       DblTap.reset("guest");
       return;
     }
-    const r = c.closest(".gn-row"), key = r.dataset.tid + "|" + c.dataset.cell, now = Date.now();
+    const r = c.closest(".gn-row"), key = r.dataset.tid + "|" + c.dataset.cell;
     if (DblTap.hit("guest", key, c)) {
       if (r.dataset.many) {
         showToast("合併顯示的那一行不能直接改：切回「一筆一行」再改", "info");
@@ -19856,9 +19621,7 @@ function createOwnerSettlementTransactionItem(transaction) {
       showCheckbox: false,
       isDisabled: false,
       editContext: "owner_settlement",
-      cardVariant: "settle",
-      directEditMode: "owner"
-      // 直接進入貨主編輯模式
+      cardVariant: "settle"
     };
     const unifiedItem = createUnifiedTransactionItem(transaction, options);
     if (unifiedItem) {
@@ -19955,7 +19718,7 @@ function openOwnerSettlementModal(ownerName) {
         rn.hidden = true;
         settlementTransactionList.parentNode.insertBefore(rn, settlementTransactionList);
       }
-      const need = needsResettle(ownerName), c = ownerSettlementCostsForDay[ownerName];
+      const need = needsResettle(ownerName);
       rn.hidden = !need;
       rn.textContent = need ? resettleText(ownerName) : "";
     }
@@ -20086,8 +19849,6 @@ function finalizeOwnerSettlement() {
   showToast(`${ownerName} 的結算已完成！`, "success");
   Feel.fx("saved");
   hideOwnerSettlementOverlay();
-  if (currentPageIndex === pageIndices.owner_fish_manage) {
-  }
 }
 function ownerSettledTotal(owner) {
   return allTransactions.filter((t) => t.owner === owner).reduce((s, t) => s + (AmountCalculator.getOwnerAmount(t) || 0), 0);
@@ -20491,7 +20252,7 @@ ${f.mc ? `<div class="sn-r"><span id="snMiscName">${E(this.miscLabel())}</span><
       DblTap.reset("settle");
       return;
     }
-    const r = c.closest(".sn-row"), tid = r && r.dataset.tid, cell = c.dataset.cell, key = tid + "|" + cell, now = Date.now();
+    const r = c.closest(".sn-row"), tid = r && r.dataset.tid, cell = c.dataset.cell, key = tid + "|" + cell;
     clearTimeout(this.oneT);
     const t = allTransactions.find((x) => String(x.id) === String(tid));
     if (!t) return;
@@ -21097,61 +20858,8 @@ function openArchiveAuditFromAnywhere(key) {
   showAuditSystem();
   showArchiveDateAudit(key);
 }
-function refreshArchiveAuditIfVisible(date) {
-  try {
-    const overlay = document.getElementById("auditSystemOverlay");
-    const visible = !!(overlay && overlay.classList.contains("visible") && document.getElementById("archiveStatsSummary"));
-    const sameShift = !!window.currentArchiveDate && (window.currentArchiveDate === date || findArchive(window.currentArchiveDate) === findArchive(date));
-    if (!visible || !sameShift) return;
-    const expandedItems = saveUserExpandedState();
-    const scrollPosition = document.documentElement.scrollTop || document.body.scrollTop;
-    showArchiveDateAudit(window.currentArchiveDate);
-    setTimeout(() => {
-      restoreUserExpandedState(expandedItems);
-      window.scrollTo(0, scrollPosition);
-    }, 150);
-  } catch (error) {
-    console.error("刷新歷史查帳頁面時發生錯誤:", error);
-  }
-}
 function showAuditSystem() {
   if (AuditNew.gate(!shiftActive && !allTransactions.length ? "arch" : "today", null)) return;
-}
-function refreshTodayAuditWithState() {
-  try {
-    const expandedDetails = [];
-    const detailRows = document.querySelectorAll(".audit-details:not([hidden])");
-    detailRows.forEach((row) => {
-      if (row.id) {
-        expandedDetails.push(row.id);
-      }
-    });
-    const auditOverlay = document.getElementById("auditSystemOverlay");
-    const scrollTop = auditOverlay ? auditOverlay.scrollTop : 0;
-    fmLog("保存用戶狀態:", {
-      expandedDetails,
-      scrollTop
-    });
-    showTodayAudit();
-    setTimeout(() => {
-      expandedDetails.forEach((detailId) => {
-        const detailRow = document.getElementById(detailId);
-        if (detailRow) {
-          detailRow.hidden = false;
-        }
-      });
-      if (auditOverlay && scrollTop > 0) {
-        auditOverlay.scrollTop = scrollTop;
-      }
-      fmLog("用戶狀態已恢復:", {
-        expandedDetails: expandedDetails.length,
-        scrollTop
-      });
-    }, 100);
-  } catch (error) {
-    console.error("刷新今日查帳時發生錯誤:", error);
-    showTodayAudit();
-  }
 }
 function showTodayAudit() {
   if (AuditNew.gate("today")) return;
@@ -21198,7 +20906,6 @@ const AuditNew = {
         if (day) this.st.atab = "transactions";
       }
       this.st.day = day;
-      if (day) window.currentArchiveDate = day;
     }
     this.st.tab = tab;
     this.bind();
@@ -21425,7 +21132,6 @@ ${this.summary(R, d.orders, "arch")}
     }
     if (a === "back") {
       this.st.day = null;
-      window.currentArchiveDate = null;
       return this.render();
     }
     if (a === "img") return exportArchiveDetails(this.st.day);
@@ -21465,7 +21171,7 @@ ${this.summary(R, d.orders, "arch")}
     }
     const r = c.closest(".an-row"), tid = r && r.dataset.tid;
     if (!tid) return;
-    const cell = c.dataset.cell, key = tid + "|" + cell, now = Date.now(), k = this.st.tab === "today" ? "today" : "arch";
+    const cell = c.dataset.cell, key = tid + "|" + cell, k = this.st.tab === "today" ? "today" : "arch";
     const D = this.data(), t = D.L.find((x) => String(x.id) === String(tid));
     if (!t) return;
     clearTimeout(this.oneT);
@@ -22784,9 +22490,6 @@ function mgRenderChips(containerId, defs, current, onSelect) {
   const a = box.querySelector(".active");
   if (a && box.scrollWidth > box.clientWidth) box.scrollLeft = a.offsetLeft - box.offsetLeft - (box.clientWidth - a.offsetWidth) / 2;
 }
-function mgBadge(text, cls) {
-  return `<span class="mg-badge ${cls || ""}">${text}</span>`;
-}
 function mgSwitch(on, onToggle, disabled) {
   const b = document.createElement("button");
   b.type = "button";
@@ -22795,14 +22498,6 @@ function mgSwitch(on, onToggle, disabled) {
   b.setAttribute("aria-checked", on ? "true" : "false");
   if (disabled) b.disabled = true;
   else b.addEventListener("click", onToggle);
-  return b;
-}
-function mgIconBtn(text, onClick, on) {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "mg-icon-btn" + (on ? " mg-on" : "");
-  b.textContent = text;
-  b.addEventListener("click", onClick);
   return b;
 }
 function mgCloseSheet() {
@@ -23101,39 +22796,13 @@ function mgAddRun(tab, asFixed) {
   MgAdd.run(tab, asFixed === "fixed");
 }
 function renderManageHub() {
-  const hub = document.getElementById("mgHub");
-  if (!hub) {
-    try {
-      const k = window.__mgTab;
-      const sec = k && document.getElementById(k + "ManagementContent");
-      if (sec && !sec.hidden) ({ owner: displayOwners, fish: displayFishItems, guest: displayGuests, fixed: displayFixedGoods })[k]();
-    } catch (e) {
-      fmErrLog("renderManageHub", e);
-    }
-    return;
+  try {
+    const k = window.__mgTab;
+    const sec = k && document.getElementById(k + "ManagementContent");
+    if (sec && !sec.hidden) ({ owner: displayOwners, fish: displayFishItems, guest: displayGuests, fixed: displayFixedGoods })[k]();
+  } catch (e) {
+    fmErrLog("renderManageHub", e);
   }
-  const on = Presence.present().length;
-  const named = allOwners.filter(isNamedOwner).length;
-  const fg = getFixedGoods(), fgOn = fg.items.filter((it) => it.enabled !== false).length;
-  const fishOn = fishItems.filter((f) => f.enabled !== false).length, fishPin = fishItems.filter((f) => f.pinned && f.enabled !== false).length, fishOff = fishItems.length - fishOn;
-  const gOn = guestItems.filter((g) => g.enabled !== false).length, gOff = guestItems.length - gOn;
-  const cards = [
-    { icon: "people", title: "貨主管理", sub: `今日在場 ${on} / 共 ${allOwners.length}　常客 ${named}`, fn: showOwnerManagementView },
-    { icon: "fish", title: "魚種管理", sub: `啟用 ${fishOn} 種　釘選 ${fishPin}　停用 ${fishOff}`, fn: showFishManagementView },
-    { icon: "person", title: "客人管理", sub: `啟用 ${gOn} 位　停用 ${gOff}`, fn: showGuestManagementView },
-    { icon: "box", title: "固定貨（節日代賣）", sub: `${fg.enabled ? "開啟中" : "關閉"}　啟用 ${fgOn} 項　送貨人 ${allOwners.filter(isFixedOwner).length} 位`, fn: showFixedManagementView }
-    // v207
-  ];
-  hub.innerHTML = "";
-  cards.forEach((c) => {
-    const el = document.createElement("div");
-    el.className = "mg-hub-card";
-    el.setAttribute("role", "button");
-    el.tabIndex = 0;
-    el.innerHTML = `<div class="mg-hub-icon">${c.icon}</div><div class="mg-hub-main"><div class="mg-hub-title">${c.title}</div><div class="mg-hub-sub">${c.sub}</div></div><div class="mg-hub-chevron">›</div>`;
-    el.addEventListener("click", c.fn);
-    hub.appendChild(el);
-  });
 }
 function mgShowSection(which) {
   ["owner", "fish", "guest", "fixed"].forEach((k) => {
@@ -26481,33 +26150,6 @@ function zipStore(files) {
   });
   return new Blob([...body, ...dir, rec([[4, 101010256], [2, 0], [2, 0], [2, files.length], [2, files.length], [4, dirLen], [4, at], [2, 0]])], { type: "application/zip" });
 }
-function saveUserExpandedState() {
-  const expandedItems = [];
-  const expandedDetails = document.querySelectorAll(".audit-details:not([hidden])");
-  expandedDetails.forEach((detail) => {
-    const id = detail.id;
-    if (id && !detail.hidden) {
-      expandedItems.push(id);
-    }
-  });
-  fmLog("💾 保存用戶展開狀態:", expandedItems);
-  return expandedItems;
-}
-function restoreUserExpandedState(expandedItems) {
-  if (!expandedItems || expandedItems.length === 0) {
-    return;
-  }
-  fmLog("📂 開始恢復用戶展開狀態:", expandedItems);
-  expandedItems.forEach((itemId) => {
-    const element = document.getElementById(itemId);
-    if (element) {
-      element.hidden = false;
-      fmLog("✅ 已恢復展開:", itemId);
-    } else {
-      fmLog("⚠️ 找不到元素:", itemId);
-    }
-  });
-}
 const Views = {
   list: [],
   busy: false,
@@ -26610,36 +26252,6 @@ function triggerRealTimeDataSync(changeContext = {}) {
   if (Views.busy) return;
   Views.request(changeContext);
 }
-function shouldTriggerImmediateSync(changeContext) {
-  const immediateTypes = [
-    "guest_small_order_merge",
-    // 釘選客人累加
-    "guest_small_order_create",
-    // 新建客人小單
-    "guest_small_order_update",
-    // 客人小單更新
-    "transaction_edit"
-    // 交易編輯
-  ];
-  return changeContext.type && immediateTypes.includes(changeContext.type);
-}
-function mergeSyncContext(existing, newContext) {
-  if (!existing) return newContext;
-  return {
-    type: "batch",
-    contexts: [
-      ...existing.contexts || [existing],
-      newContext
-    ],
-    timestamp: (/* @__PURE__ */ new Date()).toISOString()
-  };
-}
-function performDataSync(changeContext, syncTimestamp) {
-  Views.redraw(changeContext);
-}
-function refreshAllOpenOverlays() {
-  Views.request({ type: "refreshAllOpenOverlays" });
-}
 function updateAllStatistics() {
   Views.request({ type: "updateAllStatistics" });
 }
@@ -26657,9 +26269,6 @@ function refreshRelatedUI(archiveDate) {
 function parseTxTimestamp(ts) {
   const m = String(ts || "").match(/(\d{4})\/(\d{1,2})\/(\d{1,2})\s+(\d{1,2}):(\d{2})/);
   return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime() : null;
-}
-function refreshAllVisibleContent() {
-  Views.request({ type: "refreshAllVisibleContent" });
 }
 function generateUUID() {
   return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
