@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.327" name="fm-version"/>
+<meta content="v.328" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -1164,6 +1164,7 @@ html[data-ui-size="small"] :where(#ownerSettlementOverlay) .settlement-box, html
     gap: var(--sp-4);
     margin-bottom: var(--sp-5);
 }
+.sg[data-sg="acct"] #acctSection > h3 { display: none; }
 .selection-list-item.disabled-for-day, .selection-list-item.disabled-for-day:active { background: var(--ui-surface-2); color: var(--ui-text-3); border-color: var(--ui-border); }
 .keypad-button:active { background: var(--ui-primary-tint); box-shadow: none; }
 .keyboard-overlay.visible {
@@ -1201,6 +1202,7 @@ html[data-ui-size="small"] :where(#ownerSettlementOverlay) .settlement-box, html
 .selection-list-item.sel-fixed { white-space: pre-line; font-size: var(--fs-16); line-height: 1.35; }
 .ui-dialog.is-fixed #confirmTotalAmount { font-size: var(--fs-20); line-height: 1.35; }
 #selectionOverlay.os-mode .selection-list { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 58px; }
+#selectionOverlay.os-mode .manage-btn { display: none; }
 #selectionOverlay.os-mode .selection-list-item { font-size: var(--fs-18); white-space: normal; }
 #selectionOverlay .selection-list-item:has(.os-nm) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 6px; min-width: 0; line-height: 1.25; }
 .os-nm { display: flex; max-width: 100%; }
@@ -2189,23 +2191,14 @@ body.dark-mode :where(#ownerSettlementOverlay) .settlement-box > p, body.dark-mo
             transform: translateY(-4px) scale(1.08);
         } }
 .shift-status-indicator {
-        padding: var(--sp-2) var(--sp-3);
-        margin: var(--sp-2) 0;
-        border-radius: var(--r-sm);
-        font-size: var(--fs-15);
-        font-weight: 600;
-        text-align: center;
-    }
-.shift-status-indicator.shift-active {
-        background-color: var(--p-green-50);
-        color: var(--p-green-700-4);
-    }
-.shift-status-indicator.shift-inactive {
-        background-color: var(--p-gray-50-2);
+        margin: 0 0 var(--sp-2);
+        padding: 0 2px;
+        font-size: var(--fs-13);
+        font-weight: 700;
+        text-align: left;
         color: var(--ui-text-2);
     }
-body.dark-mode .shift-status-indicator.shift-active { background: var(--ui-success-tint); color: var(--ui-success-text); border-color: var(--p-green-500-a35); }
-body.dark-mode .shift-status-indicator.shift-inactive { background: var(--ui-surface); color: var(--ui-text-2); border-color: var(--ui-border); }
+.shift-status-indicator.shift-active { color: var(--ui-success-text); }
 .accounting-nav-buttons button.shift-start-btn:active {
         background-color: var(--p-green-600-3);
     }
@@ -2558,7 +2551,7 @@ body.dark-mode #auditSystemOverlay select { background-image: none; border: 1px 
 .tag-cell.is-mine small { color: var(--ui-on-fill); font-weight: 700; }
 .tag-cell.is-off { border-style: dashed; background: transparent; opacity: .45; cursor: default; }
 .mg-sheet .tool-btn { padding: var(--sp-2) var(--sp-3); margin: var(--sp-1) var(--sp-1) var(--sp-1) 0; font-size: var(--fs-15); border: none; background: var(--ui-surface-2); color: inherit; border-radius: var(--r-md); cursor: pointer; }
-.mg-sheet .tool-btn.tool-btn-wide { display: block; width: 100%; }
+.mg-sheet .tool-btn.tool-btn-wide { display: block; width: 100%; font-weight: 700; }
 .mg-sheet .tool-btn.tool-btn-close { margin-top: var(--sp-2); text-align: center; }
 body.dark-mode .mg-badge.tag { color: var(--p-blue-250-2); }
 body.dark-mode .mg-badge.off { color: var(--p-red-250); }
@@ -2823,7 +2816,8 @@ body.dark-mode #systemSettingsPageContent .reset-archived-btn { background: tran
 #contentPagesContainer.nkb-pad #inputPageContent::after { content: ''; display: block; height: var(--nkb-h, 0px); }
 #editTransactionOverlay.nkb-up { align-items: flex-start; }
 #editTransactionOverlay.nkb-up .edit-box { margin-top: 8px; max-height: calc(100vh - var(--nkb-h, 0px) - 16px) !important; }
-.nkb-active { outline: 3px solid var(--ui-primary) !important; outline-offset: 1px; }
+.nkb-active { outline: 3px solid var(--ui-primary) !important; outline-offset: 1px; border-radius: 10px; }
+body:has(#nkb.visible) .to-top.to-top { visibility: hidden; }
 :is(#kbSection, #keepAwakeRow) .kb-seg { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
 :is(#kbSection, #keepAwakeRow) .kb-seg button { flex: 1 1 0 !important; width: auto !important; max-width: none !important; margin: 0 !important; min-height: 44px; padding: 0 8px; border-radius: 10px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font-size: var(--fs-15); }
 :is(#kbSection, #keepAwakeRow) .kb-seg button.is-on { border-color: var(--ui-primary); background: var(--ui-primary-tint); color: var(--ui-primary-text); font-weight: 700; }
@@ -3052,30 +3046,28 @@ body #transactionList .tx-guest { display: inline-flex; align-items: center; min
 body #transactionList .tx-guest.is-none { background: transparent; color: var(--ui-text-3); border-style: dashed; font-weight: 600; }
 body #transactionList .ui-light.is-fix { background: var(--ui-primary); border-color: var(--ui-primary); }
 body #transactionList .status-lights-container { cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; }
-.qe-hist { max-height: 50vh; overflow-y: auto; display: grid; gap: 6px; margin-bottom: 4px; }
-.qe-hist .hr { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; padding: 8px 10px; border-radius: 10px; background: var(--ui-surface-2); font-size: var(--fs-15); }
-.qe-hist .hr b { grid-row: span 2; align-self: center; min-width: 40px; text-align: center; padding: 4px 6px; border-radius: 8px; color: var(--ui-on-fill); font-size: var(--fs-13); }
-.qe-hist .hr small { color: var(--ui-text-2); }
-.qe-hist .hr.k-fix b { background: var(--ui-primary); }
-.qe-hist .hr.k-cust b { background: var(--ui-success); }
-.qe-hist .hr.k-own b { background: var(--ui-warn); }
-.qe-hist .empty { padding: 12px; text-align: center; color: var(--ui-text-2); }
+.qe-hist { max-height: 50vh; overflow-y: auto; margin: 0 0 6px; padding-top: 4px; border-top: 1px solid var(--ui-border); }
+.qe-hist .hr { display: grid; grid-template-columns: 10px auto 1fr auto; align-items: baseline; gap: 0 8px; padding: 8px 4px; font-size: var(--fs-15); text-align: left; }
+.qe-hist .hr i { width: 10px; height: 10px; border-radius: 50%; background: var(--ui-primary); }
+.qe-hist .hr.k-cust i { background: var(--ui-success); } .qe-hist .hr.k-own i { background: var(--ui-warn); }
+.qe-hist .hr b { font-weight: 700; color: var(--ui-text-2); }
+.qe-hist .hr span { min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.qe-hist .hr small { font-size: var(--fs-13); color: var(--ui-text-2); }
+.qe-hist .empty { padding: 8px 4px; font-size: var(--fs-15); text-align: left; color: var(--ui-text-2); }
 .resettle-note { margin: 6px 0 8px; padding: 8px 12px; border-radius: 10px; background: var(--ui-warn-tint); color: var(--ui-warn-text); font-weight: 700; font-size: var(--fs-15); }
 .resettle-note[hidden] { display: none; }
-.tx-money-h { margin: 14px 2px 4px; font-size: var(--fs-13); font-weight: 700; color: var(--ui-text-2); text-align: left; }
-.tx-money { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; font-variant-numeric: tabular-nums; }
-.tx-money .mr { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 14px; border-radius: 12px; background: var(--ui-surface-2); white-space: nowrap; }
-@media (max-width: 380px) { .tx-money .mr { gap: 6px; padding: 4px 10px; } }
-.tx-money .mr b { font-size: var(--fs-16); font-weight: 800; }
-.tx-money .mr span { flex: 1; min-width: 0; white-space: normal; font-size: var(--fs-15); color: var(--ui-text-2); }
-.tx-money .mr em { font-style: normal; font-size: var(--fs-24); font-weight: 900; }
+.tx-money { font-variant-numeric: tabular-nums; text-align: left; }
+.tx-money .ms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+.tx-money .mr { display: flex; flex-direction: column; padding: 8px 10px; border-radius: 12px; background: var(--ui-surface-2); }
+@media (max-width: 380px) { .tx-money .ms { gap: 6px; } .tx-money .mr { padding: 8px; } }
+.tx-money .mr b { font-size: var(--fs-13); font-weight: 700; color: var(--ui-text-2); }
+.tx-money .mr em { order: 1; font-style: normal; font-size: var(--fs-20); font-weight: 900; white-space: nowrap; }
+.tx-money .mr span { order: 2; font-size: var(--fs-13); color: var(--ui-text-2); }
 .tx-money .k-cust { background: var(--ui-cust-tint); } .tx-money .k-cust :is(b, em) { color: var(--ui-cust-text); }
 .tx-money .k-own { background: var(--ui-owner-tint); } .tx-money .k-own :is(b, em) { color: var(--ui-owner-text); }
-.tx-money p { margin: 2px 14px 0; font-size: var(--fs-15); color: var(--ui-text-2); }
-.tx-money .mk { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; margin-top: 4px; padding: 10px 14px 0; border-top: 1px solid var(--ui-border); }
-.tx-money .mk span { font-size: var(--fs-15); color: var(--ui-text-2); }
-.tx-money .mk b { font-size: var(--fs-18); font-weight: 800; color: var(--ui-primary-text); }
-.tx-money .mk small { font-size: var(--fs-13); font-weight: 600; }
+.tx-money :is(.mk, p) { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; margin: 0; padding: 5px 4px; font-size: var(--fs-15); }
+.tx-money :is(.mk, p) span { color: var(--ui-text-2); }
+.tx-money :is(.mk, p) b { font-weight: 800; }
 .qe-ask .qe-modes .tx-money-edit { min-height: 48px; justify-content: center; text-align: center; }
 #selectionList .selection-list-item.sel-special { white-space: pre-line; line-height: 1.3; font-size: var(--fs-16); color: var(--ui-cust-text); background: var(--ui-cust-tint); border-color: var(--ui-cust-line); }
 #selectionOverlay .selection-list-item.sel-cont { grid-column: 1 / -1; justify-content: space-between; gap: 10px; padding: 6px 14px; text-align: left; min-height: 60px; }
@@ -3135,6 +3127,7 @@ body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #1a2e48; --sn-cell: var(--ui-surf
 .sn-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
 .sn-chips button { min-height: 48px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); font-weight: 800; font-size: var(--fs-18); line-height: 1.1; }
 .sn-chips button.is-on { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
+#settleNew :is(.sn-chips button, .sn-go, .sn-add) { font-weight: 800; } #settleNew .sn-go { font-size: var(--fs-18); } #settleNew .sn-chips button { font-size: var(--fs-18); line-height: 1.1; }
 #settleNew .sn-chips button.is-on, #settleNew .sn-bar .sn-go { color: var(--ui-on-fill); }
 .sn-chips button small { display: block; font-size: var(--fs-13); font-weight: 700; }
 .sn-sum { font-size: var(--fs-15); color: var(--ui-text-2); margin: 2px 2px 4px; }
@@ -3155,7 +3148,6 @@ body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #1a2e48; --sn-cell: var(--ui-surf
 .sn-bar .sn-net b { font-size: var(--fs-24); color: var(--ui-success-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sn-bar .sn-go { min-height: 52px; padding: 0 20px; border-radius: 14px; border: 0; background: var(--ui-primary); color: var(--ui-on-fill); font-weight: 800; font-size: var(--fs-18); }
 .sn-bar .sn-go.is-re { background: var(--ui-warn); }
-.sn-bar .sn-x { min-height: 52px; padding: 0 12px; border-radius: 14px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); font-weight: 700; }
 #ownerSettlementOverlay.nkb-up .sn-bar { display: none; }
 .sn-sheet { position: fixed; inset: 0; z-index: 5; display: flex; align-items: flex-end; justify-content: center; background: var(--ui-backdrop); }
 .sn-sheet[hidden] { display: none; }
@@ -3223,7 +3215,7 @@ body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #1a2e48; --sn-cell: var(--ui-surf
 #auditSystemContent .an-top .an-x { width: 44px; flex: none; border-radius: 12px; font-size: var(--fs-18); }
 #auditSystemContent .an-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 10px 12px 24px; }
 #auditSystemContent .an-hd { display: flex; align-items: center; gap: 8px; margin: 2px 2px 8px; }
-#auditSystemContent .an-hd h3 { flex: 1; margin: 0; font-size: var(--fs-20); color: var(--ui-text); text-align: left; }
+#auditSystemContent .an-hd h3 { flex: 1; min-width: 0; white-space: nowrap; margin: 0; font-size: var(--fs-20); color: var(--ui-text); text-align: left; }
 #auditSystemContent .an-hd h3 small { display: block; font-size: var(--fs-13); color: var(--ui-text-2); font-weight: 400; }
 #auditSystemContent .an-ib { white-space: nowrap; flex: none; font-size: var(--fs-15); min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); font-weight: 700; color: var(--ui-text); }
 #auditSystemContent .an-chip { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: var(--r-pill); font-size: var(--fs-13); font-weight: 800; background: var(--ui-surface-2); color: var(--ui-text-2); white-space: nowrap; }
@@ -3279,6 +3271,7 @@ html[data-ui-size="large"] #auditSystemContent .an-hd h3 { font-size: var(--fs-1
 #auditSystemContent .an-c.is-cu.is-ed { background: var(--ui-cust-tint); box-shadow: inset 0 0 0 1.5px var(--ui-cust-line); }
 #auditSystemContent .an-c.is-ow.is-ed { background: var(--ui-owner-tint); color: var(--ui-owner-text); box-shadow: inset 0 0 0 1.5px var(--ui-owner-line); }
 #auditSystemContent .an-c.qe-hit { box-shadow: inset 0 0 0 2px var(--ui-primary); }
+#auditSystemContent .an-gq.is-del { border-color: var(--ui-danger-line, var(--ui-danger)); background: var(--ui-danger-tint); color: var(--ui-danger-text); }
 #auditSystemContent .an-gq { min-height: 40px; margin-left: 6px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--ui-primary-line); background: var(--ui-primary-tint); color: var(--ui-primary-text); font-size: var(--fs-13); font-weight: 800; }
 body .floating-selection-buttons.fs-away { display: none; }
 #auditSystemContent .an-det { margin: 4px 2px 2px; padding: 8px 10px; border-radius: 9px; background: var(--sn-cell); font-size: var(--fs-15); color: var(--ui-text-2); line-height: 1.7; }
@@ -3303,6 +3296,8 @@ body .floating-selection-buttons.fs-away { display: none; }
 #auditSystemContent .an-sheet > div { width: 100%; max-width: 560px; background: var(--ui-surface); border-radius: 18px 18px 0 0; padding: 16px 14px calc(14px + env(safe-area-inset-bottom)); }
 #auditSystemContent .an-sheet h3 { margin: 0 0 8px; font-size: var(--fs-18); }
 #auditSystemContent .an-sheet .an-opt { display: flex; justify-content: space-between; width: 100%; min-height: 52px; margin-bottom: 8px; padding: 0 14px; align-items: center; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface-2); font-weight: 800; color: var(--ui-text); }
+#auditSystemContent .an-cost .an-cown { flex: 1 1 100%; margin: 0; font-size: var(--fs-16); overflow-wrap: anywhere; }
+#auditSystemContent .an-hd:has([data-an="back"]) .an-chip { display: none; }
 #monthlyCalendarOverlay.mn-on .calendar-container { transform: none; width: 100%; max-width: 560px; height: 100%; max-height: none; margin: 0 auto; border-radius: 0; padding: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--sn-bg); }
 #monthlyCalendarOverlay.mn-on .calendar-container > :not(#monthNew) { display: none !important; }
 #monthNew { flex: 1; min-height: 0; display: flex; flex-direction: column; color: var(--ui-text); text-align: left; }
@@ -3450,8 +3445,12 @@ body.dark-mode .undo-bar.nt-on .nt-tag { background: rgba(0,0,0,.14); }
 .undo-bar.nt-on.is-docked::after { bottom: 0; }
 .undo-bar.nt-on.is-run::after { animation: undoShrink var(--nt-dur, 8s) linear forwards; }
 body #auditSystemOverlay .an-scroll, body #guestSmallOrderHistoryOverlay .gn-scroll, body #settleNew .sn-scroll, body #totalLedgerScroll { padding-bottom: calc(var(--nav-h) + 24px + env(safe-area-inset-bottom)) !important; }
+html.nt-float .undo-bar.nt-on:not(.is-docked) { transition: none; left: 6px; right: 6px; bottom: calc(var(--nav-h) + var(--safe-b) + 8px); height: 56px; gap: 6px; padding: 0 2px 0 10px; border-radius: 14px; }
+html.nt-float .undo-bar.nt-on.t-sent:not(.is-docked) { left: 4px; right: 4px; padding: 0 0 0 6px; }
+html.nt-float .undo-bar.nt-on:not(.is-docked)::after { bottom: 0; }
+html.nt-float .to-top.to-top { bottom: calc(var(--nav-h) + var(--safe-b) + 78px); }
 body .revenue-dashboard-panel.accn-on { padding: 0; background: none; background-image: none; border: 0; box-shadow: none; }
-.accn { background: var(--ui-surface); border-radius: 16px; overflow: hidden; }
+.accn { border: 1px solid var(--ui-border); background: var(--ui-surface); border-radius: 16px; overflow: hidden; }
 .accn-head { display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 0 10px 0 14px; cursor: pointer; }
 .accn-l { flex: 1; font-weight: 900; font-size: var(--fs-16); color: var(--ui-text); }
 .accn-l small { display: block; font-size: var(--fs-13); color: var(--ui-text-2); font-weight: 700; }
@@ -3507,6 +3506,7 @@ ul#ownerList.og-on, ul#fishList.fg-on { list-style: none; padding: 0; }
 .sp-steps span.is-done { background: var(--ui-success-tint); color: var(--ui-success-text); }
 .sp-tip { font-size: var(--fs-13); color: var(--ui-text-2); line-height: 1.6; margin: 0 2px 8px; }
 .sp-foot { display: flex; gap: 8px; margin-top: 14px; }
+.sp-ov .sp-foot { position: sticky; bottom: 0; z-index: 2; margin: 14px -14px calc(-24px - env(safe-area-inset-bottom)); padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); background: var(--ui-surface-2); border-top: 1px solid var(--ui-border); }
 .sp-foot button { flex: 1; min-height: 54px; border-radius: 14px; border: 0; background: var(--ui-surface); color: var(--ui-text); font-weight: 900; font-size: var(--fs-18); }
 .sp-foot .sp-main { flex: 2; background: var(--ui-primary); color: var(--ui-on-fill); }
 .sp-oc { border-radius: 14px; background: var(--ui-surface); padding: 8px 10px; margin-bottom: 8px; }
@@ -3654,7 +3654,7 @@ ul#guestList.gt-on { list-style: none; padding: 0; }
 .fg-c i { font-style: normal; font-size: var(--fs-13); color: var(--ui-text-2); margin-left: 4px; }
 .fg-c.is-pin { border-color: var(--ui-primary); }
 .fg-c.is-off { opacity: .45; text-decoration: line-through; }
-#selectionOverlay .selection-list-item.sel-addnew { color: var(--ui-success-text); background: var(--ui-success-tint); border-color: var(--ui-success); }
+#selectionOverlay .selection-list-item:is(.sel-addnew, .sel-absent) { color: var(--ui-success-text); background: var(--ui-success-tint); border-color: var(--ui-success); }
 .mg-top .mg-search input { height: 100%; min-height: 44px; }
 .mg-search input:placeholder-shown { padding-right: 12px; }
 .mg-search .mg-search-clear { right: 2px; background: transparent; border-radius: 12px; color: var(--ui-text-2); }
@@ -3923,6 +3923,8 @@ body .gn-root .gn-seg button::after, body #transactionList .is-compact .tx-foot 
 #editTransactionOverlay.etn .edit-actions { display: grid; grid-template-columns: 96px 1fr; gap: 8px; margin-top: 2px; padding: 0; background: none; border: 0; }
 #editTransactionOverlay.etn .edit-actions .delete-btn { order: -1; min-height: 52px; padding: 0 14px; border-radius: 14px; }
 #editTransactionOverlay.etn .edit-actions .save-btn { flex: 1; min-height: 52px; border-radius: 14px; font-size: var(--fs-18); font-weight: 800; }
+#editTransactionOverlay.etn[data-etn="sup"] .edit-actions { grid-template-columns: 1fr; }
+#editTransactionOverlay.etn .form-group input::placeholder { color: var(--ui-text-3); -webkit-text-fill-color: var(--ui-text-3); font-weight: 700; opacity: .7; }
 #editTransactionOverlay.etn[data-etn="cust"] .edit-actions .save-btn { background: var(--nt-cust); border-color: var(--nt-cust); color: var(--nt-fg); }
 #editTransactionOverlay.etn[data-etn="own"] .edit-actions .save-btn { background: var(--nt-own); border-color: var(--nt-own); color: var(--nt-fg); }
 #editTransactionOverlay.etn #editOwner, #editTransactionOverlay.etn #editItem { padding-right: 0; }
@@ -4163,11 +4165,11 @@ html.is-switch-practice:not(.is-switch-stuck) .is-to-practice, html.is-switch-re
 <h2>編輯交易</h2>
 <div class="form-group">
 <label for="editOwner">貨主：</label>
-<input id="editOwner" inputmode="text" placeholder="貨主" type="text" data-act="handleEditSelectionClick" data-args="[{&quot;$&quot;: &quot;event&quot;}]" readonly>
+<input id="editOwner" inputmode="text" placeholder="選貨主" type="text" data-act="handleEditSelectionClick" data-args="[{&quot;$&quot;: &quot;event&quot;}]" readonly>
 </div>
 <div class="form-group">
 <label for="editItem">品項：</label>
-<input id="editItem" inputmode="text" placeholder="品項" type="text" data-act="handleEditSelectionClick" data-args="[{&quot;$&quot;: &quot;event&quot;}]" readonly>
+<input id="editItem" inputmode="text" placeholder="選品項" type="text" data-act="handleEditSelectionClick" data-args="[{&quot;$&quot;: &quot;event&quot;}]" readonly>
 </div>
 <div class="form-group et-weight">
 <label>重量：<button type="button" class="et-switch-link" data-act="askSwitchPricingMode" hidden></button></label>
@@ -6257,13 +6259,14 @@ function remindBackupIfNeeded() {
       if (busy) return;
       showGeneralConfirmation(
         "建議匯出備份",
-        "已經超過 3 天沒有匯出備份了。<br><br>資料只存在這支手機的瀏覽器裡，手機壞掉、遺失或瀏覽器被清除時，只有匯出的備份檔救得回來。<br><br>要現在匯出嗎？",
+        "剛剛收班存的只有這一班。全部資料的備份已經超過 3 天沒匯出了。<br><br>資料只存在這支手機的瀏覽器裡，手機壞掉、遺失或瀏覽器被清除時，只有匯出的備份檔救得回來。<br><br>要現在匯出嗎？",
         () => {
           exportFullBackup();
         },
         () => {
         }
       );
+      confirmLabels("匯出備份", "之後再說");
     } catch (e) {
       fmErrLog("remindBackupIfNeeded", e);
     }
@@ -7062,7 +7065,7 @@ const LateArchive = {
 function confirmResetTodayData() {
   showGeneralConfirmation(
     "今日重置",
-    "您確定要重置今日數據嗎？\n\n將清除：\n• 今日交易紀錄\n• 今日客人小單\n• 今日結算成本\n• 流水號計數器\n\n此操作無法復原。",
+    "你確定要重置今日數據嗎？\n\n將清除：\n• 今日交易紀錄\n• 今日客人小單\n• 今日結算成本\n• 流水號計數器\n\n此操作無法復原。",
     () => {
       snapshotBeforeRisk("今日重置前", () => {
         resetTodayDataOnly();
@@ -7075,7 +7078,7 @@ function confirmResetTodayData() {
 function confirmResetArchivedData() {
   showGeneralConfirmation(
     "歸檔重置",
-    "您確定要重置歷史歸檔數據嗎？\n\n將清除：\n• 所有歷史歸檔紀錄\n• 過往日期的完整數據\n\n此操作無法復原。",
+    "你確定要重置歷史歸檔數據嗎？\n\n將清除：\n• 所有歷史歸檔紀錄\n• 過往日期的完整數據\n\n此操作無法復原。",
     () => {
       snapshotBeforeRisk("歸檔重置前", () => {
         resetArchivedDataOnly();
@@ -7093,7 +7096,7 @@ function confirmResetArchivedData() {
 function confirmResetAllData() {
   showGeneralConfirmation(
     "全部重置",
-    "您確定要重置所有數據嗎？\n\n將清除：\n• 今日數據\n• 歷史歸檔\n• 貨主/魚種/客人資料\n• 所有設定\n\n此操作無法復原。",
+    "你確定要重置所有數據嗎？\n\n將清除：\n• 今日數據\n• 歷史歸檔\n• 貨主/魚種/客人資料\n• 所有設定\n\n此操作無法復原。",
     () => snapshotBeforeRisk("全部重置前", () => {
       const keepSnap = FMStore.get("fishMarketLastSnapshotAt");
       FMStore.clear();
@@ -7499,7 +7502,7 @@ async function exportShiftToFile(archivedEntry) {
   const result = await downloadJsonFile(filename, shiftFileData(archivedEntry));
   if (result === "shared" || result === "downloaded" || result === "copied") ArchiveDue.done(shot);
   if (result === "shared") showToast(`已開啟分享選單，請選擇儲存位置：${filename}`, "success");
-  else if (result === "downloaded") showToast(`已匯出班次備份檔案：${filename}`, "success");
+  else if (result === "downloaded") showToast("這一班的檔案已經存到手機", "success");
   else if (result === "cancelled") showToast("已取消匯出班次備份。", "info");
 }
 function buildFullBackupObject() {
@@ -8754,20 +8757,11 @@ function resumeShiftFromHome() {
 }
 function endShiftFromHome() {
   if (EndCheck.gate(endShiftFromHome)) return;
-  showGeneralConfirmation(
-    "結束班次並歸檔",
-    "您確定要結束上一班並歸檔嗎？此操作將清空這一班的即時紀錄（歸檔後仍可事後查閱／修改）。" + emptyShiftCostWarning(),
-    // v206
-    () => {
-      const had = allTransactions.length > 0;
-      finalizeDayAndArchive();
-      refreshHomeScreen();
-      if (had) _remindAfterArchive();
-    },
-    // v98：首頁收班也提醒備份
-    () => showToast("已取消操作。", "info"),
-    "big"
-  );
+  window.__endExtra = "";
+  const had = allTransactions.length > 0;
+  finalizeDayAndArchive();
+  refreshHomeScreen();
+  if (had) _remindAfterArchive();
 }
 function skipHomeScreen() {
   hideHomeScreen();
@@ -8782,11 +8776,10 @@ function _remindAfterArchive() {
 }
 function confirmEndOfDay() {
   if (EndCheck.gate(confirmEndOfDay)) return;
-  showGeneralConfirmation("結束班次並歸檔", "您確定要結束本班次並歸檔嗎？此操作將清空本班次所有即時紀錄，無法復原（歸檔後的資料仍可事後查閱／修改）。" + emptyShiftCostWarning(), () => {
-    const had = allTransactions.length > 0;
-    finalizeDayAndArchive();
-    if (had) _remindAfterArchive();
-  }, () => showToast("已取消操作。", "info"), "big");
+  window.__endExtra = "";
+  const had = allTransactions.length > 0;
+  finalizeDayAndArchive();
+  if (had) _remindAfterArchive();
 }
 function uniqueShiftRangeKey(shiftStart, shiftEnd) {
   let key = buildShiftRangeKey(shiftStart, shiftEnd);
@@ -8933,7 +8926,7 @@ function refreshShiftStatusIndicator() {
   if (shiftActive) {
     const startIso = normalizeShiftTime(shiftStartTime);
     const startText = startIso ? formatShiftTimestamp(new Date(startIso)) : "時間不明";
-    el.textContent = `● 班次進行中（開始於 ${startText}）`;
+    el.textContent = `● 班次進行中・${startText} 起`;
     el.className = "shift-status-indicator shift-active";
     document.querySelectorAll(".acc-card.shift-start-btn").forEach((b) => b.hidden = true);
   } else {
@@ -9078,6 +9071,7 @@ const EndCheck = {
     return true;
   },
   go(extra) {
+    Feel.buzz(true);
     this.close();
     window.__endExtra = extra || "";
     this.pass = true;
@@ -9120,7 +9114,10 @@ const EndCheck = {
     });
     if (!(allTransactions || []).length) {
       const co = costOwnersToday();
-      if (co.length) out.push({ k: "wa", t: "沒有交易卻有費用", d: `${co.map(E).join("、")} 有填冰箱費／冰錢，但這一班沒有交易。沒有交易的班不會歸檔，收班後這些費用不會保留。`, acts: co.map((o) => [o, "owner:" + o]) });
+      if (co.length) out.push({ k: "wa", t: "沒有交易卻有費用", d: `${co.map((n) => {
+        const c = ownerSettlementCostsForDay[n] || {}, f = AmountCalculator.costValue(c.fridgeCost), i = AmountCalculator.costValue(c.iceCost), m = miscTotal(c.misc);
+        return `${E(n)}（${[f && `冰箱費 ${f}`, i && `冰錢 ${i}`, m && `雜項 ${m}`].filter(Boolean).join("、")}）`;
+      }).join("、")} 有填冰箱費／冰錢，但這一班沒有交易。沒有交易的班不會歸檔，收班後這些費用不會保留。`, acts: co.map((o) => [o, "owner:" + o]) });
     }
     {
       const neg = owners.map((o) => {
@@ -9156,6 +9153,7 @@ const EndCheck = {
         if (a === "force") return this.go(this.warn);
         if (a.indexOf("owner:") === 0) {
           this.close();
+          SettleNew.from = "check";
           return openOwnerSettlementModal(a.slice(6));
         }
         if (a === "unpaid") {
@@ -9208,7 +9206,8 @@ const EndCheck = {
     o.classList.toggle("is-still", !o.hidden);
     o.innerHTML = `<div class="ec-box"><h2>收班前檢查</h2><div class="ec-sum"><div><span>今日交易</span><b>${allTransactions.length} 筆</b></div><div><span>客人金額</span><b>${M(cust)} 元</b></div><div><span>淨收入（抽成＋價差＋固定貨利潤）</span><b class="ec-net">${M(net)} 元</b></div></div>
 <div class="ec-list">${its.map((x) => `<div class="ec-it is-${x.k}"><i>${fmIcon(x.k === "ok" ? "ok" : x.k === "wa" ? "warn" : "info")}</i><b>${x.t}</b><p>${x.d}</p>${x.acts && x.acts.length ? `<div class="ec-acts">${x.acts.map((a) => `<button data-ec="${E(a[1])}" class="${a[2] ? "is-wa" : ""}">${E(a[0])}</button>`).join("")}</div>` : ""}</div>`).join("")}</div>
-<div class="ec-bar">${bad.length ? `<button data-ec="back">回去處理</button><button data-ec="force">照樣收班</button>` : `<button data-ec="back">取消</button><button class="is-p" data-ec="go">收班</button>`}</div></div>`;
+<div class="ec-bar">${bad.length ? `<button data-ec="force">照樣收班</button><button class="is-p" data-ec="back">回去處理</button>` : `<button data-ec="back">取消</button><button class="is-p" data-ec="go">收班</button>`}</div></div>`;
+    Feel.deck([o.querySelector('[data-ec="force"], [data-ec="go"]')]);
   }
 };
 const KeepAwake = {
@@ -11110,12 +11109,12 @@ var InputNew = {
     if (b) b.classList.toggle("inn-off", !(tot > 0 && v("ownerInput") && v("itemInput")));
     const box = c.querySelector(".inn-recent");
     if (box) {
-      const last = (allTransactions || []).slice(-3).reverse();
+      const last = (allTransactions || []).slice(-3).reverse(), gm = getTodayGuestNameMap();
       box.hidden = !last.length;
       box.lastElementChild.innerHTML = last.map((t) => {
         const k = t.customer || t, q = t.pricingMode === "lump" ? "免秤" : t.pricingMode === "fixed" ? `${t.qty || 1}${t.fixed && t.fixed.unit || ""}` : `${wtShort(formatWeight(k.totalWeight != null ? k.totalWeight : t.totalWeight))} × ${k.unitPrice != null ? k.unitPrice : t.unitPrice}`;
         const esc = safeHtml;
-        return `<button type="button" class="inn-r" data-act="showDualEditModeSelection" data-args="${fmArgs(String(t.id))}" aria-label="修改 No.${esc(t.serialNumber)}"><b>No.${esc(t.serialNumber)}</b><span>${esc(t.owner)}・${esc(t.item)} <small>${esc(q)}</small></span><em>${Number(k.amount != null ? k.amount : t.roundedTotal || 0).toLocaleString()}</em><i aria-hidden="true">›</i></button>`;
+        return `<button type="button" class="inn-r" data-act="showDualEditModeSelection" data-args="${fmArgs(String(t.id))}" aria-label="修改 No.${esc(t.serialNumber)}"><b>No.${esc(t.serialNumber)}</b><span>${esc(t.owner)}・${esc(t.item)} <small>${esc(q)}${gm[t.id] ? "・" + esc(gm[t.id]) : ""}</small></span><em>${Number(k.amount != null ? k.amount : t.roundedTotal || 0).toLocaleString()}</em><i aria-hidden="true">›</i></button>`;
       }).join("");
     }
   }
@@ -12409,7 +12408,7 @@ const NKB = {
     const on = d.on, sumEl = this.$("nkbSum");
     sumEl.classList.toggle("is-tabs", !!d.tabs);
     sumEl.innerHTML = (d.mode ? `<span class="nkb-chip is-mode">${d.mode}</span>` : "") + d.chips.map((c) => `<button type="button" class="nkb-chip${c.cls ? " " + c.cls : ""}${c.empty ? " is-empty" : ""}${c.id === on ? " is-on" : ""}${c.lock ? " is-lock" : ""}"${c.lock ? "" : ` data-nj="${c.id}"`}>${c.lab ? `<small>${escapeRevenueHtml(c.lab)}</small>` : ""}${fmIconText(c.icon, c.t)}</button>`).join("");
-    this.$("nkbAmt").textContent = d.amt || "";
+    this.$("nkbAmt").textContent = String(d.amt || "").replace(/\d{4,}/, (x) => Number(x).toLocaleString("en-US"));
     if (s.f.where === "input" && KgPeek.now()) this.$("nkbAmt").dataset.kg = "1";
     else delete this.$("nkbAmt").dataset.kg;
     requestAnimationFrame(() => {
@@ -12751,7 +12750,7 @@ function updateTotalDisplay(displayElement, roundedTotal) {
       console.warn("顯示元素不存在，無法更新顯示");
       return;
     }
-    displayElement.textContent = `${roundedTotal}`;
+    displayElement.textContent = Number(roundedTotal || 0).toLocaleString("en-US");
     fmLog(`總金額顯示已更新: ${roundedTotal}`);
   } catch (error) {
     console.error("更新總金額顯示時發生錯誤:", error);
@@ -12906,7 +12905,7 @@ function showTransactionConfirmation() {
       const errorMessage = validation.errors.join("、");
       console.warn("交易資料不完整:", validation.errors);
       if (typeof showToast === "function") {
-        showToast(`請填寫完整的交易資訊：${errorMessage}`, "error");
+        showToast(missingText(validation.errors) || errorMessage, "error");
       }
       Feel.no();
       return;
@@ -13459,6 +13458,14 @@ function transactionOwnerFishErrors(td) {
   if (!fishItem) errors.push(`找不到魚種：${td.item}`);
   return errors;
 }
+function notFilled(m) {
+  return !m.length ? "" : m.length > 3 ? `還沒填：${m[0]}等 ${m.length} 格` : `還沒填：${m.join("、")}`;
+}
+function missingText(errors) {
+  const N = [[/^貨主不可為空/, "貨主"], [/^品項不可為空/, "品項"], [/^總重量必須/, "重量"], [/^單價必須/, "單價"], [/^免秤金額/, "金額"]];
+  const m = N.filter(([re]) => errors.some((e) => re.test(e))).map((x) => x[1]);
+  return notFilled(m);
+}
 function validateTransactionData(transactionData) {
   try {
     const errors = [];
@@ -13702,7 +13709,6 @@ function hideSelectionOverlay() {
   }, 0);
 }
 function cancelSelection() {
-  showToast("已取消選擇。", "info");
   hideSelectionOverlay();
 }
 function displaySelectionList(data, searchTerm, onSelectCallback) {
@@ -13710,6 +13716,7 @@ function displaySelectionList(data, searchTerm, onSelectCallback) {
   currentSelectionCallback = onSelectCallback;
   const filteredData = sortSelectionData(data.filter((item) => item.isOtherPool || item.name.toLowerCase().includes(searchTerm)));
   const rawQ = ((document.getElementById("selectionSearchInput") || {}).value || "").trim();
+  const absent = searchTerm && !onSelectCallback && currentSelectionType === "owner" && currentSelectionTargetInput && currentSelectionTargetInput.id === "ownerInput" ? absentOwnerRows(searchTerm) : [];
   const addNew = currentSelectionType === "fish" && rawQ && !fishItems.some((f) => f.name === rawQ) && !data.some((x) => x.name === rawQ) ? (() => {
     const li = document.createElement("li");
     li.className = "selection-list-item sel-addnew";
@@ -13726,6 +13733,10 @@ function displaySelectionList(data, searchTerm, onSelectCallback) {
   })() : null;
   if (filteredData.length === 0 && addNew) {
     selectionList.appendChild(addNew);
+    return;
+  }
+  if (filteredData.length === 0 && absent.length) {
+    absent.forEach((li) => selectionList.appendChild(li));
     return;
   }
   if (filteredData.length === 0) {
@@ -13746,9 +13757,26 @@ function displaySelectionList(data, searchTerm, onSelectCallback) {
   });
   [...selectionList.querySelectorAll(".sel-special, .sel-cont")].sort((a, b) => b.dataset.sp - a.dataset.sp).forEach((li) => selectionList.prepend(li));
   if (addNew) selectionList.appendChild(addNew);
+  absent.forEach((li) => selectionList.appendChild(li));
   selSectionsDecorate();
   if (currentSelectionType === "guest") GuestCont.decorate(selectionList);
   addInteractiveEffectToNewButtons(selectionList);
+}
+function absentOwnerRows(q) {
+  return allOwners.filter((o) => isNamedOwner(o) && o.enabled && !o.isActiveForDay && o.name.toLowerCase().includes(q)).slice(0, 6).map((o) => {
+    const li = document.createElement("li");
+    li.className = "selection-list-item sel-absent";
+    li.innerHTML = `<span class="os-nm"><b>${escapeRevenueHtml(o.name)}</b></span><span class="os-st">點一下到場</span>`;
+    li.addEventListener("click", () => {
+      o.isActiveForDay = true;
+      Presence.syncTags();
+      saveAllData({ scope: "today" });
+      updateAllStatistics();
+      pickSelectionItem(o, null);
+      showToast(`${o.name} 已設為在場`, "success");
+    });
+    return li;
+  });
 }
 function sortSelectionData(list) {
   if (currentSelectionType === "owner" && selCats && selCats.sections) return list;
@@ -14732,8 +14760,8 @@ var EditNew = {
     o.dataset.etn = k;
     box.querySelectorAll(".etn-head,.etn-hint").forEach((n) => n.remove());
     const ent = k === "sup" ? findArchiveEntry(editingFromArchiveDate) : null;
-    const B = t ? txBrief(t, editingFromArchiveDate) : { top: ent ? `${ent.allTransactions.length} 筆之後` : "", name: "補登一筆" }, E = safeHtml;
-    box.insertAdjacentHTML("afterbegin", `<div class="etn-head"><span class="etn-tag">${this.TAG[k]}</span><div class="etn-t"><small>${E(B.top)}${editingFromArchiveDate ? "・已收班 " + E(editingFromArchiveDate) : ""}</small><b>${E(B.name)}</b></div><button type="button" class="etn-x" data-act="hideEditTransactionOverlay" aria-label="關閉">✕</button></div><p class="etn-hint">${this.HINT[k]}</p>`);
+    const B = t ? txBrief(t, editingFromArchiveDate) : { top: ent ? `已收班 ${archiveShiftRangeText(ent) || editingFromArchiveDate}` : "", name: "補登一筆" }, E = safeHtml;
+    box.insertAdjacentHTML("afterbegin", `<div class="etn-head"><span class="etn-tag">${this.TAG[k]}</span><div class="etn-t"><small>${E(B.top)}${editingFromArchiveDate && t ? "・已收班 " + E(archiveShiftRangeText(findArchive(editingFromArchiveDate)) || editingFromArchiveDate) : ""}</small><b>${E(B.name)}</b></div><button type="button" class="etn-x" data-act="hideEditTransactionOverlay" aria-label="關閉">✕</button></div><p class="etn-hint">${this.HINT[k]}</p>`);
     ["editOwner", "editItem", "editUnitPrice", "editLumpAmount"].forEach((id) => {
       const g = (document.getElementById(id) || { closest() {
       } }).closest(".form-group");
@@ -15142,7 +15170,7 @@ function saveArchiveSupplementTransaction(owner, item, jin, liang, unitPrice, lu
   saveAllData();
   refreshRelatedUI(entry.date);
   hideEditTransactionOverlay();
-  showToast(`已補登交易 No.${t.serialNumber}，總帳與統計已同步更新！`, "success");
+  showToast(`已補登 No.${t.serialNumber}`, "success");
   Feel.fx("saved");
   try {
     GuestNew.afterSupplement(entry, t);
@@ -15232,13 +15260,13 @@ function readEditForm() {
   const unitPrice = parseFloat(document.getElementById("editUnitPrice").value) || 0;
   if (isEditingLump()) {
     if (!owner || !item) {
-      showToast("請填寫完整的交易資訊！", "error");
+      showToast(notFilled([!owner && "貨主", !item && "品項"].filter(Boolean)), "error");
       return null;
     }
     return { owner, item, jin: 0, liang: 0, unitPrice: 0 };
   }
   if (!owner || !item || jin === 0 && liang === 0 || unitPrice === 0) {
-    showToast("請填寫完整的交易資訊！", "error");
+    showToast(notFilled([!owner && "貨主", !item && "品項", jin === 0 && liang === 0 && "重量", unitPrice === 0 && "單價"].filter(Boolean)), "error");
     return null;
   }
   return { owner, item, jin, liang, unitPrice };
@@ -16091,6 +16119,7 @@ const Notice = {
     const c = this.cur();
     if (!c) {
       this.low(false);
+      this.float(false);
       this.key = "";
       clearInterval(this.timer);
       this.timer = null;
@@ -16105,7 +16134,7 @@ const Notice = {
     ["t-sent", "t-del", "t-info", "t-warn", "t-fix", "t-cust", "t-own", "is-6", "is-top"].forEach((x) => bar.classList.remove(x));
     bar.classList.add("nt-on", "t-" + c.type);
     setIconText(bar.querySelector(".nt-tag"), c.icon, c.tag || "");
-    bar.querySelector(".nt-tag").hidden = !c.tag;
+    bar.querySelector(".nt-tag").hidden = !c.tag && !c.icon;
     bar.querySelector(".undo-text").textContent = c.text;
     bar.querySelector(".nt-sub").textContent = c.sub || "";
     bar.querySelector(".nt-amt").textContent = c.amt || "";
@@ -16162,8 +16191,10 @@ const Notice = {
   place(dur) {
     const bar = this.bar();
     if (!bar) return;
-    const p = this.panel();
-    this.low(!p);
+    const hit = this.panel(), img = document.querySelector("#imageDisplayOverlay.visible"), full = !hit && [...document.querySelectorAll("#ownerSettlementOverlay, #auditSystemOverlay, #guestSmallOrderHistoryOverlay, #monthlyCalendarOverlay")].some((e) => e.getClientRects().length && getComputedStyle(e).visibility !== "hidden");
+    const cov = !hit && !full && this.covered(), p = hit || cov && !img;
+    this.low(full);
+    this.float(!p && !full && !cov);
     if (p) {
       bar.classList.add("is-docked");
       setNoticeVars(bar, 8, 8, 8, dur);
@@ -16178,6 +16209,18 @@ const Notice = {
     if (c.contains("nt-low") !== on) c.toggle("nt-low", on);
   },
   // v321：通知條在最下面＝全螢幕頁讓出那一條
+  covered() {
+    const nav = document.querySelector(".bottom-nav"), bar = this.bar();
+    if (!nav) return true;
+    let e = document.elementsFromPoint(innerWidth / 2, innerHeight - 24).find((x) => !bar.contains(x));
+    if (!e || nav.contains(e)) return false;
+    for (; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).position === "fixed") return true;
+    return false;
+  },
+  float(on) {
+    const c = document.documentElement.classList;
+    if (c.contains("nt-float") !== on) c.toggle("nt-float", on);
+  },
   dismiss() {
     if (this.fl && Date.now() < this.fl.until) {
       this.fl = null;
@@ -16338,7 +16381,7 @@ const QuickEdit = {
         w.hidden = false;
       } else if (w) w.hidden = true;
     }
-    const L = { correction: ["修正錯誤", "原始帳打錯了"], customer: ["客人入帳", "只改客人那邊"], owner: ["貨主入帳", "只改貨主那邊"] };
+    const L = { correction: ["修正錯誤", "打錯了：客人、貨主兩邊一起改"], customer: ["客人入帳", "只改客人那一邊"], owner: ["貨主入帳", "只改貨主那一邊"] };
     const m = document.getElementById("qeAskModes");
     m.innerHTML = modes.map((k) => `<button type="button" data-qm="${k}"><span>${L[k][0]}${done[k] ? " ✓" : ""}</span><small>${done[k] ? "入帳過" : L[k][1]}</small></button>`).join("");
     const close = () => {
@@ -16590,7 +16633,7 @@ const UndoDelete = {
     this.hide();
     if (typeof UndoEdit !== "undefined") UndoEdit.clear();
     this.shown = rec;
-    Notice.setBase({ kind: "del", type: "del", icon: "trash", tag: "刪除", text: `已刪除 ${rec.label}`, undo: () => this.restore(rec.id), onExpire: () => this.hide(), seconds: this.SECONDS });
+    Notice.setBase({ kind: "del", type: "del", icon: "trash", tag: "", text: `已刪除 ${rec.label}`, undo: () => this.restore(rec.id), onExpire: () => this.hide(), seconds: this.SECONDS });
   },
   /** 收起小組件（刪除照算）/ hides the bar; the deletion stands */
   hide() {
@@ -17423,7 +17466,7 @@ function showFloatingConfirmButtons() {
   floatingSelectionButton.innerHTML = `
                 <button class="floating-cancel-btn" data-act="exitFloatingSelectionMode">取消</button>
                 <button class="floating-confirm-btn" data-act="proceedWithSelectedTransactions" disabled>確認選取</button>
-                <div class="floating-selection-count">已選: <span id="floatingSelectionCount">0</span> 筆<span id="floatingSelectionNote"></span></div>
+                <div class="floating-selection-count">已選 <span id="floatingSelectionCount">0</span> 筆<span id="floatingSelectionNote"></span></div>
             `;
   document.body.appendChild(floatingSelectionButton);
 }
@@ -17442,7 +17485,7 @@ function updateFloatingSelectionCount() {
   const confirmBtn = document.querySelector(".floating-confirm-btn");
   if (confirmBtn) {
     confirmBtn.disabled = selectedCount === 0;
-    confirmBtn.textContent = order ? selectedCount ? `加到${order.guestName}（${selectedCount}筆）` : "再勾沒客人的交易" : selectedCount > 0 ? `確認選取 (${selectedCount}筆)` : "確認選取";
+    confirmBtn.textContent = order ? selectedCount ? `加到${order.guestName}（${selectedCount}筆）` : "再勾沒客人的交易" : selectedCount > 0 ? `確認選取（${selectedCount} 筆）` : "確認選取";
   }
   const note = document.getElementById("floatingSelectionNote");
   if (note) note.textContent = order && !selectedCount ? `・要加給${order.guestName}` : order ? `・加進${order.guestName}後一共 ${order.transactionIds.length + selectedCount} 筆、${(guestOrderSum(order, allTransactions) + liveTotal(free)).toLocaleString("en-US")} 元` : "";
@@ -17548,7 +17591,7 @@ const TxHistory = {
   },
   rows(t) {
     const r = [];
-    (t.corrections || []).forEach((c) => r.push({ k: "fix", name: "修正", ts: c.timestamp, text: this.diff(c.before, c.after) || c.description || c.reason || "修正錯誤", note: c.type === "basic_correction" ? "入帳數字不動" : "" }));
+    (t.corrections || []).forEach((c) => r.push({ k: "fix", name: "修正", ts: c.timestamp, text: this.diff(c.before, c.after) || c.description || c.reason || "修正錯誤", note: c.type === "basic_correction" && (t.modifications || []).length ? "入帳數字不動" : "" }));
     (t.modifications || []).forEach((m) => r.push({ k: m.target === "owner" ? "own" : "cust", name: m.target === "owner" ? "貨主" : "客人", ts: m.timestamp, text: this.diff(m.before, m.after) || m.description || "" }));
     return r.sort((x, y) => String(x.ts).localeCompare(String(y.ts)));
   },
@@ -17556,15 +17599,15 @@ const TxHistory = {
     const t = tx || allTransactions.find((x) => String(x.id) === String(tid));
     if (!t) return;
     const rows = this.rows(t);
-    this.sheet(`No.${t.serialNumber} 修改紀錄`, rows.length ? `共 ${rows.length} 次（${Practice.on ? "紫" : "藍"}＝修正錯誤、綠＝客人入帳、橘＝貨主入帳）` : "", this.html(rows));
+    this.sheet(`No.${t.serialNumber} 修改紀錄`, rows.length ? `共 ${rows.length} 次` : "", this.html(rows));
+  },
+  time(s) {
+    const d = new Date(s);
+    return isNaN(d) ? "" : d.toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit", hour12: false });
   },
   html(rows) {
     const E = escapeRevenueHtml;
-    const tm = (s) => {
-      const d = new Date(s);
-      return isNaN(d) ? "" : d.toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit", hour12: false });
-    };
-    return `<div class="qe-hist">${rows.length ? rows.map((x) => `<div class="hr k-${x.k}"><b>${x.name}</b><span>${E(x.text)}${x.note ? `（${E(x.note)}）` : ""}</span><small>${tm(x.ts)}</small></div>`).join("") : '<div class="empty">這筆沒有改過</div>'}</div>`;
+    return `<div class="qe-hist">${rows.length ? rows.map((x) => `<div class="hr k-${x.k}"><i></i><b>${x.name}</b><span>${E(x.text)}${x.note ? `（${E(x.note)}）` : ""}</span><small>${this.time(x.ts)}</small></div>`).join("") : '<div class="empty">這筆沒有改過</div>'}</div>`;
   },
   sheet(title, sub, html) {
     const box = document.getElementById("qeAsk");
@@ -17618,11 +17661,11 @@ const TxMoney = {
     const c = editSourceData(t, "profit_adjustment", "customer"), o = editSourceData(t, "profit_adjustment", "owner"), C = A.getCustomerAmount(t), O = A.getOwnerAmount(t);
     const row = (k, name, how, amt) => `<div class="mr k-${k}"><b>${name}</b><span>${E(how)}</span><em>${amt}</em></div>`;
     const hist = TxHistory.rows(t);
-    const base = fixed ? `${TxText.weight(t)} × ${(t.fixed || {}).price}` : this.how(t, b, "customer");
-    const was = (t.modifications || []).length ? `<p>原本：${E(base)}${A.isLump(t) ? "" : " ＝"} ${n(A.getOriginalAmount(t))} 元</p>` : "";
+    const G = GuestQuick.orderOf(t.id), base = fixed ? `${TxText.weight(t)} × ${(t.fixed || {}).price}` : this.how(t, b, "customer");
+    const was = (t.modifications || []).length ? `<p><span>原始帳</span><b>${E(base)}${A.isLump(t) ? "" : " ＝"} ${n(A.getOriginalAmount(t))} 元</b></p>` : "";
     const g = A.mode(t) === "weight" && KgPeek.of(c.jin, c.liang, c.unitPrice);
-    const kg = g ? `<div class="mk"><span>客人問公斤</span><b>${g.w}<small> 公斤</small></b><b><small>每公斤 </small>${g.p}<small> 元</small></b></div>` : "";
-    TxHistory.sheet(`No.${t.serialNumber} 這筆的錢`, `${t.owner}・${t.item}`, `<div class="tx-money">${row("cust", "客人付", this.how(t, c, "customer"), n(C))}${row("own", "貨主收", this.how(t, o, "owner"), n(O))}${row("diff", fixed ? "利潤" : "價差", fixed ? "" : "還沒算抽成", n(C - O))}${was}${kg}</div>${A.isLump(t) ? '<button type="button" class="tx-money-edit">改金額</button>' : ""}<div class="tx-money-h">修改紀錄${hist.length ? `（${hist.length} 次）` : ""}</div>${TxHistory.html(hist)}`);
+    const kg = g ? `<div class="mk"><span>客人問公斤</span><b>${g.w} 公斤・每公斤 ${g.p} 元</b></div>` : "";
+    TxHistory.sheet(`${ownerNameWithTag(t.owner)}・${t.item}`, [`No.${t.serialNumber}`, TxHistory.time(t.timestamp), G ? G.guestName : ""].filter(Boolean).join("・"), `<div class="tx-money"><div class="ms">${row("cust", "客人付", this.how(t, c, "customer"), n(C))}${row("own", "貨主收", this.how(t, o, "owner"), n(O))}${row("diff", fixed ? "利潤" : "價差", fixed ? "" : "還沒算抽成", n(C - O))}</div>${kg}${was}</div>${A.isLump(t) ? '<button type="button" class="tx-money-edit">改金額</button>' : ""}${TxHistory.html(hist)}`);
     const t1 = performance.now(), eb = document.querySelector("#qeAskModes .tx-money-edit");
     if (eb) eb.onclick = (e) => {
       if (e.isTrusted && performance.now() - t1 < 300) return;
@@ -18612,15 +18655,16 @@ const GuestNew = {
     const O = this.order(X.orders.filter((o) => (o.transactionIds || []).some((id) => X.txs.some((t) => t.id === id))), X.txs);
     const names = [...new Set(O.map((o) => this.group(o.guestName)))];
     const V = O.filter((o) => !st.f || this.group(o.guestName) === st.f);
-    const ac = X.key ? "" : `<div class="gn-acts"><button class="${st.sel ? "" : "is-p"}" data-gn="sel">${st.sel ? "取消勾選" : fmIcon("link", 1) + "合併小單・合成一張圖"}</button></div>`;
-    const archSel = X.key ? `<div class="gn-acts"><button class="${st.sel ? "" : "is-p"}" data-gn="sel">${st.sel ? "取消勾選" : fmIcon("link", 1) + "合併小單・合成一張圖"}</button></div>` : "";
+    const mbtn = `<button data-gn="sel">${st.sel ? "取消勾選" : fmIcon("link", 1) + "合併小單・合成一張圖"}</button></div>`;
+    const ac = X.key ? "" : '<div class="gn-acts">' + mbtn;
+    const archSel = X.key ? '<div class="gn-acts">' + mbtn : "";
     if (!O.length) return X.key ? fmEmpty("這一班沒有客人小單", "", "gn-empty") : fmEmpty("今天還沒有客人小單", "記一筆時選客人，就會開在這裡", "gn-empty");
     const pills = `<div class="gn-fl"><button class="${!st.f ? "is-on" : ""}" data-gn="f" data-v="">全部 <i>${O.length}張</i></button>${names.map((n) => `<button class="${st.f === n ? "is-on" : ""}" data-gn="f" data-v="${E(n)}">${E(n)}<i>${O.filter((o) => this.group(o.guestName) === n).length}</i></button>`).join("")}</div>`;
     const cards = V.map((o) => {
       const pk = st.picked.includes(o.id), n = (o.transactionIds || []).filter((id) => X.txs.some((t) => t.id === id)).length;
       return `<div class="gn-oc${pk ? " is-pk" : ""}" data-oid="${E(o.id)}"><div class="gn-oh">${st.sel ? '<span class="gn-chk"></span>' : ""}<div class="gn-nm"><b>${fmIcon("person", 1)}${E(o.guestName || "客人")}</b>${guestMergedNumbersNote(o) ? `<small class="gn-mf">（${E(guestMergedNumbersNote(o))}）</small>` : ""}<small>${n} 筆${this.when(o, n, X.txs)}</small></div><span class="gn-tot">${this.M(this.tot(o, X.txs))}</span>${st.sel ? "" : `<button class="gn-ib" data-gn="img" aria-label="產圖">${fmIcon("image")}</button><button class="gn-ib" data-gn="om">⋯</button>`}</div>
-${st.sel ? "" : GuestPay.pill(o, X) + `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" data-v="0" class="${st.mg[o.id] ? "" : "is-on"}">一筆一行</button><button data-gn="mg" data-v="1" class="${st.mg[o.id] ? "is-on" : ""}">同品項同價合併</button></div><small>點兩下格子改</small></div>${GuestPay.oldDebt(o, X)}${GuestPay.others(o, X)}
-<div class="gn-gr gn-rh"><span></span><span>品項</span><span>重量</span><span>單價</span><span>小計</span><span></span></div>${this.rows(o, X)}`}</div>`;
+${st.sel ? "" : GuestPay.pill(o, X) + (n > 1 ? `<div class="gn-ot"><div class="gn-seg"><button data-gn="mg" data-v="0" class="${st.mg[o.id] ? "" : "is-on"}">一筆一行</button><button data-gn="mg" data-v="1" class="${st.mg[o.id] ? "is-on" : ""}">同品項同價合併</button></div><small>點兩下格子改</small></div>` : "") + `${GuestPay.oldDebt(o, X)}${GuestPay.others(o, X)}
+${n > 1 ? '<div class="gn-gr gn-rh"><span></span><span>品項</span><span>重量</span><span>單價</span><span>小計</span><span></span></div>' : ""}${this.rows(o, X)}`}</div>`;
     }).join("");
     const P = O.filter((o) => st.picked.includes(o.id));
     const bar = st.sel ? `<div class="gn-selbar"><div><small>已選 ${P.length} 張</small><b>${this.M(P.reduce((s, o) => s + this.tot(o, X.txs), 0))} 元</b></div><button data-gn="sel">取消</button><button data-gn="mimg">合成圖</button><button class="is-p" data-gn="mgo">合併</button></div>` : "";
@@ -19523,6 +19567,7 @@ function showOwnerSettlementSelection() {
   }).sort((a, b) => a.id - b.id || a.name.localeCompare(b.name, "zh-TW", { numeric: true }));
   showSelectionOverlay("owner", null, (selectedOwnerName) => {
     hideSelectionOverlay();
+    SettleNew.from = "list";
     openOwnerSettlementModal(selectedOwnerName);
   }, owners);
   try {
@@ -20028,7 +20073,7 @@ ${f.mc ? `<div class="sn-r"><span id="snMiscName">${E(this.miscLabel())}</span><
 <button class="sn-add" data-sn="miscadd">＋ 雜項</button>
 </div>
 </div>
-<div class="sn-bar"><div class="sn-net"><small>貨主實拿</small><b id="snNet">${M(f.net)} 元</b></div><button class="sn-x" data-sn="close">關閉</button><button class="sn-go${re ? " is-re" : ""}" data-sn="settle" id="snGo">${re ? "重新結算" : done ? "更新結算" : "確認結算"}</button></div>
+<div class="sn-bar"><div class="sn-net"><small>貨主實拿</small><b id="snNet">${M(f.net)} 元</b></div><button class="sn-go${re ? " is-re" : ""}" data-sn="settle" id="snGo">${re ? "重新結算" : done ? "更新結算" : "確認結算"}</button></div>
 <div class="sn-sheet" id="snZero" hidden><div><h3>冰箱費、冰錢都是 0</h3><p>${E(this.owner)} 這次都不扣嗎？（例如跟別人共用冰箱）</p><button class="sn-opt is-p" data-sn="zy"><span>對，這次不扣</span><small>照常結算</small></button><button class="sn-opt" data-sn="zn"><span>回去填</span><small>跳到冰箱費</small></button></div></div>
 <div class="sn-sheet" id="snOwnAsk" hidden><div><h3 id="snOwnT"></h3><p>改了貨主，這筆就會移到別的貨主的單，從這張單拿掉。</p><button class="sn-opt is-p" data-sn="oy"><span>選別的貨主</span><small>修正錯誤</small></button><button class="sn-cancel" data-sn="on">取消</button></div></div>`, rows);
     const sc1 = b.querySelector(".sn-scroll");
@@ -20088,6 +20133,14 @@ ${f.mc ? `<div class="sn-r"><span id="snMiscName">${E(this.miscLabel())}</span><
     }
     finalizeOwnerSettlement();
     showToast(`${this.owner || ""} 已結算，實拿 ${n.toLocaleString("en-US")} 元`, "success");
+    this.leave(true);
+  },
+  // v328：從哪裡進來就回哪裡。收班前檢查＝回檢查（按 ✕ 也回去）；貨主清單＝還有人沒結算就回清單，都結完了就留在帳務
+  leave(done) {
+    const f = this.from;
+    this.from = null;
+    if (f === "check") return EndCheck.open();
+    if (f === "list" && done && [...new Set(allTransactions.map((t) => t.owner))].some((o) => !isOwnerSettled(o) || needsResettle(o))) showOwnerSettlementSelection();
   },
   click(e) {
     if (e.target.id === "snZero" || e.target.id === "snOwnAsk") {
@@ -20099,7 +20152,10 @@ ${f.mc ? `<div class="sn-r"><span id="snMiscName">${E(this.miscLabel())}</span><
     if (!b) return;
     if (this.typing()) this.typing().blur();
     const k = b.dataset.sn, c = this.costs();
-    if (k === "close") return hideOwnerSettlementOverlay();
+    if (k === "close") {
+      hideOwnerSettlementOverlay();
+      return this.leave(false);
+    }
     if (k === "img") return generateTodayOwnerReport();
     if (k === "settle") return this.settle();
     if (k === "zy") {
@@ -20576,7 +20632,7 @@ function confirmDeleteArchivedDay() {
     showToast("找不到要刪除的歸檔班次，請重新打開歸檔詳情", "error");
     return;
   }
-  showGeneralConfirmation("確認刪除這一班", `您確定要刪除這一班的所有歸檔資料嗎？<br>${rptEsc(archiveShiftLabel(entry))}<br><br>${(entry.guestSmallOrders || []).some((o) => o.unpaid) ? "<b>這一班還有未收的小單，刪掉就不會列在「還沒收錢」。</b><br><br>" : ""}刪除前會自動存一份還原點，萬一誤刪可以從「設定 → 查看自動還原點」救回。`, deleteArchivedDay, () => showToast("已取消刪除。", "info"));
+  showGeneralConfirmation("確認刪除這一班", `你確定要刪除這一班的所有歸檔資料嗎？<br>${rptEsc(archiveShiftLabel(entry))}<br><br>${(entry.guestSmallOrders || []).some((o) => o.unpaid) ? "<b>這一班還有未收的小單，刪掉就不會列在「還沒收錢」。</b><br><br>" : ""}刪除前會自動存一份還原點，萬一誤刪可以從「設定 → 查看自動還原點」救回。`, deleteArchivedDay, () => showToast("已取消刪除。", "info"));
 }
 function deleteArchivedDay() {
   const key = window.archiveDetailsKey || editingFromArchiveDate;
@@ -20697,7 +20753,7 @@ function generateArchiveOwnerSettlementsHTML(ownerSettlementSummaries, date) {
       finalExtraData: extraData
     });
     const _sn = escapeRevenueHtml(String(ownerSummary.ownerName || "").replace(/\s/g, "")), _an = fmArgs(String(ownerSummary.ownerName || ""));
-    const _cost = `<div class="an-cost"><label for="archived-fridge-cost-${_sn}">冰箱費<input type="number" min="0" step="1" inputmode="numeric" id="archived-fridge-cost-${_sn}" value="${AmountCalculator.costValue(ownerSummary.fridgeCost)}" data-input="updateArchivedOwnerCost" data-args="${_an}"></label><label for="archived-ice-cost-${_sn}">冰錢<input type="number" min="0" step="1" inputmode="numeric" id="archived-ice-cost-${_sn}" value="${AmountCalculator.costValue(ownerSummary.iceCost)}" data-input="updateArchivedOwnerCost" data-args="${_an}"></label><span>實拿<b id="archived-net-receive-${_sn}">${_net}</b>元</span>${ownerTransactions.some((t) => !AmountCalculator.isFixed(t)) && ShiftSettings.canSetEntryRate(ownerSummary.ownerName) ? `<button type="button" class="an-rate" data-arate="${escapeRevenueHtml(String(ownerSummary.ownerName))}" data-akey="${escapeRevenueHtml(String(date))}">抽成 ${AmountCalculator.pctText(AmountCalculator.ratesOf(ownerTransactions))}%　改</button>` : ""}</div>`;
+    const _cost = `<div class="an-cost"><b class="an-cown">${escapeRevenueHtml(String(ownerSummary.ownerName))}</b><label for="archived-fridge-cost-${_sn}">冰箱費<input type="number" min="0" step="1" inputmode="numeric" id="archived-fridge-cost-${_sn}" value="${AmountCalculator.costValue(ownerSummary.fridgeCost)}" data-input="updateArchivedOwnerCost" data-args="${_an}"></label><label for="archived-ice-cost-${_sn}">冰錢<input type="number" min="0" step="1" inputmode="numeric" id="archived-ice-cost-${_sn}" value="${AmountCalculator.costValue(ownerSummary.iceCost)}" data-input="updateArchivedOwnerCost" data-args="${_an}"></label><span>實拿<b id="archived-net-receive-${_sn}">${_net}</b>元</span>${ownerTransactions.some((t) => !AmountCalculator.isFixed(t)) && ShiftSettings.canSetEntryRate(ownerSummary.ownerName) ? `<button type="button" class="an-rate" data-arate="${escapeRevenueHtml(String(ownerSummary.ownerName))}" data-akey="${escapeRevenueHtml(String(date))}">抽成 ${AmountCalculator.pctText(AmountCalculator.ratesOf(ownerTransactions))}%　改</button>` : ""}</div>`;
     return _cost + renderPaginatedOwnerStatementHTML(
       ownerTransactions,
       1,
@@ -20793,7 +20849,7 @@ function refreshArchiveAuditIfVisible(date) {
   }
 }
 function showAuditSystem() {
-  if (AuditNew.gate("today")) return;
+  if (AuditNew.gate(!shiftActive && !allTransactions.length ? "arch" : "today", null)) return;
 }
 function refreshTodayAuditWithState() {
   try {
@@ -20952,9 +21008,9 @@ const AuditNew = {
 <span class="an-c${lump ? " is-dim" : ""}" data-cell="weight"><b class="an-v">${E(w)}</b>${pr ? `<small>${pr}</small>` : ""}</span>
 <span class="an-c is-m is-cu${f.customer ? " is-ed" : ""}" data-cell="cu"><b class="an-v">${this.M(f.cust)}</b></span>
 <span class="an-c is-m is-ow${f.owner ? " is-ed" : ""}" data-cell="ow"><b class="an-v">${this.M(f.own)}</b>${fx ? "<small>成本</small>" : ""}</span></div>
-${op2 ? `<div class="an-det">時間 <b>${hm(t.timestamp)}</b>　客人 <b>${x.g ? E(x.g) : "沒記客人"}</b> <button type="button" class="an-gq" data-an="gq" data-tid="${t.id}">${x.g ? "改客人" : "＋ 加到客人小單"}</button><br>${com}${nh ? `<br>改過 ${nh} 次：點有顏色的格子看紀錄` : ""}</div>` : ""}</div>`;
+${op2 ? `<div class="an-det">時間 <b>${hm(t.timestamp)}</b>　客人 <b>${x.g ? E(x.g) : "沒記客人"}</b> <button type="button" class="an-gq" data-an="gq" data-tid="${t.id}">${x.g ? "改客人" : "＋ 加到客人小單"}</button><br>${com}${k === "arch" ? ` <button type="button" class="an-gq is-del" data-an="del1" data-tid="${t.id}">${fmIcon("trash", 1)}刪這一筆</button>` : ""}${nh ? `<br>改過 ${nh} 次：點有顏色的格子看紀錄` : ""}</div>` : ""}</div>`;
     }).join("");
-    return `<div class="an-fl">${pills}</div><div class="an-fl">${opills}</div>
+    return `${(pills.match(/<button/g) || []).length > 1 ? `<div class="an-fl">${pills}</div>` : ""}${owners.length > 1 ? `<div class="an-fl">${opills}</div>` : ""}
 <div class="an-leg"><span><i class="l-c"></i>客人入帳</span><span><i class="l-o"></i>貨主入帳</span><span><i class="l-x"></i>單號${Practice.on ? "紫" : "藍"}底＝修正過</span><span>點一下看明細・點兩下改</span></div>
 <div class="an-rh"><span>單號</span><span>品項／貨主</span><span>重量／單價</span><span>客人</span><span>貨主</span></div>${rows || '<div class="an-empty">沒有符合的交易</div>'}`;
   },
@@ -21061,6 +21117,13 @@ ${this.summary(R, d.orders, "arch")}
     if (a === "gq") {
       const D = this.data();
       return D.key ? GuestQuick.archStart(D.key, b.dataset.tid) : GuestQuick.start(b.dataset.tid);
+    }
+    if (a === "del1") {
+      const D = this.data();
+      if (!D.key) return;
+      editingTransactionId = (D.L.find((x) => String(x.id) === b.dataset.tid) || {}).id;
+      editingFromArchiveDate = D.key;
+      return confirmDeleteEditedTransaction();
     }
     if (a === "tab") {
       this.st.tab = v;
@@ -21764,6 +21827,7 @@ function toggleOwnerActiveForDay(ownerId) {
   if (owner.isActiveForDay) {
     if (allTransactions.some((t) => t.owner === owner.name)) {
       currentSettlementOwner = owner;
+      SettleNew.from = null;
       openOwnerSettlementModal(owner.name);
     } else {
       owner.isActiveForDay = false;
@@ -21790,7 +21854,7 @@ function confirmDeleteOwner(ownerId) {
   }
   const hasTransactions = allTransactions.some((t) => t.owner === ownerInfo.name) || archivedDailyData.some((d) => (d.allTransactions || []).some((t) => t.owner === ownerInfo.name));
   const lose = !isNamedOwner(ownerInfo) ? "" : `<br>他的魚單（${OwnerFish.list(ownerInfo).length} 種）、分組${ShiftSettings.ownerRate(ownerInfo.name) !== null ? "、自己的抽成" : ""}${ownerInfo.todayTag ? `、${ownerInfo.todayTag} 號牌` : ""}會一起刪掉。`;
-  showGeneralConfirmation("確認刪除貨主", `您確定要刪除${safeHtml(ownerDisplayName(ownerInfo))}嗎？${hasTransactions ? "此貨主的歷史交易紀錄將保留。" : ""}${lose}<br>只是暫時不來的話，建議改按「停用」，之後可以恢復。`, () => deleteOwner(ownerId), () => showToast("已取消刪除。", "info"));
+  showGeneralConfirmation("確認刪除貨主", `你確定要刪除${safeHtml(ownerDisplayName(ownerInfo))}嗎？${hasTransactions ? "此貨主的歷史交易紀錄將保留。" : ""}${lose}<br>只是暫時不來的話，建議改按「停用」，之後可以恢復。`, () => deleteOwner(ownerId), () => showToast("已取消刪除。", "info"));
   confirmLabels("刪除", "取消");
 }
 function deleteOwner(ownerId) {
@@ -21928,7 +21992,7 @@ function addFishItem(raw, quiet) {
 }
 function confirmDeleteFishItem(nameToDelete) {
   const hasTransactions = allTransactions.some((t) => t.item === nameToDelete) || archivedDailyData.some((d) => (d.allTransactions || []).some((t) => t.item === nameToDelete));
-  showGeneralConfirmation("確認刪除魚種", `您確定要刪除魚種 "${escapeRevenueHtml(nameToDelete)}" 嗎？${hasTransactions ? "此魚種的歷史交易紀錄將保留。" : ""}（只是暫時不用的話，建議改按「停用」：之後一鍵恢復，上次單價也會保留。）`, () => deleteFishItem(nameToDelete), () => showToast("已取消刪除。", "info"));
+  showGeneralConfirmation("確認刪除魚種", `你確定要刪除魚種「${escapeRevenueHtml(nameToDelete)}」嗎？${hasTransactions ? "此魚種的歷史交易紀錄將保留。" : ""}（只是暫時不用的話，建議改按「停用」：之後一鍵恢復，上次單價也會保留。）`, () => deleteFishItem(nameToDelete), () => showToast("已取消刪除。", "info"));
 }
 function deleteFishItem(nameToDelete) {
   const gone = fishItems.find((f) => f.name === nameToDelete);
@@ -22201,7 +22265,7 @@ function isConflictWithAutoNumbering(name) {
 }
 function confirmDeleteGuest(nameToDelete) {
   const hasSmallOrders = currentDayGuestSmallOrders.some((order) => order.guestName === nameToDelete) || archivedDailyData.some((archive) => (archive.guestSmallOrders || []).some((order) => order.guestName === nameToDelete));
-  showGeneralConfirmation("確認刪除客人", `您確定要刪除客人 "${escapeRevenueHtml(nameToDelete)}" 嗎？${hasSmallOrders ? "此客人的歷史小單紀錄將保留，名字照舊顯示。" : ""}（只是暫時不用的話，建議改按「停用」。）`, () => deleteGuest(nameToDelete), () => showToast("已取消刪除。", "info"));
+  showGeneralConfirmation("確認刪除客人", `你確定要刪除客人「${escapeRevenueHtml(nameToDelete)}」嗎？${hasSmallOrders ? "此客人的歷史小單紀錄將保留，名字照舊顯示。" : ""}（只是暫時不用的話，建議改按「停用」。）`, () => deleteGuest(nameToDelete), () => showToast("已取消刪除。", "info"));
 }
 function deleteGuest(nameToDelete) {
   const gone = guestItems.find((g) => g.name === nameToDelete);
@@ -22366,7 +22430,7 @@ function openOwnerTagPicker(ownerId) {
       if (sp && !sp.hidden) ShiftPrep.render();
     }
     overlay.remove();
-    showToast(tag ? `${owner.name} 今日號碼牌：${tag}（${tag}號貨主今天不能再選）` : `${owner.name} 不使用號碼牌`, "success");
+    showToast(tag ? `${owner.name} 今天拿 ${tag} 號牌` : `${owner.name} 不使用號碼牌`, "success");
   };
   const none = document.createElement("button");
   none.type = "button";
@@ -22412,7 +22476,7 @@ function openOwnerTagPicker(ownerId) {
   const close = document.createElement("button");
   close.type = "button";
   close.textContent = "取消";
-  close.className = _TOOL_BTN + " tool-btn-wide tool-btn-close";
+  close.className = "mg-sheet-btn mg-sheet-cancel";
   close.addEventListener("click", () => overlay.remove());
   box.appendChild(close);
 }
@@ -25021,7 +25085,7 @@ function openArchiveImagePicker(date, mode) {
   box.className = "ui-sheet";
   const h = document.createElement("h3");
   h.className = "ui-sheet-title";
-  h.textContent = `${date} ${title}`;
+  h.textContent = title;
   box.appendChild(h);
   if (items.length === 0) {
     const p = document.createElement("p");
@@ -26353,7 +26417,7 @@ function showGeneralConfirmation(title, message, onConfirm, onCancel, feel) {
   const newConfirmBtn = confirmBtn.cloneNode(true);
   const newCancelBtn = cancelBtn.cloneNode(true);
   newCancelBtn.hidden = false;
-  newConfirmBtn.textContent = "確認";
+  newConfirmBtn.textContent = (/清除|刪除|重置/.exec(String(title).replace(/^已.*/, "")) || ["確認"])[0];
   newCancelBtn.textContent = "取消";
   confirmBtn.parentNode.replaceChild(newConfirmBtn, confirmBtn);
   cancelBtn.parentNode.replaceChild(newCancelBtn, cancelBtn);
