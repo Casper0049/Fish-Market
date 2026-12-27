@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.331" name="fm-version"/>
+<meta content="v.332" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -2343,11 +2343,11 @@ body.dark-mode .acc-card.archive-btn { box-shadow: none; }
 .lg-item { min-width: 0; max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 359px) {
     .lg-row, .lg-legend { grid-template-columns: 36px minmax(0, 1fr) 40px minmax(50px, auto); }
-    .lg-row .lg-note, .lg-legend > :last-child { grid-column: 2 / -1; }
+    .lg-row .lg-note { grid-column: 2 / -1; } .lg-legend > :last-child { display: none; }
 }
 @media (max-width: 480px) {
     html[data-ui-size="large"] .lg-row, html[data-ui-size="large"] .lg-legend { grid-template-columns: 36px minmax(0, 1fr) 40px minmax(50px, auto); }
-    html[data-ui-size="large"] .lg-row .lg-note, html[data-ui-size="large"] .lg-legend > :last-child { grid-column: 2 / -1; }
+    html[data-ui-size="large"] .lg-row .lg-note { grid-column: 2 / -1; } html[data-ui-size="large"] .lg-legend > :last-child { display: none; }
 }
 .archived-details-overlay { z-index: var(--z-archive); }
 .rpt-inline { display: flex; flex-direction: column; gap: 14px; }
@@ -3021,6 +3021,7 @@ body #transactionList .status-lights-container { cursor: pointer; min-height: 32
 .tx-money .ms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
 .tx-money .mr { display: flex; flex-direction: column; padding: 8px 10px; border-radius: 12px; background: var(--ui-surface-2); }
 @media (max-width: 380px) { .tx-money .ms { gap: 6px; } .tx-money .mr { padding: 8px; } }
+html[data-ui-size="large"] .tx-money .ms { gap: 6px; } html[data-ui-size="large"] .tx-money .mr { padding: 8px 6px; }
 .tx-money .mr b { font-size: var(--fs-13); font-weight: 700; color: var(--ui-text-2); }
 .tx-money .mr em { order: 1; font-style: normal; font-size: var(--fs-20); font-weight: 900; white-space: nowrap; }
 .tx-money .mr span { order: 2; font-size: var(--fs-13); color: var(--ui-text-2); }
@@ -3137,6 +3138,7 @@ body.dark-mode { --sn-row: #1c1c1e; --sn-row2: #2e2e31; --sn-cell: var(--ui-surf
 .ec-it .ec-acts { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .ec-it .ec-acts button { min-height: 40px; padding: 0 12px; border-radius: var(--r-pill); border: 1.5px solid var(--ui-border); background: var(--ui-surface-2); font-weight: 700; font-size: var(--fs-15); color: var(--ui-text); }
 .ec-it .ec-acts button.is-wa { border-color: var(--ui-warn-line); background: var(--ui-warn-tint); color: var(--ui-warn-text); }
+.ec-it .ec-acts.is-2 { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .ec-it .ec-acts.is-2 button { padding: 4px 6px; }
 .ec-bar { display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--ui-surface); border-top: 1px solid var(--ui-border); }
 .ec-bar button { flex: 1; min-height: 52px; border-radius: 14px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); font-weight: 800; font-size: var(--fs-18); color: var(--ui-text); }
 .ec-bar button.is-p { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
@@ -3834,7 +3836,9 @@ body .gn-root .gn-seg button::after, body #transactionList .is-compact .tx-foot 
 .dem-new .dem-sum { display: flex; align-items: flex-end; gap: 10px; padding: 2px 2px 12px; margin-bottom: 10px; border-bottom: 1px solid var(--ui-border); }
 .dem-new .dem-sum div { flex: 1; min-width: 0; } .dem-new .dem-sum small { display: block; font-size: var(--fs-13); color: var(--ui-text-3); font-weight: 700; }
 .dem-new .dem-sum b { display: block; font-size: var(--fs-18); line-height: 1.3; overflow-wrap: anywhere; } .dem-new .dem-sum em { font-style: normal; font-size: var(--fs-24); font-weight: 900; color: var(--ui-success-text); }
-.dem-new .dem-q { display: inline-block; }
+.dem-new .dem-q { display: block; white-space: nowrap; font-size: var(--fs-16); }
+.dem-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.dem-top button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; padding: 0 8px; border-radius: 14px; border: 1.5px solid var(--ui-border); background: var(--ui-surface-2); color: var(--ui-text); font-size: var(--fs-16); font-weight: 800; }
 .dem-new .ui-actions.is-stack { gap: 8px; }
 .dem-new .ui-actions .ui-btn { flex-direction: row; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 14px; border-radius: 14px; text-align: left; }
 .dem-new .ui-actions .ui-btn > span:first-child { font-size: var(--fs-18); font-weight: 800; }
@@ -4180,8 +4184,8 @@ html.is-switch-practice:not(.is-switch-stuck) .is-to-practice, html.is-switch-re
 <input id="manualFridgeCostInput" inputmode="numeric" min="0" step="1" placeholder="手動輸入冰箱費用" type="number" value="0"/>
 </div>
 <div class="cost-input-group">
-<label for="iceCostInput">冰錢（元）：</label>
-<input id="iceCostInput" inputmode="numeric" min="0" step="1" placeholder="輸入冰錢" type="number" value="0"/>
+<label for="iceCostInput">水冰（元）：</label>
+<input id="iceCostInput" inputmode="numeric" min="0" step="1" placeholder="輸入水冰" type="number" value="0"/>
 </div>
 <input id="snMiscInput" type="number" value="0" hidden/>
 <p>抽成 (<span id="settlementCommissionRate"></span>%)：<strong id="settlementCommissionAmount">0</strong> 元</p>
@@ -4970,12 +4974,12 @@ const AmountCalculator = {
   totalCommission(transactions) {
     return Object.values(this.commissionByOwner(transactions)).reduce((sum, v) => sum + v, 0);
   },
-  /** v204：冰箱費、冰錢一律是 0 以上的整數（負數算 0、小數捨去）/ fridge & ice costs are whole numbers ≥ 0 */
+  /** v204：冰箱費、水冰一律是 0 以上的整數（負數算 0、小數捨去）/ fridge & ice costs are whole numbers ≥ 0 */
   costValue(v) {
     const n = Math.trunc(Number(v));
     return Number.isFinite(n) && n > 0 ? n : 0;
   },
-  /** v204：貨主實拿的唯一算法＝貨主總額−抽成−冰箱−冰錢−雜項（v229）/ the single owner-payout formula */
+  /** v204：貨主實拿的唯一算法＝貨主總額−抽成−冰箱−水冰−雜項（v229）/ the single owner-payout formula */
   ownerNetReceive(ownerTotal, commission, fridgeCost, iceCost, miscCost) {
     return (Number(ownerTotal) || 0) - (Number(commission) || 0) - this.costValue(fridgeCost) - this.costValue(iceCost) - this.costValue(miscCost);
   },
@@ -5328,7 +5332,7 @@ function computeArchiveDayTotals(transactions, totalFridgeCost, totalIceCost, ra
     // v210
     totalDailyRevenue: b.revenue,
     totalNetRevenue: b.net,
-    // 冰箱費/冰錢只回傳給畫面參考（代收代付），不影響營收
+    // 冰箱費/水冰只回傳給畫面參考（代收代付），不影響營收
     totalFridgeCost: totalFridgeCost || 0,
     totalIceCost: totalIceCost || 0
   };
@@ -8790,7 +8794,7 @@ function emptyShiftCostWarning() {
   const list = costOwnersToday().map((o) => {
     const c = ownerSettlementCostsForDay[o];
     const f = AmountCalculator.costValue(c.fridgeCost), i = AmountCalculator.costValue(c.iceCost);
-    return `${safeHtml(o)}（${[f ? `冰箱費 ${f}` : "", i ? `冰錢 ${i}` : "", miscTotal(c.misc) ? `雜項 ${miscTotal(c.misc)}` : ""].filter(Boolean).join("、")}）`;
+    return `${safeHtml(o)}（${[f ? `冰箱費 ${f}` : "", i ? `水冰 ${i}` : "", miscTotal(c.misc) ? `雜項 ${miscTotal(c.misc)}` : ""].filter(Boolean).join("、")}）`;
   });
   if (!list.length) return _ex;
   return `<br><br>${fmIcon("warn", 1)}這一班沒有交易，但 ${list.join("、")} 有填費用。沒有交易的班不會歸檔，收班後這些費用不會保留。` + _ex;
@@ -9073,8 +9077,8 @@ const EndCheck = {
       const co = costOwnersToday();
       if (co.length) out.push({ k: "wa", t: "沒有交易卻有費用", d: `${co.map((n) => {
         const c = ownerSettlementCostsForDay[n] || {}, f = AmountCalculator.costValue(c.fridgeCost), i = AmountCalculator.costValue(c.iceCost), m = miscTotal(c.misc);
-        return `${E(n)}（${[f && `冰箱費 ${f}`, i && `冰錢 ${i}`, m && `雜項 ${m}`].filter(Boolean).join("、")}）`;
-      }).join("、")} 有填冰箱費／冰錢，但這一班沒有交易。沒有交易的班不會歸檔，收班後這些費用不會保留。`, acts: co.map((o) => [o, "owner:" + o]) });
+        return `${E(n)}（${[f && `冰箱費 ${f}`, i && `水冰 ${i}`, m && `雜項 ${m}`].filter(Boolean).join("、")}）`;
+      }).join("、")} 有填冰箱費／水冰，但這一班沒有交易。沒有交易的班不會歸檔，收班後這些費用不會保留。`, acts: co.map((o) => [o, "owner:" + o]) });
     }
     {
       const neg = owners.map((o) => {
@@ -9083,7 +9087,7 @@ const EndCheck = {
       }).filter((x) => x[1] < 0);
       if (neg.length) out.push({ k: "wa", t: "實拿是負的", d: `${neg.map(([o, n]) => `${E(o)} ${M(n)} 元`).join("、")}：費用比貨主金額還多，貨主要倒貼。確定沒打錯嗎？`, acts: neg.map(([o]) => [`${o}（看結算）`, "owner:" + o]) });
     }
-    out.push({ k: z.length ? "wa" : "ok", t: "冰箱費、冰錢", d: z.length ? `${z.map(E).join("、")} 結算了，但冰箱費、冰錢都是 0，確定都不扣嗎？` : "有結算的貨主都有填，或確認過這次不扣。", acts: z.map((o) => [o, "owner:" + o]) });
+    out.push({ k: z.length ? "wa" : "ok", t: "冰箱費、水冰", d: z.length ? `${z.map(E).join("、")} 結算了，但冰箱費、水冰都是 0，確定都不扣嗎？` : "有結算的貨主都有填，或確認過這次不扣。", acts: z.map((o) => [o, "owner:" + o]) });
     const last = Number(FMStore.get("fishMarketLastExportAt")) || 0, days = last ? Math.floor((Date.now() - last) / 864e5) : null;
     {
       const st = shiftStartTime ? new Date(shiftStartTime).getTime() : 0, n = (window.fmErrLogRead ? window.fmErrLogRead() : []).filter((x) => x.at >= st).length;
@@ -9163,7 +9167,7 @@ const EndCheck = {
     this.warn = bad.length ? `<br><br>${fmIcon("warn", 1)}還沒處理：${bad.map((x) => x.t).join("、")}（收班後到歸檔還是可以補）` : "";
     o.classList.toggle("is-still", !o.hidden);
     o.innerHTML = `<div class="ec-box"><div class="ec-hd"><h2>收班前檢查</h2>${MoneyEye.btn()}</div><div class="ec-sum"><div><span>今日交易</span><b>${allTransactions.length} 筆</b></div><div><span>客人金額</span><b>${MoneyEye.V(cust, " 元")}</b></div><div><span>淨收入</span><b class="ec-net">${MoneyEye.V(net, " 元")}</b></div></div>
-<div class="ec-list">${its.map((x) => `<div class="ec-it is-${x.k}"><i>${fmIcon(x.k === "ok" ? "ok" : x.k === "wa" ? "warn" : "info")}</i><b>${x.t}</b><p>${x.d}</p>${x.acts && x.acts.length ? `<div class="ec-acts">${x.acts.map((a) => `<button data-ec="${E(a[1])}" class="${a[2] ? "is-wa" : ""}">${E(a[0])}</button>`).join("")}</div>` : ""}</div>`).join("")}</div>
+<div class="ec-list">${its.map((x) => `<div class="ec-it is-${x.k}"><i>${fmIcon(x.k === "ok" ? "ok" : x.k === "wa" ? "warn" : "info")}</i><b>${x.t}</b><p>${x.d}</p>${x.acts && x.acts.length ? `<div class="ec-acts${x.acts.length > 1 ? " is-2" : ""}">${x.acts.map((a) => `<button data-ec="${E(a[1])}" class="${a[2] ? "is-wa" : ""}">${E(a[0])}</button>`).join("")}</div>` : ""}</div>`).join("")}</div>
 <div class="ec-bar">${bad.length ? `<button data-ec="force">照樣收班</button><button class="is-p" data-ec="back">回去處理</button>` : `<button data-ec="back">取消</button><button class="is-p" data-ec="go">收班</button>`}</div></div>`;
     Feel.deck([o.querySelector('[data-ec="force"], [data-ec="go"]')]);
   }
@@ -9866,8 +9870,8 @@ function loadAccountingPage() {
                     <button class="acc-card shift-start-btn acc-go" data-act="startNewShift"><span class="icon acc-icon">${fmIcon("sunrise")}</span><span class="acc-main"><span class="acc-title">開始今日班次</span><span class="acc-sub">開新班次，之後的交易都記在這一班</span></span><span class="acc-chev">›</span></button>
                     <div class="acc-group-label">今日帳務</div>
                     <button class="acc-card " data-act="showTodayTotalLedger"><span class="icon acc-icon">${fmIcon("list")}</span><span class="acc-main"><span class="acc-title">今日結算總帳</span><span class="acc-sub">全部交易與營收一覽</span></span><span class="acc-chev">›</span></button>
-                    <button class="acc-card " data-act="showOwnerSettlementSelection"><span class="icon acc-icon">${fmIcon("people")}</span><span class="acc-main"><span class="acc-title">按貨主開單</span><span class="acc-sub">有交易的貨主，結算冰箱費、冰錢</span></span><span class="acc-chev">›</span></button>
-                    <button class="acc-card " data-act="showGuestSmallOrderHistory"><span class="icon acc-icon">${fmIcon("person")}</span><span class="acc-main"><span class="acc-title">今日歷史小單</span><span class="acc-sub">客人小單：合併、拆分、編輯、產圖</span></span><span class="acc-chev">›</span></button>
+                    <button class="acc-card " data-act="showOwnerSettlementSelection"><span class="icon acc-icon">${fmIcon("people")}</span><span class="acc-main"><span class="acc-title">按貨主開單</span><span class="acc-sub">有交易的貨主，結算冰箱費、水冰</span></span><span class="acc-chev">›</span></button>
+                    <button class="acc-card " data-act="showGuestSmallOrderHistory"><span class="icon acc-icon">${fmIcon("person")}</span><span class="acc-main"><span class="acc-title">今日歷史小單</span><span class="acc-sub">合併、拆分、編輯、產圖</span></span><span class="acc-chev">›</span></button>
                     <div class="acc-group-label">查帳與統計</div>
                     <button class="acc-card " data-act="showAuditSystem"><span class="icon acc-icon">${fmIcon("search")}</span><span class="acc-main"><span class="acc-title">查帳核對</span><span class="acc-sub">今日與歸檔帳目，可篩選核對</span></span><span class="acc-chev">›</span></button>
                     <button class="acc-card " data-act="showMonthlyCalendar"><span class="icon acc-icon">${fmIcon("calendar")}</span><span class="acc-main"><span class="acc-title">月結算查詢</span><span class="acc-sub">依班次統計當月營業額與淨收入</span></span><span class="acc-chev">›</span></button>
@@ -10047,7 +10051,7 @@ function loadSystemSettingsPage() {
                 <div class="settings-section">
                     <details class="sub" data-sub="rsdata"><summary><b>交易與歸檔</b><small id="sgSub-rsdata"></small><span class="sg-ar">›</span></summary><div class="sub-body">
                     <div class="settings-option">
-                        <label>今日重置（清除今日交易、小單、冰箱費冰錢；不影響管理名單）：</label>
+                        <label>今日重置（清除今日交易、小單、冰箱費水冰；不影響管理名單）：</label>
                         <button data-act="confirmResetTodayData" class="reset-today-btn">今日重置</button>
                     </div>
                     <div class="settings-option">
@@ -11851,7 +11855,7 @@ function nkbSummary(s) {
   }
   if (s.el.id === "iceCostInput" || s.el.id === "manualFridgeCostInput") {
     const net = ((document.getElementById("settlementNetReceiveAmount") || {}).textContent || "").trim();
-    return { chips: [{ id: "manualFridgeCostInput", t: `冰箱費 ${V("manualFridgeCostInput") || 0}` }, { id: "iceCostInput", t: `冰錢 ${V("iceCostInput") || 0}` }], amt: net ? "實拿 " + net : "", on };
+    return { chips: [{ id: "manualFridgeCostInput", t: `冰箱費 ${V("manualFridgeCostInput") || 0}` }, { id: "iceCostInput", t: `水冰 ${V("iceCostInput") || 0}` }], amt: net ? "實拿 " + net : "", on };
   }
   return { chips: [{ id: s.el.id, t: f.label + " " + (s.el.value || 0) }], amt: "", on };
 }
@@ -12179,7 +12183,7 @@ const NKB = {
       fmErrLog("NKB.close", e);
     }
   },
-  // v248：歸檔改了冰箱費／冰錢，鍵盤收起才重畫查帳
+  // v248：歸檔改了冰箱費／水冰，鍵盤收起才重畫查帳
   place() {
     const p = kbPrefs(), r = this.$("nkb"), wide = innerWidth >= 768;
     applyKbBodyClass();
@@ -12436,7 +12440,7 @@ const FIELD_TYPES = {
   editLumpAmount: { kind: "lump", where: "edit" },
   editFixedQty: { kind: "qty", where: "edit", maxLen: 3 },
   // 貨主結算（目前用手機系統鍵盤，第一批改新鍵盤）
-  iceCostInput: { kind: "money", where: "settle", label: "冰錢" },
+  iceCostInput: { kind: "money", where: "settle", label: "水冰" },
   manualFridgeCostInput: { kind: "money", where: "settle", label: "冰箱費" },
   snMiscInput: { kind: "money", where: "settle", label: "雜項" }
   // v229
@@ -12456,7 +12460,7 @@ function fieldOf(x) {
   if (!f) return null;
   const o = Object.assign({ id, label: FIELD_KIND_LABEL[f.kind], ctx: fieldCtx(id, f) }, f);
   if (/^archived-fridge-cost-/.test(id)) o.label = "冰箱費";
-  else if (/^archived-ice-cost-/.test(id)) o.label = "冰錢";
+  else if (/^archived-ice-cost-/.test(id)) o.label = "水冰";
   return o;
 }
 function setInputFocus(inputElement) {
@@ -14809,13 +14813,13 @@ document.addEventListener("click", (e) => {
   const i = [...g.querySelectorAll("input")].find((x) => x.offsetParent && !x.disabled);
   if (i) i.click();
 });
-function demNew(overlay, modal, transactionId, archiveDate) {
+function demNew(overlay, modal, transactionId, archiveDate, quick = false) {
   const t = findTxForEdit(transactionId, archiveDate);
   if (!t) return;
   overlay.classList.add("dem-new");
   const B = txBrief(t, archiveDate), E = safeHtml, mods = t.modifications || [];
   const head = modal.querySelector(".ui-dialog-head");
-  if (head) head.outerHTML = `<div class="dem-sum"><div><small>${E(B.top)}</small><b>${E(B.name)}・<span class="dem-q">${E(B.q)}</span></b></div><em>${Number(B.amt || 0).toLocaleString()}</em></div>`;
+  if (head) head.outerHTML = `<div class="dem-sum"><div><small>${E(B.top)}</small><b>${E(B.name)}<span class="dem-q">${E(B.q)}</span></b></div><em>${Number(B.amt || 0).toLocaleString()}</em></div>`;
   if (head) KgPeek.sheet(modal.querySelector(".dem-sum"), t);
   const fix = modal.querySelector(".correction-btn span");
   if (fix) fix.textContent = "修正錯誤";
@@ -14823,6 +14827,19 @@ function demNew(overlay, modal, transactionId, archiveDate) {
     const b = modal.querySelector(sel + " span");
     if (b && mods.some((m) => m.target === tg)) b.textContent += " ✓";
   });
+  if (quick && !archiveDate) {
+    const o = GuestQuick.orderOf(t.id), top = document.createElement("div");
+    top.className = "dem-top";
+    top.innerHTML = `<button type="button" data-dt="img">${fmIcon("image", 1)}客人小單圖</button><button type="button" data-dt="guest">${fmIcon("person", 1)}${o ? "換客人" : "＋客人"}</button>`;
+    top.onclick = (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      overlay.remove();
+      if (b.dataset.dt === "img") TxImage.open(t.id);
+      else GuestQuick.pick(t, o);
+    };
+    modal.querySelector(".ui-actions").before(top);
+  }
   const n = mods.length + (t.corrections || []).length;
   if (n && !archiveDate && typeof TxHistory !== "undefined") {
     const del = modal.querySelector(".dem-delete-btn");
@@ -14838,6 +14855,7 @@ function showTransactionEditOptions(transactionId) {
 }
 function showDualEditModeSelection(transactionId, archiveDate = null, context = "general") {
   try {
+    const quick = archiveDate === "daily" || !archiveDate && context === "general";
     if (archiveDate === "daily" || archiveDate === "owner_settlement" || archiveDate === "") archiveDate = null;
     if (!findTxForEdit(transactionId, archiveDate)) {
       console.error("❌ 找不到交易！參數:", { transactionId, archiveDate, context });
@@ -14877,7 +14895,7 @@ function showDualEditModeSelection(transactionId, archiveDate = null, context = 
     });
     modal.querySelector(".dem-cancel-btn").onclick = () => document.body.removeChild(overlay);
     try {
-      demNew(overlay, modal, transactionId, archiveDate);
+      demNew(overlay, modal, transactionId, archiveDate, quick);
     } catch (e) {
       fmErrLog("demNew", e);
     }
@@ -17638,7 +17656,7 @@ const TxMoney = {
   how(t, d, side) {
     if (AmountCalculator.isLump(t)) return "免秤";
     if (AmountCalculator.isFixed(t)) return `${TxText.weight(t)} × ${TxText.fixedUnitPrice(t, side)}`;
-    return `${nkbWt(d.jin, d.liang) || "0斤"} × ${d.unitPrice}`;
+    return `${nkbWt(d.jin, d.liang) || "0斤"} × ${d.unitPrice}`;
   },
   open(tid) {
     const t = allTransactions.find((x) => String(x.id) === String(tid));
@@ -18546,7 +18564,7 @@ const GuestPay = {
     const b = this.brief(), t = c.querySelector(".acc-title"), s = c.querySelector(".acc-sub");
     t.textContent = "客人小單";
     if (b.people) t.insertAdjacentHTML("beforeend", `<i class="gp-bd">${b.people} 位還沒付</i>`);
-    s.textContent = b.people ? `還沒收 ${GuestNew.M(b.sum)} 元` : "客人小單：合併、拆分、編輯、產圖";
+    s.textContent = b.people ? `還沒收 ${GuestNew.M(b.sum)} 元` : "合併、拆分、編輯、產圖";
   },
   monthHas(y, m) {
     return archiveEntriesOfMonth(y, m).some((e) => (e.guestSmallOrders || []).some((o) => o.unpaid && (o.transactionIds || []).length));
@@ -18884,7 +18902,7 @@ ${n > 1 ? '<div class="gn-gr gn-rh"><span></span><span>品項</span><span>重量
       return this.sheet(`No.${t.serialNumber} ${t.item} ${this.M(AmountCalculator.getCustomerAmount(t))} 元`, `在 ${o.guestName}`, [
         ["移到別張小單", "只移這一筆", "", () => this.sheet(`No.${t.serialNumber} 移到…`, "", [...this.order(GuestPay.targets(X.orders).filter((x) => x !== o), X.txs).map((x) => [`${x.guestName}`, `${(x.transactionIds || []).length} 筆${x.unpaid ? "・未收" : ""}`, "", () => this.move(X, t, o, x), "person"]), ["＋ 新開一張", "選客人", "", () => X.key ? GuestQuick.archPick(X, t, o) : GuestQuick.pick(t, o)]]), "move"],
         ["從小單拿掉", "交易還在，只是不在這張小單", "", () => this.move(X, t, o, null), "undo"],
-        ["刪除這筆交易", "走原本的刪除（今日明細也會刪）", "is-dz", () => showDualEditModeSelection(t.id, X.key || null, "general"), "trash"]
+        ["刪除這筆交易", "走原本的刪除（今日明細也會刪）", "is-dz", () => showDualEditModeSelection(t.id, X.key || null, "slip"), "trash"]
       ]);
     }
   },
@@ -19510,7 +19528,7 @@ function readCostInput(el) {
   const v = AmountCalculator.costValue(raw);
   if (raw !== "" && Number(raw) !== v) {
     el.value = String(v);
-    showToast("冰箱費、冰錢只能打 0 以上的整數", "warning");
+    showToast("冰箱費、水冰只能打 0 以上的整數", "warning");
     Feel.no();
   }
   return v;
@@ -20044,7 +20062,7 @@ ${re ? `<div class="sn-re" id="snRe">${fmIconText("warn", resettleText(this.owne
 <div class="sn-card" id="snSum"><div class="sn-r"><span>今日 ${f.L.length} 筆　${allFixed ? "成本合計" : "銷售"}</span><b>${M(f.sales)} 元</b></div>
 <div class="sn-r"><span>${allFixed ? "抽成（固定貨不抽）" : `抽成 ${AmountCalculator.pctText(AmountCalculator.ratesOf(f.L))}%`}</span><b class="${f.com ? "is-minus" : ""}">${f.com ? "−" : ""}${M(f.com)} 元</b></div>
 <div class="sn-r"><span>冰箱費</span><b class="${f.fr ? "is-minus" : ""}">${f.fr ? "−" : ""}${M(f.fr)} 元</b></div>
-<div class="sn-r"><span>冰錢</span><b class="${f.ice ? "is-minus" : ""}">${f.ice ? "−" : ""}${M(f.ice)} 元</b></div>
+<div class="sn-r"><span>水冰</span><b class="${f.ice ? "is-minus" : ""}">${f.ice ? "−" : ""}${M(f.ice)} 元</b></div>
 ${f.mc ? `<div class="sn-r"><span id="snMiscName">${E(this.miscLabel())}</span><b class="is-minus">−${M(f.mc)} 元</b></div>` : ""}</div>
 <details class="sn-card sn-det"${open}><summary><span>今日明細 <small>${f.L.length} 筆，點開看</small></span><span>▾</span></summary>
 </details>
@@ -20052,7 +20070,7 @@ ${f.mc ? `<div class="sn-r"><span id="snMiscName">${E(this.miscLabel())}</span><
 <div class="sn-lbl">冰箱費</div>
 <div class="sn-chips">${btns.map((v) => `<button data-fr="${v}" class="${cnt[v] ? "is-on" : ""}">${v}${cnt[v] ? `<small>×${cnt[v]}</small>` : ""}</button>`).join("")}<button data-sn="frman" class="${nk === "manualFridgeCostInput" ? "is-on" : ""}">手動</button><button data-sn="frzero">歸零</button></div>
 <div class="sn-sum" id="snFrSum">${frSum}</div>
-<div class="sn-lbl sn-mt10">冰錢</div>
+<div class="sn-lbl sn-mt10">水冰</div>
 <button class="sn-fld${nk === "iceCostInput" ? " is-on" : ""}" id="snIce" data-sn="ice"><b>${M(f.ice)}</b><span>元　點了用數字鍵盤</span></button>
 <div class="sn-lbl sn-mt10">雜項 <small>（可不填；名稱沒打就寫「雜項」）</small></div>
 <div id="snMisc">${misc.map((m, i) => `<div class="sn-mrow"><button class="sn-mamt${nk === "snMiscInput" && this.mi === i ? " is-on" : ""}" data-mi="${i}">${M(m.amt)}</button><input class="sn-mnote" data-mnote="${i}" maxlength="8" value="${E(m.note || "")}" placeholder="雜項" aria-label="雜項名稱" autocomplete="off" enterkeyhint="done"><button class="sn-mdel" data-md="${i}">✕</button></div>`).join("")}</div>
@@ -20060,7 +20078,7 @@ ${f.mc ? `<div class="sn-r"><span id="snMiscName">${E(this.miscLabel())}</span><
 </div>
 </div>
 <div class="sn-bar"><div class="sn-net"><small>貨主實拿</small><b id="snNet">${M(f.net)} 元</b></div><button class="sn-go${re ? " is-re" : ""}" data-sn="settle" id="snGo">${re ? "重新結算" : done ? "更新結算" : "確認結算"}</button></div>
-<div class="sn-sheet" id="snZero" hidden><div><h3>冰箱費、冰錢都是 0</h3><p>${E(this.owner)} 這次都不扣嗎？（例如跟別人共用冰箱）</p><button class="sn-opt is-p" data-sn="zy"><span>對，這次不扣</span><small>照常結算</small></button><button class="sn-opt" data-sn="zn"><span>回去填</span><small>跳到冰箱費</small></button></div></div>
+<div class="sn-sheet" id="snZero" hidden><div><h3>冰箱費、水冰都是 0</h3><p>${E(this.owner)} 這次都不扣嗎？（例如跟別人共用冰箱）</p><button class="sn-opt is-p" data-sn="zy"><span>對，這次不扣</span><small>照常結算</small></button><button class="sn-opt" data-sn="zn"><span>回去填</span><small>跳到冰箱費</small></button></div></div>
 <div class="sn-sheet" id="snOwnAsk" hidden><div><h3 id="snOwnT"></h3><p>改了貨主，這筆就會移到別的貨主的單，從這張單拿掉。</p><button class="sn-opt is-p" data-sn="oy"><span>選別的貨主</span><small>修正錯誤</small></button><button class="sn-cancel" data-sn="on">取消</button></div></div>`, rows);
     const sc1 = b.querySelector(".sn-scroll");
     if (sc1) sc1.scrollTop = keep;
@@ -20388,11 +20406,11 @@ function openRevenueDetail(kind, ctx) {
       "<th>貨主</th><th>抽成</th><th>價差</th><th>固定貨</th><th>合計</th>",
       R.map((r) => `<tr><td>${nm(r)}</td><td>${fmt(r.commission)}</td><td>${fmt(r.spread)}</td><td>${fmt(r.fixedProfit)}</td><td>${fmt(r.earned)}</td></tr>`).join(""),
       `<tr class="revenue-detail-total-row"><td>合計</td><td>${fmt(b.commission)}</td><td>${fmt(b.spread)}</td><td>${fmt(b.fixedProfit)}</td><td>${fmt(b.net)}</td></tr>`
-    ) + note("淨收入＝抽成＋價差＋固定貨利潤。冰箱費、冰錢是貨主的成本（我們先代墊、開單時扣回），不計入。") : table(
+    ) + note("淨收入＝抽成＋價差＋固定貨利潤。冰箱費、水冰是貨主的成本（我們先代墊、開單時扣回），不計入。") : table(
       "<th>貨主</th><th>抽成</th><th>價差</th><th>合計</th>",
       R.map((r) => `<tr><td>${nm(r)}</td><td>${fmt(r.commission)}</td><td>${fmt(r.spread)}</td><td>${fmt(r.earned)}</td></tr>`).join(""),
       `<tr class="revenue-detail-total-row"><td>合計</td><td>${fmt(b.commission)}</td><td>${fmt(b.spread)}</td><td>${fmt(b.net)}</td></tr>`
-    ) + note("淨收入＝抽成＋價差。冰箱費、冰錢是貨主的成本（我們先代墊、開單時扣回），不計入。");
+    ) + note("淨收入＝抽成＋價差。冰箱費、水冰是貨主的成本（我們先代墊、開單時扣回），不計入。");
   } else {
     return;
   }
@@ -20747,13 +20765,13 @@ function generateArchiveOwnerSettlementsHTML(ownerSettlementSummaries, date) {
     const _fld = (k, label, v) => `<label class="ao-f" for="archived-${k}-cost-${_sn}">${label}<input type="number" min="0" step="1" inputmode="numeric" id="archived-${k}-cost-${_sn}" value="${AmountCalculator.costValue(v)}" data-input="updateArchivedOwnerCost" data-args="${_an}"></label>`;
     const _rate = ownerTransactions.some((t) => !AmountCalculator.isFixed(t)) && ShiftSettings.canSetEntryRate(ownerSummary.ownerName) ? `<button type="button" class="an-rate" data-arate="${_nm}" data-akey="${_E(String(date))}">抽成 ${AmountCalculator.pctText(AmountCalculator.ratesOf(ownerTransactions))}%　改</button>` : "";
     return `<div class="ao an-cost"><div class="ao-h"><div><b class="an-cown">${_E(ownerNameWithTag(String(ownerSummary.ownerName), date))}</b><button type="button" class="ao-b" data-an="st" data-v="${_nm}" aria-expanded="${_open}"><small>${ownerTransactions.length} 筆${_misc ? `・雜項 −${_misc.toLocaleString("en-US")}` : ""}</small><i>${_open ? "收起 ▴" : "看單子 ▾"}</i></button></div><span><small>貨主實拿</small><b id="archived-net-receive-${_sn}">${Number(_net || 0).toLocaleString("en-US")}</b> 元</span></div>
-<div class="ao-g">${_fld("fridge", "冰箱費", ownerSummary.fridgeCost)}${_fld("ice", "冰錢", ownerSummary.iceCost)}</div>
+<div class="ao-g">${_fld("fridge", "冰箱費", ownerSummary.fridgeCost)}${_fld("ice", "水冰", ownerSummary.iceCost)}</div>
 ${_rate ? `<div class="ao-g">${_rate}</div>` : ""}
 <div class="ao-st"${_open ? "" : " hidden"}>${renderPaginatedOwnerStatementHTML(ownerTransactions, 1, 1, ownerTransactions.length, extraData)}</div></div>`;
   }).join("");
   return `
                 <div class="archive-owner-settlements-section">
-                    <div class="ao-top"><small>改冰箱費、冰錢，實拿會跟著算</small><button type="button" data-act="exportArchiveOwnerSettlements" data-args="${fmArgs(String(date))}">${fmIcon("image", 1)}選貨主產圖</button></div>
+                    <div class="ao-top"><small>改冰箱費、水冰，實拿會跟著算</small><button type="button" data-act="exportArchiveOwnerSettlements" data-args="${fmArgs(String(date))}">${fmIcon("image", 1)}選貨主產圖</button></div>
                     <div class="owner-settlements-content rpt-inline">
                         ${ownerSettlementsHTML}
                     </div>
@@ -25542,10 +25560,10 @@ function rptOwnerSummary(x) {
   const commission = x.commission ?? AmountCalculator.getCommissionAmount(sales);
   const misc = x.miscCost ? [{ label: `雜項${x.miscNote ? `（${x.miscNote}）` : ""}`, value: x.miscCost, minus: true }] : [];
   if (x.fixedOnly) return [
-    // v209：只賣固定貨的送貨人：沒有抽成那兩行，實拿＝成本合計－冰箱－冰錢
+    // v209：只賣固定貨的送貨人：沒有抽成那兩行，實拿＝成本合計－冰箱－水冰
     { label: "固定貨成本合計", value: sales },
     { label: "冰箱費用", value: x.fridgeCost || 0, minus: true },
-    { label: "冰錢", value: x.iceCost || 0, minus: true },
+    { label: "水冰", value: x.iceCost || 0, minus: true },
     ...misc,
     { label: "貨主實拿", value: x.netReceiveAmount ?? x.netIncome ?? 0, total: true }
   ];
@@ -25555,7 +25573,7 @@ function rptOwnerSummary(x) {
     // v278：舊的結算紀錄沒記＝5%
     { label: "扣除抽成後", value: sales - commission, sub: true },
     { label: "冰箱費用", value: x.fridgeCost || 0, minus: true },
-    { label: "冰錢", value: x.iceCost || 0, minus: true },
+    { label: "水冰", value: x.iceCost || 0, minus: true },
     ...misc,
     { label: "貨主實拿", value: x.netReceiveAmount || x.netIncome || 0, total: true }
   ];
