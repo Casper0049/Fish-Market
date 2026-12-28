@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.338" name="fm-version"/>
+<meta content="v.339" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -1226,69 +1226,87 @@ body.dark-mode { --seg-bg: #1c1c1e; --seg-on: #3a3a3c; }
 .home-screen {
         position: fixed; inset: 0; z-index: var(--z-home); display: none;
         flex-direction: column; align-items: center; justify-content: center;
-        padding: var(--sp-6); text-align: center; color: var(--ui-on-fill);
+        padding: calc(env(safe-area-inset-top, 0px) + var(--sp-3)) var(--sp-4) calc(84px + var(--safe-b)); text-align: center; color: var(--ui-on-fill);
         background: linear-gradient(180deg, var(--ui-primary) 0%, var(--p-blue-650) 55%, var(--p-blue-750) 100%);     }
 .home-screen.visible { display: flex; }
-.home-content { width: 100%; display: flex; flex-direction: column; align-items: center; }
-.home-logo { margin-bottom: var(--sp-3); line-height: 1; }
-.home-logo .ic { display: block; width: 112px; height: 60px; }
-.home-start-btn, .home-secondary-btn, .home-skip-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; }
-.home-warning .ic { vertical-align: -0.15em; }
-.home-screen .home-title { font-size: var(--fs-30); margin: var(--sp-2) 0 var(--sp-1); font-weight: 800; letter-spacing: 1px; color: var(--ui-on-fill); text-shadow: 0 2px 8px var(--p-black-a25); }
-.home-ver { margin-left: 6px; font-size: var(--fs-13); font-weight: 600; letter-spacing: 0; opacity: 0.75; white-space: nowrap; }
-.home-date { font-size: var(--fs-18); font-weight: 600; }
+.home-content { width: 100%; max-width: 440px; height: 100%; max-height: 690px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px; }
+.home-top, .home-info, .home-main { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.home-info { gap: 10px; }
+.home-logo { margin-bottom: 6px; line-height: 1; }
+.home-logo .ic { display: block; width: 86px; height: 46px; }
+.home-screen .home-title { position: relative; margin: 0 0 var(--sp-2); font-size: var(--fs-24); font-weight: 800; letter-spacing: 1px; color: var(--ui-on-fill); text-shadow: 0 2px 8px var(--p-black-a25); }
+.home-ver { position: absolute; left: 100%; bottom: 0.6em; margin-left: 6px; line-height: 1; font-size: var(--fs-13); font-weight: 600; letter-spacing: 0; opacity: 0.95; white-space: nowrap; }
+.home-clock { font-size: var(--fs-30); font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.home-date { font-size: var(--fs-16); font-weight: 500; }
 .home-date span { white-space: nowrap; }
-.home-clock { font-size: var(--fs-30); font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; margin-bottom: var(--sp-6); }
-.home-wx { min-height: 24px; margin-top: calc(-1 * var(--sp-5)); display: flex; justify-content: center; gap: 0 14px; font-size: var(--fs-16); font-weight: 600; line-height: 24px; white-space: nowrap; }
-.home-warn { min-height: 28px; margin: var(--sp-2) 0 var(--sp-4); display: flex; justify-content: center; gap: var(--sp-2); }
-.home-warn span { padding: 0 14px; border-radius: var(--r-pill); background: var(--p-orange-350); color: var(--p-black-a80); font-size: var(--fs-15); font-weight: 700; line-height: 28px; white-space: nowrap; }
-.home-sea { width: min(100%, 420px); min-height: 176px; margin-top: var(--sp-4); font-size: var(--fs-15); line-height: 1.7; }
-.home-sea p { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 12px; }
+.home-warn { width: 100%; display: flex; gap: var(--sp-2); }
+.home-warn:empty, .home-wx:empty { display: none; }
+.home-warn span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; border-radius: var(--r-md); background: var(--p-orange-350); color: var(--p-black-a80); font-size: var(--fs-15); font-weight: 700; line-height: 36px; white-space: nowrap; }
+.home-wx, .home-sea-card { box-sizing: border-box; width: 100%; border-radius: var(--r-lg); background: var(--p-black-a25); }
+.home-wx { min-height: 76px; padding: var(--sp-2) var(--sp-4); display: flex; justify-content: space-between; align-items: center; white-space: nowrap; }
+.home-wx small { font-size: var(--fs-13); font-weight: 500; line-height: 1.4; opacity: 0.9; }
+.home-wx-now { display: flex; align-items: center; gap: 10px; text-align: left; }
+.home-wx-now b { font-size: var(--fs-30); line-height: 1; }
+.home-wx-now span { display: flex; flex-direction: column; font-size: var(--fs-16); font-weight: 700; line-height: 1.35; }
+.home-wx-pop { display: flex; gap: 14px; }
+.home-wx-pop span { display: flex; flex-direction: column; align-items: center; }
+.home-wx-pop b { font-size: var(--fs-18); line-height: 1.3; }
+.home-sea { width: 100%; font-size: var(--fs-15); line-height: 1.6; }
+.home-sea p { margin: 0; }
 .home-sea span { white-space: nowrap; }
-.home-sea-card { padding: 10px var(--sp-3) var(--sp-2); border-radius: var(--r-lg); background: var(--p-white-a08); }
-.home-sea-tag { padding: 0 10px; border-radius: var(--r-pill); background: var(--p-white-a16); line-height: 1.6; }
-.home-sea-grid { display: grid; grid-template-columns: 44px repeat(3, 1fr); margin-top: var(--sp-1); font-variant-numeric: tabular-nums; }
-.home-sea-grid.is-2 { grid-template-columns: 44px 1fr 1fr; } .home-sea-grid.is-1 { grid-template-columns: 44px 1fr; }
+.home-sea-card { padding: var(--sp-3) var(--sp-4) 10px; }
+.home-sea-tide { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); }
+.home-sea-tide strong { font-size: var(--fs-16); }
+.home-sea-tag { padding: 0 10px; border-radius: var(--r-pill); background: var(--p-white-a16); white-space: nowrap; }
+.home-sea-grid { display: grid; grid-template-columns: 40px repeat(3, 1fr); align-items: center; row-gap: var(--sp-1); margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--p-white-a16); line-height: 26px; font-variant-numeric: tabular-nums; }
+.home-sea-grid.is-2 { grid-template-columns: 40px 1fr 1fr; } .home-sea-grid.is-1 { grid-template-columns: 40px 1fr; }
+.home-sea-grid > :not(:has(strong)) { opacity: 0.85; text-align: center; } .home-sea-grid.home-sea-grid > :nth-child(2) { opacity: 1; font-weight: 700; }
+.home-sea-grid strong { display: inline-block; font-size: var(--fs-16); white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.2; }
+.home-sea-grid .home-sea-dir strong { font-size: var(--fs-15); }
 .home-sea-grid .home-sea-bad { color: var(--p-orange-200); }
-.home-sea .home-sea-note { font-size: var(--fs-13); }
-.home-sea .home-sea-src { font-size: var(--fs-13); opacity: 0.75; }
-@media (max-height: 820px) {
-    .home-screen { padding: var(--sp-2) var(--sp-4) 64px; }
-    .home-logo { margin-bottom: 0; } .home-logo .ic { width: 82px; height: 44px; }
-    .home-screen .home-title { font-size: var(--fs-24); margin: 0; }
-    .home-clock { font-size: var(--fs-24); margin-bottom: var(--sp-3); } .home-wx { margin-top: calc(-1 * var(--sp-3)); } .home-warn { margin: var(--sp-1) 0 var(--sp-2); }
-    .home-content .home-start-btn { min-height: 80px; }
-    .home-content .home-hint, .home-sea { margin-top: var(--sp-2); } .home-content .home-hint-small { margin-top: 0; } .home-sea { line-height: 1.6; }
-}
-@media (max-height: 620px) { .home-sea, .home-clock, .home-wx, .home-warn { display: none; } .home-date { margin-bottom: var(--sp-4); } }
+.home-sea .home-sea-note { margin-top: var(--sp-1); font-size: var(--fs-13); opacity: 0.9; }
+.home-sea .home-sea-src { margin-top: 6px; font-size: var(--fs-13); opacity: 0.85; }
+.home-start-btn, .home-secondary-btn, .home-skip-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; }
 .home-start-btn {
-        width: min(88%, 420px); min-height: 96px; border: none; border-radius: var(--r-lg);
-        background: var(--ui-surface); color: var(--ui-primary-text); font-size: clamp(22px, 6.6vw, 30px); font-weight: 800; padding: 0 var(--sp-3); line-height: 1.3;
+        width: 100%; min-height: 84px; border: none; border-radius: var(--r-lg);
+        background: var(--ui-surface); color: var(--ui-primary-text); font-size: var(--fs-24); font-weight: 800; padding: 0 var(--sp-3); line-height: 1.3;
         box-shadow:var(--sh-lg); cursor: pointer; -webkit-tap-highlight-color: transparent;
     }
 .home-start-btn:active { transform: scale(0.97); }
 .home-secondary-btn {
-        width: min(88%, 420px); min-height: 60px; margin-top: var(--sp-4); border-radius: var(--r-lg);
+        width: 100%; min-height: 60px; margin-top: var(--sp-4); border-radius: var(--r-lg);
         border: 2px solid var(--p-white-a75); background: var(--p-white-a10);
         color: var(--ui-on-fill); font-size: var(--fs-18); font-weight: 700; cursor: pointer;
     }
-.home-hint { margin: var(--sp-5) 0 0; font-size: var(--fs-16); }
-.home-hint-small { margin: var(--sp-2) 0 0; font-size: var(--fs-15); }
+.home-hint-small { margin: var(--sp-2) 0 0; font-size: var(--fs-13); opacity: 0.9; }
 .home-warning {
-        width: min(88%, 420px); margin-bottom: var(--sp-5); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg);
+        box-sizing: border-box; width: 100%; margin-bottom: var(--sp-5); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg);
         background: var(--p-yellow-500-a22); border: 1px solid var(--p-yellow-250-a90);
         font-size: var(--fs-16); line-height: 1.6;
     }
+.home-warning .ic { vertical-align: -0.15em; }
 .home-skip-btn {
         position: absolute; right: 20px; bottom: calc(20px + var(--safe-b));
         min-height: var(--tap-b); padding: 0 var(--sp-4); border-radius: var(--r-pill); font-size: var(--fs-16); cursor: pointer;
         background: var(--p-white-a16); color: var(--ui-on-fill); border: 1px solid var(--p-white-a50);
     }
 .home-skip-btn.is-left { right: auto; left: 20px; }
+@media (max-height: 820px) {
+    .home-content, .home-info { gap: var(--sp-2); }
+    .home-logo .ic { width: 64px; height: 34px; } .home-screen .home-title { margin-bottom: 2px; }
+    .home-wx { min-height: 64px; } .home-sea-grid { row-gap: 2px; line-height: 24px; } .home-start-btn { min-height: 72px; }
+}
+@media (max-height: 700px) {
+    .home-logo { display: none; } .home-content, .home-info { gap: 6px; }
+    .home-sea-card { padding: var(--sp-2) var(--sp-4) 6px; } .home-sea-grid { margin-top: 6px; padding-top: 2px; line-height: 22px; } .home-start-btn { min-height: 64px; }
+}
+@media (max-height: 620px) { .home-sea { display: none; } }
+@media (max-width: 340px) { .home-wx, .home-sea-card { padding-left: 10px; padding-right: 10px; } .home-wx-pop { gap: var(--sp-2); } .home-sea-tide, .home-sea-tide strong, .home-sea-grid strong, .home-sea-grid .home-sea-dir strong { font-size: var(--fs-13); } }
 body.dark-mode .home-screen { background: linear-gradient(180deg, var(--p-blue-850-2) 0%, var(--p-blue-900-2) 55%, var(--p-blue-950) 100%); color: var(--ui-text); }
 body.dark-mode .home-screen .home-title { color: var(--ui-text); text-shadow: none; }
 body.dark-mode .home-start-btn { background: var(--ui-primary); color: var(--ui-on-fill); box-shadow:var(--sh-lg); }
 body.dark-mode .home-secondary-btn { border-color: var(--p-white-a35); background: var(--p-white-a06); color: var(--ui-text); }
+body.dark-mode :is(.home-wx, .home-sea-card) { background: var(--p-white-a10); }
 body.dark-mode .home-sea-grid .home-sea-bad { color: var(--p-orange-350); }
 body.dark-mode .home-warning { background: var(--p-orange-500-a16); border-color: var(--p-orange-500-a50); color: var(--p-orange-200); }
 body.dark-mode .home-skip-btn { background: var(--p-white-a08); border-color: var(--p-white-a30); color: var(--ui-text); }
@@ -4077,6 +4095,14 @@ body.pg-full #nkb .nkb-sum.is-tabs .nkb-chip small { font-size: 14px; }
 body.pg-full .undo-bar.nt-on:not(.is-docked) { width: 500px; margin: 0 auto; box-sizing: border-box; border-radius: 14px; }
 body.pg-duo #totalLedgerOverlay.lgn-on .lg-legend { width: calc(50% - 6px); box-sizing: border-box; }
 @media (max-height: 1100px) { body.pg-full:not(.pg-duo) #nkb:not(.is-right):not(.kh-56):not(.kh-72) .nkb-pad { grid-template-rows: repeat(4, 66px); } body.pg-full:not(.pg-duo) #nkb.kh-72:not(.is-right) .nkb-pad { grid-template-rows: repeat(4, 74px); } }
+body.pg-full .home-content { zoom: 1.35; }
+body.pg-duo.pg-full .home-content { zoom: 1.2; display: grid; grid-template-columns: 370px 370px; grid-template-rows: 1fr auto; justify-content: center; align-content: center; gap: 14px 48px; max-width: none; max-height: 500px; }
+body.pg-duo .home-top { grid-row: 1 / 3; align-self: center; } body.pg-duo .home-info { grid-area: 1 / 2; align-self: end; } body.pg-duo .home-main { grid-area: 2 / 2; }
+body.pg-duo.pg-full .home-content:not(:has(.home-info)) { grid-template-rows: auto; } body.pg-duo .home-content:not(:has(.home-info)) > * { grid-row: 1; align-self: center; }
+body.pg-duo .home-logo { display: block; } body.pg-duo .home-logo .ic { width: 112px; height: 60px; } body.pg-duo .home-screen .home-title { margin-bottom: var(--sp-2); font-size: var(--fs-30); }
+body.pg-duo .home-sea { display: block; }
+@media (max-height: 1100px) { body.pg-full:not(.pg-duo) .home-content { zoom: 1.2; } }
+@media (max-height: 640px) { body.pg-duo.pg-full .home-content { zoom: 1; } }
 .upright { position: fixed; inset: 0; z-index: 2147483600; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 0 var(--sp-6); background: linear-gradient(180deg, var(--ui-primary) 0%, var(--p-blue-650) 55%, var(--p-blue-750) 100%); color: #fff; font-size: var(--fs-24); font-weight: 700; text-align: center; }
 html.is-sideways .upright { display: flex; }
 body.dark-mode .upright { background: linear-gradient(180deg, var(--p-blue-850-2) 0%, var(--p-blue-900-2) 55%, var(--p-blue-950) 100%); }
@@ -8382,17 +8408,21 @@ const HomeInfo = {
   tag(t, bad) {
     return `<span${bad ? ' class="home-sea-bad"' : ""}><strong>${t}</strong></span>`;
   },
-  // 時間下面那行：氣溫、有沒有下雨、降雨機率（v306 從按鈕下面搬上來，兩行併一行）
+  // 天氣卡（v339 乙版）：左邊氣溫、天氣、有沒有下雨，右邊這一段和下一段的降雨機率；三樣都是仁愛區的
   wxHtml() {
-    const { now: w, pop } = this.live(), r = [], h = (/* @__PURE__ */ new Date()).getHours();
-    if (w) r.push(`<span>${w.t}°C${w.rain || w.w ? " " + (w.rain || w.w) : ""}</span>`);
-    const seg = (pop || []).filter((x) => x.end > Date.now()).map((x, i) => (new Date(x.end).getHours() === 6 ? h < 6 ? "6點前" : "今晚" : i ? h < 6 ? "白天" : "明天" : h < 6 ? "白天" : h < 18 ? "今天" : "明天") + ` ${x.p}%`);
-    if (seg.length) r.push(`<span>降雨 ${seg.join("・")}</span>`);
-    return r.join("");
+    const { now: w, pop } = this.live(), h = (/* @__PURE__ */ new Date()).getHours();
+    const seg = (pop || []).filter((x) => x.end > Date.now()).map((x, i) => `<span><small>${new Date(x.end).getHours() === 6 ? h < 6 ? "6點前" : "今晚" : i ? h < 6 ? "白天" : "明天" : h < 6 ? "白天" : h < 18 ? "今天" : "明天"}降雨</small><b>${x.p}%</b></span>`);
+    if (!w && !seg.length) return "";
+    const sky = w ? [w.w, w.rain].filter(Boolean).join("・") : "";
+    return `<div class="home-wx-now">${w ? `<b>${w.t}°</b>` : ""}<span>${sky}<small>基隆市 仁愛區</small></span></div>${seg.length ? `<div class="home-wx-pop">${seg.join("")}</div>` : ""}`;
   },
-  // 氣象署對基隆市發的特報，有才出現
+  // 氣象署對基隆市發的特報，有才出現，颱風排最前面。一、兩個寫全名，三、四個縮成四個字，還是一排（v339）
+  warnShort(t) {
+    return t.length <= 4 ? t : { "海上陸上颱風警報": "颱風警報", "熱帶性低氣壓特報": "熱帶低壓" }[t] || t.replace(/(特報|警報)$/, "");
+  },
   warnHtml() {
-    return (this.live().warn || []).filter((x) => x.end > Date.now()).slice(0, 2).map((x) => `<span>${x.t}</span>`).join("");
+    const a = (this.live().warn || []).filter((x, i, l) => x.end > Date.now() && l.findIndex((y) => y.t === x.t && y.end > Date.now()) === i).sort((x, y) => y.t.includes("颱風") - x.t.includes("颱風")).slice(0, 4);
+    return a.map((x) => `<span>${a.length > 2 ? this.warnShort(x.t) : x.t}</span>`).join("");
   },
   dayName(t) {
     const n = Math.round((new Date(t).setHours(0, 0, 0, 0) - (/* @__PURE__ */ new Date()).setHours(0, 0, 0, 0)) / 864e5);
@@ -8400,11 +8430,11 @@ const HomeInfo = {
   },
   seaHtml() {
     const d = /* @__PURE__ */ new Date(), t = this.nextTides(d), { buoy, fc } = this.live(), r = [], days = (fc || []).filter((x) => x.e > Date.now()).slice(0, 3);
-    if (t.length === 2) r.push(`<p><b class="home-sea-tag">${this.range(d)}</b>${t.map((x) => `<span>${x.name} <strong>${x.day}${x.at}</strong></span>`).join("")}</p>`);
-    if (days.length) r.push(`<div class="home-sea-grid is-${days.length}"><span></span>${days.map((x) => `<span>${this.dayName(x.s)}</span>`).join("")}<span>浪高</span>${days.map((x) => this.tag(x.w, x.hi >= 4)).join("")}<span>陣風</span>${days.map((x) => this.tag(x.g ? x.g + " 級" : "—", x.g >= 9)).join("")}</div>`);
+    if (t.length === 2) r.push(`<p class="home-sea-tide"><b class="home-sea-tag">${this.range(d)}</b>${t.map((x) => `<span>${x.name} <strong>${x.day}${x.at}</strong></span>`).join("")}</p>`);
+    if (days.length) r.push(`<div class="home-sea-grid is-${days.length}"><span></span>${days.map((x) => `<span>${this.dayName(x.s)}</span>`).join("")}${days.some((x) => x.d) ? `<span>風向</span>${days.map((x) => `<span class="home-sea-dir"><strong>${x.d || "—"}</strong></span>`).join("")}` : ""}<span>浪高</span>${days.map((x) => this.tag(x.w, x.hi >= 4)).join("")}<span>陣風</span>${days.map((x) => this.tag(x.g ? x.g + " 級" : "—", x.g >= 9)).join("")}</div>`);
     const note = [days.length ? "彭佳嶼海面" : "", buoy ? `${days.length ? "" : "彭佳嶼"}浮標 ${buoy.at} 測 ${buoy.h} 公尺` : ""].filter(Boolean).join("・");
     if (note) r.push(`<p class="home-sea-note">${note}</p>`);
-    return r.length ? `<div class="home-sea-card">${r.join("")}</div><p class="home-sea-src">${this.wxHtml() ? "天氣、" : ""}潮汐為基隆・資料來源：中央氣象署</p>` : "";
+    return r.length ? `<div class="home-sea-card">${r.join("")}</div><p class="home-sea-src">潮汐為基隆・資料來源：中央氣象署</p>` : "";
   },
   draw() {
     const q = (s) => document.querySelector("#homeScreen.visible " + s), set = (e, h) => {
@@ -8448,16 +8478,20 @@ const HomeInfo = {
     }
     return null;
   },
-  // 海面預報：接下來幾天的浪高和陣風。一天裡會變的（3轉4再轉5）寫成範圍 3–5；看不懂的那天就不放
+  // 風向（v339）：「東北轉偏北風」省掉「風」字寫成「東北轉偏北」；放不下時在「轉」前面折行
+  windDir(v) {
+    return /^[\u4e00-\u9fff]{1,16}$/.test(v) ? v.replace(/([東西南北])風/g, "$1").replace(/(再|晨|晚|上午|下午)*轉/g, "<wbr>$&") : "";
+  },
+  // 海面預報：接下來幾天的風向、浪高和陣風。一天裡會變的（3轉4再轉5）寫成範圍 3–5；看不懂的那天就不放
   async forecast() {
     const j = JSON.parse(new TextDecoder().decode(await this.get("Forecast/F-A0012-001.json")));
     const el = j.cwaopendata.Dataset.Locations.Location.find((a) => a.LocationName === "彭佳嶼基隆海面").WeatherElement, by = (n, k) => (el.find((a) => a.ElementName === n) || { Time: [] }).Time.map((a) => ({ s: Date.parse(a.StartTime), e: Date.parse(a.EndTime), v: String(a.ElementValue[k]) }));
-    const wind = by("蒲福風級描述", "BeaufortScaleDescription"), out = [];
+    const wind = by("蒲福風級描述", "BeaufortScaleDescription"), dir = by("風向描述", "WindDirectionDescription"), out = [];
     for (const { s, e, v } of by("浪高描述", "WaveHeightDescription")) {
       const n = (v.match(/\d+(\.\d+)?/g) || []).map(Number), lo = Math.min(...n), hi = Math.max(...n);
       if (!(e > Date.now()) || !/^[\d.\u4e00-\u9fff]{1,30}公尺[\u4e00-\u9fff]{0,4}$/.test(v) || !n.length || hi > 20) continue;
       const g = [...((wind.find((a) => a.s === s) || {}).v || "").matchAll(/陣風(\d+)(?:至(\d+))?/g)].map((m) => +(m[2] || m[1])).filter((x) => x <= 17);
-      out.push({ s, e, hi, w: lo < hi ? `${lo}–${hi} 公尺` : `${hi} 公尺${v.includes("以下") ? "內" : ""}`, g: g.length ? Math.max(...g) : 0 });
+      out.push({ s, e, hi, d: this.windDir((dir.find((a) => a.s === s) || {}).v || ""), w: lo < hi ? `${lo}–${hi} 公尺` : `${hi} 公尺${v.includes("以下") ? "內" : ""}`, g: g.length ? Math.max(...g) : 0 });
     }
     return out.length ? out : null;
   },
@@ -8487,11 +8521,18 @@ const HomeInfo = {
     else if (b && fresh(b) && mm("Past10Min") >= 0) rain = mm("Past10Min") > 0 ? "正在下雨" : mm("Past1hr") > 0 ? "剛下過雨" : "沒下雨";
     return { t: Math.round(+t), w: rain === "正在下雨" ? "" : w, rain };
   },
-  // 降雨機率：基隆市 36 小時預報，拿現在這一段和下一段（分界是早上 6 點、晚上 6 點）
+  // 降雨機率：仁愛區的鄉鎮預報（v339，以前是整個基隆市），拿現在這一段和下一段（分界是早上 6 點、晚上 6 點）
+  // 檔案 330 KB、七個區排在一起，先只拿仁愛區附近那一段；位置變了找不到，才拿整個檔
   async pop() {
-    const j = JSON.parse(new TextDecoder().decode(await this.get("Forecast/F-C0032-001.json")));
-    const e = j.cwaopendata.dataset.location.find((a) => a.locationName === "基隆市").weatherElement.find((a) => a.elementName === "PoP");
-    const x = e.time.filter((a) => Date.parse(a.endTime) > Date.now()).slice(0, 2).map((a) => ({ p: +a.parameter.parameterName, end: Date.parse(a.endTime) }));
+    const file = "Forecast/F-D0047-051.json", pick = (b) => {
+      const cut = (s2, a, z) => {
+        const i = s2.indexOf(a), j = s2.indexOf(z, i + a.length);
+        return i < 0 || j < 0 ? "" : s2.slice(i, j);
+      };
+      return cut(cut(new TextDecoder().decode(b), '"LocationName": "仁愛區"', '"LocationName"'), '"ElementName": "12小時降雨機率"', '"ElementName"');
+    };
+    const s = pick(await this.get(file, "100000-230000")) || pick(await this.get(file));
+    const x = [...s.matchAll(/"EndTime": "([^"]+)"[^[\]]*?"ProbabilityOfPrecipitation": "([^"]*)"/g)].map(([, e, p]) => ({ p: p.trim() ? +p : NaN, end: Date.parse(e) })).filter((a) => a.end > Date.now()).slice(0, 2);
     if (x.length < 2 || x.some((a) => !(a.p >= 0 && a.p <= 100))) return null;
     return x;
   },
@@ -8617,7 +8658,6 @@ function renderHomeContent(state) {
     const last = archivedDailyData[archivedDailyData.length - 1];
     main = `
                     <button class="home-start-btn" data-act="startShiftFromHome">${fmIcon("sunrise")}開始今日班次</button>
-                    <p class="home-hint">開始班次後，才能輸入交易</p>
                     ${last ? `<p class="home-hint-small">上一班已歸檔：${typeof archiveShiftRangeText === "function" && archiveShiftRangeText(last) || last.date} ✓</p>` : ""}`;
   } else if (state === "pending") {
     const n = allTransactions.length;
@@ -8633,15 +8673,14 @@ function renderHomeContent(state) {
                     <button class="home-secondary-btn" data-act="startShiftFromHome">${fmIcon("sunrise")}結束上一班並開始新班次</button>`;
   }
   return `
-                <div class="home-content">
+                <div class="home-content"><div class="home-top">
                     <div class="home-logo">${fmIcon("fish")}</div>
                     <h1 class="home-title">魚市場銷售系統${HomeInfo.version()}</h1>
-                    <div class="home-date">${HomeInfo.dateHtml()}</div>
                     <div class="home-clock">${HomeInfo.clock(/* @__PURE__ */ new Date())}</div>
-                    ${state === "ready" ? '<div class="home-wx"></div><div class="home-warn"></div>' : ""}
+                    <div class="home-date">${HomeInfo.dateHtml()}</div>
+                    </div>${state === "ready" ? '<div class="home-info"><div class="home-warn"></div><div class="home-wx"></div><div class="home-sea"></div></div>' : ""}<div class="home-main">
                     ${main}
-                    ${state === "ready" ? '<div class="home-sea"></div>' : ""}
-                </div>
+                </div></div>
                 ${Practice.homeBtn(state)}<button class="home-skip-btn" data-act="skipHomeScreen">跳過 ›</button>`;
 }
 function showHomeScreen() {
