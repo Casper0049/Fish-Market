@@ -4,12 +4,13 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.339" name="fm-version"/>
+<meta content="v.340" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="theme-color" content="#0a6fd6"/>
+<link rel="preconnect" href="https://cwaopendata.s3.ap-northeast-1.amazonaws.com" crossorigin/>
 <script>
 (function() {
   if (!/^https?:$/.test(location.protocol)) return;
@@ -177,7 +178,8 @@ window.FMStore = (function() {
     ],
     // v281：帶版本號的新存檔（A、B 兩格）與核對次數,
     prefs: ["darkMode", "fontSize", "keyboardOpacity", "fishMarketPinnedFields", "fmDebug", "fmKeyboardPrefs", "fmKbNewDefault", "fmQuickEditHint", "fmSetOpen"],
-    log: ["fishMarketErrorLog", "fmErrSeenAt"]
+    log: ["fishMarketErrorLog", "fmErrSeenAt", "fmHomeWx"]
+    // fmHomeWx：入口頁上次抓到的天氣、海象（v340），不進備份
   };
   var ALL = {};
   Object.keys(KEYS).forEach(function(g) {
@@ -8449,6 +8451,7 @@ const HomeInfo = {
   start() {
     clearTimeout(this.timer);
     if (!document.querySelector("#homeScreen.visible")) return;
+    if (!this.sea) this.restore();
     this.draw();
     this.load();
     this.timer = setTimeout(() => this.start(), 60050 - Date.now() % 6e4);
@@ -8536,15 +8539,32 @@ const HomeInfo = {
     if (x.length < 2 || x.some((a) => !(a.p >= 0 && a.p <= 100))) return null;
     return x;
   },
+  // 上次抓到的存在手機裡（v340）：關掉再打開，一小時內的先放出來，不用等網路。過期的照樣不顯示
+  restore() {
+    const c = FMStore.getJSON("fmHomeWx", null), age = c ? Date.now() - c.at : -1;
+    if (c && c.sea && age >= 0 && age < 36e5) {
+      this.sea = c.sea;
+      this.seaAt = c.at;
+    }
+  },
   async load() {
     if (this.busy || Date.now() - this.seaAt < 30 * 6e4 || Date.now() - this.tryAt < 5 * 6e4 || navigator.onLine === false) return;
     this.busy = true;
     this.tryAt = Date.now();
-    const [a, b, c, d, w] = (await Promise.allSettled([this.buoy(), this.forecast(), this.now(), this.pop(), this.warn()])).map((x) => x.value || null);
-    this.busy = false;
-    if (a || b || c || d || w) {
-      this.sea = { buoy: a, fc: b, now: c, pop: d, warn: w };
+    const base = this.live(), got = {};
+    const part = (k, job) => job.catch(() => null).then((v) => {
+      got[k] = v;
+      if (!v) return;
+      this.sea = { ...base, ...got };
       this.seaAt = Date.now();
+      this.draw();
+    });
+    await Promise.all([part("buoy", this.buoy()), part("fc", this.forecast()), part("now", this.now()), part("pop", this.pop()), part("warn", this.warn())]);
+    this.busy = false;
+    if (Object.values(got).some(Boolean)) {
+      this.sea = got;
+      this.seaAt = Date.now();
+      FMStore.setQuiet("fmHomeWx", JSON.stringify({ at: this.seaAt, sea: got }));
     }
     this.draw();
   }
