@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.340" name="fm-version"/>
+<meta content="v.340a" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -3371,6 +3371,7 @@ body .toast-message { display: none !important; }
 :root { --nt-bg: #2c2c2e; --nt-fg: #fff; --nt-fix: #0a63c9; --nt-cust: #1a7f37; --nt-own: #a64b06; }
 body.dark-mode { --nt-bg: #e5e5ea; --nt-fg: #111; --nt-fix: #72b8ff; --nt-cust: #46cd68; --nt-own: #ffb340; }
 .undo-bar.nt-on { left: 0; right: 0; bottom: 0; top: auto; transform: none; width: auto; max-width: none; height: calc(var(--nav-h) + var(--safe-b)); padding: 0 6px var(--safe-b) 12px; border-radius: 0; gap: 8px; background: var(--nt-bg); color: var(--nt-fg); box-shadow: 0 -2px 12px rgba(0,0,0,.18); transition: top .2s ease, left .2s, right .2s, height .2s, border-radius .2s; }
+.nt-room { position: fixed; visibility: hidden; height: calc(var(--nav-h) + var(--safe-b) + var(--safe-b)); }
 .undo-bar.nt-on.t-fix { background: var(--nt-fix); } .undo-bar.nt-on.t-cust { background: var(--nt-cust); } .undo-bar.nt-on.t-own { background: var(--nt-own); }
 .undo-bar.nt-on.is-docked { top: calc(env(safe-area-inset-top) + var(--nt-top)); bottom: auto; left: var(--nt-l); right: var(--nt-r); height: 56px; padding: 0 4px 0 12px; border-radius: 14px; }
 .undo-bar.nt-on .nt-tag { flex: none; font-size: var(--fs-13); font-weight: 900; padding: 2px 7px; border-radius: 7px; background: rgba(255,255,255,.22); white-space: nowrap; }
@@ -16285,7 +16286,7 @@ const Notice = {
     const im = document.querySelector("#imageDisplayOverlay.visible .image-display-container");
     if (im) {
       const r = im.getBoundingClientRect();
-      return r.bottom > innerHeight - this.bar().offsetHeight - 4 || !document.getElementById("imageSaveSheet").hidden ? r : null;
+      return r.bottom > innerHeight - this.room() - 4 || !document.getElementById("imageSaveSheet").hidden ? r : null;
     }
     const onTop = (e, r) => {
       const t = document.elementFromPoint(innerWidth / 2, Math.min(r.bottom - 2, r.top + 24));
@@ -16300,6 +16301,18 @@ const Notice = {
     const hs = document.getElementById("homeScreen");
     if (hs && hs.getClientRects().length && getComputedStyle(hs).display !== "none") return hs.getBoundingClientRect();
     return null;
+  },
+  room() {
+    const k = innerWidth + "x" + innerHeight;
+    if (this.rk !== k) {
+      const d = document.createElement("i");
+      d.className = "nt-room";
+      document.body.appendChild(d);
+      this.rh = d.offsetHeight;
+      d.remove();
+      this.rk = k;
+    }
+    return this.rh;
   },
   place(dur) {
     const bar = this.bar();

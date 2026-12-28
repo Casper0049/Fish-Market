@@ -1,5 +1,5 @@
-// 離線用：App 打開過一次就存一份；有網路時先拿新版（3 秒拿不到就用存的），沒網路就用存的。版本：v340
-const CACHE = 'fm-v340-202612280629';
+// 離線用：App 打開過一次就存一份；有網路時先拿新版（3 秒拿不到就用存的），沒網路就用存的。版本：v340a
+const CACHE = 'fm-v340a-202612282310';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-night-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 const mine = k => caches.open(CACHE).then(c => c.match(k)).then(m => m || caches.match(k)); // 先看自己這一版的，沒有才看別的
