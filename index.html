@@ -993,6 +993,7 @@ body.dark-mode input[type=range] { accent-color: var(--p-blue-450-3); }
 .ui-sheet .ui-sheet-title, .ui-sheet-title, .mg-sheet h3 { margin: 0 0 var(--sp-3); font-size: var(--fs-18); font-weight: 800; line-height: 1.35; color: var(--ui-text); }
 .ui-sheet-head .ui-sheet-title { flex: 1; margin: 0; }
 .rev-par { display: inline-block; }
+.revenue-detail-header { gap: var(--sp-1); } .revenue-detail-header :is(button.me-eye, #_#_) { margin: 0 -6px; } .ui-sheet-title .rev-par { margin-right: 5px; } .ui-sheet-title .rev-sub { display: inline-block; font-size: var(--fs-13); font-weight: 600; color: var(--ui-text-3); }
 .ui-sheet-close { flex: none; width: 44px; height: 44px; border: 1.5px solid var(--ui-border); border-radius: 12px; background: var(--ui-surface); color: var(--ui-text); font-size: var(--fs-18);  cursor: pointer; }
 .ui-sheet-hint, .mg-sheet .snap-hint { text-wrap: pretty; margin: 0 0 var(--sp-3); font-size: var(--fs-13); line-height: 1.5; color: var(--ui-text-2); }
 .ui-list-btn, .mg-sheet-btn, .mg-sheet .snap-item { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; width: 100%; min-height: 52px; box-sizing: border-box; margin: 0 0 var(--sp-2); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--ui-border); border-radius: var(--r-md); background: var(--ui-surface-2); color: var(--ui-text); font-size: var(--fs-16); font-weight: 700; text-align: left; cursor: pointer; box-shadow: none; }
@@ -2229,14 +2230,26 @@ body.dark-mode :where(#ownerSettlementOverlay) .settlement-box > p, body.dark-mo
 .accounting-nav-buttons button.shift-start-btn:active {
         background-color: var(--p-green-600-3);
     }
-.lg-card { border: 1px solid var(--ui-border); border-radius: var(--r-md); background: var(--ui-surface); overflow: hidden; }
+.lg-grp { border: 1px solid var(--ui-border); border-radius: var(--r-md); background: var(--ui-surface); overflow: hidden; }
+.lg-in { list-style: none; margin: 0; padding: 0; }
+#totalLedgerOverlay.lgn-on .lg-legend, .lg-gh, .lg-ln { display: grid; grid-template-columns: 28px minmax(0, 1fr) 68px 68px 60px; gap: var(--sp-1); align-items: center; }
+.lg-gh { padding: var(--sp-2); background: var(--ui-surface-2); } .lg-gh .lg-who { grid-column: 1 / 3; }
+.lg-gh .lg-who small { font-weight: 600; }
+.lg-ln { min-height: 52px; padding: var(--sp-1) var(--sp-2); border-top: 1px solid var(--ui-border); cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.lg-ln.qe-hit { box-shadow: inset 0 0 0 2px var(--ui-primary); }
+.lg-it { min-width: 0; line-height: 1.3; } .lg-it b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-15); } .lg-wp i { display: inline-block; max-width: 100%; font-style: normal; white-space: nowrap; } .lg-wp { display: block; font-size: var(--fs-13); color: var(--ui-text-3); }
+.lg-v { min-width: 0; padding: 4px 2px; border-radius: 6px; text-align: right; white-space: nowrap; font-size: var(--fs-15); font-variant-numeric: tabular-nums; }
+.lg-e { color: var(--ui-success-text); } .lg-v.is-cust { background: var(--ui-cust-tint); color: var(--ui-cust-text); } .lg-v.is-owner { background: var(--ui-owner-tint); color: var(--ui-owner-text); }
+.lg-x { padding: 0 var(--sp-2) var(--sp-2); } .lg-x[hidden] { display: none; } .lg-x .lg-rows { padding: 0; }
+.lg-ft { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); margin-top: var(--sp-1); font-size: var(--fs-13); color: var(--ui-text-2); } .lg-ft .lg-gu { min-width: 0; overflow-wrap: anywhere; }
+.lg-tip { grid-column: 1 / -1; padding: var(--sp-1); font-size: var(--fs-13); line-height: 1.5; color: var(--ui-text-3); }
 .lg-card-head { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-2); background: var(--p-gray-500-a08); }
 .lg-serial { font-weight: 800; color: var(--ui-primary-text); font-size: var(--fs-15); white-space: nowrap; }
 .lg-who { flex: 1; min-width: 0; line-height: 1.25; }
 .lg-nm { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-weight: 700; font-size: var(--fs-15); }
 .lg-who small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; font-size: var(--fs-13); color: var(--ui-text-3); }
 .lg-item { padding: var(--sp-1) var(--sp-2); border-radius: var(--r-pill); background: var(--ui-primary-tint); color: var(--ui-primary-text); font-size: var(--fs-13); font-weight: 700; white-space: nowrap; }
-.lg-edit { width: 34px; height: 34px; border: none; border-radius: var(--r-sm); background: var(--ui-surface-2); font-size: var(--fs-15); cursor: pointer; flex: 0 0 auto; }
+.lg-edit { padding: 0 var(--sp-3); font-weight: 700; color: var(--ui-text); white-space: nowrap; border: none; border-radius: var(--r-sm); background: var(--ui-surface-2); font-size: var(--fs-15); cursor: pointer; flex: 0 0 auto; }
 .lg-rows { padding: 2px var(--sp-2) var(--sp-2); }
 .lg-row { display: grid; grid-template-columns: 36px 76px 40px 56px 1fr; gap: var(--sp-1); align-items: center; padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-2); border-left: 4px solid var(--p-gray-350); margin-top: var(--sp-1); border-radius: var(--r-xs); font-size: var(--fs-13); font-variant-numeric: tabular-nums; background: var(--p-gray-500-a06); }
 .lg-row.lg-customer { border-left-color: var(--ui-cust-text); background: var(--ui-cust-tint); }
@@ -2364,13 +2377,15 @@ body.dark-mode .acc-card.archive-btn { box-shadow: none; }
 .lg-tile .v { white-space: normal; overflow-wrap: anywhere; }
 .lg-item { min-width: 0; max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 379px) {
-    .lg-row, .lg-legend { grid-template-columns: 36px minmax(0, 1fr) 40px minmax(50px, auto); }
-    .lg-row .lg-note { grid-column: 2 / -1; } .lg-legend > :last-child { display: none; }
+    .lg-row { grid-template-columns: 36px minmax(0, 1fr) 40px minmax(50px, auto); }
+    .lg-row .lg-note { grid-column: 2 / -1; }
 }
 @media (max-width: 480px) {
-    html[data-ui-size="large"] .lg-row, html[data-ui-size="large"] .lg-legend { grid-template-columns: 36px minmax(0, 1fr) 40px minmax(50px, auto); }
-    html[data-ui-size="large"] .lg-row .lg-note { grid-column: 2 / -1; } html[data-ui-size="large"] .lg-legend > :last-child { display: none; }
+    html[data-ui-size="large"] .lg-row { grid-template-columns: 36px minmax(0, 1fr) 40px minmax(50px, auto); }
+    html[data-ui-size="large"] .lg-row .lg-note { grid-column: 2 / -1; }
 }
+@media (max-width: 339px) { .lg-ln { row-gap: 0; } .lg-it { grid-column: 2 / -1; display: flex; align-items: baseline; gap: var(--sp-2); padding-top: 4px; } .lg-ln .lg-serial { padding-top: 4px; } .lg-ln [data-side="customer"] { grid-column: 3; } }
+@media (max-width: 389px) { html[data-ui-size="large"] .lg-ln { row-gap: 0; } html[data-ui-size="large"] .lg-it { grid-column: 2 / -1; display: flex; align-items: baseline; gap: var(--sp-2); padding-top: 4px; } html[data-ui-size="large"] .lg-ln .lg-serial { padding-top: 4px; } html[data-ui-size="large"] .lg-ln [data-side="customer"] { grid-column: 3; } }
 .archived-details-overlay { z-index: var(--z-archive); }
 .rpt-inline { display: flex; flex-direction: column; gap: 14px; }
 .rpt-inline > .rpt { border: 1px solid var(--p-blue-100); border-radius: 12px; box-shadow: 0 1px 3px var(--p-black-a06); }
@@ -3419,7 +3434,7 @@ body .revenue-dashboard-panel.accn-on { padding: 0; background: none; background
 #totalLedgerOverlay.lgn-on .lg-btn { min-height: 44px; border-radius: 12px; }
 #totalLedgerOverlay.lgn-on .lg-close { width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 12px; border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); font-size: var(--fs-18); }
 #totalLedgerOverlay.lgn-on .lg-scroll { padding-left: 14px; padding-right: 14px; }
-#totalLedgerOverlay.lgn-on .lg-legend { padding-left: 35px; padding-right: 27px; }
+#totalLedgerOverlay.lgn-on .lg-legend { padding-left: 23px; padding-right: 25px; }
 #totalLedgerOverlay.lgn-on .lg-row { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
 #totalLedgerOverlay.lgn-on .lg-original .lg-label { color: var(--ui-primary-text); }
 #totalLedgerOverlay:has(.ds-empty) .lg-legend { display: none; }
@@ -4289,7 +4304,7 @@ body.dark-mode .upright { background: linear-gradient(180deg, var(--p-blue-850-2
             <button type="button" class="lg-close" data-act="hideTotalLedger" aria-label="關閉">✕</button>
         </div>
         <div class="lg-summary" id="totalLedgerSummary"></div>
-        <div class="lg-legend"><span>版本</span><span>重量</span><span class="r">單價</span><span class="r">金額</span><span class="r">收益</span></div>
+        <div class="lg-legend"><span>單號</span><span>品項</span><span class="r">客人</span><span class="r">貨主</span><span class="r">收益</span></div>
         <div class="lg-scroll" id="totalLedgerScroll">
             <ul id="totalLedgerList" class="lg-list"></ul>
         </div>
@@ -5035,6 +5050,10 @@ const TxText = {
   price(t, price, unit = "", side) {
     if (AmountCalculator.isFixed(t)) return `${this.fixedUnitPrice(t, side)} 元/${t.fixed && t.fixed.unit || "包"}`;
     return AmountCalculator.isLump(t) ? "免秤" : `${price}${unit}`;
+  },
+  /** v340b：一行寫完原版的重量 × 單價（今日總帳）；免秤只寫「免秤」 */
+  lineOf(t) {
+    return AmountCalculator.isLump(t) && !AmountCalculator.isFixed(t) ? "免秤" : `${wtShort(this.weight(t, t.jin, t.liang))} × ${AmountCalculator.isFixed(t) ? this.fixedUnitPrice(t, "customer") : t.unitPrice}`;
   },
   /** 產圖表格的斤、兩、單價三格：免秤寫「免秤」「—」「免秤」/ report table cells */
   rptCells(t, cells, side) {
@@ -10857,6 +10876,9 @@ const FitText = {
     ".lg-row .lg-w",
     ".lg-row .lg-p",
     ".lg-row .lg-a",
+    ".lg-ln .lg-v",
+    ".lg-gh .lg-v",
+    ".lg-ln .lg-wp i",
     "#settleNew .sn-net b",
     "#transactionList .is-compact .tx-foot .tx-guest",
     "#selectionOverlay .os-nm b",
@@ -11268,13 +11290,23 @@ const AccNew = {
   }
 };
 const LedgerNew = {
+  open: /* @__PURE__ */ new Set(),
+  // v340b：點開的那幾筆（改完重畫還開著，關掉總帳就清掉）
+  toggle(tid, on) {
+    const ln = [...document.querySelectorAll("#totalLedgerList .lg-ln")].find((e) => e.dataset.tid === String(tid));
+    if (!ln) return;
+    if (on === void 0) on = !this.open.has(String(tid));
+    this.open[on ? "add" : "delete"](String(tid));
+    ln.setAttribute("aria-expanded", on);
+    ln.nextElementSibling.hidden = !on;
+  },
   apply(txs) {
     const title = document.getElementById("totalLedgerTitle"), sum = document.getElementById("totalLedgerSummary"), box = document.getElementById("totalLedgerOverlay");
     if (box) box.classList.add("lgn-on");
     if (title) title.textContent = "今日總帳";
     if (sum && txs.length) {
       const b = computeRevenueBreakdown(txs, currentDayGuestSmallOrders);
-      sum.innerHTML = revStripHtml(b, "today", "今天淨收入", "點數字看各貨主・點兩下一行改那一份帳");
+      sum.innerHTML = revStripHtml(b, "today", "今天淨收入", "點一筆看原版、抽成、價差・點兩下改");
     }
   },
   refresh() {
@@ -11331,36 +11363,47 @@ document.addEventListener("click", (e) => {
   openRevenueDetail(k, `month:${ym[0]}-${ym[1]}`);
 });
 (function bindLedgerTaps() {
-  let down = null;
+  let down = null, was = null, skip = 0;
   document.addEventListener("pointerdown", (e) => {
     down = { x: e.clientX, y: e.clientY };
   }, true);
+  document.addEventListener("click", (e) => {
+    const ln = e.target.closest && e.target.closest("#totalLedgerList .lg-ln");
+    if (ln && Date.now() - skip > 500) LedgerNew.toggle(ln.dataset.tid);
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("#totalLedgerList .lg-ln")) {
+      e.preventDefault();
+      LedgerNew.toggle(e.target.dataset.tid);
+    }
+  });
   document.addEventListener("pointerup", (e) => {
-    const row = e.target.closest && e.target.closest("#totalLedgerList .lg-row");
+    const row = e.target.closest && e.target.closest("#totalLedgerList .lg-row, #totalLedgerList .lg-ln");
     const moved = !down || Math.abs(e.clientX - down.x) > 10 || Math.abs(e.clientY - down.y) > 10;
     if (!row || moved) {
       DblTap.reset("ledger");
       return;
     }
-    const card = row.closest(".lg-card"), btn = card && card.querySelector(".lg-edit");
-    let tid = null;
-    try {
-      tid = btn && JSON.parse(btn.dataset.args)[0];
-    } catch (x) {
-    }
+    const card = row.closest(".lg-card"), line = row.classList.contains("lg-ln"), tid = card && card.querySelector(".lg-ln").dataset.tid;
     if (!tid) return;
-    const side = row.classList.contains("lg-customer") ? "customer" : row.classList.contains("lg-owner") ? "owner" : "correction";
-    const key = tid + "|" + side;
+    const cellEl = line && e.target.closest("[data-side]");
+    const side = line ? cellEl ? cellEl.dataset.side : "correction" : row.classList.contains("lg-customer") ? "customer" : row.classList.contains("lg-owner") ? "owner" : "correction";
+    const key = tid + "|" + side + (line ? "|1" : "");
     if (DblTap.hit("ledger", key, row)) {
+      if (line) {
+        skip = Date.now();
+        LedgerNew.toggle(tid, was);
+      }
       const t = allTransactions.find((x) => String(x.id) === String(tid));
       if (!t) return;
       const fx = AmountCalculator.isFixed(t), lump = AmountCalculator.isLump(t) && !fx;
-      let cell = e.target.closest(".lg-p") ? "price" : "weight";
+      let cell = cellEl || e.target.closest(".lg-p") ? "price" : "weight";
       if (lump) cell = "amount";
       else if (fx) cell = side === "correction" ? "weight" : "price";
       QuickEdit.start(t.id, cell, null, { only: side });
       return;
     }
+    was = LedgerNew.open.has(String(tid));
   }, true);
 })();
 function initializeVirtualButtonInteractions() {
@@ -17162,14 +17205,23 @@ function renderThreeVersionTransactionList(transactions, listElement) {
       listElement.innerHTML = `<li class="no-data-message">今天還沒有交易紀錄</li>`;
       return;
     }
-    const fragment = document.createDocumentFragment();
-    transactions.forEach((transaction) => {
-      const transactionItem = createThreeVersionTransactionItem(transaction);
-      if (transactionItem) {
-        fragment.appendChild(transactionItem);
-      }
+    const fragment = document.createDocumentFragment(), N = (n) => Number(n || 0).toLocaleString("en-US");
+    const b = computeRevenueBreakdown(transactions, currentDayGuestSmallOrders);
+    let odd = false;
+    b.ownerRows.forEach((r) => {
+      const mine = transactions.filter((t) => String(t.owner) === r.owner), g = document.createElement("li");
+      g.className = "lg-grp";
+      g.innerHTML = `<div class="lg-gh"><span class="lg-who"><b class="lg-nm">${mgEsc(ownerNameWithTag(r.owner))}</b><small>${r.count} 筆</small></span><b class="lg-v">${N(r.customerTotal)}</b><b class="lg-v">${N(r.ownerTotal)}</b><b class="lg-v lg-e">${MoneyEye.V(r.earned)}</b></div><ul class="lg-in"></ul>`;
+      const box = g.lastElementChild;
+      mine.forEach((t) => {
+        const li = createThreeVersionTransactionItem(t);
+        if (li) box.appendChild(li);
+      });
+      if (mine.reduce((n, t) => n + AmountCalculator.getRowCommission(convertLegacyTransaction(t)), 0) !== r.commission) odd = true;
+      fragment.appendChild(g);
     });
     listElement.appendChild(fragment);
+    if (odd && MoneyEye.on) listElement.insertAdjacentHTML("beforeend", '<li class="lg-tip"><span class="rev-par">抽成照每位貨主的合計算，</span><span class="rev-par">每一筆加起來可能差幾元，</span><span class="rev-par">以貨主那一行為準。</span></li>');
     fmLog(`已渲染 ${transactions.length} 筆三版本對照交易`);
   } catch (error) {
     console.error("渲染三版本對照交易列表時發生錯誤:", error);
@@ -17182,7 +17234,7 @@ function createThreeVersionTransactionItem(transaction) {
     const customerAmount = AmountCalculator.getCustomerAmount(convertedTransaction);
     const ownerAmount = AmountCalculator.getOwnerAmount(convertedTransaction);
     const hasCustomerModification = convertedTransaction.customerData && customerAmount !== originalAmount;
-    const hasOwnerModification = convertedTransaction.ownerData && ownerAmount !== AmountCalculator.getOwnerAmount(convertedTransaction);
+    const hasOwnerModification = convertedTransaction.ownerData && ownerAmount !== AmountCalculator.getBaseOwnerAmount(convertedTransaction);
     const commissionAmount = AmountCalculator.getRowCommission(convertedTransaction);
     const priceDifferenceProfit = customerAmount - ownerAmount;
     const totalTransactionProfit = commissionAmount + priceDifferenceProfit;
@@ -17194,13 +17246,16 @@ function createThreeVersionTransactionItem(transaction) {
     const N = (n) => Number(n || 0).toLocaleString("en-US");
     const li = document.createElement("li");
     li.className = "lg-card";
+    const open = LedgerNew.open.has(String(transaction.id));
     li.innerHTML = `
-                    <div class="lg-card-head">
-                        <span class="lg-serial">No.${transaction.serialNumber || ""}</span>
-                        <span class="lg-who"><b class="lg-nm">${mgEsc(ownerNameWithTag(transaction.owner))}</b>${guestDisplay ? `<small class="lg-gu">${mgEsc(guestDisplay)}</small>` : ""}</span>
-                        <span class="lg-item">${mgEsc(itemName)}</span>
-                        <button type="button" class="lg-edit" data-act="showTransactionEditOptions" data-args="${fmArgs(String(transaction.id))}" title="編輯交易">${fmIcon("edit")}</button>
+                    <div class="lg-ln" role="button" tabindex="0" aria-expanded="${open}" data-tid="${mgEsc(String(transaction.id))}">
+                        <span class="lg-serial">${transaction.serialNumber || ""}</span>
+                        <span class="lg-it"><b>${mgEsc(itemName)}</b><small class="lg-wp">${TxText.lineOf(transaction).split(/ (?=×)/).map((x) => `<i>${x}</i>`).join(" ")}</small></span>
+                        <b class="lg-v${hasCustomerModification ? " is-cust" : ""}" data-side="customer">${N(customerAmount)}</b>
+                        <b class="lg-v${hasOwnerModification ? " is-owner" : ""}" data-side="owner">${N(ownerAmount)}</b>
+                        <b class="lg-v lg-e">${MoneyEye.V(totalTransactionProfit)}</b>
                     </div>
+                    <div class="lg-x"${open ? "" : " hidden"}>
                     <div class="lg-rows">
                         <div class="lg-row lg-original">
                             <span class="lg-label">原版</span>
@@ -17224,6 +17279,8 @@ function createThreeVersionTransactionItem(transaction) {
                             <span class="lg-a">${N(ownerAmount)}</span>
                             <span class="lg-note">${MoneyEye.V(totalTransactionProfit)} (總收益)</span>
                         </div>
+                    </div>
+                    <div class="lg-ft"><span class="lg-gu">${guestDisplay ? "客人：" + mgEsc(guestDisplay) : ""}</span><button type="button" class="lg-edit" data-act="showTransactionEditOptions" data-args="${fmArgs(String(transaction.id))}">${fmIcon("edit")} 編輯</button></div>
                     </div>`;
     return li;
   } catch (error) {
@@ -20310,6 +20367,7 @@ function revStripHtml(b, ctx, name, sub) {
 }
 function hideTotalLedger() {
   totalLedgerOverlay.classList.remove("visible");
+  LedgerNew.open.clear();
 }
 function safeHtml(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
@@ -20422,8 +20480,9 @@ function openRevenueDetail(kind, ctx) {
   } else {
     return;
   }
-  title = { customer: "客人總付", owner: "貨主總收", commission: commissionLabel(b.rates, ctx === "today") + "（各貨主各抽一次）", spread: "價差", fixed: "固定貨利潤（售價−成本，不抽成）", net: "淨收入（我們實際賺的）" }[kind] || title;
-  title = title.replace(/^[^（]+|（.*）$/g, (m) => `<span class="rev-par">${m}</span>`);
+  title = { customer: "客人總付", owner: "貨主總收", commission: commissionLabel(b.rates, ctx === "today") + "（各貨主各抽一次）", spread: "價差", fixed: "固定貨利潤（售價−成本）", net: "淨收入（我們實際賺的）" }[kind] || title;
+  title = title.replace(/^([^（]+)(?:（(.*)）)?$/, (m, a, n) => `<span class="rev-par">${a}</span>${n ? `<small class="rev-sub">${n}</small>` : ""}`);
+  const label = String(src.label).replace(new RegExp(`^${(/* @__PURE__ */ new Date()).getFullYear()}(?:/| 年 )(?=\\d)`), "");
   const again = !!document.getElementById("revenueDetailOverlay");
   closeRevenueDetail();
   window.__revDetailArgs = [kind, ctx];
@@ -20433,8 +20492,8 @@ function openRevenueDetail(kind, ctx) {
   overlay.innerHTML = `
                 <div class="revenue-detail-box ui-sheet">
                     <div class="revenue-detail-header ui-sheet-head">
-                        <h3 class="ui-sheet-title">${esc(src.label)}｜${title}</h3>
-                        ${MoneyEye.btn()}
+                        <h3 class="ui-sheet-title">${esc(label)}｜${title}</h3>
+                        ${MoneyEye.btn().replace(/看數字(?=<)/, "")}
                         <button class="revenue-detail-close ui-sheet-close" data-act="closeRevenueDetail" aria-label="關閉">✕</button>
                     </div>
                     ${body}
