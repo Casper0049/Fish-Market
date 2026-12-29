@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.340a" name="fm-version"/>
+<meta content="v.340b" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -992,6 +992,7 @@ body.dark-mode input[type=range] { accent-color: var(--p-blue-450-3); }
 .ui-sheet-head { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-3); }
 .ui-sheet .ui-sheet-title, .ui-sheet-title, .mg-sheet h3 { margin: 0 0 var(--sp-3); font-size: var(--fs-18); font-weight: 800; line-height: 1.35; color: var(--ui-text); }
 .ui-sheet-head .ui-sheet-title { flex: 1; margin: 0; }
+.rev-par { display: inline-block; }
 .ui-sheet-close { flex: none; width: 44px; height: 44px; border: 1.5px solid var(--ui-border); border-radius: 12px; background: var(--ui-surface); color: var(--ui-text); font-size: var(--fs-18);  cursor: pointer; }
 .ui-sheet-hint, .mg-sheet .snap-hint { text-wrap: pretty; margin: 0 0 var(--sp-3); font-size: var(--fs-13); line-height: 1.5; color: var(--ui-text-2); }
 .ui-list-btn, .mg-sheet-btn, .mg-sheet .snap-item { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; width: 100%; min-height: 52px; box-sizing: border-box; margin: 0 0 var(--sp-2); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--ui-border); border-radius: var(--r-md); background: var(--ui-surface-2); color: var(--ui-text); font-size: var(--fs-16); font-weight: 700; text-align: left; cursor: pointer; box-shadow: none; }
@@ -2242,6 +2243,7 @@ body.dark-mode :where(#ownerSettlementOverlay) .settlement-box > p, body.dark-mo
 .lg-row.lg-owner { border-left-color: var(--ui-owner-text); background: var(--ui-owner-tint); }
 .lg-label { font-weight: 800; line-height: 1.15; }
 .lg-label small { display: block; font-size: var(--fs-13); font-weight: 600;  white-space: nowrap; color: var(--ui-text-2); }
+.lg-label small.ui-mode-tag { width: max-content; margin: 2px 0 0 -4px; padding: 0 4px; line-height: 1.5; }
 .lg-w, .lg-p, .lg-a { min-width: 0; white-space: nowrap; }
 .lg-p, .lg-a, .lg-note { text-align: right; }
 .lg-a { font-weight: 800; }
@@ -2256,6 +2258,7 @@ body.dark-mode .lg-item { color: var(--p-blue-250-2); }
     }
 .revenue-detail-table th:first-child, .revenue-detail-table td:first-child { text-align: left; }
 .revenue-detail-table .rev-pct { margin-left: 2px; font-size: var(--fs-13); color: var(--ui-text-2); white-space: nowrap; }
+.revenue-detail-table td .rev-nm, .revenue-detail-table td .rev-pct { display: inline-block; } .revenue-detail-table td.rev-who { white-space: normal; }
 .revenue-detail-table th { color: var(--ui-text-3); font-weight: 600; }
 .revenue-detail-total-row { font-weight: 700; background: var(--ui-surface-2); }
 .revenue-detail-table tfoot td { background: var(--ui-surface-2); font-weight: 700; }
@@ -2360,7 +2363,7 @@ body.dark-mode .accounting-nav-buttons.acc-hub button.acc-card.shift-start-btn {
 body.dark-mode .acc-card.archive-btn { box-shadow: none; }
 .lg-tile .v { white-space: normal; overflow-wrap: anywhere; }
 .lg-item { min-width: 0; max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 359px) {
+@media (max-width: 379px) {
     .lg-row, .lg-legend { grid-template-columns: 36px minmax(0, 1fr) 40px minmax(50px, auto); }
     .lg-row .lg-note { grid-column: 2 / -1; } .lg-legend > :last-child { display: none; }
 }
@@ -20347,7 +20350,7 @@ function openRevenueDetail(kind, ctx) {
   const esc = escapeRevenueHtml;
   const noData = '<tr><td colspan="9" class="rev-detail-empty">目前沒有交易</td></tr>';
   const table = (head, rows, total) => `<div class="rev-detail-scroll"><table class="revenue-detail-table"><thead><tr>${head}</tr></thead><tbody>${rows || noData}</tbody><tfoot>${total}</tfoot></table></div>`;
-  const note = (t) => `<p class="revenue-detail-note">${t}</p>`;
+  const note = (t) => `<p class="revenue-detail-note">${t.replace(/（[^）]*）[，；。]?|[^（，；。]+[，；。]?/g, (m) => `<span class="rev-par">${m}</span>`)}</p>`;
   const R = b.ownerRows;
   const mix = (b.rates || []).length > 1;
   let title = "", body = "";
@@ -20406,20 +20409,21 @@ function openRevenueDetail(kind, ctx) {
     ) + note("固定貨不抽成，客人付的售價減掉給送貨人的成本，就是我們賺的；不算進價差。");
   } else if (kind === "net") {
     title = "淨收入（我們實際賺的）";
-    const nm = (r) => esc(r.owner) + (mix && (r.rates || []).length ? `<small class="rev-pct">(${AmountCalculator.pctText(r.rates)}%)</small>` : "");
+    const nm = (r) => `<span class="rev-nm">${esc(r.owner)}</span>` + (mix && (r.rates || []).length ? `<small class="rev-pct">(${AmountCalculator.pctText(r.rates)}%)</small>` : "");
     body = b.hasFixed ? table(
       "<th>貨主</th><th>抽成</th><th>價差</th><th>固定貨</th><th>合計</th>",
-      R.map((r) => `<tr><td>${nm(r)}</td><td>${fmt(r.commission)}</td><td>${fmt(r.spread)}</td><td>${fmt(r.fixedProfit)}</td><td>${fmt(r.earned)}</td></tr>`).join(""),
+      R.map((r) => `<tr><td class="rev-who">${nm(r)}</td><td>${fmt(r.commission)}</td><td>${fmt(r.spread)}</td><td>${fmt(r.fixedProfit)}</td><td>${fmt(r.earned)}</td></tr>`).join(""),
       `<tr class="revenue-detail-total-row"><td>合計</td><td>${fmt(b.commission)}</td><td>${fmt(b.spread)}</td><td>${fmt(b.fixedProfit)}</td><td>${fmt(b.net)}</td></tr>`
     ) + note("淨收入＝抽成＋價差＋固定貨利潤。冰箱費、水冰是貨主的成本（我們先代墊、開單時扣回），不計入。") : table(
       "<th>貨主</th><th>抽成</th><th>價差</th><th>合計</th>",
-      R.map((r) => `<tr><td>${nm(r)}</td><td>${fmt(r.commission)}</td><td>${fmt(r.spread)}</td><td>${fmt(r.earned)}</td></tr>`).join(""),
+      R.map((r) => `<tr><td class="rev-who">${nm(r)}</td><td>${fmt(r.commission)}</td><td>${fmt(r.spread)}</td><td>${fmt(r.earned)}</td></tr>`).join(""),
       `<tr class="revenue-detail-total-row"><td>合計</td><td>${fmt(b.commission)}</td><td>${fmt(b.spread)}</td><td>${fmt(b.net)}</td></tr>`
     ) + note("淨收入＝抽成＋價差。冰箱費、水冰是貨主的成本（我們先代墊、開單時扣回），不計入。");
   } else {
     return;
   }
   title = { customer: "客人總付", owner: "貨主總收", commission: commissionLabel(b.rates, ctx === "today") + "（各貨主各抽一次）", spread: "價差", fixed: "固定貨利潤（售價−成本，不抽成）", net: "淨收入（我們實際賺的）" }[kind] || title;
+  title = title.replace(/^[^（]+|（.*）$/g, (m) => `<span class="rev-par">${m}</span>`);
   const again = !!document.getElementById("revenueDetailOverlay");
   closeRevenueDetail();
   window.__revDetailArgs = [kind, ctx];
