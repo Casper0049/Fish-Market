@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.340b" name="fm-version"/>
+<meta content="v.340c" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -829,6 +829,7 @@ html, body {  margin: 0; padding: 0; height: 100%; overflow-x: hidden; overscrol
         height: calc(100% - 40px);
     }
 #generalConfirmationOverlay { z-index: var(--z-confirm); }
+body:has(#selectionOverlay.visible) #generalConfirmationOverlay { z-index: var(--z-top-dialog); }
 .toast-message.show {
         opacity: 1;
         visibility: visible;
@@ -2457,10 +2458,6 @@ body.dark-mode #auditSystemOverlay select { background-image: none; border: 1px 
 .fx-master-title { font-size: var(--fs-16); font-weight: 800; }
 .fx-master-sub { margin-top: 2px; font-size: var(--fs-13); color: var(--ui-text-2); }
 .fx-add-btn { flex: 1; min-height: 44px; font-size: var(--fs-16); }
-.fx-check { display: flex; align-items: center; padding: var(--sp-1); }
-.fx-check input { width: 22px; height: 22px; }
-.fx-batch { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-2); border: 1px solid var(--ui-primary-line); border-radius: var(--r-md); background: var(--ui-primary-tint); }
-.fx-batch-count { font-weight: 800; margin-right: auto; }
 .fx-form .fx-field { display: flex; flex-direction: column; gap: var(--sp-1); margin-bottom: var(--sp-3); font-size: var(--fs-13); color: var(--ui-text-2); }
 .fx-form .fx-field input, .fx-form .fx-field select { padding: var(--sp-3); font-size: var(--fs-16); border: 1px solid var(--ui-border); border-radius: var(--r-md); background: var(--ui-field); color: var(--ui-field-text); min-width: 0; }
 .fx-unit-row { display: flex; gap: var(--sp-2); align-items: center; }
@@ -2470,6 +2467,19 @@ body.dark-mode #auditSystemOverlay select { background-image: none; border: 1px 
 .fx-money-tip { margin-top: var(--sp-2); }
 .fx-money-tip.fx-warn { color: var(--ui-warn-text); font-weight: 700; }
 .fx-check-line { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-3); font-size: var(--fs-15); }
+.fx-range { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-2); font-size: var(--fs-15); }
+.fx-range span { flex: none; }
+.fx-range input { flex: 1 1 0; }
+.fx-range input, .fx-rows input { box-sizing: border-box; min-width: 0; width: 100%; padding: var(--sp-3); font-size: var(--fs-16); border: 1px solid var(--ui-border); border-radius: var(--r-md); background: var(--ui-field); color: var(--ui-field-text); }
+.fx-rows { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, .8fr); gap: var(--sp-2); align-items: center; margin-bottom: var(--sp-3); }
+.fx-rows input { padding: var(--sp-2); min-height: 44px; }
+.fx-rows i { font-style: normal; font-size: var(--fs-13); color: var(--ui-text-2); }
+.fx-rows b { overflow-wrap: anywhere; font-size: var(--fs-15); }
+.fx-rows span, .fx-rows i:nth-child(4) { text-align: right; }
+.fx-rows span { font-size: var(--fs-15); font-weight: 700; }
+.fx-rows em { grid-column: 2 / -1; font-style: normal; font-size: var(--fs-13); color: var(--ui-text-2); }
+.fx-note { color: var(--ui-primary-text); font-weight: 700; }
+.fx-note:empty { display: none; }
 .fx-form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); margin-top: var(--sp-2); }
 .restore-warn { color: var(--ui-warn-text); }
 .mg-name { font-size: var(--fs-18); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -3608,7 +3618,6 @@ ul#guestList.gt-on { list-style: none; padding: 0; }
 .fg-c.is-off b { text-decoration: line-through; }
 .og-t, .fg-c { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; transition: transform .12s; }
 .og-t.is-press, .fg-c.is-press { transform: scale(.93); }
-.fx-row.is-press { transform: scale(.98); }
 .mg-top { display: flex; gap: 8px; align-items: stretch; margin-bottom: var(--sp-2); }
 .mg-top .mg-search { flex: 1 1 0; min-width: 0; margin: 0; }
 .mg-new { flex: 0 0 auto; padding: 0 14px; min-height: 44px; border: 1px solid var(--ui-primary); border-radius: var(--r-md); background: var(--ui-primary); color: var(--ui-on-fill); font: inherit; font-size: var(--fs-15); font-weight: 800; white-space: nowrap; }
@@ -3627,7 +3636,8 @@ ul#guestList.gt-on { list-style: none; padding: 0; }
 .fg-c i { font-style: normal; font-size: var(--fs-13); color: var(--ui-text-2); margin-left: 4px; }
 .fg-c.is-pin { border-color: var(--ui-primary); }
 .fg-c.is-off { opacity: .45; text-decoration: line-through; }
-#selectionOverlay .selection-list-item:is(.sel-addnew, .sel-absent) { color: var(--ui-success-text); background: var(--ui-success-tint); border-color: var(--ui-success); }
+#selectionOverlay .selection-list-item.sel-addnew { color: var(--ui-success-text); background: var(--ui-success-tint); border-color: var(--ui-success); }
+#selectionOverlay .selection-list-item.sel-absent { color: var(--ui-text-2); border-style: dashed; }
 .mg-top .mg-search input { height: 100%; min-height: 44px; }
 .mg-search input:placeholder-shown { padding-right: 12px; }
 .mg-search .mg-search-clear { right: 2px; background: transparent; border-radius: 12px; color: var(--ui-text-2); }
@@ -3718,16 +3728,10 @@ ul#guestList.gt-on { list-style: none; padding: 0; }
 .og-acts.is-sub + .og-sec { margin-top: 0; }
 .og-t.is-plus { color: var(--ui-text); }
 #ownerList.is-headed > .og-sec:first-child { display: none; }
-.fx-row { flex-wrap: nowrap; }
-.fx-main { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; -webkit-user-select: none; user-select: none; }
-.fx-l1 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.fx-l1 .mg-name { min-width: 0; }
-.fx-price { flex: none; font-size: var(--fs-16); color: var(--ui-success-text); }
-.fx-l2 { display: block; margin-top: 2px; font-size: var(--fs-13); color: var(--ui-text-2); }
-.fx-lost { color: var(--ui-warn-text); }
-#fxBatchBtn.is-main { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-on-fill); }
-#fxBatchBtn[hidden] { display: none; }
-.fx-batch .mg-mini-btn:disabled { opacity: .45; }
+.og-t.is-tall { min-height: 72px; }
+.og-t.is-lost { border-style: dashed; color: var(--ui-warn-text); }
+.fs-bar .fx-bar { grid-template-columns: 1fr 1fr .8fr; }
+.fs-two button:only-child { grid-column: 1 / -1; }
 #mgFixedHint:empty { display: none; }
 .fc-row small { display: block; font-size: var(--fs-13); font-weight: 600; color: var(--ui-text-2); }
 #groupCopy .fp-ok { border-color: transparent; background: var(--ui-primary); color: var(--ui-on-fill); }
@@ -9959,10 +9963,8 @@ function loadOwnerFishManagePage() {
                     ${mgTabsHtml("fixed")}
                     <div class="fx-master" id="fxMaster"></div>
                     <div class="mg-top">${mgSearchHtml("searchFixedInput", "mgFixedClear", "搜尋品名或送貨人")}<button type="button" class="mg-new fx-add-btn" data-act="openFixedItemForm">＋ 新增</button></div>
-                    <div class="mg-crow"><div class="mg-chips" id="mgFixedChips"></div><button type="button" class="mg-fbtn" id="fxBatchBtn" data-act="toggleFixedBatch">批次改價</button></div>
                     <div class="mg-hint" id="mgFixedHint"></div>
-                    <div class="fx-batch" id="fxBatch" hidden></div>
-                    <ul id="fixedList" class="mg-list"></ul>
+                    <div id="fixedList"></div>
                 </div>`;
   mgBindSearch("searchFixedInput", "mgFixedClear", displayFixedGoods);
   MgAdd.bind();
@@ -13910,18 +13912,11 @@ function displaySelectionList(data, searchTerm, onSelectCallback) {
   addInteractiveEffectToNewButtons(selectionList);
 }
 function absentOwnerRows(q) {
-  return allOwners.filter((o) => isNamedOwner(o) && o.enabled && !o.isActiveForDay && o.name.toLowerCase().includes(q)).slice(0, 6).map((o) => {
+  return allOwners.filter((o) => (isNamedOwner(o) && !o.isActiveForDay || isFixedOwner(o) && !(o.isActiveForDay && fixedGoodsOn())) && o.enabled && o.name.toLowerCase().includes(q)).slice(0, 6).map((o) => {
     const li = document.createElement("li");
     li.className = "selection-list-item sel-absent";
-    li.innerHTML = `<span class="os-nm"><b>${escapeRevenueHtml(o.name)}</b></span><span class="os-st">點一下到場</span>`;
-    li.addEventListener("click", () => {
-      o.isActiveForDay = true;
-      Presence.syncTags();
-      saveAllData({ scope: "today" });
-      updateAllStatistics();
-      pickSelectionItem(o, null);
-      showToast(`${o.name} 已設為在場`, "success");
-    });
+    li.innerHTML = `<span class="os-nm"><b>${escapeRevenueHtml(o.name)}</b></span><span class="os-st">${isFixedOwner(o) && !fixedGoodsOn() ? "固定貨關著" : "離場"}</span>`;
+    li.addEventListener("click", () => Presence.askIn(o, () => pickSelectionItem(o, null)));
     return li;
   });
 }
@@ -13931,7 +13926,7 @@ function sortSelectionData(list) {
   if (currentSelectionType === "owner") {
     list.sort((a, b) => a.id - b.id);
   } else if (list.some((x) => x.fixedId)) {
-    list.sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0) || a.name.localeCompare(b.name, "zh-TW", { numeric: true }));
+    list.sort(fixedSort);
   } else if (currentSelectionType === "fish" || currentSelectionType === "guest") {
     try {
       smartSortItems(list);
@@ -22433,11 +22428,17 @@ function _ownerOverlayBase(title) {
   document.body.appendChild(overlay);
   return { overlay, box };
 }
-function openOwnerTagPicker(ownerId) {
+function openOwnerTagPicker(ownerId, after) {
   const owner = allOwners.find((o) => o.id === ownerId);
   if (!isNamedOwner(owner)) return;
   const { overlay, box } = _ownerOverlayBase(`${owner.name}｜今日號碼牌`);
   const tip = document.createElement("p");
+  if (after) new MutationObserver((m, w) => {
+    if (!overlay.isConnected) {
+      w.disconnect();
+      after();
+    }
+  }).observe(document.body, { childList: true });
   tip.textContent = "選了號碼牌，今天那個號碼貨主就不能再選；不選就只顯示名字。";
   tip.className = "of-tip";
   box.appendChild(tip);
@@ -22626,7 +22627,7 @@ const MgPress = {
   bind(root, sel, onLong) {
     if (!root || root.dataset.mgp) return;
     root.dataset.mgp = "1";
-    let t = null, x = 0, y = 0, el = null;
+    let t = null, x = 0, y = 0, el = null, held = false;
     const stop = () => {
       if (t) clearTimeout(t);
       t = null;
@@ -22634,6 +22635,7 @@ const MgPress = {
       el = null;
     };
     root.addEventListener("pointerdown", (e) => {
+      held = false;
       const b = e.target.closest(sel);
       if (!b || e.button > 0) return;
       stop();
@@ -22645,6 +22647,7 @@ const MgPress = {
         t = null;
         b.classList.remove("is-press");
         root.__mgpAt = Date.now();
+        held = true;
         onLong(b);
         if (document.querySelector(".mg-sheet-overlay")) Feel.play("ready");
         if (Feel.pref("hap") !== "0") Feel.vib(15);
@@ -22653,7 +22656,13 @@ const MgPress = {
     root.addEventListener("pointermove", (e) => {
       if (t && (Math.abs(e.clientX - x) > 8 || Math.abs(e.clientY - y) > 8)) stop();
     });
-    ["pointerup", "pointercancel"].forEach((k) => root.addEventListener(k, stop));
+    ["pointerup", "pointercancel"].forEach((k) => root.addEventListener(k, () => {
+      stop();
+      if (held) {
+        held = false;
+        root.__mgpAt = Date.now() - 500;
+      }
+    }));
     root.addEventListener("click", (e) => {
       if (root.__mgpAt && Date.now() - root.__mgpAt < 800) {
         root.__mgpAt = 0;
@@ -22912,25 +22921,20 @@ function addFixedOwner(rawName, quiet) {
   showToast(`固定貨貨主「${name}」已新增！`, "success");
   return owner;
 }
-let mgFixedFilter = "all";
 const mgFixedSelected = /* @__PURE__ */ new Set();
 let mgFixedBatch = false;
 function toggleFixedBatch() {
   mgFixedBatch = !mgFixedBatch;
   mgFixedSelected.clear();
-  displayFixedGoods();
+  FxPage.render();
 }
 function showFixedManagementView() {
   mgShowSection("fixed");
-  mgFixedBatch = false;
-  mgFixedSelected.clear();
   displayFixedGoods();
 }
 function toggleFixedGoodsSwitch() {
   const F = getFixedGoods();
-  const before = Presence.supplierIds();
-  F.enabled = !F.enabled;
-  Presence.syncSuppliers(before);
+  Presence.switchGoods();
   const stay = F.enabled ? [] : allOwners.filter((o) => isFixedOwner(o) && o.isActiveForDay);
   saveAllData();
   try {
@@ -22938,117 +22942,167 @@ function toggleFixedGoodsSwitch() {
   } catch (e) {
     fmErrLog("toggleFixedGoodsSwitch", e);
   }
-  showToast(F.enabled ? "固定貨已開啟：有上架品項的固定貨貨主每班都在場" : `固定貨已關閉：以前的帳不受影響${stay.length ? `。${stay.map((o) => o.name).join("、")}今天有交易，結清前留在場` : ""}`, "success");
+  showToast(F.enabled ? `固定貨已開啟：在場 ${allOwners.filter((o) => isFixedOwner(o) && o.enabled && o.isActiveForDay).length} 位固定貨貨主` : `固定貨已關閉：以前的帳不受影響${stay.length ? `。${stay.map((o) => o.name).join("、")}今天有交易，結清前留在場` : ""}`, "success");
 }
 function displayFixedGoods() {
+  FxPage.render();
   const list = document.getElementById("fixedList");
   if (!list) return;
   const F = getFixedGoods();
   const master = document.getElementById("fxMaster");
   if (master) {
-    master.innerHTML = `<div class="fx-master-main"><div class="fx-master-title">${fmIcon("box", 1)}固定貨（節日代賣）</div><div class="fx-master-sub">${F.enabled ? "開啟中：開單有「固定貨」分頁，固定貨貨主每班都在場" : "關閉中：開單看不到固定貨，固定貨貨主離場；以前的帳不受影響"}</div></div>`;
+    master.innerHTML = `<div class="fx-master-main"><div class="fx-master-title">${fmIcon("box", 1)}固定貨（節日代賣）</div><div class="fx-master-sub">${F.enabled ? "開啟中：開單有「固定貨」分頁，下面在場的貨主會出現" : "關閉中：開單看不到固定貨，下面設在場的也不會出現；以前的帳不受影響"}</div></div>`;
     master.appendChild(mgSwitch(F.enabled, toggleFixedGoodsSwitch));
   }
   const term = (document.getElementById("searchFixedInput")?.value || "").toLowerCase().trim();
-  const cnt = { all: F.items.length, on: F.items.filter((it) => it.enabled !== false).length };
-  cnt.off = cnt.all - cnt.on;
-  mgRenderChips(
-    "mgFixedChips",
-    [{ key: "all", label: "全部", n: cnt.all }, { key: "on", label: "啟用", n: cnt.on }, { key: "off", label: "停用", n: cnt.off }],
-    mgFixedFilter,
-    (k) => {
-      mgFixedFilter = k;
-      displayFixedGoods();
-    }
-  );
-  [...mgFixedSelected].forEach((id) => {
-    if (!F.items.some((it) => it.id === id)) mgFixedSelected.delete(id);
-  });
-  const rows = F.items.filter((it) => {
-    const owner = fixedItemOwner(it);
-    if (term && !(String(it.name).toLowerCase().includes(term) || owner && owner.name.toLowerCase().includes(term))) return false;
-    if (mgFixedFilter === "on") return it.enabled !== false;
-    if (mgFixedFilter === "off") return it.enabled === false;
-    return true;
-  });
-  if (!F.items.length) mgFixedBatch = false;
-  const bb = document.getElementById("fxBatchBtn");
-  if (bb) {
-    bb.hidden = !F.items.length;
-    bb.textContent = mgFixedBatch ? "完成" : "批次改價";
-    bb.classList.toggle("is-main", mgFixedBatch);
+  const people = allOwners.filter(isFixedOwner).sort((x, y) => x.name.localeCompare(y.name, "zh-TW", { numeric: true }));
+  const groups = [...people.map((o) => ({ key: String(o.id), o, name: o.name, list: fixedItemsOf(String(o.id)) })), { key: "lost", name: "送貨人不見了", list: fixedItemsOf("lost") }].filter((g) => g.o || g.list.length);
+  MgPress.bind(list, "[data-fx],[data-fxo]", (b) => b.dataset.fx ? fixedItemMenu(FxPage.item(b)) : toggleSupplier(b.dataset.fxo));
+  if (!list.dataset.fxBound) {
+    list.dataset.fxBound = "1";
+    list.addEventListener("click", (e) => {
+      const g = e.target.closest("[data-fxo]"), b = e.target.closest("[data-fx]");
+      if (g) FxPage.open(g.dataset.fxo);
+      else if (b) openFixedItemForm(b.dataset.fx);
+    });
   }
-  mgHint("mgFixedHint", !F.items.length ? "" : mgFixedBatch ? "點要一起改的，再按「設定成本」或「設定利潤」" : "點一下＝編輯，<b>按住</b>＝複製、刪除");
-  MgPress.bind(list, ".fx-row", (b) => {
-    const it = getFixedGoods().items.find((x) => x.id === b.dataset.fxId);
-    if (it && !mgFixedBatch) fixedItemMenu(it);
-  });
-  list.innerHTML = "";
-  if (!F.items.length) list.innerHTML = '<div class="mg-empty">還沒有固定貨。按右上「＋ 新增」開始設定（例：鮮蚵一包成本 700、利潤 100）。</div>';
-  else if (!rows.length) list.innerHTML = '<div class="mg-empty">沒有符合的固定貨</div>';
-  rows.forEach((it) => list.appendChild(fixedItemRow(it)));
-  renderFixedBatchBar();
+  let html;
+  if (!groups.length) html = '<div class="mg-empty">還沒有固定貨。按右上「＋ 新增」開始設定（例：鮮蚵一包成本 700、利潤 100）。</div>';
+  else if (term) html = groups.map((g) => ({ ...g, list: g.name.toLowerCase().includes(term) ? g.list : g.list.filter((it) => String(it.name).toLowerCase().includes(term)) })).filter((g) => g.list.length).map((g) => `<div class="og-sec">${mgEsc(g.name)}（${g.list.length}）</div><div class="og-grid og-g3">${g.list.map((it) => fixedItemTile(it)).join("")}</div>`).join("") || '<div class="mg-empty">沒有符合的固定貨</div>';
+  else html = `<div class="og-sec">固定貨貨主（${people.length}）${F.enabled ? "" : "・總開關關著"}</div><div class="og-grid og-g3">${groups.map((g) => {
+    const dis = g.o && !g.o.enabled, on = g.o && Presence.supplierWant(g.o);
+    const sub = dis ? "停用" : `${g.o ? on ? "在場・" : "離場・" : ""}${g.list.length ? `${g.list.length} 項` : "沒品項"}`;
+    return `<button type="button" class="og-t is-wide${dis ? " is-dis" : on && F.enabled ? " is-on" : ""}${g.o ? "" : " is-lost"}${FxPage.lit.includes("o" + g.key) ? " is-lit" : ""}" data-fxo="${g.key}"><b class="og-nm">${mgEsc(g.name)}</b><small>${sub}</small></button>`;
+  }).join("")}</div>`;
+  list.innerHTML = html;
+  mgHint("mgFixedHint", !groups.length ? "" : term ? "點一下＝編輯，<b>按住</b>＝停用、複製、刪除" : "點一下＝看他的品項，<b>按住</b>＝在場／離場");
 }
-function fixedItemRow(item) {
-  const li = document.createElement("li");
-  const on = item.enabled !== false, owner = fixedItemOwner(item), money = (n) => Number(n).toLocaleString("en-US");
-  li.className = "mg-row fx-row" + (on ? "" : " mg-off");
-  li.dataset.fxId = item.id;
-  li.innerHTML = `${mgFixedBatch ? `<label class="fx-check"><input type="checkbox" ${mgFixedSelected.has(item.id) ? "checked" : ""} aria-label="勾選 ${mgEsc(item.name)}"></label>` : ""}<button type="button" class="fx-main"><span class="fx-l1"><b class="mg-name">${mgEsc(item.name)}</b><b class="fx-price">${money(fixedItemPrice(item))} 元/${mgEsc(item.unit || "包")}</b></span><span class="fx-l2">成本 ${money(item.cost)}・利潤 ${money(item.profit)}・${owner ? mgEsc(owner.name) : `<b class="fx-lost">${fmIcon("warn", 1)}送貨人不見了，請重新綁定</b>`}${on ? "" : "・停用"}</span></button>`;
-  const box = li.querySelector(".fx-check input"), pick = () => {
-    if (box.checked) mgFixedSelected.add(item.id);
-    else mgFixedSelected.delete(item.id);
-    renderFixedBatchBar();
-  };
-  if (box) box.addEventListener("change", pick);
-  li.querySelector(".fx-main").addEventListener("click", () => {
-    if (!box) return openFixedItemForm(item.id);
-    box.checked = !box.checked;
-    pick();
-  });
-  if (!mgFixedBatch) li.appendChild(mgSwitch(on, () => {
-    const before = Presence.supplierIds();
-    item.enabled = !on;
-    Presence.syncSuppliers(before);
+function toggleSupplier(key) {
+  const o = allOwners.find((x) => isFixedOwner(x) && String(x.id) === key);
+  if (!o) return;
+  const on = !Presence.supplierWant(o), F = fixedGoodsOn();
+  if (F || !o.enabled || Presence.hasTx(o) && o.isActiveForDay) OwnerGrid.setPresent(o, on);
+  else {
+    Presence.setWant(o, on);
     saveAllData();
-    displayFixedGoods();
-    showToast(`${item.name} 已${on ? "停用" : "啟用"}`, "success");
-  }));
-  return li;
+    Feel.tap(on);
+  }
+  displayFixedGoods();
+  if (o.enabled && Presence.supplierWant(o) === on) showToast(`${o.name} 已設為${on ? "在場" : "離場"}${F ? "" : on ? "，打開總開關後才會出現" : ""}`, "success");
+}
+function fixedSort(a, b) {
+  return String(a.name).localeCompare(String(b.name), "zh-TW", { numeric: true });
+}
+function fixedItemsOf(key) {
+  return getFixedGoods().items.filter((it) => key === "lost" ? !fixedItemOwner(it) : String(it.ownerId) === key).sort(fixedSort);
+}
+function fixedItemTile(it, batch) {
+  const n = (v) => Number(v).toLocaleString("en-US"), on = it.enabled !== false, sel = batch && mgFixedSelected.has(it.id);
+  const sub = batch ? `<small>成本 ${n(it.cost)}</small><small>利潤 ${n(it.profit)}</small>` : `<small>${on ? `${n(fixedItemPrice(it))} 元/${mgEsc(it.unit || "包")}` : "停用"}</small>`;
+  return `<button type="button" class="og-t is-wide${batch ? " is-tall" : on ? "" : " is-dis"}${sel ? " is-def" : ""}${FxPage.lit.includes(it.id) ? " is-lit" : ""}" data-fx="${mgEsc(it.id)}"${batch ? ` aria-pressed="${sel}"` : ""}><b class="og-nm">${mgEsc(it.name)}</b>${sub}</button>`;
+}
+function toggleFixedItem(item) {
+  const before = Presence.supplierIds(), on = item.enabled !== false;
+  item.enabled = !on;
+  Presence.syncSuppliers(before);
+  saveAllData();
+  displayFixedGoods();
+  showToast(`${item.name} 已${on ? "停用" : "啟用"}`, "success");
 }
 function fixedItemMenu(item) {
+  if (!item) return;
+  const on = item.enabled !== false;
   openMgActionSheet(item.name, [
     { icon: "edit", label: "編輯（品名、單位、送貨人、成本、利潤）", run: () => openFixedItemForm(item.id) },
+    { icon: on ? "pause" : "power", label: on ? "停用（開單看不到，可隨時恢復）" : "重新啟用", run: () => toggleFixedItem(item) },
     { icon: "copy", label: "複製一項（換送貨人或規格）", run: () => openFixedItemForm(item.id, "copy") },
     { icon: "trash", label: "刪除", danger: true, run: () => confirmDeleteFixedItem(item.id) }
   ]);
 }
-function renderFixedBatchBar() {
-  const bar = document.getElementById("fxBatch");
-  if (!bar) return;
-  const n = mgFixedSelected.size;
-  bar.hidden = !mgFixedBatch;
-  if (!mgFixedBatch) {
-    bar.innerHTML = "";
-    return;
-  }
-  bar.innerHTML = `<span class="fx-batch-count">${n ? `已選 ${n} 項` : "還沒選"}</span>`;
-  const mk = (txt, fn, cls) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "mg-mini-btn " + (cls || "");
-    b.textContent = txt;
-    b.disabled = !n && /cost|profit/.test(cls);
-    b.addEventListener("click", fn);
-    bar.appendChild(b);
-  };
-  mk("設定成本", () => openFixedBatchSet("cost"), "fx-batch-cost");
-  mk("設定利潤", () => openFixedBatchSet("profit"), "fx-batch-profit");
-  mk("全選", () => {
-    getFixedGoods().items.forEach((it) => mgFixedSelected.add(it.id));
+const FxPage = {
+  key: null,
+  lit: [],
+  timer: null,
+  el() {
+    let e = document.getElementById("fxPage");
+    if (!e) {
+      e = document.createElement("div");
+      e.id = "fxPage";
+      e.className = "le-ov fs-ov";
+      e.hidden = true;
+      document.body.appendChild(e);
+      e.addEventListener("click", (ev) => this.click(ev));
+      MgPress.bind(e, "[data-fx]", (b) => {
+        if (!mgFixedBatch) fixedItemMenu(this.item(b));
+      });
+    }
+    return e;
+  },
+  item(b) {
+    return getFixedGoods().items.find((it) => it.id === b.dataset.fx);
+  },
+  open(key) {
+    this.key = key;
+    mgFixedBatch = false;
+    mgFixedSelected.clear();
+    this.render();
+    const e = this.el();
+    e.hidden = false;
+    e.scrollTop = 0;
+  },
+  close() {
+    const e = this.el();
+    this.key = null;
+    e.hidden = true;
+    e.innerHTML = "";
+    mgFixedBatch = false;
+    mgFixedSelected.clear();
     displayFixedGoods();
-  }, "fx-batch-all");
-}
+  },
+  light(ids) {
+    this.lit = ids;
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => {
+      this.lit = [];
+    }, 1900);
+  },
+  // 剛新增的亮一下
+  click(ev) {
+    const b = ev.target.closest("[data-fx]"), a = ev.target.closest("[data-fxa]");
+    if (b) {
+      if (!mgFixedBatch) return openFixedItemForm(b.dataset.fx);
+      const id = b.dataset.fx;
+      if (!mgFixedSelected.delete(id)) mgFixedSelected.add(id);
+      return this.render();
+    }
+    if (!a) return;
+    const k = a.dataset.fxa;
+    if (k === "x") this.close();
+    else if (k === "add") openFixedItemForm(null, null, this.key);
+    else if (k === "batch") toggleFixedBatch();
+    else if (k === "all") {
+      fixedItemsOf(this.key).forEach((it) => mgFixedSelected.add(it.id));
+      this.render();
+    } else openFixedBatchSet(k);
+  },
+  render() {
+    if (this.key === null) return;
+    const o = allOwners.find((x) => isFixedOwner(x) && String(x.id) === this.key), L = fixedItemsOf(this.key), e = this.el(), y = e.scrollTop;
+    if (!o && !L.length) return this.close();
+    if (!L.length) mgFixedBatch = false;
+    [...mgFixedSelected].forEach((id) => {
+      if (!L.some((it) => it.id === id)) mgFixedSelected.delete(id);
+    });
+    const n = mgFixedSelected.size, bt = (k, t, x = "") => `<button type="button" data-fxa="${k}"${x}>${t}</button>`;
+    const hint = !L.length ? "" : mgFixedBatch ? n ? `已選 ${n} 項，按下面設定成本或利潤` : "點要一起改價的品項" : "點一下＝編輯，按住＝停用、複製、刪除";
+    e.innerHTML = `<div class="sp-box fs-box${mgFixedBatch ? " has-bar" : ""}"><button type="button" class="sp-x le-done" data-fxa="x">完成</button><div class="le-cap">固定貨</div><h2>${o ? `${mgEsc(o.name)} 的品項` : "送貨人不見了"}</h2>
+                    <div class="fs-two">${o ? bt("add", "＋ 新增品項") : ""}${L.length ? bt("batch", mgFixedBatch ? "結束改價" : "批次改價") : ""}</div>
+                    <div class="fs-hint"><p class="${n ? "is-go" : ""}" aria-live="polite">${o || mgFixedBatch ? hint : "這幾項沒有綁到固定貨貨主，點進去重新選送貨人"}</p></div>
+                    ${L.length ? `<div class="og-grid og-g3">${L.map((it) => fixedItemTile(it, mgFixedBatch)).join("")}</div>` : `<div class="mg-empty">${mgEsc(o.name)} 還沒有品項。按「＋ 新增品項」，尾數、顆數不同的可以一次加好幾種。</div>`}</div>
+                    ${mgFixedBatch ? `<div class="fs-bar"><div class="fs-three fx-bar">${bt("cost", "設定成本", n ? ' class="is-main"' : ' class="is-main" disabled')}${bt("profit", "設定利潤", n ? ' class="is-main"' : ' class="is-main" disabled')}${bt("all", "全選")}</div></div>` : ""}`;
+    e.scrollTop = y;
+  }
+};
 function openFixedBatchSet(field) {
   const ids = [...mgFixedSelected];
   if (!ids.length) return;
@@ -23090,7 +23144,8 @@ function openFixedBatchSet(field) {
     }
   }, 50);
 }
-function openFixedItemForm(itemId, mode) {
+const FIXED_MANY_MAX = 40;
+function openFixedItemForm(itemId, mode, ownerKey) {
   const F = getFixedGoods();
   const src = itemId ? F.items.find((it) => it.id === itemId) : null;
   const editing = !!src && mode !== "copy";
@@ -23098,20 +23153,24 @@ function openFixedItemForm(itemId, mode) {
   const { overlay, box } = _ownerOverlayBase(title);
   box.classList.add("fx-form");
   const suppliers = allOwners.filter(isFixedOwner);
-  const v = src || { name: "", unit: "包", cost: "", profit: "", ownerId: suppliers.length === 1 ? suppliers[0].id : null, enabled: true };
+  const v = src || { name: "", unit: "包", cost: "", profit: "", ownerId: suppliers.length === 1 ? suppliers[0].id : Number(ownerKey) || null, enabled: true };
   const ownerOpts = suppliers.map((o) => `<option value="${o.id}" ${o.id === v.ownerId ? "selected" : ""}>${mgEsc(o.name)}</option>`).join("");
   box.insertAdjacentHTML("beforeend", `
                 ${src && !editing ? '<p class="of-tip">已帶入原本那一項，改一下送貨人或品名再存（同一種貨兩位送貨人就設兩項）。</p>' : ""}
                 <label class="fx-field"><span>品名（規格寫進名稱，例：明蝦 13尾）</span><input type="text" id="fxName" maxlength="12" value="${mgEsc(v.name)}" placeholder="例如：鮮蚵"></label>
+                ${src ? "" : `<label class="fx-check-line"><input type="checkbox" id="fxMany"> 一次加好幾種（數量連號）</label>
+                <div id="fxRange" hidden><div class="fx-range"><span>數量</span><input type="number" inputmode="numeric" min="0" id="fxFrom" placeholder="6" aria-label="從多少"><span>到</span><input type="number" inputmode="numeric" min="0" id="fxTo" placeholder="20" aria-label="到多少"><input type="text" id="fxSuf" maxlength="2" placeholder="例：尾" aria-label="數量的單位，可不填"></div>
+                <p class="of-tip">最後一格可不填；填「尾」「顆」「片」就會接在品名後面。</p></div>`}
                 <div class="fx-field"><span>單位</span><div class="fx-unit-row"><input type="text" id="fxUnit" maxlength="3" value="${mgEsc(v.unit || "包")}">${["包", "盒", "袋", "箱"].map((u) => `<button type="button" class="mg-chip fx-unit" data-unit="${u}">${u}</button>`).join("")}</div></div>
                 <label class="fx-field"><span>送貨人（固定貨貨主，必填）</span><select id="fxOwner"><option value="">請選擇</option>${ownerOpts}<option value="__new">＋ 新增送貨人…</option></select></label>
-                <label class="fx-field" id="fxNewOwnerWrap" hidden><span>新送貨人名稱</span><input type="text" id="fxNewOwner" placeholder="例如：蚵仔阿伯"></label>
+                <label class="fx-field" id="fxNewOwnerWrap" hidden><span>新送貨人名稱</span><input type="text" id="fxNewOwner" placeholder="例如：蚵仔阿伯"><span id="fxOwnerNote" class="fx-note"></span></label>
                 <div class="fx-money">
                     <label class="fx-field"><span>成本</span><input type="number" inputmode="numeric" min="0" step="1" id="fxCost" value="${v.cost === "" ? "" : v.cost}"></label>
                     <label class="fx-field"><span>利潤</span><input type="number" inputmode="numeric" min="0" step="1" id="fxProfit" value="${v.profit === "" ? "" : v.profit}"></label>
                     <label class="fx-field"><span>售價</span><input type="number" inputmode="numeric" min="0" step="1" id="fxPrice" value="${v.cost === "" ? "" : fixedItemPrice(v)}"></label>
                 </div>
                 <p class="of-tip fx-money-tip" id="fxMoneyTip">售價＝成本＋利潤。改售價時利潤會自動算。</p>
+                <div id="fxRows"></div>
                 ${editing ? `<label class="fx-check-line"><input type="checkbox" id="fxEnabled" ${v.enabled !== false ? "checked" : ""}> 啟用（開單選單看得到）</label>` : ""}
                 <div class="fx-form-actions"><button type="button" class="ui-btn is-neutral" id="fxCancel">取消</button><button type="button" class="ui-btn is-primary" id="fxSave">${editing ? "儲存" : "新增"}</button></div>`);
   const $ = (id) => box.querySelector("#" + id);
@@ -23137,9 +23196,52 @@ function openFixedItemForm(itemId, mode) {
   box.querySelectorAll(".fx-unit").forEach((b) => b.addEventListener("click", () => {
     $("fxUnit").value = b.dataset.unit;
   }));
+  const own = {}, rowsEl = $("fxRows"), many = () => !!($("fxMany") && $("fxMany").checked);
+  const span = () => {
+    const a = wholeNumber($("fxFrom").value), b = wholeNumber($("fxTo").value);
+    return a === null || b === null || b < a ? null : b - a + 1;
+  };
+  const range = () => {
+    const n = span(), a = wholeNumber($("fxFrom").value);
+    return n && n <= FIXED_MANY_MAX ? Array.from({ length: n }, (_, i) => a + i) : [];
+  };
+  const typed = () => {
+    const nm = $("fxNewOwner").value.trim();
+    return nm ? allOwners.find((o) => o.name === nm) : null;
+  };
+  const ownerNow = () => $("fxOwner").value === "__new" ? isFixedOwner(typed()) ? typed().id : null : Number($("fxOwner").value) || null;
+  const nameOf = (n) => $("fxName").value.trim() + n + $("fxSuf").value.replace(/[<>&"']/g, "").trim();
+  const has = (n) => {
+    const w = ownerNow();
+    return w !== null && F.items.some((it) => it.name === nameOf(n) && it.ownerId === w);
+  };
+  const val = (n, f) => wholeNumber(own[n + f] !== void 0 ? own[n + f] : $(f === "c" ? "fxCost" : "fxProfit").value);
+  const sum = (n) => {
+    const c = val(n, "c"), p = val(n, "p");
+    return c === null || p === null ? "" : (c + p).toLocaleString("en-US");
+  };
+  const draw = () => {
+    const w = $("fxOwner").value === "__new" ? typed() : null;
+    $("fxOwnerNote").textContent = isFixedOwner(w) ? `已經有${w.name}，會加在他名下` : "";
+    if (!$("fxMany")) return;
+    $("fxRange").hidden = !many();
+    const L = many() ? range() : [], box2 = (n, f) => `<input type="number" inputmode="numeric" min="0" step="1" data-k="${n}${f}" value="${val(n, f) === null ? "" : val(n, f)}" aria-label="${mgEsc(nameOf(n))} ${f === "c" ? "成本" : "利潤"}">`;
+    rowsEl.innerHTML = many() && span() > FIXED_MANY_MAX ? `<p class="of-tip fx-money-tip fx-warn">一次最多 ${FIXED_MANY_MAX} 種，請分幾次加</p>` : !L.length ? "" : `<p class="of-tip">上面的價錢會帶進每一項，價錢不同的直接改那一格。</p><div class="fx-rows"><i>品名</i><i>成本</i><i>利潤</i><i>售價</i>${L.map((n) => `<b>${mgEsc(nameOf(n))}</b>${has(n) ? "<em>已經有了，不會重複加</em>" : `${box2(n, "c")}${box2(n, "p")}<span data-s="${n}">${sum(n)}</span>`}`).join("")}</div>`;
+    $("fxSave").textContent = many() ? `新增 ${L.filter((n) => !has(n)).length} 項` : "新增";
+  };
+  rowsEl.addEventListener("input", (e) => {
+    const k = e.target.dataset.k;
+    if (!k) return;
+    own[k] = e.target.value;
+    const n = Number(k.slice(0, -1));
+    rowsEl.querySelector(`[data-s="${n}"]`).textContent = sum(n);
+  });
+  ["fxName", "fxFrom", "fxTo", "fxSuf", "fxCost", "fxProfit", "fxPrice", "fxNewOwner"].forEach((i) => $(i) && $(i).addEventListener("input", draw));
+  if ($("fxMany")) $("fxMany").addEventListener("change", draw);
   $("fxOwner").addEventListener("change", () => {
     $("fxNewOwnerWrap").hidden = $("fxOwner").value !== "__new";
     if (!$("fxNewOwnerWrap").hidden) $("fxNewOwner").focus();
+    draw();
   });
   $("fxCancel").addEventListener("click", () => overlay.remove());
   $("fxSave").addEventListener("click", () => {
@@ -23150,11 +23252,30 @@ function openFixedItemForm(itemId, mode) {
       showToast("請輸入品名", "error");
       return;
     }
-    if (cost === null) {
+    const L = many() ? range() : null;
+    if (L) {
+      if (!L.length) {
+        showToast(span() > FIXED_MANY_MAX ? `一次最多 ${FIXED_MANY_MAX} 種，請分幾次加` : "請填數量從多少到多少", "error");
+        return;
+      }
+      if ([...nameOf(L[L.length - 1])].length > 12) {
+        showToast("品名加上數量太長了（最多 12 個字）", "error");
+        return;
+      }
+      if (L.every(has)) {
+        showToast("這幾種都已經有了", "error");
+        return;
+      }
+      const bad = L.find((n) => !has(n) && (val(n, "c") === null || val(n, "p") === null));
+      if (bad !== void 0) {
+        showToast(`${nameOf(bad)} 的成本、利潤要打 0 以上的整數`, "error");
+        return;
+      }
+    } else if (cost === null) {
       showToast("成本只能打 0 以上的整數", "error");
       return;
     }
-    if (profit === null) {
+    if (!L && profit === null) {
       showToast("利潤只能打 0 以上的整數（售價不能比成本低）", "error");
       return;
     }
@@ -23162,19 +23283,22 @@ function openFixedItemForm(itemId, mode) {
     const sel = $("fxOwner").value;
     if (sel === "__new") {
       const nm = $("fxNewOwner").value.trim();
-      const problem = ownerNameProblem(nm);
-      if (problem) {
-        showToast(problem === "請輸入名稱！" ? "請輸入新送貨人的名稱" : problem, "error");
-        return;
+      if (isFixedOwner(typed())) ownerId = typed().id;
+      else {
+        const problem = isNamedOwner(typed()) ? `「${nm}」是常客的名字，固定貨貨主要另外取一個` : ownerNameProblem(nm);
+        if (problem) {
+          showToast(problem === "請輸入名稱！" ? "請輸入新送貨人的名稱" : problem, "error");
+          return;
+        }
+        ownerId = -1;
       }
-      ownerId = -1;
     } else if (sel) ownerId = Number(sel);
     if (ownerId === null) {
       showToast("每一項固定貨都要選送貨人", "error");
       return;
     }
     const dupOwnerId = ownerId === -1 ? null : ownerId;
-    if (dupOwnerId !== null && F.items.some((it) => it !== (editing ? src : null) && it.name === name && it.ownerId === dupOwnerId)) {
+    if (!L && dupOwnerId !== null && F.items.some((it) => it !== (editing ? src : null) && it.name === name && it.ownerId === dupOwnerId)) {
       showToast(`「${name}」已經有一項是這位送貨人的了（同一種貨換送貨人才另設一項）`, "error");
       return;
     }
@@ -23184,11 +23308,16 @@ function openFixedItemForm(itemId, mode) {
       if (!o) return;
       ownerId = o.id;
     }
+    const add = L ? L.filter((n) => !has(n)).map((n) => ({ name: nameOf(n), cost: val(n, "c"), profit: val(n, "p") })) : [{ name, cost, profit }];
     const before = editing ? { cost: src.cost, price: fixedItemPrice(src) } : null;
     if (editing) {
       Object.assign(src, { name, unit, cost, profit, ownerId, enabled: $("fxEnabled") ? $("fxEnabled").checked : src.enabled });
     } else {
-      F.items.push({ id: "fx_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, unit, cost, profit, ownerId, enabled: true });
+      add.forEach((x) => {
+        x.id = "fx_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        F.items.push({ id: x.id, name: x.name, unit, cost: x.cost, profit: x.profit, ownerId, enabled: true });
+      });
+      FxPage.light([...add.map((x) => x.id), "o" + ownerId]);
     }
     Presence.syncSuppliers(suppliersBefore);
     saveAllData();
@@ -23199,7 +23328,8 @@ function openFixedItemForm(itemId, mode) {
     } catch (e) {
       fmErrLog("openFixedItemForm", e);
     }
-    showToast(`${editing ? "已儲存" : "已新增"}：${name} ${cost + profit} 元/${unit}`, "success");
+    if (add.length > 1) showToast(`已新增 ${add.length} 項：${add[0].name}～${add[add.length - 1].name}`, "success");
+    else showToast(`${editing ? "已儲存" : "已新增"}：${add[0].name} ${add[0].cost + add[0].profit} 元/${unit}`, "success");
     if (editing) askApplyFixedPriceToToday([{ id: src.id, name, before, after: { cost, price: cost + profit } }]);
   });
   setTimeout(() => {
@@ -24752,6 +24882,7 @@ const Presence = {
   toDefault(o) {
     o.isActiveForDay = !!o.enabled && ownerDefaultPresent(o);
     delete o.tagAuto;
+    delete o.stay;
   },
   startShift() {
     allOwners.forEach((o) => {
@@ -24778,6 +24909,45 @@ const Presence = {
       if (now && !before.has(o.id)) o.isActiveForDay = !!o.enabled;
       else if (!now && (before.has(o.id) || !fixedGoodsOn()) && !this.hasTx(o)) o.isActiveForDay = false;
     });
+  },
+  // v340c：固定貨有兩層（Casper 2026-12-31）：總開關關著時，每一位自己的在場／離場照樣記著（跟平常不一樣才記在 o.stay），打開後照那個出現；開班、收班照舊回到預設
+  supplierWant(o) {
+    return !!o.enabled && (fixedGoodsOn() || this.hasTx(o) && o.isActiveForDay ? !!o.isActiveForDay : typeof o.stay === "boolean" ? o.stay : this.hasGoods(o));
+  },
+  hasGoods(o) {
+    return getFixedGoods().items.some((it) => it.enabled !== false && it.ownerId === o.id);
+  },
+  setWant(o, on) {
+    if (on === this.hasGoods(o)) delete o.stay;
+    else o.stay = on;
+  },
+  switchGoods() {
+    const F = getFixedGoods(), all = allOwners.filter(isFixedOwner), want = new Map(all.map((o) => [o, this.supplierWant(o)]));
+    F.enabled = !F.enabled;
+    all.forEach((o) => {
+      if (F.enabled) {
+        o.isActiveForDay = want.get(o);
+        delete o.stay;
+      } else {
+        if (o.enabled) this.setWant(o, want.get(o));
+        if (!this.hasTx(o)) o.isActiveForDay = false;
+      }
+    });
+  },
+  // 離場的常客、固定貨貨主：先問，確定後才在場（固定貨總開關關著就一起打開）；常客接著問號碼牌，再繼續（v340c，Casper 2026-12-31）
+  askIn(o, go) {
+    const off = isFixedOwner(o) && !fixedGoodsOn();
+    showGeneralConfirmation(off ? "固定貨目前關著" : `${o.name}目前離場`, `確定要把${safeHtml(o.name)}設為在場嗎？${off ? "<br>固定貨的總開關會一起打開，其他設在場的固定貨貨主也會出現。" : ""}`, () => {
+      if (off) toggleFixedGoodsSwitch();
+      o.isActiveForDay = true;
+      this.syncTags();
+      saveAllData({ scope: off ? void 0 : "today" });
+      updateAllStatistics();
+      showToast(`${o.name} 已設為在場`, "success");
+      setTimeout(() => isNamedOwner(o) && !o.todayTag ? openOwnerTagPicker(o.id, go) : go(), 0);
+    }, () => {
+    });
+    confirmLabels(off ? "打開並設為在場" : "設為在場", "取消");
   },
   // 送貨人離場時先說清楚是誰，按一下就設為在場再繼續
   askSupplier(o, go) {
@@ -24851,14 +25021,7 @@ const OwnerGrid = {
       return;
     }
     if (isFixedOwner(o) && on && !fixedGoodsOn()) {
-      return showGeneralConfirmation("固定貨目前關著", `要打開固定貨，讓${safeHtml(o.name)}在場嗎？<br>有上架品項的固定貨貨主會一起在場，直到關掉。`, () => {
-        toggleFixedGoodsSwitch();
-        o.isActiveForDay = true;
-        saveAllData();
-        updateAllStatistics();
-        displayOwners();
-      }, () => {
-      });
+      return Presence.askIn(o, displayOwners);
     }
     if (!on && Presence.hasTx(o)) return toggleOwnerActiveForDay(o.id);
     const back = !on && isNamedOwner(o) && o.todayTag ? MgUndo.presence() : null, tag = o.todayTag;
