@@ -22972,7 +22972,7 @@ function displayFixedGoods() {
   else html = `<div class="og-sec">固定貨貨主（${people.length}）${F.enabled ? "" : "・總開關關著"}</div><div class="og-grid og-g3">${groups.map((g) => {
     const dis = g.o && !g.o.enabled, on = g.o && Presence.supplierWant(g.o);
     const sub = dis ? "停用" : `${g.o ? on ? "在場・" : "離場・" : ""}${g.list.length ? `${g.list.length} 項` : "沒品項"}`;
-    return `<button type="button" class="og-t is-wide${dis ? " is-dis" : on && F.enabled ? " is-on" : ""}${g.o ? "" : " is-lost"}${FxPage.lit.includes("o" + g.key) ? " is-lit" : ""}" data-fxo="${g.key}"><b class="og-nm">${mgEsc(g.name)}</b><small>${sub}</small></button>`;
+    return `<button type="button" class="og-t is-wide${dis ? " is-dis" : on ? " is-on" : ""}${g.o ? "" : " is-lost"}${FxPage.lit.includes("o" + g.key) ? " is-lit" : ""}" data-fxo="${g.key}"><b class="og-nm">${mgEsc(g.name)}</b><small>${sub}</small></button>`;
   }).join("")}</div>`;
   list.innerHTML = html;
   mgHint("mgFixedHint", !groups.length ? "" : term ? "點一下＝編輯，<b>按住</b>＝停用、複製、刪除" : "點一下＝在場／離場，<b>按住</b>＝看他的品項");
