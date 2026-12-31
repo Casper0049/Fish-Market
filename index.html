@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.340d" name="fm-version"/>
+<meta content="v.340e" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -20815,7 +20815,7 @@ function generateArchiveOwnerSettlementsHTML(ownerSettlementSummaries, date) {
       netReceiveAmount: _net,
       netIncome: _net,
       meta: rptArchiveMeta(findArchive(date) || {}, true)
-      // v93；v283：畫面不寫產圖時間
+      // v93；畫面照舊寫班次時間，圖上只寫日期（v340e）
     };
     fmLog("💰 貨主結算金額計算結果:", {
       ownerName: extraData.ownerName,
@@ -25546,7 +25546,7 @@ function rptPrepareGuestDays(data) {
   return {
     allData,
     title: `客人小單 ${name} (${[...new Set(days.map((d) => d.day.replace(/ .*/, "").replace(/\//g, "-")))].join("、")})`,
-    extraData: { meta: [`日期 ${[...new Set(days.map((d) => rptEsc(d.full)))].join("、")}`, `產圖 ${rptWhen(/* @__PURE__ */ new Date(), false)}`], txCount: txs.length, allRows: allData, totalAmount: total, transactions: txs, guestName: name, mergeMode: M, days: data.slips && one ? null : days, oneSheet: one, paid }
+    extraData: { meta: [`日期 ${[...new Set(days.map((d) => rptEsc(d.full)))].join("、")}`], txCount: txs.length, allRows: allData, totalAmount: total, transactions: txs, guestName: name, mergeMode: M, days: data.slips && one ? null : days, oneSheet: one, paid }
   };
 }
 function rptPrepareGuestSmallOrder(data) {
@@ -25622,16 +25622,23 @@ function rptShiftLine(start, end) {
   const p = (n) => String(n).padStart(2, "0");
   return `班次 ${rptWhen(s, true)} → ${sameDay ? `${p(e.getHours())}:${p(e.getMinutes())}` : rptWhen(e, false)}`;
 }
+function rptDay(d, withYear) {
+  return `${withYear ? d.getFullYear() + "/" : ""}${d.getMonth() + 1}/${d.getDate()}(${"日一二三四五六"[d.getDay()]})`;
+}
+function rptShiftDays(start, end) {
+  const s = start ? new Date(start) : null, e = end ? new Date(end) : null;
+  if (!s || isNaN(s.getTime())) return "";
+  const over = e && !isNaN(e.getTime()) && e > s && e.toDateString() !== s.toDateString();
+  return `班次${rptDay(s, true)}${over ? "-" + rptDay(e) : ""}`;
+}
 function rptTodayMeta() {
   const st = normalizeShiftTime(shiftStartTime);
   const now = /* @__PURE__ */ new Date();
-  const first = st ? rptShiftLine(st, null) : `日期 ${rptWhen(now, true).slice(0, -6)}`;
-  return [first, `產圖 ${rptWhen(now, false)}`];
+  return [st ? rptShiftDays(st, now) : `日期 ${rptDay(now, true)}`];
 }
 function rptArchiveMeta(entry, onScreen) {
-  const line = entry && entry.shiftStart ? rptShiftLine(entry.shiftStart, entry.shiftEnd) : "";
-  const first = line || `日期 ${rptEsc(entry && entry.date || "")}`;
-  return onScreen ? [first] : [first, `產圖 ${rptWhen(/* @__PURE__ */ new Date(), false)}`];
+  const line = entry && entry.shiftStart ? (onScreen ? rptShiftLine : rptShiftDays)(entry.shiftStart, entry.shiftEnd) : "";
+  return [line || `日期 ${rptEsc(entry && entry.date || "")}`];
 }
 function rptOwnerShort(owner) {
   return rptEsc(String(owner || "").replace(/號貨主$/, "號"));
