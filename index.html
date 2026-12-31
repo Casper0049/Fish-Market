@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <title>魚市場銷售系統</title>
-<meta content="v.340c" name="fm-version"/>
+<meta content="v.340d" name="fm-version"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="魚市場"/>
@@ -22957,12 +22957,12 @@ function displayFixedGoods() {
   const term = (document.getElementById("searchFixedInput")?.value || "").toLowerCase().trim();
   const people = allOwners.filter(isFixedOwner).sort((x, y) => x.name.localeCompare(y.name, "zh-TW", { numeric: true }));
   const groups = [...people.map((o) => ({ key: String(o.id), o, name: o.name, list: fixedItemsOf(String(o.id)) })), { key: "lost", name: "送貨人不見了", list: fixedItemsOf("lost") }].filter((g) => g.o || g.list.length);
-  MgPress.bind(list, "[data-fx],[data-fxo]", (b) => b.dataset.fx ? fixedItemMenu(FxPage.item(b)) : toggleSupplier(b.dataset.fxo));
+  MgPress.bind(list, "[data-fx],[data-fxo]", (b) => b.dataset.fx ? fixedItemMenu(FxPage.item(b)) : FxPage.open(b.dataset.fxo, true));
   if (!list.dataset.fxBound) {
     list.dataset.fxBound = "1";
     list.addEventListener("click", (e) => {
       const g = e.target.closest("[data-fxo]"), b = e.target.closest("[data-fx]");
-      if (g) FxPage.open(g.dataset.fxo);
+      if (g) toggleSupplier(g.dataset.fxo);
       else if (b) openFixedItemForm(b.dataset.fx);
     });
   }
@@ -22975,20 +22975,21 @@ function displayFixedGoods() {
     return `<button type="button" class="og-t is-wide${dis ? " is-dis" : on && F.enabled ? " is-on" : ""}${g.o ? "" : " is-lost"}${FxPage.lit.includes("o" + g.key) ? " is-lit" : ""}" data-fxo="${g.key}"><b class="og-nm">${mgEsc(g.name)}</b><small>${sub}</small></button>`;
   }).join("")}</div>`;
   list.innerHTML = html;
-  mgHint("mgFixedHint", !groups.length ? "" : term ? "點一下＝編輯，<b>按住</b>＝停用、複製、刪除" : "點一下＝看他的品項，<b>按住</b>＝在場／離場");
+  mgHint("mgFixedHint", !groups.length ? "" : term ? "點一下＝編輯，<b>按住</b>＝停用、複製、刪除" : "點一下＝在場／離場，<b>按住</b>＝看他的品項");
 }
 function toggleSupplier(key) {
   const o = allOwners.find((x) => isFixedOwner(x) && String(x.id) === key);
-  if (!o) return;
+  if (!o) return FxPage.open(key);
+  if (!o.enabled) return MgOwnerGrid.menu(o);
   const on = !Presence.supplierWant(o), F = fixedGoodsOn();
-  if (F || !o.enabled || Presence.hasTx(o) && o.isActiveForDay) OwnerGrid.setPresent(o, on);
+  if (F || Presence.hasTx(o) && o.isActiveForDay) OwnerGrid.setPresent(o, on);
   else {
     Presence.setWant(o, on);
     saveAllData();
     Feel.tap(on);
   }
   displayFixedGoods();
-  if (o.enabled && Presence.supplierWant(o) === on) showToast(`${o.name} 已設為${on ? "在場" : "離場"}${F ? "" : on ? "，打開總開關後才會出現" : ""}`, "success");
+  if (Presence.supplierWant(o) === on) showToast(`${o.name} 已設為${on ? "在場" : "離場"}${F ? "" : on ? "，打開總開關後才會出現" : ""}`, "success");
 }
 function fixedSort(a, b) {
   return String(a.name).localeCompare(String(b.name), "zh-TW", { numeric: true });
@@ -23041,7 +23042,20 @@ const FxPage = {
   item(b) {
     return getFixedGoods().items.find((it) => it.id === b.dataset.fx);
   },
-  open(key) {
+  open(key, held) {
+    if (held) {
+      this.held = true;
+      const up = () => setTimeout(() => {
+        this.held = false;
+      }, 350);
+      ["pointerup", "pointercancel"].forEach((k) => {
+        const f = () => {
+          up();
+          document.removeEventListener(k, f, true);
+        };
+        document.addEventListener(k, f, true);
+      });
+    }
     this.key = key;
     mgFixedBatch = false;
     mgFixedSelected.clear();
@@ -23068,6 +23082,7 @@ const FxPage = {
   },
   // 剛新增的亮一下
   click(ev) {
+    if (this.held) return;
     const b = ev.target.closest("[data-fx]"), a = ev.target.closest("[data-fxa]");
     if (b) {
       if (!mgFixedBatch) return openFixedItemForm(b.dataset.fx);
